@@ -15,12 +15,19 @@ const layers=new Map();
 if(!map){map=L.map('researchMap');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);map.attributionControl.addAttribution('<a href="https://github.com/pdlpad/SOATO">SOATO</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>')}
 const overview=()=>map.fitBounds([[37.1,55.9],[45.7,73.2]],{animate:false});overview();
 function clearMap(){geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();overview();by('researchStats').hidden=true}
+let populationYear=2026, environmentYear=2025;
 function renderProfile(row){
  const locale=by('lang').value;
  const pick=(uz,ru,en)=>({uz,ru,en})[locale];
  const root=by('researchProfile');root.replaceChildren();root.hidden=false;
  function element(tag,value){const el=document.createElement(tag);el.textContent=value;return el}
  root.append(element('h2',pick('Mahalla pasporti','Паспорт махалли','Mahalla profile')+' · '+row.name_latn));
+ function yearControl(title,years,current,change){
+ const label=element('label',title+' '), select=element('select','');
+ for(const y of years)select.add(new Option(String(y),String(y),false,y===current));
+ select.onchange=()=>{change(Number(select.value));showStats(row);by('researchProfile').querySelector('[data-year="'+title+'"]').focus({preventScroll:true})};
+ select.dataset.year=title;label.append(select);root.append(label);
+ }
  function group(title,note,metrics){
    const section=element('div','');section.className='profileGroup';section.append(element('h3',title),element('p',note));
    const grid=element('div','');grid.className='profileMeasures';
@@ -31,15 +38,17 @@ function renderProfile(row){
      grid.append(card);
    }section.append(grid);root.append(section);
  }
+ yearControl(pick('Aholi ma’lumotlari yili','Год оценки населения','Population year'),[2025,2026],populationYear,y=>populationYear=y);
  group(pick('Aholi','Население','Population'),pick('Mahalla aholisi tuman jami bo‘yicha kalibrlangan model orqali baholangan.','Численность оценена моделью, согласованной с районным итогом.','Model estimates are calibrated to district population totals.'),[
- ['conditional_calibrated_pop_2026',pick('2026-yil aholisi','Население в 2026 г.','Residents in 2026'),'',0],
- ['estimated_age_7_13_2026_soato_share',pick('7–13 yoshdagi bolalar (2026)','Дети 7–13 лет (2026)','Children aged 7–13 (2026)'),'',0]]);
- const route=pick('Masofa yo‘l tarmog‘i bo‘yicha hisoblangan. Qamrov marshrut hisoblash mumkin bo‘lgan aholi ulushini bildiradi.','Расстояние рассчитано по дорожной сети. Охват показывает долю населения, для которой удалось построить маршрут.','Distances follow the mapped network. Coverage is the share of assigned population for which a route could be calculated.');
+ ['conditional_calibrated_pop_'+populationYear,pick('Aholi soni','Численность населения','Estimated residents')+' ('+populationYear+')','',0],
+ ...(populationYear===2026?[['estimated_age_7_13_2026_soato_share',pick('7–13 yoshdagi bolalar (2026)','Дети 7–13 лет (2026)','Children aged 7–13 (2026)'),'',0]]:[])]);
+ const route=pick('8-bosqich hisob-kitobi. ','Расчёт этапа 8. ','Stage 8 snapshot. ')+pick('Masofa yo‘l tarmog‘i bo‘yicha hisoblangan. Qamrov marshrut hisoblash mumkin bo‘lgan aholi ulushini bildiradi.','Расстояние рассчитано по дорожной сети. Охват показывает долю населения, для которой удалось построить маршрут.','Distances follow the mapped network. Coverage is the share of assigned population for which a route could be calculated.');
  const dist=pick('O‘rtacha yo‘l masofasi','Средняя длина маршрута','Mean route distance'),coverage=pick('Marshrut qamrovi','Охват маршрутизации','Routing coverage');
  group(pick('Maktabga borish','Доступ к школе','School access'),route,[['stage8_school_mean_route_m',dist,'m',0],['stage8_school_routable_pct',coverage,'%',1]]);
  group(pick('Tibbiy xizmatga borish','Доступ к медицинской помощи','Healthcare access'),route,[['stage8_healthcare_mean_route_m',dist,'m',0],['stage8_healthcare_routable_pct',coverage,'%',1]]);
- group(pick('Atrof-muhit','Окружающая среда','Environment'),pick('2025-yil uchun fazoviy baholar.','Пространственные оценки за 2025 год.','Spatial estimates for 2025.'),[
- ['rain_mm_2025',pick('Yog‘in miqdori','Количество осадков','Precipitation'),'mm',1],['ndvi_2025',pick('O‘simlik qoplami indeksi (NDVI)','Индекс растительности (NDVI)','Vegetation index (NDVI)'),'','3']]);
+ yearControl(pick('Atrof-muhit ma’lumotlari yili','Год экологических данных','Environmental year'),[2021,2022,2023,2024,2025],environmentYear,y=>environmentYear=y);
+ group(pick('Atrof-muhit','Окружающая среда','Environment'),String(environmentYear),[
+ ['rain_mm_'+environmentYear,pick('Yog‘in miqdori','Количество осадков','Precipitation'),'mm',1],['ndvi_'+environmentYear,pick('O‘simlik qoplami indeksi (NDVI)','Индекс растительности (NDVI)','Vegetation index (NDVI)'),'','3']]);
 }
 
 function showStats(row){renderProfile(row);
@@ -48,7 +57,7 @@ function showStats(row){renderProfile(row);
  const grid=document.createElement('div');grid.className='values';box.append(grid);
  const lang=by('lang').value;
  const labels={uz:['Aholi bahosi (2026)','Maktabgacha o‘rtacha yo‘l (m)','Maktabga marshrut qamrovi (%)'],en:['Estimated population (2026)','Mean route to school (m)','School routing coverage (%)'],ru:['Оценка населения (2026)','Средний путь до школы (м)','Охват маршрутизации до школ (%)']}[lang];
- ['conditional_calibrated_pop_2026','stage8_school_mean_route_m','stage8_school_routable_pct'].forEach((key,i)=>{const a=document.createElement('article'),b=document.createElement('strong');a.textContent=labels[i];b.textContent=row[key]&&Number.isFinite(+row[key])?new Intl.NumberFormat(lang,{maximumFractionDigits:i===2?1:0}).format(+row[key]):'—';a.append(b);grid.append(a)});
+ ['conditional_calibrated_pop_'+populationYear,'stage8_school_mean_route_m','stage8_school_routable_pct'].forEach((key,i)=>{const a=document.createElement('article'),b=document.createElement('strong');a.textContent=i===0?labels[i].replace('2026',populationYear):labels[i];b.textContent=row[key]&&Number.isFinite(+row[key])?new Intl.NumberFormat(lang,{maximumFractionDigits:i===2?1:0}).format(+row[key]):'—';a.append(b);grid.append(a)});
 }
 by('lang').addEventListener('change',()=>{if(activeRow)showStats(activeRow)});
 function focusArea(){if(!polygons)return;polygons.eachLayer(layer=>polygons.resetStyle(layer));const layer=layers.get(m.value);if(!layer)return;layer.setStyle({color:'#b65109',weight:4,fillColor:'#edb960',fillOpacity:.6});layer.bringToFront();map.fitBounds(layer.getBounds(),{paddingTopLeft:[25,25],paddingBottomRight:[25,175],maxZoom:17,animate:false})}
