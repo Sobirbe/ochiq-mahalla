@@ -1,0 +1,35 @@
+name: SIAT statistical data refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'research/siat_update.py'
+      - '.github/workflows/siat-refresh.yml'
+permissions:
+  contents: read
+concurrency:
+  group: siat-statistical-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and audit official SIAT data
+        run: python3 research/siat_update.py --out siat_snapshot
+      - name: Publish job summary
+        if: always()
+        run: |
+          if [ -f siat_snapshot/report.md ]; then cat siat_snapshot/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Retain review-only snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: siat-candidate-${{ github.run_id }}
+          path: siat_snapshot/
+          retention-days: 90
+          if-no-files-found: warn
