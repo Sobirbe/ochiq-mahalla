@@ -75,3 +75,13 @@ def export(fmt):
         abort(404)
     out.seek(0)
     return send_file(out,as_attachment=True,download_name='ochiq-mahalla-demo.'+fmt,mimetype='application/octet-stream')
+
+@app.get('/research/<identifier>')
+def research_record(identifier):
+    from zipfile import ZipFile
+    with ZipFile('web/stage8.zip') as archive, archive.open('stage8_mahalla_context.csv') as binary:
+        rows = csv.DictReader(io.TextIOWrapper(binary, encoding='utf-8-sig'))
+        for row in rows:
+            if row['mahalla_id'] == identifier:
+                return row
+    abort(404)
