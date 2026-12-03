@@ -15,7 +15,34 @@ const layers=new Map();
 if(!map){map=L.map('researchMap');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);map.attributionControl.addAttribution('<a href="https://github.com/pdlpad/SOATO">SOATO</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>')}
 const overview=()=>map.fitBounds([[37.1,55.9],[45.7,73.2]],{animate:false});overview();
 function clearMap(){geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();overview();by('researchStats').hidden=true}
-function showStats(row){
+function renderProfile(row){
+ const locale=by('lang').value;
+ const pick=(uz,ru,en)=>({uz,ru,en})[locale];
+ const root=by('researchProfile');root.replaceChildren();root.hidden=false;
+ function element(tag,value){const el=document.createElement(tag);el.textContent=value;return el}
+ root.append(element('h2',pick('Mahalla pasporti','Паспорт махалли','Mahalla profile')+' · '+row.name_latn));
+ function group(title,note,metrics){
+   const section=element('div','');section.className='profileGroup';section.append(element('h3',title),element('p',note));
+   const grid=element('div','');grid.className='profileMeasures';
+   for(const [key,label,unit,digits] of metrics){
+     const raw=row[key];const present=raw!=null&&String(raw).trim()!==''&&Number.isFinite(Number(raw));
+     const card=element('article',label);
+     card.append(element('strong',present?new Intl.NumberFormat(locale,{maximumFractionDigits:digits}).format(Number(raw))+(unit?' '+unit:''):pick('Ma’lumot yo‘q','Нет данных','Unavailable')));
+     grid.append(card);
+   }section.append(grid);root.append(section);
+ }
+ group(pick('Aholi','Население','Population'),pick('Mahalla aholisi tuman jami bo‘yicha kalibrlangan model orqali baholangan.','Численность оценена моделью, согласованной с районным итогом.','Model estimates are calibrated to district population totals.'),[
+ ['conditional_calibrated_pop_2026',pick('2026-yil aholisi','Население в 2026 г.','Residents in 2026'),'',0],
+ ['estimated_age_7_13_2026_soato_share',pick('7–13 yoshdagi bolalar (2026)','Дети 7–13 лет (2026)','Children aged 7–13 (2026)'),'',0]]);
+ const route=pick('Masofa yo‘l tarmog‘i bo‘yicha hisoblangan. Qamrov marshrut hisoblash mumkin bo‘lgan aholi ulushini bildiradi.','Расстояние рассчитано по дорожной сети. Охват показывает долю населения, для которой удалось построить маршрут.','Distances follow the mapped network. Coverage is the share of assigned population for which a route could be calculated.');
+ const dist=pick('O‘rtacha yo‘l masofasi','Средняя длина маршрута','Mean route distance'),coverage=pick('Marshrut qamrovi','Охват маршрутизации','Routing coverage');
+ group(pick('Maktabga borish','Доступ к школе','School access'),route,[['stage8_school_mean_route_m',dist,'m',0],['stage8_school_routable_pct',coverage,'%',1]]);
+ group(pick('Tibbiy xizmatga borish','Доступ к медицинской помощи','Healthcare access'),route,[['stage8_healthcare_mean_route_m',dist,'m',0],['stage8_healthcare_routable_pct',coverage,'%',1]]);
+ group(pick('Atrof-muhit','Окружающая среда','Environment'),pick('2025-yil uchun fazoviy baholar.','Пространственные оценки за 2025 год.','Spatial estimates for 2025.'),[
+ ['rain_mm_2025',pick('Yog‘in miqdori','Количество осадков','Precipitation'),'mm',1],['ndvi_2025',pick('O‘simlik qoplami indeksi (NDVI)','Индекс растительности (NDVI)','Vegetation index (NDVI)'),'','3']]);
+}
+
+function showStats(row){renderProfile(row);
  activeRow=row;const box=by('researchStats');box.replaceChildren();box.hidden=false;
  const title=document.createElement('b');title.textContent=row.name_latn+' · '+row.district_latn;box.append(title);
  const grid=document.createElement('div');grid.className='values';box.append(grid);
@@ -31,7 +58,7 @@ async function loadArea(code){const token=geoVersion;const collection=await get(
  map.invalidateSize();polygons=L.geoJSON(collection,{style:()=>({color:'#226749',weight:2,fillOpacity:.24}),onEachFeature:(feature,layer)=>{layers.set(feature.properties.id,layer);const label=document.createElement('span');label.textContent=feature.properties.name;layer.bindTooltip(label);layer.on('click',()=>{m.value=feature.properties.id;m.onchange()})}}).addTo(map);map.fitBounds(polygons.getBounds(),{padding:[18,18],animate:false});focusArea()
 }
 
-r.onchange=async()=>{let v=++version;clearMap();clear(d);clear(m);by('record').hidden=true;translate();if(!r.value)return;let rows=await get('/assets/directory/'+r.value+'.json');if(v!==version)return;groups=rows;Object.entries(groups).sort((a,b)=>a[1][0].localeCompare(b[1][0],'uz')).forEach(([k,[n]])=>d.add(new Option(n,k)));d.disabled=false};
-d.onchange=()=>{version++;clearMap();clear(m);by('record').hidden=true;translate();if(!d.value)return;groups[d.value][1].sort((a,b)=>a[1].localeCompare(b[1],'uz')).forEach(([k,n])=>m.add(new Option(n,k)));m.disabled=false;loadArea(d.value)};
-m.onchange=async()=>{let v=++version;activeRow=null;by('researchStats').hidden=true;by('record').hidden=true;focusArea();if(!m.value)return;let row=await get('/research/'+encodeURIComponent(m.value));if(v!==version)return;showStats(row);by('recordName').textContent=[row.region_latn,row.district_latn,row.name_latn].join(' › ');let list=by('rawFields');list.replaceChildren();Object.entries(row).forEach(([k,val])=>{let term=document.createElement('dt'),value=document.createElement('dd');term.textContent=k;value.textContent=val||'—';term.style.overflowWrap='anywhere';list.append(term,value)});by('record').hidden=false;by('record').open=false};
+r.onchange=async()=>{let v=++version;clearMap();clear(d);clear(m);by('record').hidden=true;by('researchProfile').hidden=true;translate();if(!r.value)return;let rows=await get('/assets/directory/'+r.value+'.json');if(v!==version)return;groups=rows;Object.entries(groups).sort((a,b)=>a[1][0].localeCompare(b[1][0],'uz')).forEach(([k,[n]])=>d.add(new Option(n,k)));d.disabled=false};
+d.onchange=()=>{version++;clearMap();clear(m);by('record').hidden=true;by('researchProfile').hidden=true;translate();if(!d.value)return;groups[d.value][1].sort((a,b)=>a[1].localeCompare(b[1],'uz')).forEach(([k,n])=>m.add(new Option(n,k)));m.disabled=false;loadArea(d.value)};
+m.onchange=async()=>{let v=++version;activeRow=null;by('researchStats').hidden=true;by('record').hidden=true;by('researchProfile').hidden=true;focusArea();if(!m.value)return;let row=await get('/research/'+encodeURIComponent(m.value));if(v!==version)return;showStats(row);by('recordName').textContent=[row.region_latn,row.district_latn,row.name_latn].join(' › ');let list=by('rawFields');list.replaceChildren();Object.entries(row).forEach(([k,val])=>{let term=document.createElement('dt'),value=document.createElement('dd');term.textContent=k;value.textContent=val||'—';term.style.overflowWrap='anywhere';list.append(term,value)});by('record').hidden=false;by('record').open=false};
 })();
