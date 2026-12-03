@@ -11,6 +11,8 @@ COPY --from=assets /build/node_modules/maplibre-gl/dist/maplibre-gl.js web/mapli
 COPY --from=assets /build/node_modules/maplibre-gl/dist/maplibre-gl.css web/maplibre.css
 COPY --from=assets /build/node_modules/leaflet/dist/ web/leaflet/
 COPY app.py observatory.geojson ./
+COPY prepare_boundaries.py .
+RUN python prepare_boundaries.py
 COPY smoke.py .
 RUN python smoke.py
 CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT:-8080} app:app"]
