@@ -16,7 +16,7 @@ fields = ['id','region','name','population','employment','school_km','status']
 
 @app.after_request
 def headers(response):
-    response.headers.update({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Referrer-Policy':'no-referrer'})
+    response.headers.update({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Referrer-Policy':'strict-origin-when-cross-origin'})
     return response
 
 @app.get('/')
