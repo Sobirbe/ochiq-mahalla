@@ -1,10 +1,8 @@
 import csv
-import hmac
 import io
 import json
-import os
 from pathlib import Path
-from flask import Flask, Response, abort, request, send_file, send_from_directory
+from flask import Flask, abort, request, send_file, send_from_directory
 from openpyxl import Workbook
 from PIL import Image, ImageDraw, ImageFont
 from reportlab.pdfbase import pdfmetrics
@@ -15,15 +13,6 @@ app = Flask(__name__, static_folder=None)
 data = json.loads(Path('observatory.geojson').read_text())
 font = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 fields = ['id','region','name','population','employment','school_km','status']
-
-@app.before_request
-def authenticate():
-    password = os.environ.get('OBS_PASSWORD','')
-    if not password:
-        abort(503)
-    auth = request.authorization
-    if not (auth and auth.type == 'basic' and auth.username == 'observatory' and hmac.compare_digest((auth.password or '').encode(),password.encode())):
-        return Response(status=401, headers={'WWW-Authenticate':'Basic realm="Ochiq Mahalla", charset="UTF-8"'})
 
 @app.after_request
 def headers(response):
