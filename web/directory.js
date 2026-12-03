@@ -6,13 +6,15 @@ for(let i=0;i<3;i++){let l=document.createElement('label'),s=document.createElem
 const [r,d,m]=selects;
 const clear=s=>{s.replaceChildren(new Option('',''));s.disabled=true};
 selects.forEach(clear);
-function translate(){let w=words[by('lang').value];by('directoryTitle').textContent=w[0];by('directoryNote').textContent=w[5];by('rawDownload').textContent=w[6];labels.forEach((l,i)=>{l.textContent=w[i+1];selects[i].options[0].text=w[4]})}
+function translate(){by('demoTitle').textContent=({uz:'Namoyish vositalari · sun’iy ma’lumotlar',ru:'Демонстрационные инструменты · синтетические данные',en:'Demonstration tools · synthetic data'})[by('lang').value];let w=words[by('lang').value];by('directoryTitle').textContent=w[0];by('directoryNote').textContent=w[5];by('rawDownload').textContent=w[6];labels.forEach((l,i)=>{l.textContent=w[i+1];selects[i].options[0].text=w[4]})}
 translate();by('lang').addEventListener('change',translate);
 async function get(url){let resp=await fetch(url);if(!resp.ok)throw Error(resp.status);return resp.json()}
 const names=await get('/assets/directory/regions.json');names.forEach((n,i)=>r.add(new Option(n,i)));r.disabled=false;
 let groups={},version=0,geoVersion=0,map,polygons,activeRow;
 const layers=new Map();
-function clearMap(){geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();by('researchAtlas').hidden=true;by('researchStats').hidden=true}
+if(!map){map=L.map('researchMap');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);map.attributionControl.addAttribution('<a href="https://github.com/pdlpad/SOATO">SOATO</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>')}
+const overview=()=>map.fitBounds([[37.1,55.9],[45.7,73.2]],{animate:false});overview();
+function clearMap(){geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();overview();by('researchStats').hidden=true}
 function showStats(row){
  activeRow=row;const box=by('researchStats');box.replaceChildren();box.hidden=false;
  const title=document.createElement('b');title.textContent=row.name_latn+' · '+row.district_latn;box.append(title);
@@ -25,7 +27,7 @@ by('lang').addEventListener('change',()=>{if(activeRow)showStats(activeRow)});
 function focusArea(){if(!polygons)return;polygons.eachLayer(layer=>polygons.resetStyle(layer));const layer=layers.get(m.value);if(!layer)return;layer.setStyle({color:'#b65109',weight:4,fillColor:'#edb960',fillOpacity:.6});layer.bringToFront();map.fitBounds(layer.getBounds(),{paddingTopLeft:[25,25],paddingBottomRight:[25,175],maxZoom:17,animate:false})}
 async function loadArea(code){const token=geoVersion;const collection=await get('/assets/boundaries/'+encodeURIComponent(code.replaceAll('+','_'))+'.json');if(token!==geoVersion)return;
  by('researchAtlas').hidden=false;
- if(!map){map=L.map('researchMap');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);map.attributionControl.addAttribution('<a href="https://github.com/pdlpad/SOATO">SOATO</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>')}
+ 
  map.invalidateSize();polygons=L.geoJSON(collection,{style:()=>({color:'#226749',weight:2,fillOpacity:.24}),onEachFeature:(feature,layer)=>{layers.set(feature.properties.id,layer);const label=document.createElement('span');label.textContent=feature.properties.name;layer.bindTooltip(label);layer.on('click',()=>{m.value=feature.properties.id;m.onchange()})}}).addTo(map);map.fitBounds(polygons.getBounds(),{padding:[18,18],animate:false});focusArea()
 }
 
