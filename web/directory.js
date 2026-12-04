@@ -185,14 +185,33 @@ async function displaySchools(container,id){
  meter.textContent=tr('2026-yil noyabr · Hisobot bergan maktablar','Ноябрь 2026 · Школы с измерениями','November 2026 · Reporting schools')+' '+reporting.length+' / '+hits.length;
  if(latency!=null)meter.textContent+=' · '+tr('Median kechikish','Медианная задержка','Median latency')+' '+new Intl.NumberFormat(by('lang').value,{maximumFractionDigits:1}).format(latency)+' ms';
  container.append(meter);
- if(!hits.length){container.append(tr('Bu mahalla ichida Giga maktab nuqtasi topilmadi.','В границах махалли нет точек школ Giga.','No Giga school points fall inside this mahalla.'));return;}
+ let displayed=hits;
+ const nearby=new Map();
+ if(!hits.length){
+  container.append(tr('Mahalla ichida Giga maktab nuqtasi yo‘q.','Внутри махалли нет точек школ Giga.','No Giga school point inside the boundary.'));
+  const candidates=schools.filter(([x,y])=>x>=bounds.getWest()-.0021&&x<=bounds.getEast()+.0021&&y>=bounds.getSouth()-.0015&&y<=bounds.getNorth()+.0015);
+  for(const school of candidates){
+   const [x,y]=school,sx=111320*Math.cos(y*Math.PI/180),sy=111132;let best=Infinity;
+   for(const rings of polys)for(const ring of rings)for(let i=1;i<ring.length;i++){
+    const [ax,ay]=ring[i-1],[bx,by]=ring[i],dx=(bx-ax)*sx,dy=(by-ay)*sy,px=(x-ax)*sx,py=(y-ay)*sy;
+    const f=Math.max(0,Math.min(1,(px*dx+py*dy)/(dx*dx+dy*dy||1)));
+    best=Math.min(best,Math.hypot(px-f*dx,py-f*dy));
+   }
+   if(best<=150)nearby.set(school,Math.round(best));
+  }
+  displayed=[...nearby.keys()].sort((a,b)=>nearby.get(a)-nearby.get(b));
+  if(!displayed.length)return;
+  map.fitBounds(L.latLngBounds([bounds.getSouthWest(),bounds.getNorthEast(),...displayed.map(s=>[s[1],s[0]])]),{padding:[30,30],maxZoom:17,animate:false});
+ }
  const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');
  details.open=true;
  summary.textContent=tr('Maktablar va aloqa turi','Школы и тип связи','Schools and connection type');
  const types={'fiber optic':tr('Optik tolali','Оптоволокно','Fiber optic'),'No':tr('Ulanish yo‘q deb ko‘rsatilgan','Указано отсутствие подключения','Reported as no connection'),'unknown':tr('Noma’lum','Неизвестно','Unknown')};
- for(const school of hits){
+ if(nearby.size)summary.textContent=tr('Chegaradan 150 m gacha tashqaridagi maktablar','Школы в пределах 150 м за границей махалли','Schools within 150 m outside the boundary');
+ for(const school of displayed){
   const [lng,lat,name,type]=school;
-  const description=(types[type]||type)+' · '+tr('Noyabrda hisobot berilgan kunlar','Дни с измерениями в ноябре','November reporting days')+' '+school[5]+'/30';
+  const locationNote=nearby.has(school)?tr('Chegaradan tashqarida','За границей махалли','Outside boundary')+' · ≈'+nearby.get(school)+' m · ':'';
+  const description=locationNote+(types[type]||type)+' · '+tr('Noyabrda hisobot berilgan kunlar','Дни с измерениями в ноябре','November reporting days')+' '+school[5]+'/30';
   const popup=document.createElement('div'),heading=document.createElement('strong'),coords=document.createElement('small');
   heading.textContent=name;coords.textContent='Giga · '+lat.toFixed(5)+', '+lng.toFixed(5);
   popup.append(heading,document.createElement('br'),description,document.createElement('br'),coords);
