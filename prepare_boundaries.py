@@ -7,6 +7,23 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from geographiclib.geodesic import Geodesic
+from math import isfinite
+
+def ring_area(ring):
+    polygon = Geodesic.WGS84.Polygon()
+    for lon, lat, *_ in ring:
+        polygon.AddPoint(lat, lon)
+    return abs(polygon.Compute()[2])
+
+def area_km2(geometry):
+    parts = geometry["coordinates"]
+    if geometry["type"] == "Polygon":
+        parts = [parts]
+    area = sum(ring_area(part[0]) - sum(map(ring_area, part[1:])) for part in parts) / 1_000_000
+    assert isfinite(area) and area > 0
+    return area
+
 REV = "57b7cf0b79360e37fc6e34567146b7955b1263f9"
 url = f"https://codeload.github.com/pdlpad/SOATO/zip/{REV}"
 source = sys.argv[1] if len(sys.argv)>1 else io.BytesIO(urllib.request.urlopen(url,timeout=120).read())
@@ -35,7 +52,7 @@ with zipfile.ZipFile(source) as archive:
             assert feature["geometry"]["type"] in ("Polygon","MultiPolygon") and feature["geometry"]["coordinates"]
             seen.add(key)
             districts.add(row["district_soato"])
-            feature["properties"]={"id":key,"name":row["name_latn"]}
+            feature["properties"]={"id":key,"name":row["name_latn"],"area_km2":area_km2(feature["geometry"])}
         assert len(districts)==1
         name=districts.pop().replace("+","_")
         (out/(name+".json")).write_text(json.dumps({"type":"FeatureCollection","features":features},ensure_ascii=False,separators=(",",":")))
