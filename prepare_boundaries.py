@@ -41,3 +41,27 @@ with zipfile.ZipFile(source) as archive:
         (out/(name+".json")).write_text(json.dumps({"type":"FeatureCollection","features":features},ensure_ascii=False,separators=(",",":")))
 assert seen==rows.keys()
 print(f"Matched {len(seen)} research records to unique boundary IDs.")
+
+# Place each bar inside a mapped polygon. For larger territories choose
+# the member point nearest the mean of its mahalla anchor coordinates.
+from shapely.geometry import shape
+from statistics import mean
+anchors = {}
+groups = {}
+def central(points):
+    x, y = map(mean, zip(*points))
+    return min(points, key=lambda p: ((p[0]-x)*0.78)**2+(p[1]-y)**2)
+for path in sorted(out.glob("*.json")):
+    members = []
+    for f in json.loads(path.read_text())["features"]:
+        geom = shape(f["geometry"])
+        point = geom.representative_point()
+        coords = [round(point.x,6), round(point.y,6)]
+        key = f["properties"]["id"]
+        anchors[key] = [*coords, f["properties"]["name"], path.stem]
+        members.append(coords)
+    groups[path.stem] = central(members)
+regions = {k[:4] for k in groups}
+for region in regions:
+    groups[region] = central([p for k,p in groups.items() if len(k)>4 and k.startswith(region)])
+Path("web/population-anchors.json").write_text(json.dumps([groups,anchors],ensure_ascii=False,separators=(",",":")))

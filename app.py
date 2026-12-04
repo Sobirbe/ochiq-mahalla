@@ -23,6 +23,10 @@ def headers(response):
 def home():
     return send_from_directory('web','index.html')
 
+@app.get('/population')
+def population_page():
+    return send_from_directory('web','population.html')
+
 @app.get('/assets/<path:name>')
 def assets(name):
     return send_from_directory('web',name)
