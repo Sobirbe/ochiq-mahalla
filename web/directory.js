@@ -130,7 +130,15 @@ fetch('/assets/mahalla-history.b64').then(async response=>{
 if(!map){map=L.map('researchMap');L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);map.attributionControl.addAttribution('<a href="https://github.com/pdlpad/SOATO">SOATO</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>')}
 const overview=()=>map.fitBounds([[37.1,55.9],[45.7,73.2]],{animate:false});overview();
 const schoolPins=L.layerGroup().addTo(map);
-function clearMap(){schoolPins.clearLayers();stopHistory();historyPanel.hidden=true;geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();polygons=null;overview();by('researchStats').hidden=true}
+const schoolPanel=document.createElement('section');schoolPanel.hidden=true;by('researchAtlas').after(schoolPanel);
+function refreshSchools(){
+ schoolPins.clearLayers();schoolPanel.replaceChildren();
+ schoolPanel.hidden=!layers.has(m.value);
+ if(schoolPanel.hidden)return;
+ const body=document.createElement('div');body.className='profileGroup';schoolPanel.append(body);displaySchools(body,m.value);
+}
+by('lang').addEventListener('change',refreshSchools);
+function clearMap(){schoolPanel.hidden=true;schoolPanel.replaceChildren();schoolPins.clearLayers();stopHistory();historyPanel.hidden=true;geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();polygons=null;overview();by('researchStats').hidden=true}
 let populationYear=2026, environmentYear=2025;
 const pilotRows={"2612001":{"2024":[1317.4,35.869,96.788],"2025":[1317.4,35.869,96.788],"2026":[1462.9,26.508,98.337]},"2612002":{"2024":[564,92.766,100],"2025":[571.5,100,100],"2026":[560.1,100,100]},"2612003":{"2024":[487.3,100,100],"2025":[485.3,100,100],"2026":[532.1,100,100]},"2612004":{"2024":[642.3,94.616,100],"2025":[555.9,96.546,100],"2026":[562.5,100,100]},"2612005":{"2024":[554,100,100],"2025":[578.5,100,100],"2026":[457.2,100,100]},"2612006":{"2024":[972,53.153,100],"2025":[1003.5,48.88,100],"2026":[929.2,60.125,100]},"2612007":{"2024":[701.1,93.414,100],"2025":[699.9,93.414,100],"2026":[762.8,86.075,100]},"2612008":{"2024":[885.6,62.243,99.158],"2025":[837.3,76.355,100],"2026":[800.8,85.563,100]},"2612009":{"2024":[943.7,66.351,96.761],"2025":[951.5,66.046,96.228],"2026":[932.3,65.17,96.825]},"2612010":{"2024":[580.2,100,100],"2025":[555.6,100,100],"2026":[571.1,100,91.685]},"2612011":{"2024":[504.2,97.452,100],"2025":[519.4,97.452,100],"2026":[539.9,94.828,100]},"2612012":{"2024":[541.8,95.647,100],"2025":[507.1,97.502,100],"2026":[431.1,100,100]},"2612013":{"2024":[1035.1,43.309,100],"2025":[1017.8,43.309,100],"2026":[961.6,60.763,100]},"2612014":{"2024":[495.9,100,100],"2025":[499.3,100,100],"2026":[502.2,100,100]},"2612015":{"2024":[1196.1,42.759,100],"2025":[1032.9,49.153,98.579],"2026":[865.5,70.984,100]},"2612016":{"2024":[1045.7,34.605,100],"2025":[893.4,64.276,100],"2026":[817.5,94.011,100]},"2612017":{"2024":[697.3,95.665,100],"2025":[699.6,95.665,100],"2026":[487.9,95.658,98.329]},"2612018":{"2024":[871.6,63.399,92.384],"2025":[907.6,63.673,93.652],"2026":[973.4,57.688,93.73]},"2612019":{"2024":[507.7,100,100],"2025":[503.7,100,100],"2026":[452.2,100,100]},"2612020":{"2024":[484.6,100,100],"2025":[496.1,98.878,100],"2026":[687.3,95.047,100]},"2612021":{"2024":[1276.9,31.368,80.463],"2025":[1226.6,31.577,79.932],"2026":[1283.5,25.351,83.868]},"2612022":{"2024":[2299.8,0.124,98.799],"2025":[2300.2,0.124,98.799],"2026":[2335.4,0.124,98.794]},"2612023":{"2024":[1095.2,53.74,99.927],"2025":[1094.1,53.824,99.77],"2026":[1054.7,54.439,99.694]},"2612024":{"2024":[2574.8,0.781,100],"2025":[2524.6,0.592,99.714],"2026":[2488.9,0.593,99.584]},"2612025":{"2024":[2855.8,0,96.152],"2025":[2847.1,0,96.152],"2026":[3073.6,0,99.28]},"2612034":{"2024":[2008.3,19.649,96.918],"2025":[2093.9,16.907,96.929],"2026":[1052.2,47.942,97.657]},"2612035":{"2024":[479.7,100,100],"2025":[488.5,100,100],"2026":[469.7,100,100]},"2612036":{"2024":[1849.9,12.582,92.6],"2025":[1811.7,15.18,93.683],"2026":[1848.5,13.148,96.882]},"2612037":{"2024":[943.3,54.555,100],"2025":[948.4,53.541,100],"2026":[947,59.04,100]},"2612038":{"2024":[1300.5,27.024,94.48],"2025":[1446.8,16.038,96.425],"2026":[1306.3,26.86,98.484]}};
 const kosonAccess={"1008001":[1290.5,34.106,94.249],"1008002":[15988.4,0,1.02],"1008003":[1259.7,54.179,82.65],"1008004":[998.4,53.36,94.121],"1008005":[1041.6,45.419,96.866],"1008006":[1123.2,40.089,99.233],"1008007":[1326,50.106,24.548],"1008008":[913.5,60.578,99.617],"1008009":[2261.6,0,91.205],"1008010":[1146,43.152,98.467],"1008011":[1031.3,55.721,82.395],"1008012":[1222.9,43.53,90],"1008013":[967.9,55.094,99.402],"1008014":[1271.2,45.686,92.913],"1008015":[826.8,81.221,22.154],"1008016":[1451.7,46.329,89.598],"1008017":[1292.2,67.515,46.649],"1008018":[877.8,67.144,99.385],"1008019":[1602.3,12.422,89.032],"1008020":[1623.2,57.949,83.713],"1008021":[907.8,59.415,97.715],"1008022":[905.8,66.035,86.217],"1008023":[1244.9,40.966,95.821],"1008024":[1206.9,39.296,96.887],"1008025":[1589.7,41.548,79.317],"1008026":[516.4,100,100],"1008027":[824.7,71.535,99.727],"1008028":[1110.1,52.337,97.256],"1008029":[1114,51.109,98.511],"1008030":[1232.7,27.159,87.826],"1008031":[855.4,69.856,100],"1008032":[1974.4,4.16,96.004],"1008033":[3304.6,36.876,91.813],"1008034":[1411,55.225,59.382],"1008035":[541.5,100,100],"1008036":[1353.5,20.262,85.354],"1008037":[972.6,71.542,54.711],"1008038":[986.7,64.142,67.875],"1008039":[2045.2,41.66,43.901],"1008040":[1625.1,36.73,58.124],"1008041":[1170.6,70.139,64.11],"1008042":[1924.5,22.772,69.79],"1008043":[1132.6,34.83,100],"1008044":[1156.2,39.779,69.102],"1008045":[1261.8,46.311,92.597],"1008046":[1650.4,29.575,38.864],"1008047":[1208.7,45.081,89.177],"1008048":[955.9,57.621,100],"1008049":[852.9,67.86,100],"1008050":[1534.8,60.63,96.795],"1008051":[931.4,59.725,95.88],"1008052":[952.8,61.707,90.382],"1008053":[2156.3,25.904,95.467],"1008054":[883.7,59.969,100],"1008055":[10935,0,15.037],"1008056":[1077.1,42.465,94.655],"1008057":[3844,8.096,31.416],"1008058":[1244.8,45.497,87.487],"1008059":[1305.4,29.673,94.523],"1008060":[1012.4,50.217,91.538],"1008061":[845.7,67.209,86.201],"1008062":[1166.3,37.983,97.425],"1008063":[1292.1,29.583,100],"1008064":[1975.5,27.018,79.434],"1008065":[884.3,64.868,98.121],"1008066":[1247.5,31.835,97.689],"1008067":[999.9,49.949,94.29],"1008068":[1670.9,41.146,71.301],"1008069":[1031.1,55.666,97.158],"1008070":[1332.8,30.008,83.711],"1008073":[6315.3,0,13.607],"1008074":[2174.9,37.505,42.468],"1008075":[1726.6,14.177,93.937],"1008076":[1774.3,25.388,37.12],"1008077":[564.2,99.143,100],"1008081":[null,null,null]};
@@ -179,6 +187,7 @@ async function displaySchools(container,id){
  container.append(meter);
  if(!hits.length){container.append(tr('Bu mahalla ichida Giga maktab nuqtasi topilmadi.','В границах махалли нет точек школ Giga.','No Giga school points fall inside this mahalla.'));return;}
  const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');
+ details.open=true;
  summary.textContent=tr('Maktablar va aloqa turi','Школы и тип связи','Schools and connection type');
  const types={'fiber optic':tr('Optik tolali','Оптоволокно','Fiber optic'),'No':tr('Ulanish yo‘q deb ko‘rsatilgan','Указано отсутствие подключения','Reported as no connection'),'unknown':tr('Noma’lum','Неизвестно','Unknown')};
  for(const school of hits){
@@ -189,6 +198,7 @@ async function displaySchools(container,id){
   popup.append(heading,document.createElement('br'),description,document.createElement('br'),coords);
   const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]});
   const pin=L.marker([lat,lng],{icon,title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
+  if(hits.length===1){const label=document.createElement('span');label.textContent=name;pin.bindTooltip(label,{permanent:true,direction:'top',offset:[0,-14]})}
   const li=document.createElement('li'),button=document.createElement('button');
   button.type='button';button.textContent=name;
   button.onclick=()=>{by('researchMap').scrollIntoView({block:'center'});map.setView([lat,lng],Math.max(map.getZoom(),16),{animate:false});pin.openPopup()};
@@ -258,7 +268,7 @@ function renderProfile(row){
  const link=element('a',pick('Maktablarga biriktirilgan mikrohududlar · 16.01.2026','Школьные микроучастки · 16.01.2026','Official school catchments · 16 Jan 2026'));link.href='https://lex.uz/pdffile/8073987';audit.append(link);
  }
  root.append(audit);
- const schoolSection=element('div','');schoolSection.className='profileGroup';root.append(schoolSection);displaySchools(schoolSection,row.mahalla_id);
+
  group(pick('Tibbiy xizmatga borish','Доступ к медицинской помощи','Healthcare access'),route,[['stage8_healthcare_mean_route_m',dist,'m',0],['stage8_healthcare_routable_pct',coverage,'%',1]]);
  yearControl(pick('Atrof-muhit ma’lumotlari yili','Год экологических данных','Environmental year'),[2021,2022,2023,2024,2025],environmentYear,y=>environmentYear=y);
  group(pick('Atrof-muhit','Окружающая среда','Environment'),String(environmentYear),[
@@ -277,7 +287,7 @@ function showStats(row){renderProfile(row);
  densityCard.textContent=densityLabel();densityNumber.textContent=value==null?'—':new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(value)+' '+densityUnit();densityCard.append(densityNumber);card.after(densityCard);
 }
 by('lang').addEventListener('change',()=>{if(activeRow)showStats(activeRow)});
-function focusArea(){schoolPins.clearLayers();
+function focusArea(){refreshSchools();
  if(polygons){
   for(const [id,layer] of layers){
    const visible=!m.value||id===m.value;
