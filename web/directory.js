@@ -198,9 +198,16 @@ async function displaySchools(container,id){
  }catch{container.append(tr('Giga ma’lumotlarini yuklab bo‘lmadi','Не удалось загрузить данные Giga','Giga profiles could not be loaded'))}
 }
 function mappedArea(id){return layers.get(String(id))?.feature.properties.area_km2}
+function density(row,year){
+ const population=row['conditional_calibrated_pop_'+year],area=mappedArea(row.mahalla_id);
+ if(population==null||String(population).trim()===''||!Number.isFinite(Number(population))||Number(population)<0||!(area>0))return null;
+ return Number(population)/area;
+}
+function densityLabel(){return tx('Aholi zichligi','Плотность населения','Population density')+' ('+populationYear+')'}
+function densityUnit(){return tx('kishi/km²','чел./км²','residents/km²')}
 function areaLabel(){return tx('Mahalla maydoni (xarita bo‘yicha)','Площадь махалли по карте','Mapped mahalla area')}
 function renderProfile(row){
- row={...row,mapped_area_km2:mappedArea(row.mahalla_id)};
+ row={...row,mapped_area_km2:mappedArea(row.mahalla_id),population_density:density(row,populationYear)};
  const locale=by('lang').value;
  const pick=(uz,ru,en)=>({uz,ru,en})[locale];
  const root=by('researchProfile');root.replaceChildren();root.hidden=false;
@@ -226,6 +233,7 @@ function renderProfile(row){
  group(pick('Aholi','Население','Population'),pick('Mahalla aholisi tuman jami bo‘yicha kalibrlangan model orqali baholangan.','Численность оценена моделью, согласованной с районным итогом.','Model estimates are calibrated to district population totals.'),[
  ['conditional_calibrated_pop_'+populationYear,pick('Aholi soni','Численность населения','Estimated residents')+' ('+populationYear+')','',0],
  ['mapped_area_km2',areaLabel(),'km²',3],
+ ['population_density',densityLabel(),densityUnit(),1],
  ...(populationYear===2026?[['estimated_age_7_13_2026_soato_share',pick('7–13 yoshdagi bolalar (2026)','Дети 7–13 лет (2026)','Children aged 7–13 (2026)'),'',0]]:[])]);
  const route=pick('8-bosqich hisob-kitobi. ','Расчёт этапа 8. ','Stage 8 snapshot. ')+pick('Masofa yo‘l tarmog‘i bo‘yicha hisoblangan. Qamrov marshrut hisoblash mumkin bo‘lgan aholi ulushini bildiradi.','Расстояние рассчитано по дорожной сети. Охват показывает долю населения, для которой удалось построить маршрут.','Distances follow the mapped network. Coverage is the share of assigned population for which a route could be calculated.');
  const dist=pick('O‘rtacha yo‘l masofasi','Средняя длина маршрута','Mean route distance'),coverage=pick('Marshrut qamrovi','Охват маршрутизации','Routing coverage');
@@ -265,6 +273,8 @@ function showStats(row){renderProfile(row);
  const labels={uz:['Aholi bahosi (2026)','Maktabgacha o‘rtacha yo‘l (m)','Maktabga marshrut qamrovi (%)'],en:['Estimated population (2026)','Mean route to school (m)','School routing coverage (%)'],ru:['Оценка населения (2026)','Средний путь до школы (м)','Охват маршрутизации до школ (%)']}[lang];
  ['conditional_calibrated_pop_'+populationYear,'stage8_school_mean_route_m','stage8_school_routable_pct'].forEach((key,i)=>{const a=document.createElement('article'),b=document.createElement('strong');a.textContent=i===0?labels[i].replace('2026',populationYear):labels[i];b.textContent=row[key]&&Number.isFinite(+row[key])?new Intl.NumberFormat(lang,{maximumFractionDigits:i===2?1:0}).format(+row[key]):'—';a.append(b);grid.append(a)});
  const area=mappedArea(row.mahalla_id),card=document.createElement("article"),number=document.createElement("strong");card.textContent=areaLabel();number.textContent=area==null?"—":new Intl.NumberFormat(lang,{maximumFractionDigits:3}).format(area)+" km²";card.append(number);grid.insertBefore(card,grid.children[1]);
+ const densityCard=document.createElement('article'),densityNumber=document.createElement('strong'),value=density(row,populationYear);
+ densityCard.textContent=densityLabel();densityNumber.textContent=value==null?'—':new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(value)+' '+densityUnit();densityCard.append(densityNumber);card.after(densityCard);
 }
 by('lang').addEventListener('change',()=>{if(activeRow)showStats(activeRow)});
 function focusArea(){schoolPins.clearLayers();
