@@ -23,7 +23,7 @@ const tx=(uz,ru,en)=>({uz,ru,en})[by('lang').value];
 const bins=[[500,2000,5000,10000],[-500,-50,50,500],[-5,-1,1,5]];
 const palettes=[['#edf8e9','#bae4b3','#74c476','#31a354','#006d2c'],['#a6611a','#dfc27d','#f1f1f1','#80cdc1','#018571']];
 function historyNumber(id, year=Number(slider.value)){
- const seq=series[id],i=year-2015,k=metric.selectedIndex;
+ const seq=series[id],i=year-2015,k=Number(metric.value);
  if(seq?.[i]==null)return null;
  if(!k)return seq[i];
  if(seq[i-1]==null || (k===2 && seq[i-1]===0))return null;
@@ -85,7 +85,7 @@ function drawTrend(fmt){
 }
 function historyDraw(){
  historyPanel.hidden=!d.value;
- const k=metric.selectedIndex,limits=bins[k],projected=Number(slider.value)>=2026;
+ const k=Number(metric.value),limits=bins[k],projected=Number(slider.value)>=2026;
  const period=projected?tx('Prognoz','Прогноз','Projection'):tx('Tarixiy baho','Историческая оценка','Historical estimate');
  const colors=projected?(k?['#2166ac','#92c5de','#f7f7f7','#c2a5cf','#762a83']:['#f2edf8','#dadaeb','#bcbddc','#9e9ac8','#6a51a3']):palettes[k?1:0];
  const fmt=new Intl.NumberFormat(by('lang').value,{maximumFractionDigits:k===2?1:0});
@@ -107,15 +107,15 @@ function historyDraw(){
  legend.append(tx('Kulrang: ma’lumot yo‘q','Серый: нет данных','Gray: unavailable'));
 }
 function historyTranslate(){
- const prev=Math.max(metric.selectedIndex,0);
+ const prev=metric.value || '1';
  historyTitle.textContent=tx('Mahalla aholisi dinamikasi','Динамика населения махаллей','Mahalla population change');
- metric.replaceChildren(...[tx('Aholi soni','Численность населения','Population'),tx('Yillik o‘zgarish, kishi','Изменение за год, человек','Annual change, residents'),tx('Yillik o‘sish, %','Годовой прирост, %','Annual growth, %')].map(s=>new Option(s)));
- metric.selectedIndex=prev;metric.setAttribute('aria-label',historyTitle.textContent);slider.setAttribute('aria-label',tx('Yil','Год','Year'));
+ metric.replaceChildren(new Option(tx('Yillik o‘zgarish, kishi','Изменение за год, человек','Annual change, residents'),'1'),new Option(tx('Aholi soni','Численность населения','Population'),'0'),new Option(tx('Yillik o‘sish, %','Годовой прирост, %','Annual growth, %'),'2'));
+ metric.value=prev;slider.min=prev==='0'?'2015':'2016';metric.setAttribute('aria-label',historyTitle.textContent);slider.setAttribute('aria-label',tx('Yil','Год','Year'));
  method.textContent=tx('WorldPop · 100 m · model bahosi. Barcha yillar uchun bir xil mahalla chegaralari.','WorldPop · 100 м · модельные оценки в единых границах махаллей для всех лет.','WorldPop · 100 m · modeled estimates using the same mahalla boundaries every year.');
  historyDraw();
 }
 function stopHistory(){clearInterval(timer);timer=null;}
-metric.onchange=()=>{slider.min=metric.selectedIndex?'2016':'2015';historyDraw()};
+metric.onchange=()=>{slider.min=metric.value==='0'?'2015':'2016';historyDraw()};
 slider.oninput=()=>{stopHistory();historyDraw()};
 play.onclick=()=>{if(timer)stopHistory();else{if(slider.value===slider.max)slider.value=slider.min;timer=setInterval(()=>{slider.value=Number(slider.value)+1;if(slider.value===slider.max)stopHistory();historyDraw()},850);}historyDraw()};
 by('lang').addEventListener('change',historyTranslate);
