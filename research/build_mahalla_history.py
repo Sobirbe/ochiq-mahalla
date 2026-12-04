@@ -1,11 +1,11 @@
-"""Build fixed-boundary WorldPop histories from 2015–2025 Uzbekistan count rasters."""
+"""Build fixed-boundary WorldPop histories from 2015–2030 Uzbekistan count rasters."""
 from pathlib import Path
 from osgeo import gdal, ogr
 import base64, json, numpy as np, math, gzip
 gdal.UseExceptions()
 gdal.SetCacheMax(240*1024**2)
 rasters=[]
-for y in range(2015,2026):
+for y in range(2015,2031):
  paths=[*Path('upload').glob(f'uzb_pop_{y}_CN_100m_R2025A_v1*.tif'),*Path('.').glob(f'uzb_pop_{y}_CN_100m_R2025A_v1*.tif')]
  assert len(paths)==1
  rasters.append(gdal.Open(str(paths[0])))
@@ -19,7 +19,7 @@ for path in sorted(Path('web/boundaries').glob('*.json')):
   x=max(0,math.floor((a-g[0])/g[1]));y=max(0,math.floor((d-g[3])/g[5]))
   w=min(r.RasterXSize,math.ceil((b-g[0])/g[1]))-x;h=min(r.RasterYSize,math.ceil((c-g[3])/g[5]))-y
   key=f['id'];assert key not in data
-  data[key]=[None]*11
+  data[key]=[None]*len(rasters)
   if min(w,h)<=0:continue
   mask=gdal.GetDriverByName('MEM').Create('',w,h,1,gdal.GDT_Byte)
   mask.SetGeoTransform((g[0]+x*g[1],g[1],0,g[3]+y*g[5],0,g[5]));mask.SetProjection(r.GetProjection())

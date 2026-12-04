@@ -17,7 +17,7 @@ by('researchAtlas').before(historyPanel);
 const historyTitle=document.createElement('h3'), metric=document.createElement('select'), slider=document.createElement('input'), play=document.createElement('button'), stamp=document.createElement('strong'), valueLabel=document.createElement('h2'), legend=document.createElement('p'), method=document.createElement('small');
 historyPanel.append(historyTitle,metric,slider,play,stamp,valueLabel,legend,method);
 historyPanel.hidden=true;
-slider.type='range';slider.min='2015';slider.max='2025';slider.value='2025';
+slider.type='range';slider.min='2015';slider.max='2030';slider.value='2025';
 let series={},timer=null;
 const tx=(uz,ru,en)=>({uz,ru,en})[by('lang').value];
 const bins=[[500,2000,5000,10000],[-500,-50,50,500],[-5,-1,1,5]];
@@ -31,7 +31,9 @@ function historyNumber(id){
 }
 function historyDraw(){
  historyPanel.hidden=!d.value;
- const k=metric.selectedIndex,limits=bins[k],colors=palettes[k?1:0];
+ const k=metric.selectedIndex,limits=bins[k],projected=Number(slider.value)>=2026;
+ const period=projected?tx('Prognoz','Прогноз','Projection'):tx('Tarixiy baho','Историческая оценка','Historical estimate');
+ const colors=projected?(k?['#2166ac','#92c5de','#f7f7f7','#c2a5cf','#762a83']:['#f2edf8','#dadaeb','#bcbddc','#9e9ac8','#6a51a3']):palettes[k?1:0];
  const fmt=new Intl.NumberFormat(by('lang').value,{maximumFractionDigits:k===2?1:0});
  for(const [id,layer] of layers){
   const n=historyNumber(id);let idx=n==null?-1:limits.findIndex(edge=>n<edge);
@@ -39,8 +41,9 @@ function historyDraw(){
   layer.setStyle({fillColor:idx<0?'#999':colors[idx],fillOpacity:.78,color:id===m.value?'#171b21':'#537069',weight:id===m.value?4:1});
  }
  const n=historyNumber(m.value);
- stamp.textContent=' '+slider.value;
- valueLabel.textContent=m.value?m.selectedOptions[0].text+' · '+(n==null?'—':(k&&n>0?'+':'')+fmt.format(n)+(k===2?' %':'')):'';
+ stamp.textContent=' '+slider.value+' · '+period;
+ stamp.style.color=projected?'#693989':'#175840';
+ valueLabel.textContent=m.value?m.selectedOptions[0].text+' · '+period+' · '+(n==null?'—':(k&&n>0?'+':'')+fmt.format(n)+(k===2?' %':'')):'';
  play.textContent=timer?tx('Pauza','Пауза','Pause'):tx('Ijro','Пуск','Play');
  legend.replaceChildren();
  colors.forEach((color,i)=>{const chip=document.createElement('span');chip.style.marginRight='1em';const swatch=document.createElement('b');swatch.textContent='■ ';swatch.style.color=color;chip.append(swatch,i===0?' < '+limits[0]:i===4?' ≥ '+limits[3]:limits[i-1]+' … < '+limits[i]);legend.append(chip)});
