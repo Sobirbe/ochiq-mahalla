@@ -93,7 +93,7 @@ function historyDraw(){
   if(m.value&&id!==m.value)continue;
   const n=historyNumber(id);let idx=n==null?-1:limits.findIndex(edge=>n<edge);
   if(n!=null&&idx===-1)idx=limits.length;
-  layer.setStyle({fillColor:idx<0?'#999':colors[idx],fillOpacity:.78,color:id===m.value?'#171b21':'#537069',weight:id===m.value?4:1});
+  layer.setStyle({fillColor:idx<0?'#999':colors[idx],fillOpacity:.78,color:id===m.value?'#a43c08':'#537069',weight:id===m.value?5:1});
  }
  drawTrend(fmt);
  drawPeriodChanges();
@@ -276,10 +276,38 @@ function focusArea(){schoolPins.clearLayers();
 async function loadArea(code){const token=geoVersion;const collection=await get('/assets/boundaries/'+encodeURIComponent(code.replaceAll('+','_'))+'.json');if(token!==geoVersion)return;
  by('researchAtlas').hidden=false;
  
- map.invalidateSize();polygons=L.geoJSON(collection,{style:()=>({color:'#226749',weight:2,fillOpacity:.24}),onEachFeature:(feature,layer)=>{layers.set(feature.properties.id,layer);const label=document.createElement('span');label.textContent=feature.properties.name;layer.bindTooltip(label);layer.on('click',()=>{m.value=feature.properties.id;m.onchange()})}}).addTo(map);focusArea();if(activeRow)renderProfile(activeRow)
+ map.invalidateSize();polygons=L.geoJSON(collection,{bubblingMouseEvents:false,style:()=>({color:'#226749',weight:2,fillOpacity:.24}),onEachFeature:(feature,layer)=>{layers.set(feature.properties.id,layer);const label=document.createElement('span');label.textContent=feature.properties.name;layer.bindTooltip(label);layer.on('click',()=>{m.value=feature.properties.id;m.onchange()})}}).addTo(map);focusArea();if(activeRow)renderProfile(activeRow)
 }
 
 r.onchange=async()=>{let v=++version;clearMap();clear(d);clear(m);by('record').hidden=true;by('researchProfile').hidden=true;translate();if(!r.value)return;let rows=await get('/assets/directory/'+r.value+'.json');if(v!==version)return;groups=rows;Object.entries(groups).sort((a,b)=>a[1][0].localeCompare(b[1][0],'uz')).forEach(([k,[n]])=>d.add(new Option(n,k)));d.disabled=false};
 d.onchange=()=>{version++;clearMap();clear(m);by('record').hidden=true;by('researchProfile').hidden=true;translate();if(!d.value)return;groups[d.value][1].sort((a,b)=>a[1].localeCompare(b[1],'uz')).forEach(([k,n])=>m.add(new Option(n,k)));m.disabled=false;loadArea(d.value)};
 m.onchange=async()=>{let v=++version;activeRow=null;by('researchStats').hidden=true;by('record').hidden=true;by('researchProfile').hidden=true;focusArea();if(!m.value)return;let row=await get('/research/'+encodeURIComponent(m.value));if(v!==version)return;showStats(row);by('recordName').textContent=[row.region_latn,row.district_latn,row.name_latn].join(' › ');let list=by('rawFields');list.replaceChildren();Object.entries(row).forEach(([k,val])=>{let term=document.createElement('dt'),value=document.createElement('dd');term.textContent=k;value.textContent=val||'—';term.style.overflowWrap='anywhere';list.append(term,value)});by('record').hidden=false;by('record').open=false};
+
+let extentRequest,clickSerial=0;
+async function chooseHit(regionId,code,id){
+ r.value=String(regionId);const pending=r.onchange(),expected=version;await pending;
+ if(version!==expected)return;
+ d.value=code;d.onchange();m.value=id;m.onchange();
+}
+map.on('click',async event=>{
+ const serial=++clickSerial,initialVersion=version,{lat,lng}=event.latlng;
+ const popup=L.popup().setLatLng(event.latlng).setContent(tx('Mahalla qidirilmoqda…','Поиск махалли…','Finding mahalla…')).openOn(map);
+ try{
+  extentRequest??=get('/assets/boundaries/extents.json').catch(e=>{extentRequest=null;throw e});
+  const candidates=(await extentRequest).filter(([,code,w,s,e,n])=>lng>=w&&lng<=e&&lat>=s&&lat<=n);
+  const hits=(await Promise.all(candidates.map(async([regionId,code])=>{
+   const data=await get('/assets/boundaries/'+encodeURIComponent(code.replaceAll('+','_'))+'.json');
+   return data.features.filter(f=>{
+    const g=f.geometry,polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
+    return polys.some(rings=>insideSchoolRing(lng,lat,rings[0])&&!rings.slice(1).some(ring=>insideSchoolRing(lng,lat,ring)));
+   }).map(f=>[regionId,code,f.properties]);
+  }))).flat();
+  if(serial!==clickSerial||initialVersion!==version||!map.hasLayer(popup))return;
+  const select=([rid,code,feature])=>{map.closePopup(popup);return chooseHit(rid,code,feature.id)};
+  if(hits.length===1){await select(hits[0]);return}
+  const content=document.createElement('div');content.textContent=hits.length?tx('Mahallani tanlang','Выберите махаллю','Choose a mahalla'):tx('Bu nuqtada mahalla chegarasi topilmadi','В этой точке махалля не найдена','No mapped mahalla at this point');
+  for(const hit of hits){const b=document.createElement('button');b.textContent=hit[2].name;b.onclick=()=>select(hit);content.append(document.createElement('br'),b)}
+  popup.setContent(content);
+ }catch{if(map.hasLayer(popup))popup.setContent(tx('Chegaralarni yuklab bo‘lmadi','Не удалось загрузить границы','Could not load boundaries'))}
+});
 })();

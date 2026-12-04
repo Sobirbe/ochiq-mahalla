@@ -41,3 +41,23 @@ with zipfile.ZipFile(source) as archive:
         (out/(name+".json")).write_text(json.dumps({"type":"FeatureCollection","features":features},ensure_ascii=False,separators=(",",":")))
 assert seen==rows.keys()
 print(f"Matched {len(seen)} research records to unique boundary IDs.")
+
+# District extents narrow a national map click to candidate boundary files.
+extents = []
+for region_index in range(14):
+    groups = json.loads(Path(f"web/directory/{region_index}.json").read_text())
+    for code in groups:
+        path = out / (code.replace("+", "_") + ".json")
+        features = json.loads(path.read_text())["features"]
+        west, south, east, north = 180, 90, -180, -90
+        for feature in features:
+            geometry = feature["geometry"]
+            polygons = geometry["coordinates"]
+            if geometry["type"] == "Polygon":
+                polygons = [polygons]
+            for polygon in polygons:
+                for x, y, *_ in polygon[0]:
+                    west, south = min(west, x), min(south, y)
+                    east, north = max(east, x), max(north, y)
+        extents.append([region_index, code, west, south, east, north])
+(out / "extents.json").write_text(json.dumps(extents,separators=(",",":")))
