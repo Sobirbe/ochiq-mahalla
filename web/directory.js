@@ -153,6 +153,7 @@ function insideSchoolRing(x,y,ring){
  return inside;
 }
 async function displaySchools(container,id){
+ id=String(id);
  const layer=layers.get(id);
  if(!layer)return;
  const tr=tx;
@@ -176,7 +177,7 @@ async function displaySchools(container,id){
  meter.textContent=tr('2026-yil noyabr · Hisobot bergan maktablar','Ноябрь 2026 · Школы с измерениями','November 2026 · Reporting schools')+' '+reporting.length+' / '+hits.length;
  if(latency!=null)meter.textContent+=' · '+tr('Median kechikish','Медианная задержка','Median latency')+' '+new Intl.NumberFormat(by('lang').value,{maximumFractionDigits:1}).format(latency)+' ms';
  container.append(meter);
- if(!hits.length)return;
+ if(!hits.length){container.append(tr('Bu mahalla ichida Giga maktab nuqtasi topilmadi.','В границах махалли нет точек школ Giga.','No Giga school points fall inside this mahalla.'));return;}
  const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');
  summary.textContent=tr('Maktablar va aloqa turi','Школы и тип связи','Schools and connection type');
  const types={'fiber optic':tr('Optik tolali','Оптоволокно','Fiber optic'),'No':tr('Ulanish yo‘q deb ko‘rsatilgan','Указано отсутствие подключения','Reported as no connection'),'unknown':tr('Noma’lum','Неизвестно','Unknown')};
@@ -186,7 +187,8 @@ async function displaySchools(container,id){
   const popup=document.createElement('div'),heading=document.createElement('strong'),coords=document.createElement('small');
   heading.textContent=name;coords.textContent='Giga · '+lat.toFixed(5)+', '+lng.toFixed(5);
   popup.append(heading,document.createElement('br'),description,document.createElement('br'),coords);
-  const pin=L.marker([lat,lng],{title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
+  const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]});
+  const pin=L.marker([lat,lng],{icon,title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
   const li=document.createElement('li'),button=document.createElement('button');
   button.type='button';button.textContent=name;
   button.onclick=()=>{by('researchMap').scrollIntoView({block:'center'});map.setView([lat,lng],Math.max(map.getZoom(),16),{animate:false});pin.openPopup()};
@@ -273,7 +275,7 @@ function focusArea(){schoolPins.clearLayers();
    if(!visible&&polygons.hasLayer(layer))polygons.removeLayer(layer);
   }
   const selected=layers.get(m.value);
-  if(selected)map.fitBounds(selected.getBounds(),{paddingTopLeft:[25,25],paddingBottomRight:[25,175],maxZoom:17,animate:false});
+  if(selected)map.fitBounds(selected.getBounds(),{paddingTopLeft:[25,25],paddingBottomRight:[25,25],maxZoom:17,animate:false});
   else if(layers.size)map.fitBounds(polygons.getBounds(),{padding:[18,18],animate:false});
  }
  historyDraw();
