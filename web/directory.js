@@ -167,11 +167,18 @@ async function displaySchools(container,id){
  const card=document.createElement('article'),n=document.createElement('strong');card.textContent=name;n.textContent=value;card.append(n);metrics.append(card);}
  container.append(metrics);
  const note=document.createElement('p');note.textContent=tr('Giga koordinatalari mahalla chegarasi bo‘yicha tekshirildi. Chegaralar ustma-ust tushsa, maktab ikkala hududda ko‘rinishi mumkin. Aloqa turi profil ma’lumotidan olingan.','Отбор по координатам Giga. При пересечении границ школа может отображаться в обеих махаллях. Тип связи указан по профилю.','Counted by Giga coordinates. A school in overlapping polygons may appear in both. Connection types come from the profile snapshot.');container.append(note);
+ const reporting=hits.filter(s=>s[5]>0);
+ const ms=reporting.map(s=>s[6]).filter(Number.isFinite).sort((a,b)=>a-b);
+ const latency=ms.length?(ms[(ms.length-1)>>1]+ms[ms.length>>1])/2:null;
+ const meter=document.createElement('p');
+ meter.textContent=tr('2026-yil noyabr · Hisobot bergan maktablar','Ноябрь 2026 · Школы с измерениями','November 2026 · Reporting schools')+' '+reporting.length+' / '+hits.length;
+ if(latency!=null)meter.textContent+=' · '+tr('Median kechikish','Медианная задержка','Median latency')+' '+new Intl.NumberFormat(by('lang').value,{maximumFractionDigits:1}).format(latency)+' ms';
+ container.append(meter);
  if(!hits.length)return;
  const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');
  summary.textContent=tr('Maktablar va aloqa turi','Школы и тип связи','Schools and connection type');
  const types={'fiber optic':tr('Optik tolali','Оптоволокно','Fiber optic'),'No':tr('Ulanish yo‘q deb ko‘rsatilgan','Указано отсутствие подключения','Reported as no connection'),'unknown':tr('Noma’lum','Неизвестно','Unknown')};
- for(const school of hits){const li=document.createElement('li');li.textContent=school[2]+' · '+(types[school[3]]||school[3]);list.append(li)}
+ for(const school of hits){const li=document.createElement('li');li.textContent=school[2]+' · '+(types[school[3]]||school[3])+' · '+tr('Noyabrda hisobot berilgan kunlar','Дни с измерениями в ноябре','November reporting days')+' '+school[5]+'/30';list.append(li)}
  details.append(summary,list);container.append(details);
  }catch{container.append(tr('Giga ma’lumotlarini yuklab bo‘lmadi','Не удалось загрузить данные Giga','Giga profiles could not be loaded'))}
 }
