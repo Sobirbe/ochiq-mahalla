@@ -34,6 +34,26 @@ valueLabel.after(trend);
 trend.setAttribute('viewBox','0 0 640 150');
 trend.setAttribute('role','img');
 trend.style.cssText='width:100%;max-width:800px;height:auto';
+const periods=document.createElement('div');
+trend.after(periods);
+function drawPeriodChanges(){
+ periods.replaceChildren();
+ const seq=series[m.value];
+ if(!seq)return;
+ const nf=new Intl.NumberFormat(by('lang').value,{signDisplay:'exceptZero'});
+ const pct=new Intl.NumberFormat(by('lang').value,{style:'percent',maximumFractionDigits:1,signDisplay:'exceptZero'});
+ for(const [start,end,label,color] of [
+  [0,10,tx('Tarixiy o‘zgarish','Историческое изменение','Historical change'),'#175840'],
+  [10,15,tx('Kutilayotgan o‘zgarish','Прогнозируемое изменение','Projected change'),'#693989']
+ ]){
+  const first=seq[start],last=seq[end];
+  const item=document.createElement('p'),value=document.createElement('strong');
+  item.append(label+' · '+(2015+start)+'–'+(2015+end)+' · ');
+  value.style.color=color;
+  value.textContent=first==null||last==null?tx('Ma’lumot yo‘q','Нет данных','Unavailable'):nf.format(last-first)+' '+tx('kishi','чел.','residents')+(first>0?' ('+pct.format((last-first)/first)+')':'');
+  item.append(value);periods.append(item);
+ }
+}
 function drawTrend(fmt){
  const values=Array.from({length:16},(_,i)=>historyNumber(m.value,2015+i));
  const valid=values.filter(Number.isFinite);
@@ -76,6 +96,7 @@ function historyDraw(){
   layer.setStyle({fillColor:idx<0?'#999':colors[idx],fillOpacity:.78,color:id===m.value?'#171b21':'#537069',weight:id===m.value?4:1});
  }
  drawTrend(fmt);
+ drawPeriodChanges();
  const n=historyNumber(m.value);
  stamp.textContent=' '+slider.value+' · '+period;
  stamp.style.color=projected?'#693989':'#175840';
