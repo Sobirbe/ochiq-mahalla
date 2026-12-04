@@ -22,12 +22,46 @@ let series={},timer=null;
 const tx=(uz,ru,en)=>({uz,ru,en})[by('lang').value];
 const bins=[[500,2000,5000,10000],[-500,-50,50,500],[-5,-1,1,5]];
 const palettes=[['#edf8e9','#bae4b3','#74c476','#31a354','#006d2c'],['#a6611a','#dfc27d','#f1f1f1','#80cdc1','#018571']];
-function historyNumber(id){
- const seq=series[id],i=Number(slider.value)-2015,k=metric.selectedIndex;
+function historyNumber(id, year=Number(slider.value)){
+ const seq=series[id],i=year-2015,k=metric.selectedIndex;
  if(seq?.[i]==null)return null;
  if(!k)return seq[i];
  if(seq[i-1]==null || (k===2 && seq[i-1]===0))return null;
  const diff=seq[i]-seq[i-1];return k===1?diff:100*diff/seq[i-1];
+}
+const trend=document.createElementNS('http://www.w3.org/2000/svg','svg');
+valueLabel.after(trend);
+trend.setAttribute('viewBox','0 0 640 150');
+trend.setAttribute('role','img');
+trend.style.cssText='width:100%;max-width:800px;height:auto';
+function drawTrend(fmt){
+ const values=Array.from({length:16},(_,i)=>historyNumber(m.value,2015+i));
+ const valid=values.filter(Number.isFinite);
+ trend.replaceChildren();
+ trend.style.display=valid.length?'block':'none';
+ if(!valid.length)return;
+ const title=metric.selectedOptions[0].text+' · '+m.selectedOptions[0].text;
+ trend.setAttribute('aria-label',title);
+ const lo=Math.min(...valid),hi=Math.max(...valid);
+ const x=i=>70+i*36,y=v=>hi===lo?65:110-(v-lo)*90/(hi-lo);
+ function mark(tag,attrs,label){
+  const node=document.createElementNS(trend.namespaceURI,tag);
+  for(const [name,val] of Object.entries(attrs))node.setAttribute(name,val);
+  if(label!=null)node.textContent=label;
+  trend.append(node);return node;
+ }
+ mark('title',{},title);
+ for(const v of new Set([lo,hi])){
+  mark('line',{x1:70,x2:610,y1:y(v),y2:y(v),stroke:'#cedbd4'});
+  mark('text',{x:65,y:y(v)+4,'text-anchor':'end','font-size':13},fmt.format(v));
+ }
+ for(let i=1;i<16;i++){
+  if(values[i]==null||values[i-1]==null)continue;
+  mark('line',{x1:x(i-1),x2:x(i),y1:y(values[i-1]),y2:y(values[i]),stroke:i>10?'#693989':'#175840','stroke-width':3,'stroke-dasharray':i>10?'6 4':'none'});
+ }
+ for(const i of [0,5,10,15])mark('text',{x:x(i),y:139,'text-anchor':'middle','font-size':14},2015+i);
+ const i=Number(slider.value)-2015;
+ if(values[i]!=null)mark('circle',{cx:x(i),cy:y(values[i]),r:5,fill:i>10?'#693989':'#175840',stroke:'white','stroke-width':2});
 }
 function historyDraw(){
  historyPanel.hidden=!d.value;
@@ -40,6 +74,7 @@ function historyDraw(){
   if(n!=null&&idx===-1)idx=limits.length;
   layer.setStyle({fillColor:idx<0?'#999':colors[idx],fillOpacity:.78,color:id===m.value?'#171b21':'#537069',weight:id===m.value?4:1});
  }
+ drawTrend(fmt);
  const n=historyNumber(m.value);
  stamp.textContent=' '+slider.value+' · '+period;
  stamp.style.color=projected?'#693989':'#175840';
