@@ -4,10 +4,9 @@
  if(!response.ok)return;
  const rows=await response.json();
  const make=(tag)=>box.appendChild(document.createElement(tag));
- const title=make('h1'),note=make('p'),region=make('select'),area=make('select'),slide=make('input'),play=make('button'),year=make('strong'),summary=make('p'),canvas=make('div');
+ const title=make('h2'),note=make('p'),region=make('select'),area=make('select'),slide=make('input'),play=make('button'),year=make('strong'),summary=make('p'),canvas=make('div');
  slide.type='range';slide.min=2016;slide.max=2026;slide.value=2026;
  const lang=document.querySelector('#lang');
- const initial=new URLSearchParams(location.search).get('lang');if(['uz','ru','en'].includes(initial))lang.value=initial;
  let timer=null;
  const index=()=>['uz','ru','en'].indexOf(lang.value);
  const t=(a,b,c)=>[a,b,c][index()];
@@ -47,7 +46,7 @@
   play.textContent=timer?t('To‘xtatish','Пауза','Pause'):t('Ijro','Пуск','Play');
  }
  function translate(){
-  document.documentElement.lang=lang.value;title.textContent=t('Aholi soni','Численность населения','Population');document.title=title.textContent+' · Ochiq Mahalla';
+  title.textContent=t('Aholi sonining yillar bo‘yicha o‘zgarishi','Динамика численности населения','Population change over time');
   note.textContent=t('SIAT · Har bir qator bitta hududni ko‘rsatadi. Yil o‘zgarganda qatorlar tartibi va shkala saqlanadi.','SIAT · Каждая строка соответствует одной территории. Порядок строк и масштаб сохраняются при смене года.','SIAT · Each row shows one territory. Row order and scale stay fixed as the year changes.');
   [region,area,slide].forEach((e,i)=>e.setAttribute('aria-label',[t('Hudud','Регион','Region'),t('Tuman yoki shahar','Район или город','District or city'),t('Yil','Год','Year')][i]));
   fill();draw();
