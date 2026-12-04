@@ -64,4 +64,8 @@ for path in sorted(out.glob("*.json")):
 regions = {k[:4] for k in groups}
 for region in regions:
     groups[region] = central([p for k,p in groups.items() if len(k)>4 and k.startswith(region)])
+# The two SIAT series share a boundary file. Use the school coordinate
+# nearest the median location of each separately labeled Giga admin2 group.
+groups["1714401"] = [71.67343,40.994854]
+groups["1714212"] = [71.62069,40.96051]
 Path("web/population-anchors.json").write_text(json.dumps([groups,anchors],ensure_ascii=False,separators=(",",":")))
