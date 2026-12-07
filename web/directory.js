@@ -326,7 +326,7 @@ function showStats(row){renderProfile(row);
  densityCard.textContent=densityLabel();densityNumber.textContent=value==null?'—':new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(value)+' '+densityUnit();densityCard.append(densityNumber);card.after(densityCard);
 }
 by('lang').addEventListener('change',()=>{if(activeRow)showStats(activeRow)});
-function focusArea(){refreshSchools();
+function focusArea(){updateInvestmentEntry();refreshSchools();
  if(polygons){
   for(const [id,layer] of layers){
    const visible=!m.value||id===m.value;
@@ -355,6 +355,25 @@ async function chooseHit(regionId,code,id){
  if(version!==expected)return;
  d.value=code;d.onchange();m.value=id;m.onchange();
 }
+const investmentButton=document.createElement('button');
+investmentButton.type='button';
+by('directoryNote').after(investmentButton);
+const investmentBrief=document.createElement('p');
+investmentButton.after(investmentBrief);
+function updateInvestmentEntry(){
+ investmentButton.textContent=tx('Mahalliy investitsiya loyihasini ko‘rib chiqish','Изучить местный инвестиционный проект','Explore a local investment');
+ investmentBrief.hidden=m.value!=='2722002' || d.value!=='1727265';
+ investmentBrief.textContent=tx(
+  'Bunyodkor · Maktabga qatnov. Bolalar maktabga qaysi yo‘ldan boradi? Yo‘lning qaysi qismini yaxshilash kerakligini aholi bilan aniqlang.',
+  'Бунёдкор · Дорога в школу. Каким маршрутом дети ходят в школу? Уточните у жителей, какие участки пути требуют улучшения.',
+  'Bunyodkor · School access. Which route do children take to school? Ask residents which sections, if any, need improvement.');
+}
+investmentButton.onclick=async()=>{
+ await chooseHit(12,'1727265','2722002');
+ updateInvestmentEntry();
+};
+for(const control of [r,d,m,by('lang')])control.addEventListener('change',updateInvestmentEntry);
+updateInvestmentEntry();
 map.on('click',async event=>{
  const serial=++clickSerial,initialVersion=version,{lat,lng}=event.latlng;
  const popup=L.popup().setLatLng(event.latlng).setContent(tx('Mahalla qidirilmoqda…','Поиск махалли…','Finding mahalla…')).openOn(map);
