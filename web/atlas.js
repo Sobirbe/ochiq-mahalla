@@ -311,8 +311,9 @@ async function main(){
  const mid=Q.get('m');if(mid){const i=V.ids.indexOf(mid);if(i>=0)selected=i}
  map=L.map('atlasMap',{zoomControl:true,preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);
  map.createPane('choro').style.zIndex=350;map.createPane('labels').style.zIndex=450;map.getPane('labels').style.pointerEvents='none';
- L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap · © CARTO'}).addTo(map);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,pane:'labels'}).addTo(map);
+ const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_';
+ L.tileLayer(ESRI+'Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,maxNativeZoom:16,attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
+ L.tileLayer(ESRI+'Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,maxNativeZoom:16,pane:'labels'}).addTo(map);
  choro=new Choro({pane:'choro',padding:0.4});choro.addTo(map);
  tip=h('div',{class:'om-tip',hidden:true});document.getElementById('atlasMap').append(tip);
  let raf=0,last=null;
