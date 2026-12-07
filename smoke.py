@@ -89,4 +89,11 @@ ids = client.get('/assets/passport/ids.json').json
 assert len(ids) == 9471 and ids['52'] == '1718236'
 names = json.loads(Path('web/atlas/names.json').read_text())
 assert len(names) == 9471 and ['52', 'Yangi Vagʻashti', '1718236'] in names
+for path, page in (('/bogchalar', b'data-page="kids"'), ('/metodologiya', b'data-page="method"')):
+    response = client.get(path)
+    assert response.status_code == 200 and page in response.data and b'glossary.js' in response.data
+kids = json.loads(Path('web/atlas/kids.json').read_text())
+assert kids['total'] == 3_400_000 and len(kids['rows']) == 9471
+assert abs(sum(r[0] for r in kids['rows'] if r[0] is not None) - 3_400_000) < 5000
+assert b'kg_children' in client.get('/assets/glossary.js').data
 print('Comparative page and data endpoints passed.')

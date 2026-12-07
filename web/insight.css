@@ -82,3 +82,44 @@
  body:has(.om-tray) .om-foot{padding-bottom:90px}
 }
 @media (max-width:640px){.om-seg-wrap{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.om-seg-wrap button{white-space:nowrap}.om-peers-row .om-btn-sm small{display:none}}
+/* methodology */
+.om-toc{display:flex;flex-wrap:wrap;gap:6px}
+.om-toc a{border:1px solid #C9D6CE;border-radius:999px;padding:6px 12px;font-size:13.5px;text-decoration:none;color:var(--ink);background:#fff}
+.om-toc a:hover{border-color:var(--accent)}
+.om-evid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;font-size:13.5px}
+.om-defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.om-def{border:1px solid var(--line);border-radius:12px;padding:12px 14px;scroll-margin-top:16px}
+.om-def.is-target{border:2px solid var(--accent);padding:11px 13px;background:#F7FBF5}
+.om-def h3{margin:0 0 4px;font-size:15.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.om-def dl{margin:0;font-size:13.5px}
+.om-srclist{margin:0;padding-left:18px;columns:2;column-gap:28px;font-size:13.5px}.om-srclist li{margin-bottom:4px;break-inside:avoid}
+.om-limits{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.om-howto{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.om-panel-head h2{display:flex;align-items:center;flex-wrap:wrap}
+.om-compare .om-ind{display:flex;align-items:center;flex-wrap:wrap}
+/* kindergartens */
+.om-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.om-stat{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:12px;padding:12px 14px}
+.om-stat strong{font-family:'Space Grotesk',Inter,sans-serif;font-size:30px;line-height:1.1}
+.om-stat span{font-size:13.5px;font-weight:600}.om-stat small{font-size:12px;color:var(--muted)}
+.om-stats-sm{grid-template-columns:repeat(3,minmax(0,1fr))}.om-stats-sm strong{font-size:24px}
+.om-kids-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.om-kids-grid h3{margin:6px 0 8px;font-size:15px}
+.om-gauge{position:relative;height:22px;background:#EEF2EC;border-radius:6px;margin:4px 0 30px}
+.om-gauge-fill{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:6px}
+.om-gauge-target{position:absolute;top:-4px;bottom:-4px;width:3px;background:#c24e14;margin-left:-1px}
+.om-gauge-target small{position:absolute;top:30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:#c24e14;font-weight:600}
+.om-bars-static .om-barrow{width:100%;display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;padding:6px;border-radius:8px;background:none;border:0;text-align:left;color:var(--ink);min-height:38px}
+.om-bars-static button.om-barrow:hover{background:#F1F6EF}
+.om-bars-static .om-bar-label{display:flex;flex-direction:column;white-space:normal;line-height:1.2}.om-bars-static .om-bar-label small{font-size:11.5px;color:var(--muted)}
+.om-bar-fill.is-nat{background:var(--accent)}.om-bar-fill.is-kids{background:#f47230}
+.om-over-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;font-weight:700;font-size:13px}
+.om-over-cap{background:var(--accent);color:#fff;display:flex;align-items:center;padding-left:8px}
+.om-over-extra{flex:1;background:repeating-linear-gradient(135deg,#c24e14 0 6px,#e0794a 6px 12px);color:#fff;display:flex;align-items:center;padding-left:8px}
+.om-over p{font-size:14px;margin:8px 0}
+.om-kdetail h3{margin:12px 0 8px;font-size:20px;display:flex;flex-direction:column}.om-kdetail h3 a{color:var(--ink);text-decoration:none}.om-kdetail h3 small{font-size:13px;color:var(--muted);font-weight:400}
+.om-kdetail h4{margin:14px 0 6px;font-size:14px;display:flex;align-items:center}
+.om-near{list-style:none;margin:0 0 12px;padding:0;font-size:14px}.om-near li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.om-need{background:#FFF9EF;border-color:#EDD3A2}.om-need h2{font-size:18px;margin:0}.om-need ul{margin:0;padding-left:18px;font-size:14px}
+@media (max-width:900px){.om-kids-grid{grid-template-columns:1fr}.om-stats{grid-template-columns:1fr 1fr}.om-srclist{columns:1}.om-defs{grid-template-columns:1fr}}
+@media (max-width:640px){.om-stats-sm{grid-template-columns:1fr}.om-bars-static .om-barrow{grid-template-columns:110px 1fr 62px}.om-stat strong{font-size:24px}}

@@ -15,6 +15,7 @@ const num=(v,d=1)=>new Intl.NumberFormat(loc(),{maximumFractionDigits:d}).format
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m']};
 function fmt(v,unit){if(v==null)return '—';const x=unit==='fraction'?v*100:v;const d=['people','UZS','m2','m'].includes(unit)?0:unit==='index'?3:Math.abs(x)>=100?0:1;const u=pick(UNITS[unit]||[unit,unit,unit]);return num(x,d)+(u?' '+u:'')}
 const BADGE={official:['Rasmiy','Официальные','Official'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
+const info=(key,label)=>window.OMG?OMG.button(key,label,lang):null;
 const badge=k=>h('span',{class:'om-badge om-badge-'+k},pick(BADGE[k]));
 function badgeKind(ind){if(ind.group==='future'||ind.evidence==='climate model ensemble')return 'scenario';if(ind.evidence==='official-source district context')return 'official';if(ind.evidence==='satellite-derived')return 'satellite';return 'model'}
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
@@ -36,8 +37,10 @@ function chrome(){
  document.getElementById('omNav').replaceChildren(
   link('/xarita?lang='+lang,t('Xarita','Карта','Map')),
   link('/mahalla/'+(tray[0]||'52')+'?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
+  link('/bogchalar?lang='+lang,t('Bog‘chalar','Детские сады','Kindergartens'),PAGE==='kids'),
   link('/ogohlantirish?lang='+lang,t('Erta ogohlantirish','Раннее предупреждение','Early warning'),PAGE==='warning'),
   link('/taqqoslash?'+new URLSearchParams(tray.length?{lang,ids:tray.join(',')}:{lang}),t('Taqqoslash','Сравнение','Compare'),PAGE==='compare'),
+  link('/metodologiya?lang='+lang,t('Metodologiya','Методология','Methodology'),PAGE==='method'),
   link('/?lang='+lang,t('Ma’lumotlar','Данные','Data')));
  document.getElementById('omFoot').replaceChildren(h('p',null,t('Tadqiqot prototipi. Model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasi emas.','Исследовательский прототип. Модельные и спутниковые оценки не являются официальной статистикой махаллей.','Research prototype. Modelled and satellite estimates are not official mahalla statistics.'),' ',h('span',null,'v'+M.version)));
 }
@@ -92,7 +95,7 @@ function renderWarning(){
  app.replaceChildren(
   h('section',{class:'om-hero'},h('h1',null,t('Qayerni birinchi navbatda tekshirish kerak?','Что проверить в первую очередь?','Where to look first?')),
    h('p',{class:'om-lead'},t('Beshta skrining signali bir nechta ekologik bosim to‘plangan mahallalarni ko‘rsatadi. Bu joyida tekshirish uchun ustuvorlik ro‘yxati — xavf ehtimoli yoki rasmiy reyting emas.','Пять сигналов скрининга показывают махалли, где накопилось несколько экологических нагрузок. Это список приоритетов для проверки на месте, а не вероятность риска или официальный рейтинг.','Five screening signals point to mahallas where several environmental pressures coincide. This is a list of places to check on the ground, not a risk probability or an official ranking.'))),
-  cards,h('div',{class:'om-warn-grid'},bars,list));
+  cards,h('p',{class:'om-fine om-howto'},t('Signallar qanday hisoblanadi?','Как рассчитаны сигналы?','How are the signals calculated?'),info('signals',t('Skrining signallari','Сигналы скрининга','Screening signals')),' ',h('a',{href:'/metodologiya?lang='+lang+'#signals'},t('Metodologiya →','Методология →','Methodology →'))),h('div',{class:'om-warn-grid'},bars,list));
  renderTray();
 }
 function renderTray(){
@@ -100,7 +103,7 @@ function renderTray(){
  if(!tray.length){bar&&bar.remove();return}
  if(!bar){bar=h('aside',{id:'omTray',class:'om-tray','aria-label':t('Taqqoslash ro‘yxati','Список сравнения','Comparison list')});document.body.append(bar)}
  bar.replaceChildren(h('span',{class:'om-tray-title'},t('Taqqoslash','Сравнение','Compare')+` ${tray.length}/${MAX}`),
-  h('div',{class:'om-chips'},tray.map(id=>h('span',{class:'om-chip'},BYID.get(id)?.[1]||id,h('button',{type:'button','aria-label':t('Olib tashlash','Убрать','Remove'),onclick:()=>{toggleTray(id);PAGE==='warning'?renderWarning():renderCompare()}},'×')))),
+  h('div',{class:'om-chips'},tray.map(id=>h('span',{class:'om-chip'},BYID.get(id)?.[1]||id,h('button',{type:'button','aria-label':t('Olib tashlash','Убрать','Remove'),onclick:()=>{toggleTray(id);render()}},'×')))),
   h('a',{class:'om-btn om-btn-primary',href:'/taqqoslash?lang='+lang+'&ids='+tray.join(',')},t('Taqqoslash →','Сравнить →','Compare →')));
 }
 
@@ -143,7 +146,7 @@ function renderCompare(){
   const hi=ok.length>1&&!same&&!mixed?Math.max(...ok):null,lo=ok.length>1&&!same&&!mixed?Math.min(...ok):null;
   const s=ind.stratified?(mixed?null:String(C[0].row[4])):'all',nat=s?M.dist[i+'|'+s+'|N']:null;
   rows.push(h('tr',null,
-   h('th',{scope:'row'},h('span',{class:'om-ind'},pick(ind.label)),h('span',{class:'om-ind-meta'},badge(badgeKind(ind)),' ',ind.period),
+   h('th',{scope:'row'},h('span',{class:'om-ind'},pick(ind.label),info(ind.key,pick(ind.label))),h('span',{class:'om-ind-meta'},badge(badgeKind(ind)),' ',ind.period),
     mixed?h('span',{class:'om-warnline'},t('20 m va 100 m tanlamalar — bevosita taqqoslamang','Выборки 20 м и 100 м — не сравнивать напрямую','20 m and 100 m samples — do not compare directly')):null,
     h('details',{class:'om-source'},h('summary',null,t('Manba va cheklovlar','Источник и ограничения','Source & limitations')),h('p',null,pick(ind.caveat)),h('p',null,ind.limitations),h('p',null,ind.archive+' / '+ind.member+' · '+ind.rule))),
    ...C.map((x,j)=>{const v=vals[j],p=x.row[8][i],st=x.row[2][i];
@@ -167,15 +170,120 @@ function csvCompare(){
  download('ochiq-mahalla_compare_'+C.map(x=>x.id).join('-')+'.csv',rows);
 }
 
+// ================= methodology =================
+const SRC_ORDER=['siat','ghsl','worldpop','era5','chirps','modis','landsat','sentinel2','terraclimate','merra2','cmip6','aqueduct','jrcflood','osm','soato','hisob','project'];
+function methodEntry(key,label,kind){const G=window.OMG;if(!G||!G.has(key))return null;
+ return h('article',{class:'om-def',id:key},h('h3',null,label,' ',badge(kind)),h('dl',null,G.body(key,lang)))}
+function renderMethod(){
+ document.title=t('Metodologiya','Методология','Methodology')+' · Ochiq Mahalla';chrome();setUrl({});
+ const G=window.OMG,app=document.getElementById('app');
+ const groups=[['demo',t('Aholi','Население','Population')],['kids',t('Bog‘chalar','Детские сады','Kindergartens')],['services',t('Xizmatlarga yetib borish','Доступность услуг','Access to services')],['env',t('Harorat va o‘simlik','Температура и растительность','Heat & vegetation')],['climate',t('Iqlim va suv','Климат и вода','Climate & water')],['hazard',t('Xavf omillari','Факторы риска','Hazards')],['district',t('Tuman iqtisodiyoti','Экономика района','District economy')],['future',t('2035 ssenariylari','Сценарии 2035','2035 scenarios')],['warning',t('Erta ogohlantirish','Раннее предупреждение','Early warning')]];
+ const byGroup={};const add=(g,key,label,kind)=>{(byGroup[g]=byGroup[g]||[]).push([key,label,kind])};
+ add('demo','wp_pop',t('Aholi soni (WorldPop), 2015–2030','Население (WorldPop), 2015–2030','Population (WorldPop), 2015–2030'),'model');
+ add('demo','wp_density',t('Aholi zichligi','Плотность населения','Population density'),'model');
+ M.indicators.forEach(ind=>add(ind.group==='alt'?'env':ind.group,ind.key,pick(ind.label),badgeKind(ind)));
+ add('climate','rain_mm',t('Yillik yog‘in, 2021–2025','Годовые осадки, 2021–2025','Annual rainfall, 2021–2025'),'model');
+ add('kids','kg_children',t('3–7 yoshli bolalar (taxminiy)','Дети 3–7 лет (оценка)','Children aged 3–7 (estimate)'),'model');
+ add('kids','kg_coverage',t('Maktabgacha ta’lim bilan qamrov','Охват дошкольным образованием','Preschool coverage'),'official');
+ add('kids','kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'),'experimental');
+ add('services','svc',t('Maktab, bog‘cha, tibbiy punkt, shifoxona, avtobus bekatigacha piyoda yetish','Пешая доступность школ, садов, медпунктов, больниц, остановок','Walking access to schools, kindergartens, clinics, hospitals and bus stops'),'experimental');
+ add('warning','signals',t('Beshta skrining signali','Пять сигналов скрининга','Five screening signals'),'experimental');
+ const toc=h('nav',{class:'om-toc','aria-label':t('Mundarija','Содержание','Contents')},groups.filter(([g])=>byGroup[g]).map(([g,lab])=>h('a',{href:'#g-'+g},lab)),h('a',{href:'#sources'},t('Manbalar','Источники','Sources')),h('a',{href:'#limits'},t('Cheklovlar','Ограничения','Limitations')));
+ const evid=h('section',{class:'om-panel',id:'evidence'},h('h2',null,t('Ma’lumot turlari (belgilar)','Типы данных (метки)','Evidence types (badges)')),
+  h('ul',{class:'om-evid'},['official','satellite','model','scenario','experimental'].map(k=>h('li',null,badge(k),' ',pick(G.evidence[k])))));
+ const sections=groups.filter(([g])=>byGroup[g]).map(([g,lab])=>h('section',{class:'om-panel',id:'g-'+g},h('h2',null,lab),h('div',{class:'om-defs'},byGroup[g].map(([k,l,kind])=>methodEntry(k,l,kind)))));
+ const sources=h('section',{class:'om-panel',id:'sources'},h('h2',null,t('Manbalar','Источники','Sources')),
+  h('ul',{class:'om-srclist'},SRC_ORDER.map(k=>h('li',null,h('a',{href:G.sources[k][1],target:'_blank',rel:'noopener'},G.sources[k][0])))),
+  h('p',{class:'om-fine'},t('Har bir ko‘rsatkich kartasida arxiv fayli va SHA-256 nazorat yig‘indisi ko‘rsatiladi (“Manba va cheklovlar”).','В карточке каждого показателя указаны архив и контрольная сумма SHA-256 («Источник и ограничения»).','Each indicator card lists the source archive and its SHA-256 checksum (“Source & limitations”).')));
+ const limits=h('section',{class:'om-panel',id:'limits'},h('h2',null,t('Asosiy cheklovlar','Главные ограничения','Key limitations')),
+  h('ul',{class:'om-limits'},[
+   t('Xaritada 9 471 ta mahalla poligoni bor; SIAT 2026-yil uchun 8 994 ta mahallani qayd etadi. Chegaralar rasmiy emas.','На карте 9 471 полигон махаллей; SIAT за 2026 г. указывает 8 994 махалли. Границы не официальные.','The map has 9,471 mahalla polygons; SIAT reports 8,994 mahallas for 2026. Boundaries are not official.'),
+   t('Mahalla aholisi — model bahosi (GHSL, WorldPop), rasmiy hisob emas.','Население махалли — модельная оценка (GHSL, WorldPop), не официальный учёт.','Mahalla population is modelled (GHSL, WorldPop), not an official count.'),
+   t('Tuman ko‘rsatkichlari (ishsizlik, ish haqi va h.k.) tumandagi barcha mahallalarga bir xil beriladi.','Районные показатели (безработица, зарплата и т.д.) одинаковы для всех махаллей района.','District indicators (unemployment, wages, etc.) are the same for every mahalla in the district.'),
+   t('Iqlim ma’lumotlari yirik kataklarda (5–50 km) — mahalla ichidagi farqni ko‘rsatmaydi.','Климатические данные — на крупной сетке (5–50 км), внутримахаллинские различия не видны.','Climate data are on coarse grids (5–50 km) and cannot show differences within a mahalla.'),
+   t('Muassasalar ro‘yxati (OpenStreetMap) to‘liq emas; xizmatlarga yetib borish eksperimental.','Перечень учреждений (OpenStreetMap) неполный; доступность услуг — экспериментальная.','Facility lists (OpenStreetMap) are incomplete; service access is experimental.'),
+   t('Signallar — tekshirish uchun ro‘yxat, xavf ehtimoli yoki reyting emas.','Сигналы — список для проверки, а не вероятность риска или рейтинг.','Signals are a shortlist to check, not a risk probability or ranking.')].map(x=>h('li',null,x))),
+  h('p',{class:'om-fine'},t('Yangilanish: har bir ma’lumot yangilanishi GitHub’dagi “release gate” tekshiruvidan o‘tadi va qo‘lda ko‘rib chiqiladi.','Обновление: каждое обновление данных проходит проверку «release gate» на GitHub и ручной просмотр.','Updates: every data refresh passes the GitHub release gate and a manual review.'),' ',h('a',{href:'https://github.com/Sobirbe/ochiq-mahalla/blob/main/PIPELINE.md',target:'_blank',rel:'noopener'},'PIPELINE.md')));
+ app.replaceChildren(h('section',{class:'om-hero'},h('h1',null,t('Metodologiya va ko‘rsatkichlar','Методология и показатели','Methodology and indicators')),
+  h('p',{class:'om-lead'},t('Har bir ko‘rsatkich nima, qanday hisoblangan, nima uchun kerak, xalqaro miqyosda qanday ishlatiladi va manbasi qayerda — qisqacha.','Коротко о каждом показателе: что это, как рассчитано, зачем нужно, как применяется в мире и откуда данные.','For every indicator, briefly: what it is, how it is calculated, what it is for, how it is used internationally, and where the data come from.'))),
+  toc,evid,...sections,sources,limits);
+ if(location.hash){const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){el.classList.add('is-target');setTimeout(()=>el.scrollIntoView({block:'start'}),0)}}
+}
+
+// ================= kindergartens =================
+let K=null,KPTS=null,kSel=null,kRegion='';
+async function loadKids(){
+ const [k,b64]=await Promise.all([get('/assets/atlas/kids.json'),fetch('/assets/preschools.b64').then(r=>r.text())]);
+ const bytes=Uint8Array.from(atob(b64.trim()),c=>c.charCodeAt(0));
+ KPTS=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());K=k;
+}
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return 6371*Math.hypot(x,y)};
+function stat(n,label,sub){return h('div',{class:'om-stat'},h('strong',null,n),h('span',null,label),sub?h('small',null,sub):null)}
+function renderKids(){
+ document.title=t('Bog‘chalar','Детские сады','Kindergartens')+' · Ochiq Mahalla';chrome();setUrl({m:kSel,region:kRegion||null});
+ const app=document.getElementById('app'),src=h('a',{href:window.OMG.sources.hisob[1],target:'_blank',rel:'noopener'},t('Hisob palatasi, 2027-yil budjeti loyihasi bo‘yicha xulosa (UzDaily, 04.12.2026)','Счётная палата, заключение по проекту бюджета 2027 (UzDaily, 04.12.2026)','Accounts Chamber, opinion on the draft 2027 budget (UzDaily, 04.12.2026)'));
+ const stats=h('div',{class:'om-stats'},
+  stat('1,7 '+t('mln','млн','mn'),t('bola navbatda','детей в очереди','children waiting'),t('1,2 mln — 3 yoshgacha, 507 ming — 3–7 yosh','1,2 млн — до 3 лет, 507 тыс. — 3–7 лет','1.2 mn under 3, 507,000 aged 3–7')),
+  stat('73,5%',t('qamrov, 3–7 yosh (2026, 9 oy)','охват 3–7 лет (9 мес. 2026)','coverage, ages 3–7 (9 months 2026)'),t('2026-yil maqsadi — 78%','цель на 2026 г. — 78%','2026 target: 78%')),
+  stat('68 / 208',t('tuman va shahar o‘rtachadan past','районов и городов ниже среднего','districts and cities below average'),null),
+  stat('37 091',t('maktabgacha tashkilot','дошкольных организаций','preschool organisations'),t('7 225 davlat · 29 866 nodavlat','7 225 гос. · 29 866 негос.','7,225 state · 29,866 non-state')));
+ const gauge=h('div',{class:'om-gauge',role:'img','aria-label':'73,5% / 78%'},h('span',{class:'om-gauge-fill',style:'width:73.5%'}),h('span',{class:'om-gauge-target',style:'left:78%'},h('small',null,t('maqsad 78%','цель 78%','target 78%'))));
+ const low=[['Ko‘kdala tumani',43.8],['Namangan',47.1],['Urgut tumani',48.2],[t('Respublika','Страна','Uzbekistan'),73.5]];
+ const lowBars=h('ol',{class:'om-bars om-bars-static'},low.map(([n,v])=>h('li',null,h('div',{class:'om-barrow'},h('span',{class:'om-bar-label'},n),h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill'+(v>70?' is-nat':''),style:`width:${v}%`})),h('span',{class:'om-bar-value'},String(v).replace('.',lang==='en'?'.':',')+'%')))));
+ const over=h('div',{class:'om-over'},h('div',{class:'om-over-bar'},h('span',{class:'om-over-cap',style:`width:${100*90/317}%`},'90'),h('span',{class:'om-over-extra'},'+227')),
+  h('p',null,t('Andijon tumanidagi 26-son bog‘cha: 90 o‘ringa 317 bola — sig‘imdan 3,5 baravar ko‘p.','Детский сад №26 Андижанского района: 317 детей на 90 мест — в 3,5 раза больше вместимости.','Kindergarten No. 26, Andijan district: 317 children in 90 places — 3.5 times its capacity.')));
+ const national=h('section',{class:'om-panel'},h('div',{class:'om-panel-head'},h('h2',null,t('Mamlakat bo‘yicha holat','Ситуация по стране','The national picture'),info('kg_coverage',t('Qamrov','Охват','Coverage'))),h('p',null,src)),
+  stats,h('div',{class:'om-kids-grid'},h('div',null,h('h3',null,t('Qamrov va maqsad','Охват и цель','Coverage vs target')),gauge,h('h3',null,t('Qamrovi eng past hududlar','Самый низкий охват','Lowest coverage')),lowBars),
+   h('div',null,h('h3',null,t('Ortiqcha to‘lish: bitta misol','Перегрузка: один пример','Overcrowding: one example')),over,
+    h('p',{class:'om-fine'},t('Hisob palatasi: yangi o‘rinlarni rejalashda navbatdagi bolalar soni hisobga olinmagan.','Счётная палата: при планировании новых мест очередь не учитывалась.','Accounts Chamber: queues were not considered when new places were planned.')))));
+ // Mahalla level
+ const rows=NAMES.map((r,i)=>[r,K.rows[i]]);
+ const regionSel=h('select',{'aria-label':t('Hudud','Регион','Region'),onchange:e=>{kRegion=e.target.value;renderKids()}},h('option',{value:''},t('Barcha hududlar','Все регионы','All regions')),Object.entries(M.regions).sort((a,b)=>a[1].localeCompare(b[1],loc())).map(([k,n])=>h('option',{value:k,selected:kRegion===k},n)));
+ const flagged=K.rows.filter(k=>k[4]).length;
+ const top=rows.filter(([r,k])=>k[0]!=null&&!k[4]&&(!kRegion||M.districts[r[2]][1]===kRegion)).sort((a,b)=>b[1][0]-a[1][0]).slice(0,15);
+ const maxC=top.length?top[0][1][0]:1;
+ const topList=h('ol',{class:'om-bars om-bars-static'},top.map(([r,k])=>h('li',null,h('button',{type:'button',class:'om-barrow',onclick:()=>{kSel=r[0];renderKids();document.getElementById('kSel').scrollIntoView({behavior:'smooth',block:'start'})}},
+  h('span',{class:'om-bar-label'},r[1],h('small',null,distName(r[2]))),h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill is-kids',style:`width:${(100*k[0]/maxC).toFixed(1)}%`})),h('span',{class:'om-bar-value'},'≈'+num(k[0],0))))));
+ let detail=h('p',{class:'om-fine'},t('Mahallani qidiring yoki ro‘yxatdan tanlang.','Найдите махаллю или выберите из списка.','Search for a mahalla or pick one from the list.'));
+ if(kSel&&BYID.has(kSel)){const idx=NAMES.findIndex(r=>r[0]===kSel),r=NAMES[idx],k=K.rows[idx];
+  const near=KPTS.map(p=>[km(k[2],k[3],p[0],p[1]),p]).sort((a,b)=>a[0]-b[0]).slice(0,5);
+  detail=h('div',{class:'om-kdetail'},h('h3',null,h('a',{href:'/mahalla/'+r[0]+'?lang='+lang},r[1]),h('small',null,distName(r[2])+' · '+regName(r[2]))),
+   k[4]?h('p',{class:'om-warnline'},t('Diqqat: bu poligon aholisi juda katta (25 000+) — chegara xatosi bo‘lishi mumkin, baho ishonchsiz.','Внимание: население полигона очень большое (25 000+) — вероятна ошибка границ, оценка ненадёжна.','Warning: this polygon’s population is very large (25,000+) — likely a boundary error; the estimate is unreliable.')):null,
+   h('div',{class:'om-stats om-stats-sm'},stat('≈'+num(k[0]??0,0),t('3–7 yoshli bola (taxminiy)','детей 3–7 лет (оценка)','children aged 3–7 (estimate)'),badge('model')),
+    stat(k[1]==null?'—':num(k[1],0)+'%',t('uylar bog‘chagacha piyoda masofada','домов в пешей доступности сада','homes within walking distance'),badge('experimental')),
+    stat(near.length?num(near[0][0],1)+' km':'—',t('eng yaqin xaritalangan bog‘chagacha','до ближайшего сада на карте','to nearest mapped kindergarten'),badge('experimental'))),
+   h('h4',null,t('Yaqin xaritalangan bog‘chalar (OSM, to‘liq emas)','Ближайшие сады на карте (OSM, неполно)','Nearest mapped kindergartens (OSM, incomplete)'),info('kg_points',t('Xaritadagi bog‘chalar','Сады на карте','Mapped kindergartens'))),
+   h('ul',{class:'om-near'},near.map(([d,p])=>h('li',null,h('span',null,p[3]||p[5]||t('Nomsiz','Без названия','Unnamed')),h('b',null,num(d,1)+' km')))),
+   h('div',{class:'om-filters'},h('a',{class:'om-btn om-btn-primary',href:'/xarita?lang='+lang+'&layer=kg_children&m='+r[0]},t('Xaritada ko‘rish','Показать на карте','Show on map')),h('a',{class:'om-btn',href:'/mahalla/'+r[0]+'?lang='+lang},t('Pasport','Паспорт','Passport'))))}
+ const search=h('div',{class:'om-search'},h('input',{type:'search',id:'kSearch',autocomplete:'off',placeholder:t('Mahalla nomi…','Название махалли…','Mahalla name…'),'aria-label':t('Mahalla qidirish','Поиск махалли','Search mahalla'),
+  oninput:e=>{const q=norm(e.target.value.trim()),res=document.getElementById('kRes');res.replaceChildren();if(q.length<2)return;const hits=NAMES.filter(r=>norm(r[1]).includes(q)).slice(0,8);
+   res.replaceChildren(...hits.map(r=>h('button',{type:'button',onclick:()=>{kSel=r[0];renderKids()}},h('strong',null,r[1]),h('span',null,distName(r[2])+' · '+regName(r[2])))))}}),h('div',{class:'om-results',id:'kRes'}));
+ const local=h('section',{class:'om-panel',id:'kSel'},h('div',{class:'om-panel-head'},h('h2',null,t('Mahalla darajasida: talab qayerda katta?','На уровне махалли: где спрос выше?','Mahalla level: where is demand highest?'),info('kg_children',t('3–7 yoshli bolalar','Дети 3–7 лет','Children aged 3–7'))),
+   h('p',null,t('3–7 yoshli bolalar soni — model bahosi (mamlakat jami × mahallaning GHSL aholisi ulushi). Bu talab; taklif (o‘rinlar) mahalla bo‘yicha ochiq emas.','Число детей 3–7 лет — модельная оценка (итог по стране × доля махалли). Это спрос; предложение (места) по махаллям не опубликовано.','Children aged 3–7 is a modelled estimate (national total × mahalla population share). This is demand; supply (places) is not published by mahalla.'))),
+  h('div',{class:'om-kids-grid'},h('div',null,h('div',{class:'om-filters'},regionSel),h('h3',null,t('Eng ko‘p bolali 15 mahalla','15 махаллей с наибольшим числом детей','15 mahallas with the most children')),topList,h('p',{class:'om-fine'},t(`Aholisi 25 000 dan oshgan ${flagged} ta poligon ro‘yxatga kiritilmagan: bu chegara xatosi bo‘lishi mumkin.`,`${flagged} полигонов с населением свыше 25 000 исключены: вероятна ошибка границ.`,`${flagged} polygons above 25,000 residents are left out: likely boundary errors.`))),h('div',null,search,detail)));
+ const need=h('section',{class:'om-panel om-need'},h('h2',null,t('Ortiqcha to‘lishni mahalla bo‘yicha ko‘rsatish uchun nima kerak?','Что нужно, чтобы показать перегрузку по махаллям?','What would show overcrowding mahalla by mahalla?')),
+  h('ul',null,[t('Har bir bog‘chaning manzili, loyiha sig‘imi va haqiqiy bolalar soni (Maktabgacha va maktab ta’limi vazirligi).','Адрес, проектная вместимость и фактическое число детей каждого сада (Министерство дошкольного и школьного образования).','Each kindergarten’s address, design capacity and actual enrolment (Ministry of Preschool and School Education).'),
+   t('Navbatdagi bolalar soni mahalla yoki tuman bo‘yicha.','Число детей в очереди по махаллям или районам.','Children in the queue by mahalla or district.'),
+   t('SIAT: tumanlar bo‘yicha 3–5 yoshli bolalar (ma’lumot to‘plami 2838) — ulanish ko‘rib chiqilmoqda.','SIAT: дети 3–5 лет по районам (набор 2838) — подключение на рассмотрении.','SIAT: children aged 3–5 by district (dataset 2838) — connection under review.')].map(x=>h('li',null,x))),
+  h('p',{class:'om-fine'},t('Diqqat: SIAT oxirgi yil uchun hududlar bo‘yicha o‘rinlar sonini bolalar soniga teng ko‘rsatadi, shuning uchun undan to‘lish darajasini hisoblab bo‘lmaydi.','Внимание: SIAT за последний год показывает число мест равным числу детей во всех регионах, поэтому загрузку по нему рассчитать нельзя.','Note: for the latest year SIAT reports places equal to enrolment in every region, so utilisation cannot be computed from it.')));
+ app.replaceChildren(h('section',{class:'om-hero'},h('h1',null,t('Bog‘chalar: joy yetishmasligi','Детские сады: нехватка мест','Kindergartens: the shortage of places')),
+  h('p',{class:'om-lead'},t('Qancha bola navbatda, qamrov qayerda past va qaysi mahallalarda talab katta. Rasmiy raqamlar manbasi bilan; mahalla bahosi — model.','Сколько детей ждут места, где охват ниже и в каких махаллях спрос выше. Официальные цифры — с источником; оценки по махаллям — модель.','How many children are waiting, where coverage is lowest and which mahallas have the most demand. Official figures with sources; mahalla estimates are modelled.'))),
+  national,local,need);
+}
+
+function render(){({warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids})[PAGE]()}
 async function main(){
- for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}chrome();PAGE==='warning'?renderWarning():renderCompare()});
+ for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}chrome();render()});
  const g=Q.get('group');if(g&&GROUPS.some(x=>x[0]===g))group=g;
  [M,NAMES,W]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/atlas/names.json'),PAGE==='warning'?get('/assets/passport/warning.json'):Promise.resolve(null)]);
  BYID=new Map(NAMES.map(r=>[r[0],r]));
  regionTotals={};for(const r of NAMES){const k=M.districts[r[2]][1];regionTotals[k]=(regionTotals[k]||0)+1}
  if(!(sig>=-1&&sig<5))sig=-1;if(region&&!M.regions[region])region='';
  chrome();
- if(PAGE==='warning')renderWarning();else{await loadSelection();renderCompare()}
+ if(PAGE==='kids'){await loadKids();kSel=Q.get('m');kRegion=M.regions[Q.get('region')]?Q.get('region'):''}
+ if(PAGE==='compare')await loadSelection();
+ render();
+ window.OMG&&addEventListener('hashchange',()=>{if(PAGE==='method')renderMethod()})
 }
 main().catch(err=>{console.error(err);document.getElementById('app').replaceChildren(h('p',{class:'om-note'},t('Ma’lumot yuklanmadi. Sahifani yangilang.','Не удалось загрузить данные. Обновите страницу.','Data did not load. Please refresh.')))});
 })();

@@ -151,12 +151,46 @@ def main():
     (OUT / "shapes.json").write_text(json.dumps({"q": Q, "ids": ids, "g": geoms}, separators=(",", ":")))
     print(f"shapes: {len(ids)} mahallas, {(OUT / 'shapes.json').stat().st_size / 1e6:.2f} MB")
     v = values(ids)
+    kid_rows = kids(v, geoms)
+    v["kids"] = [r[0] for r in kid_rows]
+    v["kids_flag"] = [r[4] for r in kid_rows]
     assert sum(1 for f in v["flags"] if f & 1) == 914 and sum(1 for f in v["flags"] if f & 2) == 572
     assert sum(x is not None for x in v["wp"][0]) > 9000
     (OUT / "values.json").write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")))
     # Small index for search and per-region totals on the early-warning and comparison pages.
     names = [[i, n, d] for i, n, d in zip(v["ids"], v["name"], v["dist"])]
     (OUT / "names.json").write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")))
+
+
+# Children aged 3-7 nationally, Q3 2026 (Accounts Chamber opinion on the draft 2027 budget).
+KIDS_TOTAL = 3_400_000
+SUSPECT = 25_000
+
+
+def kids(v, geoms):
+    """Kindergarten page: estimated children 3-7 (national total x GHSL 2025 population share),
+    Stage 8 kindergarten walking access (experimental) and a rough centre point per mahalla.
+    GHSL is the audited population in the Stage 12.2 database. Mahallas above SUSPECT residents are
+    flagged: such totals point to oversized or merged boundary polygons, not real mahallas."""
+    meta = json.loads(Path("web/passport/meta.json").read_text())
+    gh = v["ind"][[x["key"] for x in meta["indicators"]].index("ghsl_population_2025")]
+    total = sum(x for x in gh if x is not None)
+    j = meta["services"].index("kindergarten")
+    rows = []
+    for i, polys in enumerate(geoms):
+        ring = polys[0][0]
+        x, y, xs, ys = ring[0], ring[1], [], []
+        for k in range(0, len(ring), 2):
+            if k:
+                x += ring[k]; y += ring[k + 1]
+            xs.append(x); ys.append(y)
+        lon, lat = (min(xs) + max(xs)) / 2 / Q, (min(ys) + max(ys)) / 2 / Q
+        children = None if gh[i] is None else round(KIDS_TOTAL * gh[i] / total)
+        rows.append([children, v["svc"][j][i], round(lat, 4), round(lon, 4), int(gh[i] is not None and gh[i] > SUSPECT)])
+    assert abs(sum(r[0] for r in rows if r[0] is not None) - KIDS_TOTAL) < 5000
+    assert sum(r[4] for r in rows) < 100
+    (OUT / "kids.json").write_text(json.dumps({"total": KIDS_TOTAL, "suspect": SUSPECT, "rows": rows}, separators=(",", ":")))
+    return rows
     print(f"values: {(OUT / 'values.json').stat().st_size / 1e6:.2f} MB")
 
 
