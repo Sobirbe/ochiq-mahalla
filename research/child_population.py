@@ -80,24 +80,76 @@ save()
 try:
     import rasterio,numpy as np,geopandas as gpd
     from exactextract import exact_extract
-    # Verify the individual asset locations from the published directory indexes.
+    from concurrent.futures import ThreadPoolExecutor
+    from contextlib import ExitStack
+    from exactextract.raster import RasterioRasterSource
+    from rasterio.windows import Window
+    from shapely.geometry import box
+    # Download independently; inspect actual raster masks, align all grids and
+    # verify source totals before treating any missing cell as structural zero.
     root="https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/"
     names=[f"uzb_{s}_{a}_2026_CN_100m_R2025A_v1.tif" for s in ("m","f") for a in ("01","05")]
+    total_name="uzb_pop_2026_CN_100m_R2025A_v1.tif"
+    total_root="https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/UZB/v1/100m/"
     temp=pathlib.Path("worldpop_inputs");temp.mkdir(exist_ok=True)
-    manifest=[]
-    for name in names:
-        ok=False;errors=[]
+    def acquire(name):
+        errors=[]
         for folder in ("constrained/",""):
             try:
-                m=fetch(root+folder+name,temp/name)
+                m=fetch((total_root if name==total_name else root)+folder+name,temp/name)
                 with rasterio.open(temp/name) as ds:
                     assert ds.count==1 and ds.crs.to_epsg()==4326
                     assert abs(ds.transform.a-1/1200)<1e-8 and abs(ds.transform.e+1/1200)<1e-8
-                manifest.append(m);ok=True;break
-            except Exception as e:errors.append(str(e))
-        if not ok:raise RuntimeError(name+": "+"; ".join(errors))
-        print("Verified raster",name,flush=True)
+                    m.update(shape=list(ds.shape),bounds=list(ds.bounds),transform=list(ds.transform),dtype=ds.dtypes[0],nodata=str(ds.nodata),mask_flags=[str(v) for v in ds.mask_flag_enums[0]],scale=ds.scales[0],offset=ds.offsets[0])
+                print("Verified raster",name,json.dumps(m),flush=True)
+                return m
+            except Exception as e:errors.append(type(e).__name__+": "+str(e))
+        raise RuntimeError(name+": "+"; ".join(errors))
+    with ThreadPoolExecutor(max_workers=5) as pool:manifest=list(pool.map(acquire,names+[total_name]))
     report["worldpop_rasters"]=manifest
+    # Construct an aligned, explicitly masked count raster using actual data
+    # values, not implicit backend nodata handling. Never turn unknown into zero.
+    diagnostics={n:dict(valid_cells=0,masked_cells=0,invalid_unmasked=0,positive_cells=0,sum=0.) for n in names+[total_name]}
+    joint=dict(total_valid_cells=0,total_positive_cells=0,missing_age_on_positive_total=0,total_pop_without_age=0.,total_pop_with_age=0.,proxy_sum=0.,inconsistent_age_gt_total=0,age_valid_outside_total=0)
+    with ExitStack() as stack:
+        ds=[stack.enter_context(rasterio.open(temp/n)) for n in names+[total_name]]
+        t=ds[-1];assert all((s.shape,s.transform,s.crs)==(t.shape,t.transform,t.crs) for s in ds),"WorldPop grids differ; no resampling of counts"
+        profile=t.profile.copy();profile.update(dtype="float32",nodata=-9999.,compress="deflate",tiled=True,blockxsize=512,blockysize=512,count=1)
+        paths={k:temp/(k+".tif") for k in ("proxy","total_valid","missing_population","age_support")}
+        dest={k:stack.enter_context(rasterio.open(p,"w",**profile)) for k,p in paths.items()}
+        for _,win in dest["proxy"].block_windows(1):
+            arrays=[];valid=[]
+            for name,s in zip(names+[total_name],ds):
+                a=s.read(1,window=win,masked=True)
+                v=np.asarray(a.data,dtype=np.float64)*s.scales[0]+s.offsets[0]
+                mask=np.ma.getmaskarray(a)
+                good=~mask & np.isfinite(v) & (v>=0)
+                d=diagnostics[name];d["valid_cells"]+=int(good.sum());d["masked_cells"]+=int(mask.sum());d["invalid_unmasked"]+=int((~mask&~good).sum());d["positive_cells"]+=int((good&(v>0)).sum());d["sum"]+=float(v[good].sum())
+                arrays.append(v);valid.append(good)
+            tv=arrays[-1];tgood=valid[-1]
+            allage=np.logical_and.reduce(valid[:4])
+            positive=tgood&(tv>0)
+            support=tgood & (allage | (tv==0))
+            joint["total_valid_cells"]+=int(tgood.sum());joint["total_positive_cells"]+=int(positive.sum())
+            joint["missing_age_on_positive_total"]+=int((positive&~allage).sum())
+            joint["total_pop_without_age"]+=float(tv[positive&~allage].sum())
+            joint["total_pop_with_age"]+=float(tv[positive&allage].sum())
+            joint["age_valid_outside_total"]+=int((allage&~tgood).sum())
+            proxy=.5*(arrays[0]+arrays[2])+.2*(arrays[1]+arrays[3])
+            # The modeled ages must not exceed the all-age count beyond floating tolerance.
+            joint["inconsistent_age_gt_total"]+=int((tgood&allage&(proxy>tv+1e-3+tv*1e-5)).sum())
+            proxy=np.where(support,np.where(tv==0,0.,proxy),-9999.)
+            joint["proxy_sum"]+=float(proxy[support].sum())
+            dest["proxy"].write(proxy.astype("float32"),1,window=win)
+            dest["total_valid"].write(np.where(tgood,tv,-9999.).astype("float32"),1,window=win)
+            dest["missing_population"].write(np.where(tgood,np.where(allage,0.,tv),-9999.).astype("float32"),1,window=win)
+            dest["age_support"].write(np.where(tgood,support.astype(float),-9999.).astype("float32"),1,window=win)
+    report["raster_value_diagnostics"]=diagnostics;report["joint_grid_diagnostics"]=joint
+    print("Raster value audit",json.dumps({"bands":diagnostics,"joint":joint}),flush=True)
+    assert all(d["invalid_unmasked"]==0 for d in diagnostics.values()),"Unmasked negative/nonfinite data; do not reinterpret without source confirmation"
+    assert all(d["positive_cells"]>1000 and d["sum"]>10000 for d in diagnostics.values()),"Raster not plausible national population counts"
+    assert joint["inconsistent_age_gt_total"]==0,"Age proxy exceeds all-age count; check source compatibility"
+    assert joint["proxy_sum"]>100000,"Implausibly sparse national child proxy"
     # Reuse precisely the pinned SOATO boundary source and ID check used by production.
     subprocess.run([sys.executable,"prepare_boundaries.py"],check=True)
     frames=[]
@@ -110,19 +162,66 @@ try:
     assert len(shapes)==9471 and set(shapes.id)=={r["mahalla_id"] for r in rows}
     invalid=~shapes.geometry.is_valid;report["boundary_repairs_for_extraction"]=int(invalid.sum())
     shapes.loc[invalid,"geometry"]=shapes.loc[invalid,"geometry"].make_valid()
-    # Extract fractional pixel counts directly; nodata is not a measured zero.
-    sums={}
-    for name in names:
-        result=exact_extract(str(temp/name),shapes,["sum","count"],include_cols=["id"],output="pandas")
-        sums[name]={str(r.id):(float(r["sum"]) if pd.notna(r["sum"]) and r["count"]>0 else None) for _,r in result.iterrows()}
-        print("Fractional aggregation",name,flush=True)
-    age={}
+    # Explicit Rasterio adapter (rather than auto-selected GDAL backend).
+    # Use synthetic two-cell fractional sum as a unit test before national extraction.
+    from exactextract.raster import NumPyRasterSource
+    test=gpd.GeoDataFrame({"id":["test"],"geometry":[box(.5,0,1.5,1)]},crs=4326)
+    toy=NumPyRasterSource(np.array([[10.,20.]]),xmin=0,ymin=0,xmax=2,ymax=1,srs_wkt=shapes.crs.to_wkt())
+    check=exact_extract(toy,test,["sum","count"],include_cols=["id"],output="pandas")
+    assert abs(float(check["sum"].iloc[0])-15.)<1e-8 and abs(float(check["count"].iloc[0])-1.)<1e-8
+    def aggregate(path,sh):
+        with rasterio.open(path) as src:
+            result=exact_extract(RasterioRasterSource(src),sh,["sum","count"],include_cols=["id"],output="pandas",strategy="raster-sequential")
+        assert len(result)==len(sh) and set(result["id"].astype(str))==set(sh["id"])
+        vals={}
+        for i,s,c in zip(result["id"],result["sum"],result["count"]):
+            vals[str(i)]=(float(s) if pd.notna(s) and math.isfinite(s) and s>=0 and c>0 else None,float(c))
+        return vals
+    stats={k:aggregate(p,shapes) for k,p in paths.items()}
+    extraction={}
+    for k,v in stats.items():
+        good=[x[0] for x in v.values() if x[0] is not None]
+        extraction[k]={"valid_mahallas":len(good),"positive_mahallas":sum(x>0 for x in good),"sum":sum(good)}
+    report["extraction_diagnostics"]=extraction
+    print("Extraction audit",json.dumps(extraction),flush=True)
+    # Independent small-window crosscheck using exact intersection against native pixels.
+    sampled=0;max_error=0.;checks=[]
+    with rasterio.open(paths["proxy"]) as src:
+        for _,row in shapes.sort_values("id").iterrows():
+            i=row["id"];v=stats["proxy"][i][0]
+            if v is None or v<=0:continue
+            from rasterio.windows import from_bounds
+            x=from_bounds(*row.geometry.bounds,transform=src.transform)
+            l=max(0,math.floor(x.col_off));t=max(0,math.floor(x.row_off));r=min(src.width,math.ceil(x.col_off+x.width));b=min(src.height,math.ceil(x.row_off+x.height))
+            if (r-l)*(b-t)>2500 or min(r-l,b-t)<=0:continue
+            a=src.read(1,window=Window(l,t,r-l,b-t),masked=True);manual=0.
+            for yy,xx in zip(*np.where(~np.ma.getmaskarray(a))):
+                west,north=src.transform*(l+int(xx),t+int(yy));east,south=src.transform*(l+int(xx)+1,t+int(yy)+1)
+                cell=box(west,south,east,north)
+                manual+=float(a[yy,xx])*row.geometry.intersection(cell).area/cell.area
+            err=abs(manual-v);max_error=max(max_error,err);checks.append({"mahalla_id":i,"manual_sum":manual,"exactextract_sum":v,"absolute_error":err})
+            assert err<=1e-3+1e-5*abs(manual),"Independent fractional-cell extraction mismatch"
+            sampled+=1
+            if sampled==20:break
+    report["independent_fractional_checks"]={"n":sampled,"max_absolute_error":max_error,"checks":checks}
+    assert sampled>=10,"Too few independently checked inhabited polygons"
+    # Require complete age coverage of positive modeled population (tiny floating tolerance).
+    # Empty/nodata-only polygons are held, not zero; measured modeled zeros remain valid.
+    age={};quality=[]
     for i in shapes.id:
-        v=[sums[n].get(i) for n in names]
-        age[i]=.5*(v[0]+v[2])+.2*(v[1]+v[3]) if all(x is not None and math.isfinite(x) and x>=0 for x in v) else None
+        p,pc=stats["proxy"][i];t,tc=stats["total_valid"][i];m,mc=stats["missing_population"][i]
+        if p is None or t is None or m is None or tc<=0:status="no_valid_support"
+        elif m>1e-5+1e-8*t:status="missing_age_on_populated_cells"
+        elif p>t+1e-3+1e-5*t:status="inconsistent_age_total"
+        else:status="eligible"
+        age[i]=p if status=="eligible" else None
+        quality.append(dict(mahalla_id=i,worldpop_age_3_5_proxy=age[i],raw_proxy=p,raw_total_population=t,missing_age_population=m,valid_total_cell_equivalents=tc,valid_proxy_cell_equivalents=pc,status=status))
+    from collections import Counter
+    report["age_weight_quality"]=dict(Counter(r["status"] for r in quality))
+    write("raw_age_weights.csv",quality,list(quality[0]))
     results["worldpop_age_2026"],ss=allocate("worldpop_age_2026",age);summary+=ss
-    write("raw_age_weights.csv",[dict(mahalla_id=i,worldpop_age_3_5_proxy=v) for i,v in sorted(age.items())],["mahalla_id","worldpop_age_3_5_proxy"])
-    report["age_specific_status"]="computed"
+    report["age_specific_status"]="computed" if report["models"]["worldpop_age_2026"]["district_groups"]>0 else "blocked_no_complete_districts"
+    report["age_specific_gate"]="passed" if report["models"]["worldpop_age_2026"]["mahallas"]>=.9*len(rows) else "hold_below_90pct"
 except Exception as e:
     report["age_specific_status"]="blocked"
     report["age_specific_error"]=type(e).__name__+": "+str(e)
