@@ -59,6 +59,7 @@ async function render(id,code){
  const sec=el('section');sec.id='passport';sec.className='passport';
  sec.append(el('h2',tx('Raqamli mahalla pasporti','Цифровой паспорт махалли','Digital mahalla passport')+' · '+name));
  sec.append(el('p',[distName,M.regions[reg],'ID '+id].join(' · '),'passportPlace'));
+ const full=el('a',tx('To‘liq pasport sahifasini ochish →','Открыть полный паспорт →','Open the full passport page →'),'passportFull');full.href='/mahalla/'+id+'?lang='+$('lang').value;sec.append(full);
  sec.append(el('p',tx('Tadqiqot prototipi: model va sun’iy yo‘ldosh baholari, rasmiy mahalla statistikasi emas. Har bir qiymat yonida manba, davr va dalil turi ko‘rsatilgan.','Исследовательский прототип: модельные и спутниковые оценки, не официальная статистика махалли. У каждого значения указаны источник, период и тип данных.','Research prototype: modelled and satellite-derived estimates, not official mahalla statistics. Every value shows its source, period and evidence type.'),'passportNotice'));
  const facts=[];
  if(area!=null)facts.push(tx('Tahliliy maydon','Аналитическая площадь','Analysis area')+': '+new Intl.NumberFormat(locale(),{maximumFractionDigits:2}).format(area)+' km²');

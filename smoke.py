@@ -62,4 +62,13 @@ if packed.headers.get('Content-Encoding') == 'gzip':
     assert gzip.decompress(packed.data) == plain.data
 assert client.get('/assets/../app.py').status_code == 404
 assert client.get('/healthz').json == {'status': 'ok', 'mahallas': 9471}
+# Stand-alone passport pages, Stage 12.4 comparisons and QR codes.
+page = client.get('/mahalla/52')
+assert page.status_code == 200 and b'data-mahalla="52"' in page.data and 'Urgut'.encode() in page.data
+assert client.get('/mahalla/0').status_code == 404
+d52 = json.loads(Path('web/passport/d/1718236.json').read_text())
+row = d52['mahallas']['52']
+assert len(row[8]) == 28 and len(row[9]) == 5 and len(row[10]) == 5 and len(row[11]) == 16 and d52['dist']
+assert client.get('/qr?path=/mahalla/52').mimetype == 'image/svg+xml'
+assert client.get('/qr?path=https://example.com').status_code == 400
 print('Passports, early-warning signals, real-data downloads, research rows and static assets passed.')

@@ -12,6 +12,7 @@ COPY app.py prepare_boundaries.py ./
 RUN python prepare_boundaries.py
 # Digital passports and early-warning signals from the Stage 12.2 research database export.
 COPY research/stage12 research/stage12
+COPY research/stage12_4 research/stage12_4
 COPY prepare_passports.py .
 RUN python prepare_passports.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
