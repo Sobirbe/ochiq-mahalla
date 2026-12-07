@@ -165,7 +165,7 @@ function updateFacilityLegend(){
   row.text.textContent=text;row.input.checked=map.hasLayer(group);
  }
  familyToggle.text.textContent=tx('Faqat OShP / QVP','Только ПСВ / СВП','Family doctor points only');familyToggle.input.checked=familyOnly;
- printButton.textContent=tx('Dala tashrifi uchun ma’lumotnoma','Справка для выезда','Field visit brief');printButton.disabled=!m.value||!counts.has(schoolPins)||!counts.has(healthPins);
+ printButton.textContent=tx('Dala tashrifi uchun ma’lumotnoma','Справка для выезда','Field visit brief');printButton.disabled=!m.value||!counts.has(schoolPins)||!counts.has(healthPins)||!accessText;
 }
 function recordCount(group,inside,outside=0){counts.set(group,[inside,outside]);updateFacilityLegend()}
 function refreshSchools(){
@@ -226,7 +226,7 @@ function bindAmenityName(marker,name,permanent=false){
  return marker.bindTooltip(label,{permanent,direction:'top',offset:[0,-14]});
 }
 let healthRows,healthRequest,familyOnly=false;
-function nearestHealth(rows,layer){
+function nearestHealth(rows,layer,includeOutside=false){
  const bounds=layer.getBounds(),geometry=layer.feature.geometry;
  // Distance to the bounding box is a lower bound for the polygon distance.
  const candidates=rows.map(row=>{
@@ -235,14 +235,15 @@ function nearestHealth(rows,layer){
   const dy=Math.max(bounds.getSouth()-lat,lat-bounds.getNorth(),0)*111132;
   return {row,lower:Math.hypot(dx,dy)};
  }).sort((a,b)=>a.lower-b.lower);
- let best=Infinity,visible=[];
+ let best=Infinity,visible=[],inside=[];
  for(const {row,lower} of candidates){
   if(lower>best+0.000001)break;
   const distance=healthBoundaryDistance(row,geometry);
+  if(includeOutside&&distance===0){inside.push({row,distance});continue}
   if(distance<best){visible=[];best=distance}
   if(distance===best)visible.push({row,distance});
  }
- return visible;
+ return inside.concat(visible);
 }
 function refreshHealth(){
  healthPins.clearLayers();healthPanel.replaceChildren();healthPanel.hidden=true;
@@ -595,7 +596,7 @@ function shareTranslate(){
  shareStatus.textContent='';linkField.hidden=true;
 }
 by('lang').addEventListener('change',shareTranslate);shareTranslate();
-function markers(){return [...healthPins.getLayers(),...schoolPins.getLayers()]}
+function markers(){return [...healthPins.getLayers(),...schoolPins.getLayers(),...accessTypes.flatMap(t=>t.group.getLayers())]}
 function viewURL(){
  const url=new URL('/',location.origin),q=url.searchParams,center=map.getCenter();
  q.set('view','1');q.set('lang',by('lang').value);
@@ -607,6 +608,7 @@ function viewURL(){
  if(pin?.shareId)q.set('pin',pin.shareId);
  if(!map.hasLayer(schoolPins))q.set('schools','0');
  if(!map.hasLayer(healthPins))q.set('health','0');
+ for(const t of accessTypes)if(t.toggle.input.checked)q.set(t.key,'1');
  if(second)q.set('compare',second.id);
  if(routeKey&&m.value==='2610045')q.set('route',routeKey);
  return url;
@@ -620,6 +622,7 @@ shareButton.onclick=async()=>{
 async function restoreView(q){
  const select=(control,value)=>{if(value===null||!Array.from(control.options).some(o=>o.value===value))return false;control.value=value;return true};
  if(select(by('lang'),q.get('lang')))by('lang').dispatchEvent(new Event('change'));
+ for(const t of accessTypes)if(q.get(t.key)==='1'){t.toggle.input.checked=true;t.group.addTo(map)}
  familyOnly=q.get('family')==='1';
  if(q.get('schools')==='0')schoolPins.remove();
  if(q.get('health')==='0')healthPins.remove();
@@ -634,7 +637,7 @@ async function restoreView(q){
   }
  }
  if(q.has('compare')){await loadSearchIndex();second=searchIndex.find(hit=>String(hit.id)===q.get('compare'));lookup.value=second?.name||''}
- routeKey=q.get('route')||'';planningUpdate();
+ routeKey=q.get('route')||'';planningUpdate();await renderAccess();
  const pin=markers().find(marker=>marker.shareId===q.get('pin'));
  if(pin)pin.openPopup();
  const lat=Number(q.get('lat')),lon=Number(q.get('lon')),zoom=Number(q.get('zoom'));
@@ -664,10 +667,10 @@ printButton.onclick=()=>printFieldBrief({
  title:tx('Dala tashrifi uchun ma’lumotnoma','Справка для выезда','Field visit brief'),
  place:briefLocation(),
  geometry:layers.get(m.value).feature.geometry,
- groups:[schoolPins,healthPins].map((group,i)=>({school:!i,shown:map.hasLayer(group),label:layerRows.get(group).text.textContent,pins:group.getLayers().map(pin=>({point:pin.getLatLng(),name:pin.options.title}))})),
+ groups:[schoolPins,healthPins].map((group,i)=>({school:!i,shown:map.hasLayer(group),label:layerRows.get(group).text.textContent,pins:group.getLayers().map(pin=>({point:pin.getLatLng(),name:pin.options.title}))})).concat(accessTypes.filter(t=>map.hasLayer(t.group)).map(t=>({shown:true,color:t.color,symbol:t.icon,label:tx(...t.labels),pins:t.group.getLayers().map(pin=>({point:pin.getLatLng(),name:pin.options.title}))}))),
  family:familyOnly?familyToggle.text.textContent:'',
  population:series[m.value]?.[Number(slider.value)-2015],year:slider.value,area:mappedArea(m.value),
- extra:[reportText,walk.querySelector('select')?.value?walk.querySelector('p').textContent+'\n'+walk.querySelector('select').selectedOptions[0].text: null].filter(Boolean),url:viewURL(),tx
+ extra:[accessText,reportText,walk.querySelector('select')?.value?walk.querySelector('p').textContent+'\n'+walk.querySelector('select').selectedOptions[0].text: null].filter(Boolean),url:viewURL(),tx
 });
 const planning=document.createElement('section'), tasks=document.createElement('nav');
 investmentBrief.after(tasks);
@@ -706,8 +709,9 @@ async function facts(hit){
  }
  await healthRequest;
  const points=healthRows&&nearestHealth(healthRows.filter(x=>x[4]==='family_point'),layer);
- const result={area:layer.feature.properties.area_km2,inside,near,points};
- if(points)comparisons.set(key,result);
+ const access=await Promise.all(accessTypes.map(t=>localFacts(t,layer).catch(()=>null)));
+ const result={area:layer.feature.properties.area_km2,inside,near,points,access};
+ if(points&&access.every(Boolean))comparisons.set(key,result);
  return result;
 }
 async function compare(){
@@ -733,6 +737,7 @@ async function compare(){
  [tx('Tashqaridagi maktablar (≤150 m)','Школы снаружи (≤150 м)','School pins outside (≤150 m)'),data.map(x=>x.near)],
  [tx('Ichkaridagi OShP','ПСВ внутри границы','Family doctor points inside'),data.map(x=>x.points?.filter(p=>p.distance===0).length)],
  [tx('Eng yaqin OShP, chegaradan (m)','Ближайший ПСВ, от границы (м)','Nearest family doctor point, from boundary (m)'),data.map(x=>x.points?.length?Math.round(x.points[0].distance):null)]];
+ accessTypes.forEach((t,i)=>rows.push([tx(...t.labels)+' · '+insideText(),data.map(x=>x.access[i]?.inside.length)],[tx(...t.labels)+' · '+outsideText()+' (m)',data.map(x=>x.access[i]?.outside?Math.round(x.access[i].outside.distance):null)]));
  for(const [name,vals] of rows){const tr=table.insertRow();for(const value of [name,...vals.map(x=>x==null?'—':fmt.format(x))])tr.insertCell().textContent=value}
  const note=document.createElement('p');note.textContent=tx('Giga va OSM xarita nuqtalari. 0 — xaritada topilmadi.','Точки Giga и OSM. 0 означает отсутствие нанесённых точек.','Giga and OSM mapped points. Zero means no matching pin was mapped.');
  comparison.append(table,note);reportText=Array.from(table.rows,row=>Array.from(row.cells,c=>c.textContent).join(' | ')).join('\n')+'\n'+note.textContent;
@@ -758,7 +763,68 @@ function renderWalk(){
  pick.onchange=()=>{routeKey=pick.value;draw();if(routeLine)map.fitBounds(routeLine.getBounds(),{padding:[30,30]})};
  draw();walk.append(title,note,pick);
 }
+const localAccess=document.createElement('section');
+planning.prepend(localAccess);
+const accessTypes=[
+ {key:'preschools',labels:['Bog‘chalar','Детские сады','Preschools'],icon:'◆',color:'#8b457a'},
+ {key:'stops',labels:['Avtobus bekatlari','Автобусные остановки','Bus stops'],icon:'■',color:'#205c9e'}
+];
+const insideText=()=>tx('chegara ichida','внутри границы','inside the boundary');
+const outsideText=()=>tx('eng yaqin tashqi nuqta','ближайшая точка снаружи','nearest outside');
+const accessSource=()=>tx('© OpenStreetMap · 01.12.2026. Masofa chegaradan to‘g‘ri chiziq bo‘yicha. Xarita qamrovi noma’lum.','© OpenStreetMap · 01.12.2026. Расстояние по прямой от границы. Полнота карты неизвестна.','© OpenStreetMap · 1 Dec 2026. Straight-line distance from the boundary. Map coverage is unknown.');
+for(const type of accessTypes){
+ type.group=L.layerGroup();type.cache=new Map();
+ type.toggle=layerToggle(on=>{if(on)type.group.addTo(map);else type.group.remove();});
+}
+async function localFacts(type,layer){
+ const id=layer.feature.properties.id;
+ if(type.cache.has(id))return type.cache.get(id);
+ type.loading??=fetch('/assets/'+type.key+'.b64').then(async response=>{
+  if(!response.ok)throw Error(response.status);
+  const bytes=Uint8Array.from(atob(await response.text()),c=>c.charCodeAt(0));
+  return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ }).catch(error=>{type.loading=null;throw error});
+ const hits=nearestHealth(await type.loading,layer,true);
+ const result={inside:hits.filter(h=>h.distance===0),outside:hits.find(h=>h.distance>0)};
+ type.cache.set(id,result);return result;
+}
+let accessVersion=0,accessText='';
+async function renderAccess(){
+ const version=++accessVersion,layer=layers.get(m.value);
+ localAccess.replaceChildren();accessText='';printButton.disabled=true;
+ for(const t of accessTypes){
+  t.group.clearLayers();t.toggle.input.disabled=!layer;t.toggle.text.textContent=tx(...t.labels);
+ }
+ if(!layer)return;
+ const note=document.createElement('small');note.textContent=accessSource();
+ localAccess.append(note);
+ const results=await Promise.allSettled(accessTypes.map(t=>localFacts(t,layer)));
+ if(version!==accessVersion)return;
+ const lines=[];
+ results.forEach((result,i)=>{
+  const type=accessTypes[i],title=tx(...type.labels),p=document.createElement('p');
+  localAccess.insertBefore(p,note);
+  if(result.status==='rejected'){p.textContent=title+' · '+tx('Ma’lumot yuklanmadi','Данные не загрузились','Data unavailable');lines.push(p.textContent);return}
+  const {inside,outside}=result.value;
+  const name=row=>(by('lang').value==='ru'?row[5]:row[4])||row[3]||title+' · OSM '+row[2];
+  p.textContent=title+' · '+inside.length+' '+insideText();
+  if(outside)p.append(' · '+outsideText()+': '+name(outside.row)+' ('+Math.round(outside.distance)+' m)');
+  lines.push(p.textContent);
+  for(const hit of outside?[...inside,outside]:inside){
+   const [lat,lon,id]=hit.row,label=name(hit.row),desc=hit.distance?outsideText()+' · '+Math.round(hit.distance)+' m':insideText();
+   const marker=L.marker([lat,lon],{title:label,icon:L.divIcon({className:'',html:'<b style="color:'+type.color+';background:white;border:1px solid;border-radius:4px;padding:2px">'+type.icon+'</b>',iconSize:[18,18]})});
+   const popup=document.createElement('div');popup.append(label,document.createElement('br'),desc,document.createElement('br'),schoolMapLinks(lat,lon));
+   bindAmenityName(marker,label);marker.bindPopup(popup);marker.shareId=type.key+'-'+id;marker.addTo(type.group);
+   if(hit===outside)button(p,tx('Xaritada ko‘rish','Показать на карте','Show on map'),()=>{
+    type.toggle.input.checked=true;type.group.addTo(map);map.setView(marker.getLatLng(),16);marker.openPopup();
+   });
+  }
+ });
+ accessText=lines.concat(accessSource()).join('\n');updateFacilityLegend();
+}
+
 function planningUpdate(){
+ renderAccess();
  planning.hidden=!m.value;
  compareTitle.textContent=tx('Ikki mahallani taqqoslash','Сравнить две махалли','Compare two mahallas');
  lookup.placeholder=tx('Ikkinchi mahalla nomi','Название второй махалли','Second mahalla name');lookup.setAttribute('aria-label',lookup.placeholder);
