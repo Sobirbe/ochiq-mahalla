@@ -86,7 +86,7 @@ function drawTrend(fmt){
  const i=Number(slider.value)-2015;
  if(values[i]!=null)mark('circle',{cx:x(i),cy:y(values[i]),r:5,fill:i>10?'#693989':'#175840',stroke:'white','stroke-width':2});
 }
-function historyDraw(){
+function historyDraw(){queueMicrotask(()=>{if(second)compare()});
  historyPanel.hidden=!d.value;
  const k=Number(metric.value),limits=bins[k],projected=Number(slider.value)>=2026;
  const period=projected?tx('Prognoz','Прогноз','Projection'):tx('Tarixiy baho','Историческая оценка','Historical estimate');
@@ -178,7 +178,7 @@ function refreshSchools(){
  schoolRender=m.value?displaySchools(body,m.value):displayDistrictSchools(body);
 }
 by('lang').addEventListener('change',refreshSchools);
-function clearMap(){counts.clear();panel.hidden=true;healthPins.clearLayers();healthPanel.hidden=true;schoolPanel.hidden=true;schoolPanel.replaceChildren();schoolPins.clearLayers();stopHistory();historyPanel.hidden=true;geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();polygons=null;overview();by('researchStats').hidden=true}
+function clearMap(){queueMicrotask(planningUpdate);counts.clear();panel.hidden=true;healthPins.clearLayers();healthPanel.hidden=true;schoolPanel.hidden=true;schoolPanel.replaceChildren();schoolPins.clearLayers();stopHistory();historyPanel.hidden=true;geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();polygons=null;overview();by('researchStats').hidden=true}
 let populationYear=2026, environmentYear=2025;
 const pilotRows={"2612001":{"2024":[1317.4,35.869,96.788],"2025":[1317.4,35.869,96.788],"2026":[1462.9,26.508,98.337]},"2612002":{"2024":[564,92.766,100],"2025":[571.5,100,100],"2026":[560.1,100,100]},"2612003":{"2024":[487.3,100,100],"2025":[485.3,100,100],"2026":[532.1,100,100]},"2612004":{"2024":[642.3,94.616,100],"2025":[555.9,96.546,100],"2026":[562.5,100,100]},"2612005":{"2024":[554,100,100],"2025":[578.5,100,100],"2026":[457.2,100,100]},"2612006":{"2024":[972,53.153,100],"2025":[1003.5,48.88,100],"2026":[929.2,60.125,100]},"2612007":{"2024":[701.1,93.414,100],"2025":[699.9,93.414,100],"2026":[762.8,86.075,100]},"2612008":{"2024":[885.6,62.243,99.158],"2025":[837.3,76.355,100],"2026":[800.8,85.563,100]},"2612009":{"2024":[943.7,66.351,96.761],"2025":[951.5,66.046,96.228],"2026":[932.3,65.17,96.825]},"2612010":{"2024":[580.2,100,100],"2025":[555.6,100,100],"2026":[571.1,100,91.685]},"2612011":{"2024":[504.2,97.452,100],"2025":[519.4,97.452,100],"2026":[539.9,94.828,100]},"2612012":{"2024":[541.8,95.647,100],"2025":[507.1,97.502,100],"2026":[431.1,100,100]},"2612013":{"2024":[1035.1,43.309,100],"2025":[1017.8,43.309,100],"2026":[961.6,60.763,100]},"2612014":{"2024":[495.9,100,100],"2025":[499.3,100,100],"2026":[502.2,100,100]},"2612015":{"2024":[1196.1,42.759,100],"2025":[1032.9,49.153,98.579],"2026":[865.5,70.984,100]},"2612016":{"2024":[1045.7,34.605,100],"2025":[893.4,64.276,100],"2026":[817.5,94.011,100]},"2612017":{"2024":[697.3,95.665,100],"2025":[699.6,95.665,100],"2026":[487.9,95.658,98.329]},"2612018":{"2024":[871.6,63.399,92.384],"2025":[907.6,63.673,93.652],"2026":[973.4,57.688,93.73]},"2612019":{"2024":[507.7,100,100],"2025":[503.7,100,100],"2026":[452.2,100,100]},"2612020":{"2024":[484.6,100,100],"2025":[496.1,98.878,100],"2026":[687.3,95.047,100]},"2612021":{"2024":[1276.9,31.368,80.463],"2025":[1226.6,31.577,79.932],"2026":[1283.5,25.351,83.868]},"2612022":{"2024":[2299.8,0.124,98.799],"2025":[2300.2,0.124,98.799],"2026":[2335.4,0.124,98.794]},"2612023":{"2024":[1095.2,53.74,99.927],"2025":[1094.1,53.824,99.77],"2026":[1054.7,54.439,99.694]},"2612024":{"2024":[2574.8,0.781,100],"2025":[2524.6,0.592,99.714],"2026":[2488.9,0.593,99.584]},"2612025":{"2024":[2855.8,0,96.152],"2025":[2847.1,0,96.152],"2026":[3073.6,0,99.28]},"2612034":{"2024":[2008.3,19.649,96.918],"2025":[2093.9,16.907,96.929],"2026":[1052.2,47.942,97.657]},"2612035":{"2024":[479.7,100,100],"2025":[488.5,100,100],"2026":[469.7,100,100]},"2612036":{"2024":[1849.9,12.582,92.6],"2025":[1811.7,15.18,93.683],"2026":[1848.5,13.148,96.882]},"2612037":{"2024":[943.3,54.555,100],"2025":[948.4,53.541,100],"2026":[947,59.04,100]},"2612038":{"2024":[1300.5,27.024,94.48],"2025":[1446.8,16.038,96.425],"2026":[1306.3,26.86,98.484]}};
 const kosonAccess={"1008001":[1290.5,34.106,94.249],"1008002":[15988.4,0,1.02],"1008003":[1259.7,54.179,82.65],"1008004":[998.4,53.36,94.121],"1008005":[1041.6,45.419,96.866],"1008006":[1123.2,40.089,99.233],"1008007":[1326,50.106,24.548],"1008008":[913.5,60.578,99.617],"1008009":[2261.6,0,91.205],"1008010":[1146,43.152,98.467],"1008011":[1031.3,55.721,82.395],"1008012":[1222.9,43.53,90],"1008013":[967.9,55.094,99.402],"1008014":[1271.2,45.686,92.913],"1008015":[826.8,81.221,22.154],"1008016":[1451.7,46.329,89.598],"1008017":[1292.2,67.515,46.649],"1008018":[877.8,67.144,99.385],"1008019":[1602.3,12.422,89.032],"1008020":[1623.2,57.949,83.713],"1008021":[907.8,59.415,97.715],"1008022":[905.8,66.035,86.217],"1008023":[1244.9,40.966,95.821],"1008024":[1206.9,39.296,96.887],"1008025":[1589.7,41.548,79.317],"1008026":[516.4,100,100],"1008027":[824.7,71.535,99.727],"1008028":[1110.1,52.337,97.256],"1008029":[1114,51.109,98.511],"1008030":[1232.7,27.159,87.826],"1008031":[855.4,69.856,100],"1008032":[1974.4,4.16,96.004],"1008033":[3304.6,36.876,91.813],"1008034":[1411,55.225,59.382],"1008035":[541.5,100,100],"1008036":[1353.5,20.262,85.354],"1008037":[972.6,71.542,54.711],"1008038":[986.7,64.142,67.875],"1008039":[2045.2,41.66,43.901],"1008040":[1625.1,36.73,58.124],"1008041":[1170.6,70.139,64.11],"1008042":[1924.5,22.772,69.79],"1008043":[1132.6,34.83,100],"1008044":[1156.2,39.779,69.102],"1008045":[1261.8,46.311,92.597],"1008046":[1650.4,29.575,38.864],"1008047":[1208.7,45.081,89.177],"1008048":[955.9,57.621,100],"1008049":[852.9,67.86,100],"1008050":[1534.8,60.63,96.795],"1008051":[931.4,59.725,95.88],"1008052":[952.8,61.707,90.382],"1008053":[2156.3,25.904,95.467],"1008054":[883.7,59.969,100],"1008055":[10935,0,15.037],"1008056":[1077.1,42.465,94.655],"1008057":[3844,8.096,31.416],"1008058":[1244.8,45.497,87.487],"1008059":[1305.4,29.673,94.523],"1008060":[1012.4,50.217,91.538],"1008061":[845.7,67.209,86.201],"1008062":[1166.3,37.983,97.425],"1008063":[1292.1,29.583,100],"1008064":[1975.5,27.018,79.434],"1008065":[884.3,64.868,98.121],"1008066":[1247.5,31.835,97.689],"1008067":[999.9,49.949,94.29],"1008068":[1670.9,41.146,71.301],"1008069":[1031.1,55.666,97.158],"1008070":[1332.8,30.008,83.711],"1008073":[6315.3,0,13.607],"1008074":[2174.9,37.505,42.468],"1008075":[1726.6,14.177,93.937],"1008076":[1774.3,25.388,37.12],"1008077":[564.2,99.143,100],"1008081":[null,null,null]};
@@ -472,7 +472,7 @@ function showStats(row){renderProfile(row);
  densityCard.textContent=densityLabel();densityNumber.textContent=value==null?'—':new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(value)+' '+densityUnit();densityCard.append(densityNumber);card.after(densityCard);
 }
 by('lang').addEventListener('change',()=>{if(activeRow)showStats(activeRow)});
-function focusArea(){updateInvestmentEntry();refreshSchools();
+function focusArea(){queueMicrotask(planningUpdate);updateInvestmentEntry();refreshSchools();
  if(polygons){
   for(const [id,layer] of layers){
    const visible=!m.value||id===m.value;
@@ -607,6 +607,8 @@ function viewURL(){
  if(pin?.shareId)q.set('pin',pin.shareId);
  if(!map.hasLayer(schoolPins))q.set('schools','0');
  if(!map.hasLayer(healthPins))q.set('health','0');
+ if(second)q.set('compare',second.id);
+ if(routeKey&&m.value==='2610045')q.set('route',routeKey);
  return url;
 }
 shareButton.onclick=async()=>{
@@ -631,6 +633,8 @@ async function restoreView(q){
    await healthRequest;await schoolRender;
   }
  }
+ if(q.has('compare')){await loadSearchIndex();second=searchIndex.find(hit=>String(hit.id)===q.get('compare'));lookup.value=second?.name||''}
+ routeKey=q.get('route')||'';planningUpdate();
  const pin=markers().find(marker=>marker.shareId===q.get('pin'));
  if(pin)pin.openPopup();
  const lat=Number(q.get('lat')),lon=Number(q.get('lon')),zoom=Number(q.get('zoom'));
@@ -663,8 +667,107 @@ printButton.onclick=()=>printFieldBrief({
  groups:[schoolPins,healthPins].map((group,i)=>({school:!i,shown:map.hasLayer(group),label:layerRows.get(group).text.textContent,pins:group.getLayers().map(pin=>({point:pin.getLatLng(),name:pin.options.title}))})),
  family:familyOnly?familyToggle.text.textContent:'',
  population:series[m.value]?.[Number(slider.value)-2015],year:slider.value,area:mappedArea(m.value),
- url:viewURL(),tx
+ extra:[reportText,walk.querySelector('select')?.value?walk.querySelector('p').textContent+'\n'+walk.querySelector('select').selectedOptions[0].text: null].filter(Boolean),url:viewURL(),tx
 });
+const planning=document.createElement('section'), tasks=document.createElement('nav');
+investmentBrief.after(tasks);
+by('researchAtlas').after(planning);
+const compareTitle=document.createElement('h3'),lookup=document.createElement('input'),suggest=document.createElement('div'),comparison=document.createElement('div'),walk=document.createElement('div');
+planning.append(compareTitle,lookup,suggest,comparison,walk);
+let second=null,comparisonVersion=0,routeLine,routeKey='',walkData,reportText='';
+const comparisons=new Map();
+function button(parent,label,action){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=action;parent.append(b);return b;
+}
+function taskLinks(){
+ tasks.replaceChildren();
+ for(const [label,target] of [
+  [tx('Aholi qayerda o‘zgarmoqda?','Где меняется население?','Where is population changing?'),historyPanel],
+  [tx('Maktab va tibbiyotga kirish','Доступ к школам и медучреждениям','Explore access to schools and healthcare'),by('researchAtlas')],
+  [tx('Dala tashrifini tayyorlash','Подготовить выезд','Prepare a field visit'),printButton]]){
+  button(tasks,label,async()=>{if(!m.value)await chooseHit(11,'1726262','2610045');target.scrollIntoView({block:'center'});target.focus({preventScroll:true})});
+ }
+}
+async function facts(hit){
+ const key=hit.code+'/'+hit.id;
+ if(comparisons.has(key))return comparisons.get(key);
+ let layer=hit.code===d.value&&layers.get(String(hit.id));
+ if(!layer){
+  const collection=await get('/assets/boundaries/'+encodeURIComponent(hit.code.replaceAll('+','_'))+'.json');
+  const f=collection.features.find(x=>String(x.properties.id)===String(hit.id));
+  layer=L.geoJSON(f).getLayers()[0];
+ }
+ const schools=await fetchSchools(),bounds=layer.getBounds(),geometry=layer.feature.geometry;
+ let inside=0,near=0;
+ for(const [lon,lat] of schools){
+  if(lat<bounds.getSouth()-.003||lat>bounds.getNorth()+.003||lon<bounds.getWest()-.003||lon>bounds.getEast()+.003)continue;
+  const metres=healthBoundaryDistance([lat,lon],geometry);
+  if(metres===0)inside++;else if(metres<=150)near++;
+ }
+ await healthRequest;
+ const points=healthRows&&nearestHealth(healthRows.filter(x=>x[4]==='family_point'),layer);
+ const result={area:layer.feature.properties.area_km2,inside,near,points};
+ if(points)comparisons.set(key,result);
+ return result;
+}
+async function compare(){
+ const v=++comparisonVersion;
+ comparison.replaceChildren();reportText='';
+ if(!m.value||!second)return;
+ try{
+ const first={id:m.value,code:d.value},other=second;
+ const data=await Promise.all([facts(first),facts(other)]);
+ if(v!==comparisonVersion)return;
+ const year=Number(slider.value),fmt=new Intl.NumberFormat(by('lang').value,{maximumFractionDigits:2});
+ const table=document.createElement('table');
+ const header=table.insertRow();
+ for(const name of [String(year),briefLocation(),[names[other.region],other.district,other.name].join(' → ')]){
+  const th=document.createElement('th');th.textContent=name;header.append(th);
+ }
+ const pops=[first,other].map(x=>series[x.id]?.[year-2015]);
+ const rows=[
+ [year>2025?tx('Aholi prognozi','Прогноз населения','Projected population'):tx('WorldPop aholi bahosi','Оценка населения WorldPop','WorldPop population estimate'),pops],
+ [areaLabel()+' (km²)',data.map(x=>x.area)],
+ [densityLabel()+' ('+densityUnit()+')',data.map((x,i)=>x.area>0&&pops[i]!=null?pops[i]/x.area:null)],
+ [tx('Chegara ichidagi maktablar','Школы внутри границы','School pins inside'),data.map(x=>x.inside)],
+ [tx('Tashqaridagi maktablar (≤150 m)','Школы снаружи (≤150 м)','School pins outside (≤150 m)'),data.map(x=>x.near)],
+ [tx('Ichkaridagi OShP','ПСВ внутри границы','Family doctor points inside'),data.map(x=>x.points?.filter(p=>p.distance===0).length)],
+ [tx('Eng yaqin OShP, chegaradan (m)','Ближайший ПСВ, от границы (м)','Nearest family doctor point, from boundary (m)'),data.map(x=>x.points?.length?Math.round(x.points[0].distance):null)]];
+ for(const [name,vals] of rows){const tr=table.insertRow();for(const value of [name,...vals.map(x=>x==null?'—':fmt.format(x))])tr.insertCell().textContent=value}
+ const note=document.createElement('p');note.textContent=tx('Giga va OSM xarita nuqtalari. 0 — xaritada topilmadi.','Точки Giga и OSM. 0 означает отсутствие нанесённых точек.','Giga and OSM mapped points. Zero means no matching pin was mapped.');
+ comparison.append(table,note);reportText=Array.from(table.rows,row=>Array.from(row.cells,c=>c.textContent).join(' | ')).join('\n')+'\n'+note.textContent;
+ }catch{if(v===comparisonVersion)comparison.textContent=tx('Taqqoslash yuklanmadi','Сравнение не загрузилось','Comparison unavailable')}
+}
+lookup.oninput=async()=>{
+ const query=fold(lookup.value);suggest.replaceChildren();if(!query)return;
+ try{await loadSearchIndex();if(query!==fold(lookup.value))return;
+ for(const hit of searchIndex.filter(x=>String(x.id)!==m.value&&x.key.includes(query)).sort((a,b)=>Number(b.code===d.value)-Number(a.code===d.value)).slice(0,10))
+ button(suggest,[names[hit.region],hit.district,hit.name].join(' → '),()=>{second=hit;lookup.value=hit.name;suggest.replaceChildren();compare()});
+ }catch{suggest.textContent=tx('Qidiruv ochilmadi','Поиск недоступен','Search unavailable')}
+};
+function renderWalk(){
+ if(routeLine){routeLine.remove();routeLine=null}walk.replaceChildren();
+ if(m.value!=='2610045'||!walkData)return;
+ const title=document.createElement('h3'),note=document.createElement('p'),pick=document.createElement('select');
+ title.textContent=tx('O‘rikzor · Maktabga piyoda yo‘l','Урикзор · Пешком к школе','O‘rikzor · Walking to school');
+ note.textContent=tx('OSM ko‘chalari bo‘yicha maktab hududi yaqiniga yo‘l. Kirish darvozasi va yo‘l sharoitini joyida tekshiring.','Путь по улицам OSM до точки у территории школы. Вход и состояние пути требуют проверки на месте.','Routes follow mapped OSM streets to a point near the school grounds. Verify the entrance and walking conditions on site.');
+ pick.setAttribute('aria-label',title.textContent);
+ pick.add(new Option(tx('Yo‘lni tanlang','Выберите маршрут','Choose a route'),''));
+ for(const route of walkData.routes){pick.add(new Option(walkData.origins[route.origin]+' → № '+route.school+' · '+route.metres+' m',route.origin+'-'+route.school))}
+ pick.value=routeKey;function draw(){if(routeLine)routeLine.remove();const route=walkData.routes.find(x=>x.origin+'-'+x.school===pick.value);routeLine=route?L.polyline(route.coords,{color:'#654296',weight:5}).addTo(map):null}
+ pick.onchange=()=>{routeKey=pick.value;draw();if(routeLine)map.fitBounds(routeLine.getBounds(),{padding:[30,30]})};
+ draw();walk.append(title,note,pick);
+}
+function planningUpdate(){
+ planning.hidden=!m.value;
+ compareTitle.textContent=tx('Ikki mahallani taqqoslash','Сравнить две махалли','Compare two mahallas');
+ lookup.placeholder=tx('Ikkinchi mahalla nomi','Название второй махалли','Second mahalla name');lookup.setAttribute('aria-label',lookup.placeholder);
+ compare();renderWalk();
+}
+taskLinks();planningUpdate();
+by('lang').addEventListener('change',()=>{taskLinks();planningUpdate()});
+get('/assets/orikzor-walk.json').then(data=>{walkData=data;renderWalk()}).catch(()=>{});
+
 const shared=new URLSearchParams(location.search);
 if(shared.get('view')==='1')restoreView(shared).catch(()=>{shareStatus.textContent=tx('Havola qisman ochildi.','Ссылка открыта частично.','Part of this view could not be loaded.')});
 })();
