@@ -1,0 +1,38 @@
+name: SIAT snapshot for review
+# Manual only. Fetches selected official SIAT CSVs with research/siat_update.py and pushes them to a
+# new branch for review. Nothing is merged or deployed automatically; the release gate and a person decide.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: SIAT dataset ids (space separated)
+        default: '2838 246 223 1409 1413 1420 767'
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: siat-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and audit SIAT datasets
+        run: |
+          stamp=$(date -u +%Y%m%d)
+          echo "STAMP=$stamp" >> "$GITHUB_ENV"
+          python3 research/siat_update.py --out "research/siat/$stamp" --ids ${{ inputs.ids }} || true
+          test -s "research/siat/$stamp/candidate_long.csv"
+          cat "research/siat/$stamp/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Push review branch
+        run: |
+          git config user.name "siat-snapshot"
+          git config user.email "siat-snapshot@users.noreply.github.com"
+          branch="siat-snapshot-$STAMP-$GITHUB_RUN_ID"
+          git checkout -b "$branch"
+          git add "research/siat/$STAMP"
+          git commit -m "SIAT snapshot $STAMP for review (datasets: ${{ inputs.ids }})"
+          git push origin "$branch"
+          echo "Pushed $branch" >> "$GITHUB_STEP_SUMMARY"
