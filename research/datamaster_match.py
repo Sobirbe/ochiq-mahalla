@@ -134,8 +134,22 @@ try:
         included.add(c);total_records+=n;total_children+=p
     with (OUT/"district_demographic_context.csv").open("w",encoding="utf-8",newline="") as f:
         w=csv.writer(f);w.writerow(["district_code","region","district","population_reference_year","official_children_age_3_5","deduplicated_active_registration_records","registration_records_per_1000_children_age_3_5","explicit_match_records","unmarked_match_records"]);w.writerows(output)
+    report["pilot_districts"]=[dict(code=row[0],region=row[1],district=row[2],children_age_3_5=row[4],registration_records=row[5],records_per_1000=row[6],explicit_matches=row[7]) for row in output if (district(row[2]) in {"kokdala","urgut","koson","namangan","andijon"})]
     report["district_demographic_context"]={"source":siat_url,"raw_sha256":hashlib.sha256(raw_siat).hexdigest(),"normalized_sha256":digest,"year":latest,"districts":len(included),"national_age_3_5":population.get("1700"),"matched_district_children":total_children,"matched_district_registration_records":total_records,"excluded_from_demographic_join":sum(sum(c.values()) for k,c in dc.items() if k not in included),"interpretation":"Registration-record density, not kindergarten coverage, capacity, enrollment or queue."}
 except Exception as e:report["district_demographic_error"]=type(e).__name__+": "+str(e)
+
+
+# Diagnose known administrative terminology without outputting addresses.
+report["unresolved_district_groups"]=[dict(region=r[2],district=r[3],active_records=r[4]) for r in audit if not r[5]]
+marker_vocab=("mfy","ofy","qfy","mahalla","mahallasi","mfg","msk","msg","mfj","mfq","awil","auyl","aul","ovul","qishloq","mahallesi","maxalla","maxallasi","mahalle","makhalla","makhallia","makhallya","jiyin","jiyn","jiyini","puqaralar","fuqarolar")
+marker_counts=defaultdict(Counter)
+for r in units:
+    reg=region(source_group(r)[2])
+    if reg not in {"qoraqalpogiston","namangan","samarqand","fargona"}:continue
+    tokens=set(norm(addr(r)).split())
+    for k in marker_vocab:
+        if k in tokens:marker_counts[reg][k]+=1
+report["address_marker_diagnostics"]={k:dict(v) for k,v in marker_counts.items()}
 
 (OUT/"matching_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print(json.dumps(report,ensure_ascii=False,indent=2))
