@@ -133,9 +133,10 @@ const schoolPins=L.layerGroup().addTo(map);
 const schoolPanel=document.createElement('section');schoolPanel.hidden=true;by('researchAtlas').after(schoolPanel);
 function refreshSchools(){
  schoolPins.clearLayers();schoolPanel.replaceChildren();
- schoolPanel.hidden=!layers.has(m.value);
+ schoolPanel.hidden=!layers.size || (m.value && !layers.has(m.value));
  if(schoolPanel.hidden)return;
- const body=document.createElement('div');body.className='profileGroup';schoolPanel.append(body);displaySchools(body,m.value);
+ const body=document.createElement('div');body.className='profileGroup';schoolPanel.append(body);
+ if(m.value)displaySchools(body,m.value);else displayDistrictSchools(body);
 }
 by('lang').addEventListener('change',refreshSchools);
 function clearMap(){schoolPanel.hidden=true;schoolPanel.replaceChildren();schoolPins.clearLayers();stopHistory();historyPanel.hidden=true;geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();polygons=null;overview();by('researchStats').hidden=true}
@@ -159,6 +160,25 @@ function insideSchoolRing(x,y,ring){
   if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside;
  }
  return inside;
+}
+async function displayDistrictSchools(container){
+ try{
+  const schools=await fetchSchools();
+  if(!container.isConnected)return;
+  const areas=Array.from(layers.values(),layer=>{
+   const g=layer.feature.geometry;
+   return {bounds:layer.getBounds(),polys:g.type==='Polygon'?[g.coordinates]:g.coordinates};
+  });
+  const districtBounds=polygons.getBounds();
+  const hits=schools.filter(([x,y])=>districtBounds.contains([y,x])&&areas.some(({bounds,polys})=>
+   bounds.contains([y,x])&&polys.some(rings=>insideSchoolRing(x,y,rings[0])&&!rings.slice(1).some(r=>insideSchoolRing(x,y,r)))));
+  for(const [x,y,name] of hits){
+   const label=document.createElement('span');label.textContent=name;
+   const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15]});
+   L.marker([y,x],{icon,title:name,alt:name}).bindPopup(label).addTo(schoolPins);
+  }
+  container.textContent=tx('Xaritadagi mahallalar ichidagi Giga maktablari','Школы Giga внутри нанесённых на карту махаллей','Giga schools inside mapped mahalla boundaries')+' · '+hits.length;
+ }catch{if(container.isConnected)container.textContent=tx('Maktablar yuklanmadi','Не удалось загрузить школы','Schools could not be loaded')}
 }
 async function displaySchools(container,id){
  id=String(id);
