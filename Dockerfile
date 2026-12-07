@@ -13,6 +13,8 @@ COPY --from=assets /build/node_modules/leaflet/dist/ web/leaflet/
 COPY app.py observatory.geojson ./
 COPY prepare_boundaries.py .
 RUN python prepare_boundaries.py
+# Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
+RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' \) -size +2k -exec gzip -9 -k -n {} +
 COPY smoke.py .
 RUN python smoke.py
-CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT:-8080} app:app"]
+CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT:-8080} --workers ${WEB_CONCURRENCY:-2} --threads 4 --timeout 60 --access-logfile - app:app"]

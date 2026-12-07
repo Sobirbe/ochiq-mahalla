@@ -2,8 +2,10 @@ import csv
 from html import escape
 import io
 import json
+import mimetypes
 from pathlib import Path
 from flask import Flask, abort, request, send_file, send_from_directory
+from werkzeug.security import safe_join
 from openpyxl import Workbook
 from PIL import Image, ImageDraw, ImageFont
 from reportlab.pdfbase import pdfmetrics
@@ -17,7 +19,13 @@ fields = ['id','region','name','population','employment','school_km','status']
 
 @app.after_request
 def headers(response):
-    response.headers.update({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Referrer-Policy':'strict-origin-when-cross-origin'})
+    response.headers.update({'X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Referrer-Policy':'strict-origin-when-cross-origin'})
+    # Static files change only on deploy: let browsers keep them and revalidate by ETag (cheap 304s).
+    # Pages and generated downloads stay uncached.
+    if request.path.startswith('/assets/') and response.status_code in (200, 304):
+        response.headers['Cache-Control'] = 'public, no-cache'
+    else:
+        response.headers['Cache-Control'] = 'private, no-store'
     return response
 
 @app.get('/')
@@ -62,7 +70,20 @@ def home():
 
 @app.get('/assets/<path:name>')
 def assets(name):
-    return send_from_directory('web',name)
+    # The image build stores gzip copies of large text assets next to the originals.
+    compressed = safe_join('web', name + '.gz')
+    if request.accept_encodings['gzip'] and compressed and Path(compressed).is_file():
+        response = send_from_directory('web', name + '.gz', mimetype=mimetypes.guess_type(name)[0] or 'application/octet-stream')
+        response.headers['Content-Encoding'] = 'gzip'
+        response.vary.add('Accept-Encoding')
+        return response
+    response = send_from_directory('web', name)
+    response.vary.add('Accept-Encoding')
+    return response
+
+@app.get('/healthz')
+def healthz():
+    return {'status': 'ok', 'features': len(data['features'])}
 
 @app.get('/data')
 def dataset():
