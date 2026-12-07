@@ -728,7 +728,7 @@ async function compare(){
  const rows=[
  [year>2025?tx('Aholi prognozi','Прогноз населения','Projected population'):tx('WorldPop aholi bahosi','Оценка населения WorldPop','WorldPop population estimate'),pops],
  [areaLabel()+' (km²)',data.map(x=>x.area)],
- [densityLabel()+' ('+densityUnit()+')',data.map((x,i)=>x.area>0&&pops[i]!=null?pops[i]/x.area:null)],
+ [tx('Aholi zichligi','Плотность населения','Population density')+' ('+year+', '+densityUnit()+')',data.map((x,i)=>x.area>0&&pops[i]!=null?pops[i]/x.area:null)],
  [tx('Chegara ichidagi maktablar','Школы внутри границы','School pins inside'),data.map(x=>x.inside)],
  [tx('Tashqaridagi maktablar (≤150 m)','Школы снаружи (≤150 м)','School pins outside (≤150 m)'),data.map(x=>x.near)],
  [tx('Ichkaridagi OShP','ПСВ внутри границы','Family doctor points inside'),data.map(x=>x.points?.filter(p=>p.distance===0).length)],
