@@ -1,0 +1,19 @@
+name: Public Datamaster source probe
+on:
+  push:
+    branches: [stage13-datamaster-probe]
+    paths: ['research/datamaster_probe.py', '.github/workflows/datamaster-probe.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/datamaster_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: datamaster-schema-report
+          path: probe/report.json
+          retention-days: 7
