@@ -44,7 +44,13 @@ def read_release(root):
     need(len(public)==28 and len(held)==7 and all(reg[k]["release_status"]=="experimental / hold" for k in held),"unexpected indicator policy")
     meta=unique(rows(root/FILES[1]),lambda r:r["mahalla_id"])
     wide=unique(rows(root/FILES[2]),lambda r:r["mahalla_id"])
-    source=unique(rows(root/FILES[3]),lambda r:(r["archive"],r["member"]))
+    source_rows=unique(rows(root/FILES[3]),lambda r:(r["archive"],r["member"],r["selection"]))
+    source={}
+    for s in source_rows.values():
+        k=(s["archive"],s["member"])
+        if k in source:
+            need(all(source[k][h]==s[h] for h in ("archive_sha256","member_sha256")),"conflicting hashes for the same source member")
+        source[k]=s
     for s in source.values():
         for k in ("archive_sha256","member_sha256"):
             v=s[k]; need(len(v)==64 and all(c in "0123456789abcdef" for c in v),"invalid provenance hash")
