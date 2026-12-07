@@ -189,6 +189,14 @@ def warning_page():
 def compare_page():
     return insight_page('compare')
 
+@app.get('/bogchalar')
+def kids_page():
+    return insight_page('kids')
+
+@app.get('/metodologiya')
+def method_page():
+    return insight_page('method')
+
 @app.get('/xarita')
 def atlas_page():
     return app.response_class(Path('web/atlas.html').read_text(), mimetype='text/html')

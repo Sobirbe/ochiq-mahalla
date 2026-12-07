@@ -21,6 +21,7 @@ function fmt(v,unit){if(v==null)return '—';const x=unit==='fraction'?v*100:v;c
 // Five evidence badges used across the site.
 const BADGE={official:['Rasmiy','Официальные','Official'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
 function badgeKind(ind){if(ind.group==='future'||ind.evidence==='climate model ensemble')return 'scenario';if(ind.evidence==='official-source district context')return 'official';if(ind.evidence==='satellite-derived')return 'satellite';return 'model'}
+const info=(key,label)=>window.OMG?OMG.button(key,label,lang):null;
 const badge=k=>h('span',{class:'om-badge om-badge-'+k},pick(BADGE[k]));
 const EVIDENCE={'official-source district context':['Tuman statistikasi (rasmiy manba)','Районная статистика (официальный источник)','Official-source district statistics'],'gridded climate estimate':['Iqlim katakli bahosi','Климатическая оценка по сетке','Gridded climate estimate'],'satellite-derived':['Sun’iy yo‘ldosh ma’lumoti','Спутниковые данные','Satellite-derived'],'modelled estimate':['Model bahosi','Модельная оценка','Modelled estimate'],'climate model ensemble':['Iqlim modellari ansambli','Ансамбль климатических моделей','Climate model ensemble'],'modelled water balance':['Suv balansi modeli','Модель водного баланса','Modelled water balance'],'reanalysis estimate':['Reanaliz bahosi','Оценка реанализа','Reanalysis estimate'],'soil model':['Tuproq modeli','Модель почв','Soil model'],'hazard and population model':['Xavf va aholi modeli','Модель опасности и населения','Hazard and population model']};
 const STATUS=[null,['Ma’lumot yo‘q','Нет данных','No data'],['Qo‘llanmaydi yoki sifat mezoniga mos emas','Неприменимо или не прошло проверку качества','Not applicable or below the quality gate']];
@@ -60,7 +61,7 @@ function card(i,big){
  const ind=M.indicators[i],r=R(),v=r.v[i],kind=badgeKind(ind);
  const pct=r.pct[i];
  return h('article',{class:'om-card'+(big?' om-card-big':''),id:'ind-'+ind.key},
-  h('div',{class:'om-card-head'},h('h3',null,pick(ind.label)),badge(kind)),
+  h('div',{class:'om-card-head'},h('h3',null,pick(ind.label),info(ind.key,pick(ind.label))),badge(kind)),
   h('p',{class:'om-value'+(v==null?' om-na':'')},v==null?pick(STATUS[r.st[i]]):fmt(v,ind.unit)),
   h('p',{class:'om-meta'},ind.period+' · '+pick(EVIDENCE[ind.evidence]||[ind.evidence,ind.evidence,ind.evidence])+(pct!=null&&ind.group!=='district'?' · '+t(`respublikada ${pct}-persentil`,`${pct}-й процентиль по стране`,`${pct}th percentile nationally`):'')),
   strip(i),
@@ -112,7 +113,7 @@ function kpis(){
   k(t('Aholi o‘zgarishi, 2020–25','Изменение населения, 2020–25','Population change, 2020–25'),r.v[chg]==null?'—':(r.v[chg]>0?'+':'')+fmt(r.v[chg],'%'),t('tuman medianasi ','медиана района ','district median ')+med(chg,'D'),'demo'),
   k(t('O‘simlik qoplami, 2025','Растительный покров, 2025','Vegetation cover, 2025'),fmt(r.v[veg],'fraction'),t('tuman medianasi ','медиана района ','district median ')+med(veg,'D'),'env'),
   k(t('Issiq kunlar, 2025','Жаркие дни, 2025','Hot days, 2025'),fmt(r.v[hot],'days'),r.v[fut]==null?'—':t('2031–40: +','2031–40: +','2031–40: +')+num(r.v[fut])+' '+t('kun','дн.','days'),'climate'),
-  h('a',{class:'om-kpi'+(signals?' om-kpi-warn':''),href:'/#earlyWarning'},h('span',null,t('Erta ogohlantirish','Раннее предупреждение','Early warning')),h('strong',null,signals+' / '+M.signals.length),h('small',null,t('skrining signali','сигналов скрининга','screening signals'))));
+  h('a',{class:'om-kpi'+(signals?' om-kpi-warn':''),href:'/ogohlantirish?lang='+lang},h('span',null,t('Erta ogohlantirish','Раннее предупреждение','Early warning')),h('strong',null,signals+' / '+M.signals.length),h('small',null,t('skrining signali','сигналов скрининга','screening signals'))));
 }
 function side(){
  const r=R(),available=r.st.filter(x=>x===0).length;
@@ -136,8 +137,10 @@ function render(){
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  const nav=document.getElementById('omNav');nav.replaceChildren(
   h('a',{href:'/xarita?lang='+lang+'&m='+ID},t('Xarita','Карта','Map')),h('a',{href:location.pathname,'aria-current':'page'},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
+  h('a',{href:'/bogchalar?lang='+lang+'&m='+ID},t('Bog‘chalar','Детские сады','Kindergartens')),
+  h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
   h('a',{href:compareHref(ID)},t('Taqqoslash','Сравнить','Compare')),
-  h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),h('a',{href:'/?lang='+lang+'#rawDownload'},t('Ma’lumotlar','Данные','Data')));
+  h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')),h('a',{href:'/?lang='+lang+'#rawDownload'},t('Ma’lumotlar','Данные','Data')));
  if(!row){document.getElementById('app').replaceChildren(h('p',null,t('Mahalla topilmadi.','Махалля не найдена.','Mahalla not found.')));return}
  const r=R(),[dname,reg]=district();
  document.title=r.name+' · '+dname+' · Ochiq Mahalla';

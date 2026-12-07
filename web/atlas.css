@@ -80,3 +80,10 @@
  @media (max-width:760px){.om-atlas:has(.om-atlas-detail .om-close) .om-atlas-legend{display:none}}
 .om-tip[hidden]{display:none}
 @media (max-width:760px){.om-atlas-panel{z-index:1100}}
+.om-layer{grid-template-columns:18px 1fr auto}
+.om-layer-end{display:inline-flex;align-items:center;gap:2px}
+.om-layer .omg-i{width:20px;height:20px;min-width:20px;margin-left:4px;font-size:11px}
+.om-legend-head strong{display:inline-flex;align-items:center;flex-wrap:wrap}
+.om-detail-value span{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.om-legend-pts{margin:0;font-size:12px;color:#3F534C;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.om-dot-kg{width:10px;height:10px;border-radius:50%;background:#6a4ce2;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #6a4ce2;display:inline-block}
