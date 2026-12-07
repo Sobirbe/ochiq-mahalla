@@ -12,6 +12,8 @@ const loc=()=>['uz-Latn-UZ','ru-RU','en-US'][LI()];
 function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 const SVG='http://www.w3.org/2000/svg';
 function s(tag,attrs,...kids){const n=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);for(const c of kids)n.append(c.nodeType?c:document.createTextNode(c));return n}
+// Comparison link: the shared tray (kept by /ogohlantirish and /taqqoslash) plus this mahalla, at most four.
+function compareHref(id){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(id&&!ids.includes(String(id)))ids=[...ids.slice(-3),String(id)];return '/taqqoslash?lang='+lang+(ids.length?'&ids='+ids.join(','):'')}
 const num=(v,d=1)=>new Intl.NumberFormat(loc(),{maximumFractionDigits:d}).format(v);
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m'],km2:['kishi/km²','чел./км²','people/km²'],n:['','','']};
 function fmt(v,unit,short){if(v==null||!isFinite(v))return '—';const x=unit==='fraction'?v*100:v;const a=Math.abs(x);const d=unit==='index'?2:a>=100?0:a>=10?1:2;const u=pick(UNITS[unit]||[unit,unit,unit]);return (short&&a>=1e6?num(x/1e6,1)+'M':short&&a>=1e4?num(x/1e3,0)+'k':num(x,d))+(u?' '+u:'')}
@@ -270,7 +272,7 @@ function renderDetail(){
    kp(t('O‘simlik qoplami','Растительность','Vegetation cover'),fmt(ind('sentinel_vegetation_fraction'),'fraction')),
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5')),
   h('div',{class:'om-detail-actions'},h('a',{class:'om-btn om-btn-primary',href:'/mahalla/'+encodeURIComponent(id)+'?lang='+lang},t('To‘liq pasport','Полный паспорт','Full passport')),
-   h('a',{class:'om-btn',href:'/assets/compare.html?'+new URLSearchParams({lang,ids:id})},t('Taqqoslash','Сравнить','Compare')),
+   h('a',{class:'om-btn',href:compareHref(id)},t('Taqqoslash','Сравнить','Compare')),
    h('button',{type:'button',class:'om-btn',onclick:()=>zoomTo([i],15)},t('Yaqinlashtirish','Приблизить','Zoom in'))));
  d.hidden=false;
 }
@@ -290,8 +292,8 @@ function chrome(){
  document.getElementById('omNav').replaceChildren(
   h('a',{href:'/xarita?lang='+lang,'aria-current':'page'},t('Xarita','Карта','Map')),
   h('a',{href:selected!=null?'/mahalla/'+V.ids[selected]+'?lang='+lang:'/mahalla/52?lang='+lang},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
-  h('a',{href:'/assets/compare.html?'+new URLSearchParams(selected!=null?{lang,ids:V.ids[selected]}:{lang})},t('Taqqoslash','Сравнить','Compare')),
-  h('a',{href:'/xarita?lang='+lang+'&layer=signals'},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
+  h('a',{href:compareHref(selected!=null?V.ids[selected]:null)},t('Taqqoslash','Сравнить','Compare')),
+  h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
   h('a',{href:'/?lang='+lang},t('Ma’lumotlar','Данные','Data')));
  els.tools.replaceChildren(h('button',{type:'button',class:'om-btn',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share')),
   h('button',{type:'button',class:'om-btn',onclick:csv},'CSV'),
