@@ -164,6 +164,26 @@ function insideSchoolRing(x,y,ring){
  }
  return inside;
 }
+function healthBoundaryDistance([lat,lon],geometry){
+ const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;
+ const scaleX=111320*Math.cos(lat*Math.PI/180);
+ let nearest=Infinity;
+ for(const rings of polygons){
+  if(insideSchoolRing(lon,lat,rings[0])&&!rings.slice(1).some(h=>insideSchoolRing(lon,lat,h)))return 0;
+  for(const ring of rings)for(let i=1;i<ring.length;i++){
+   const [ax,ay]=ring[i-1],[bx,by]=ring[i];
+   const x=(ax-lon)*scaleX,y=(ay-lat)*111132,dx=(bx-ax)*scaleX,dy=(by-ay)*111132;
+   const t=Math.max(0,Math.min(1,-(x*dx+y*dy)/(dx*dx+dy*dy||1)));
+   nearest=Math.min(nearest,Math.hypot(x+t*dx,y+t*dy));
+  }
+ }
+ return nearest;
+}
+function includeHealthPins(bounds){
+ const expanded=L.latLngBounds(bounds.getSouthWest(),bounds.getNorthEast());
+ healthPins.eachLayer(pin=>expanded.extend(pin.getLatLng()));
+ return expanded;
+}
 function refreshHealth(){
  healthPins.clearLayers();healthPanel.replaceChildren();healthPanel.hidden=true;
  if(d.value!=='1727265'||!layers.size)return;
@@ -172,11 +192,11 @@ function refreshHealth(){
   [41.39732515,69.20246085,423529130,tx('Keles 75-sonli oilaviy poliklinikasi','Семейная поликлиника № 75, Келес','Keles family polyclinic No. 75')]
  ];
  const selected=layers.get(m.value);
- for(const [lat,lon,way,name] of facilities){
-  if(selected){
-   const g=selected.feature.geometry,polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
-   if(!polys.some(r=>insideSchoolRing(lon,lat,r[0])&&!r.slice(1).some(h=>insideSchoolRing(lon,lat,h))))continue;
-  }
+ const matches=facilities.map(facility=>({facility,distance:selected?healthBoundaryDistance(facility,selected.feature.geometry):0}));
+ const inside=matches.filter(row=>row.distance===0);
+ const visible=inside.length?inside:matches.sort((a,b)=>a.distance-b.distance).slice(0,1);
+ for(const {facility:[lat,lon,way,name],distance} of visible){
+  const location=!selected?'':distance===0?tx('Mahalla ichida','Внутри махалли','Inside mahalla'):tx('Chegaradan tashqaridagi eng yaqin xaritalangan muassasa','Ближайшее нанесённое учреждение за границей махалли','Nearest mapped facility outside the boundary')+' · ≈ '+Math.round(distance)+' m';
   if(healthPanel.hidden){
    healthPanel.hidden=false;
    const title=document.createElement('h3');title.textContent=tx('Tibbiyot muassasalari','Медицинские учреждения','Health facilities');
@@ -187,9 +207,9 @@ function refreshHealth(){
   const osm=document.createElement('a');osm.href='https://www.openstreetmap.org/way/'+way;osm.textContent='© OpenStreetMap contributors';
   const yandex=document.createElement('a');yandex.href='https://yandex.uz/maps/?pt='+lon+','+lat+'&z=17';yandex.textContent=tx('Yandex Xaritalarda ochish','Открыть в Яндекс Картах','Open in Yandex Maps');
   for(const link of [osm,yandex]){link.target='_blank';link.rel='noopener noreferrer'}
-  info.append(label,document.createElement('br'),osm,' · ',yandex);
+  info.append(label,document.createTextNode(location?' · '+location:''),document.createElement('br'),osm,' · ',yandex);
   const icon=L.divIcon({className:'health-location-pin',html:'<span style="display:grid;place-items:center;border:2px solid white;border-radius:50%;background:#075d75;color:white;font:bold 20px sans-serif;width:24px;height:24px">+</span>',iconSize:[28,28],iconAnchor:[14,14]});
-  const pin=L.marker([lat,lon],{icon,title:name,alt:name}).bindPopup(info.cloneNode(true)).addTo(healthPins);
+  const pin=L.marker([lat,lon],{icon,zIndexOffset:1500,title:name,alt:name}).bindPopup(info.cloneNode(true)).addTo(healthPins);
   const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{by('researchMap').scrollIntoView({block:'center'});map.setView([lat,lon],17);pin.openPopup()};
   label.replaceWith(button);healthPanel.append(info);
  }
@@ -254,7 +274,7 @@ async function displaySchools(container,id){
   }
   displayed=[...nearby.keys()].sort((a,b)=>nearby.get(a)-nearby.get(b));
   if(!displayed.length)return;
-  map.fitBounds(L.latLngBounds([bounds.getSouthWest(),bounds.getNorthEast(),...displayed.map(s=>[s[1],s[0]])]),{padding:[30,30],maxZoom:17,animate:false});
+  map.fitBounds(includeHealthPins(L.latLngBounds([bounds.getSouthWest(),bounds.getNorthEast(),...displayed.map(s=>[s[1],s[0]])])),{padding:[30,30],maxZoom:17,animate:false});
  }
  const details=document.createElement('details'),summary=document.createElement('summary'),list=document.createElement('ul');
  details.open=true;
@@ -367,7 +387,7 @@ function focusArea(){updateInvestmentEntry();refreshSchools();
    if(!visible&&polygons.hasLayer(layer))polygons.removeLayer(layer);
   }
   const selected=layers.get(m.value);
-  if(selected)map.fitBounds(selected.getBounds(),{paddingTopLeft:[25,25],paddingBottomRight:[25,25],maxZoom:17,animate:false});
+  if(selected)map.fitBounds(includeHealthPins(selected.getBounds()),{paddingTopLeft:[25,25],paddingBottomRight:[25,25],maxZoom:17,animate:false});
   else if(layers.size)map.fitBounds(polygons.getBounds(),{padding:[18,18],animate:false});
  }
  historyDraw();
