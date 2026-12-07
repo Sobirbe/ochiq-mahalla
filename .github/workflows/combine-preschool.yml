@@ -1,0 +1,32 @@
+name: Stage 13 combined preschool and child population
+on:
+  push:
+    branches: [stage13-child-population]
+    paths: ['research/combine_preschool.py', '.github/workflows/combine-preschool.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  combine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: datamaster-schema-report
+          run-id: 47839345104
+          github-token: ${{ github.token }}
+          path: preschool_input
+      - uses: actions/download-artifact@v4
+        with:
+          name: child-population-research
+          run-id: 47840223345
+          github-token: ${{ github.token }}
+          path: child_input
+      - run: python3 research/combine_preschool.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preschool-child-population-combined
+          path: combined_audit/
+          retention-days: 90
