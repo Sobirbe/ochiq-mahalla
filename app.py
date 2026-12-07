@@ -1,4 +1,5 @@
 import csv
+from html import escape
 import io
 import json
 from pathlib import Path
@@ -21,6 +22,42 @@ def headers(response):
 
 @app.get('/')
 def home():
+    if request.args.get('view') == '1':
+        region = request.args.get('region', '')
+        names = json.loads(Path('web/directory/regions.json').read_text())
+        parts = ['Ochiq Mahalla']
+        if region in map(str, range(len(names))):
+            parts.insert(0, names[int(region)])
+            groups = json.loads(Path(f'web/directory/{region}.json').read_text())
+            district = groups.get(request.args.get('district'))
+            if district:
+                parts.insert(0, district[0])
+                mahalla = dict(district[1]).get(request.args.get('mahalla'))
+                if mahalla:
+                    parts.insert(0, mahalla)
+        pin = request.args.get('pin', '')
+        if pin and len(parts) >= 3:
+            if pin.startswith('school|'):
+                from base64 import b64decode
+                from gzip import decompress
+                schools = json.loads(decompress(b64decode(Path('web/giga-profiles.b64').read_bytes())))
+                fields = pin.split('|', 3)
+                if len(fields) == 4:
+                    name = next((row[2] for row in schools if row[2] == fields[3]
+                                 and str(row[0]) == fields[2] and str(row[1]) == fields[1]), None)
+                    if name:
+                        parts.insert(0, name)
+            else:
+                health = json.loads(Path('web/national-health.json').read_text())
+                row = next((item for item in health if item[2] == pin), None)
+                if row:
+                    lang_index = {'uz': 6, 'ru': 7, 'en': 8}.get(request.args.get('lang'), 6)
+                    name = row[lang_index] or row[5]
+                    if name:
+                        parts.insert(0, name)
+        title = escape(' · '.join(parts))
+        html = Path('web/index.html').read_text()
+        return html.replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title><meta property="og:title" content="{title}">')
     return send_from_directory('web','index.html')
 
 @app.get('/assets/<path:name>')
