@@ -84,7 +84,9 @@ for path, page in (('/taqqoslash?lang=en&ids=52', b'data-page="compare"'), ('/og
     response = client.get(path)
     assert response.status_code == 200 and page in response.data and b'insight.js' in response.data
 assert b'/taqqoslash' in client.get('/assets/compare.html').data
-assert b'/taqqoslash' in client.get('/').data and b'/taqqoslash' in client.get('/assets/mahalla.js').data
+assert b'data-page="home"' in client.get('/').data and b'/taqqoslash' in client.get('/malumotlar').data
+assert client.get('/?view=1&region=0').status_code == 200 and b'directory.js' in client.get('/?view=1&region=0').data
+assert b'/taqqoslash' in client.get('/assets/mahalla.js').data
 ids = client.get('/assets/passport/ids.json').json
 assert len(ids) == 9471 and ids['52'] == '1718236'
 names = json.loads(Path('web/atlas/names.json').read_text())

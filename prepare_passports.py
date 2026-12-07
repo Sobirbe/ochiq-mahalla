@@ -238,11 +238,29 @@ for mid, p in profiles.items():
 # Stage 8 network access (experimental, held from verified display) and WorldPop 2015-2030 series.
 SERVICES = ['school', 'kindergarten', 'healthcare', 'hospital', 'bus_stop']
 history_wp = json.loads(gzip.decompress(__import__('base64').b64decode(Path('web/mahalla-history.b64').read_text())))
+# WorldPop mahalla levels are unreliable in Uzbekistan: only 30% of district sums fall within 25% of
+# the official totals and 39 districts are more than double (GHSL: 70%). Year-to-year change is kept,
+# but the level is anchored to the conditional 2026 estimate, which allocates official district totals:
+#   series(y) = conditional_2026 x WorldPop(y) / WorldPop(2026).
+# Growth ratios are clipped to [0.25, 4] so a single bad pixel cannot dominate.
+WP_2026 = 2026 - 2015
+
+
+def calibrate(series, anchor):
+    if not series or anchor is None or not series[WP_2026]:
+        return None
+    base = series[WP_2026]
+    return [None if v is None else round(anchor * min(4.0, max(0.25, v / base))) for v in series]
 for mid, p in profiles.items():
     c = ctx[mid]
     p['svc'] = [[None if num(c.get(f'stage8_{k}_{f}')) is None else round(num(c.get(f'stage8_{k}_{f}')), 1)
                  for f in ('mean_route_m', 'within_pct_routable', 'routable_pct')] for k in SERVICES]
-    p['wp'] = history_wp.get(str(mid))
+    p['wp'] = calibrate(history_wp.get(str(mid)), p['v'][ki['population_2026_conditional']])
+
+# The calibrated series replaces the raw file for every page (directory timeline included).
+calibrated = {str(mid): p['wp'] for mid, p in profiles.items() if p['wp']}
+(OUT / 'mahalla-history.b64').write_bytes(__import__('base64').b64encode(gzip.compress(
+    json.dumps(calibrated, separators=(',', ':')).encode(), mtime=0)))
 
 dir_index = {}
 for i in range(len(json.loads(Path('web/directory/regions.json').read_text()))):

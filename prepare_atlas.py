@@ -151,6 +151,7 @@ def main():
     (OUT / "shapes.json").write_text(json.dumps({"q": Q, "ids": ids, "g": geoms}, separators=(",", ":")))
     print(f"shapes: {len(ids)} mahallas, {(OUT / 'shapes.json').stat().st_size / 1e6:.2f} MB")
     v = values(ids)
+    hero(v, geoms)
     kid_rows = kids(v, geoms)
     v["kids"] = [r[0] for r in kid_rows]
     v["kids_flag"] = [r[4] for r in kid_rows]
@@ -162,18 +163,62 @@ def main():
     (OUT / "names.json").write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")))
 
 
+HERO_RAMP = ["#2a6253", "#2f6a55", "#4c9468", "#8fca78", "#dff58e"]  # night-lights style on the dark hero
+
+
+def hero(v, geoms):
+    """Home page picture: every mahalla, coloured by population density (conditional 2026 estimate
+    / area) in five quantile classes, one SVG path per class. Coarse on purpose (~400 m)."""
+    meta = json.loads(Path("web/passport/meta.json").read_text())
+    cond = v["ind"][[x["key"] for x in meta["indicators"]].index("population_2026_conditional")]
+    dens = [None if c is None or not a else c / a for c, a in zip(cond, v["area"])]
+    vals = sorted(d for d in dens if d is not None)
+    breaks = [vals[len(vals) * k // 5] for k in range(1, 5)]
+    W, lon0, lat1, kx = 1000, 55.9, 45.65, 0.755  # cos(41°) keeps shapes in proportion
+    sx = W / ((73.2 - lon0) * kx)
+    H = round((lat1 - 37.15) * sx)
+    paths = [[] for _ in range(6)]
+    for i, polys in enumerate(geoms):
+        d = dens[i]
+        c = 5 if d is None else sum(d >= b for b in breaks)
+        for rings in polys:
+            flat = rings[0]
+            x, y, pts = flat[0], flat[1], []
+            for k in range(0, len(flat), 2):
+                if k:
+                    x += flat[k]; y += flat[k + 1]
+                pts.append(((x / Q - lon0) * kx * sx, (lat1 - y / Q) * sx))
+            pts = simplify(pts, 0.6)
+            q = []
+            for px, py in pts:
+                p = (round(px * 2) / 2, round(py * 2) / 2)
+                if not q or p != q[-1]:
+                    q.append(p)
+            if len(q) < 3:
+                continue
+            seg = [f"M{q[0][0]:g} {q[0][1]:g}"] + [f"l{b[0] - a[0]:g} {b[1] - a[1]:g}" for a, b in zip(q, q[1:])]
+            paths[c].append("".join(seg) + "z")
+    colours = HERO_RAMP + ["#1a3f36"]
+    body = "".join(f'<path fill="{col}" stroke="{col}" d="{"".join(p)}"/>' for col, p in zip(colours, paths) if p)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
+           f'aria-label="Map of Uzbekistan mahallas by population density">'
+           f'<g stroke-width="0.3" stroke-linejoin="round">{body}</g></svg>')
+    (OUT / "hero.svg").write_text(svg)
+    (OUT / "hero.json").write_text(json.dumps({"breaks": [round(b) for b in breaks]}))
+
+
 # Children aged 3-7 nationally, Q3 2026 (Accounts Chamber opinion on the draft 2027 budget).
 KIDS_TOTAL = 3_400_000
 SUSPECT = 25_000
 
 
 def kids(v, geoms):
-    """Kindergarten page: estimated children 3-7 (national total x GHSL 2025 population share),
-    Stage 8 kindergarten walking access (experimental) and a rough centre point per mahalla.
-    GHSL is the audited population in the Stage 12.2 database. Mahallas above SUSPECT residents are
-    flagged: such totals point to oversized or merged boundary polygons, not real mahallas."""
+    """Kindergarten page: estimated children 3-7 (national total x share of the conditional 2026
+    population, which allocates official SIAT district totals to mahallas), Stage 8 kindergarten
+    walking access (experimental) and a rough centre point per mahalla. Mahallas above SUSPECT
+    residents are flagged as implausible for a single mahalla."""
     meta = json.loads(Path("web/passport/meta.json").read_text())
-    gh = v["ind"][[x["key"] for x in meta["indicators"]].index("ghsl_population_2025")]
+    gh = v["ind"][[x["key"] for x in meta["indicators"]].index("population_2026_conditional")]
     total = sum(x for x in gh if x is not None)
     j = meta["services"].index("kindergarten")
     rows = []

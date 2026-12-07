@@ -21,6 +21,8 @@ Each indicator card shows the value, unit, period, evidence class, source and li
 
 ## Pages
 
+- `/`: home page (hero map of population density from `web/atlas/hero.svg`, mahalla search, entry cards). The old directory moved to `/malumotlar`; links carrying `view`, `region`, `district`, `mahalla` or `pin` still open it at `/`.
+
 - `/xarita`: national map explorer. One layer at a time, by mahalla, district (median, or total for counts) or region. Layers with annual series (WorldPop 2015–2030, hot days, NDVI and rainfall 2021–2025) get a year slider and a value/change switch; class breaks are fixed across all years of a layer so colours stay comparable. The URL keeps layer, level, year, mode and the selected mahalla, so every view can be shared. CSV export covers the current view.
 - `/bogchalar`: kindergartens. National figures from the Accounts Chamber opinion on the draft 2027 budget (cited on the page); mahalla demand = 3.4 million children aged 3–7 × GHSL 2025 population share (`web/atlas/kids.json`; 40 polygons above 25,000 residents are flagged as likely boundary errors and left out of rankings); mapped kindergartens from OpenStreetMap (2,223, incomplete) and Stage 8 walking access (experimental). Overcrowding per kindergarten needs facility capacity and enrolment, which are not open.
 - `/metodologiya`: every indicator with what it is, how it is calculated, what it is for, its international reference and source (`web/glossary.js`, also used for the ⓘ pop-ups on every page).
@@ -43,3 +45,7 @@ Five signals, none a risk probability or ranking:
 `/download/{csv,xlsx,geojson}?district=<code>` and `/download/pdf?district=<code>&mahalla=<id>`; `/download/{csv,xlsx}?district=all` for the whole country. Exports carry status columns so blanks are never read as zero.
 
 Do not place private datasets in this public repository.
+
+## Population levels
+
+Neither gridded model matches official district totals everywhere. Against the conditional 2026 estimate (official SIAT district totals), GHSL 2025 is within ±25% in 70% of districts (3–5 times too high in Tashkent's new high-rise southern districts, too low in the centre); the WorldPop mahalla series in `web/mahalla-history.b64` is within ±25% in only 30%, with 39 districts more than double. `prepare_passports.py` therefore anchors the yearly series: `series(y) = conditional_2026 × WorldPop(y) / WorldPop(2026)`, growth clipped to [0.25, 4], written to `web/passport/mahalla-history.b64` and used by the map, passport and directory timeline. The kindergarten estimate uses the conditional 2026 share as well.
