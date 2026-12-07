@@ -13,6 +13,7 @@ RUN python prepare_boundaries.py
 # Digital passports and early-warning signals from the Stage 12.2 research database export.
 COPY research/stage12 research/stage12
 COPY research/stage12_4 research/stage12_4
+COPY research/siat/20261207 research/siat/20261207
 COPY prepare_passports.py .
 RUN python prepare_passports.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.

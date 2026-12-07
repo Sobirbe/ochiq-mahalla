@@ -95,7 +95,7 @@ for path, page in (('/bogchalar', b'data-page="kids"'), ('/metodologiya', b'data
     response = client.get(path)
     assert response.status_code == 200 and page in response.data and b'glossary.js' in response.data
 kids = json.loads(Path('web/atlas/kids.json').read_text())
-assert kids['total'] == 3_400_000 and len(kids['rows']) == 9471
-assert abs(sum(r[0] for r in kids['rows'] if r[0] is not None) - 3_400_000) < 5000
+assert kids['total'] == 2_693_074 and kids['age'] == '3-5' and len(kids['rows']) == 9471 and len(kids['regions']) == 14
+assert abs(sum(r[0] for r in kids['rows'] if r[0] is not None) - 2_693_074) < 6000
 assert b'kg_children' in client.get('/assets/glossary.js').data
 print('Comparative page and data endpoints passed.')

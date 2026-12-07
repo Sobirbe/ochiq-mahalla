@@ -57,11 +57,11 @@ function buildLayers(){
   if(key==='annual_hot_days_2025'){const hm=M.history.find(x=>x.key==='rain_mm');
    L.push({id:'rain_mm',group:'climate',label:hm.label,unit:'mm',ramp:'blue',kind:'model',years:hm.years,series:V.hist.rain_mm,period:hm.years[0]+'–'+hm.years.at(-1),source:hm.source,agg:'median'})}
  });
- // Kindergartens: estimated children aged 3-7 = 3.4 million (Accounts Chamber, Q3 2026) x GHSL 2025 share (built in prepare_atlas.py).
- L.push({id:'kg_children',group:'kids',label:['3–7 yoshli bolalar (taxminiy)','Дети 3–7 лет (оценка)','Children aged 3–7 (estimate)'],unit:'people',ramp:'orange',kind:'model',
-  values:V.kids,period:'2026',source:['Hisob palatasi (3,4 mln bola, 2026 III chorak) × GHSL 2025 aholi ulushi','Счётная палата (3,4 млн детей, III кв. 2026) × доля населения GHSL 2025','Accounts Chamber (3.4 million children, Q3 2026) × GHSL 2025 population share'],agg:'sum',points:true});
- L.push({id:'kg_density',group:'kids',label:['3–7 yoshli bolalar, km² ga','Дети 3–7 лет на км²','Children aged 3–7 per km²'],unit:'km2',ramp:'orange',kind:'model',
-  values:V.kids.map((x,i)=>x==null||!V.area[i]?null:x/V.area[i]),num:[V.kids],den:V.area,period:'2026',source:['Hisob palatasi × GHSL 2025','Счётная палата × GHSL 2025','Accounts Chamber × GHSL 2025'],agg:'ratio',points:true,glossary:'kg_children'});
+ // Kindergartens: children aged 3-5 = official SIAT district count (2026) x mahalla share of the district (built in prepare_atlas.py).
+ L.push({id:'kg_children',group:'kids',label:['3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'],unit:'people',ramp:'orange',kind:'model',
+  values:V.kids,period:'2026',source:['SIAT: tuman bo‘yicha 3–5 yoshli bolalar (2026), mahallalarga aholi ulushi bo‘yicha taqsimlangan','SIAT: дети 3–5 лет по районам (2026), распределены по махаллям пропорционально населению','SIAT: children aged 3–5 by district (2026), allocated to mahallas by population share'],agg:'sum',points:true});
+ L.push({id:'kg_density',group:'kids',label:['3–5 yoshli bolalar, km² ga','Дети 3–5 лет на км²','Children aged 3–5 per km²'],unit:'km2',ramp:'orange',kind:'model',
+  values:V.kids.map((x,i)=>x==null||!V.area[i]?null:x/V.area[i]),num:[V.kids],den:V.area,period:'2026',source:['SIAT (3–5 yosh, 2026) ÷ mahalla maydoni','SIAT (3–5 лет, 2026) ÷ площадь махалли','SIAT (ages 3–5, 2026) ÷ mahalla area'],agg:'ratio',points:true,glossary:'kg_children'});
  V.svc.forEach((col,j)=>L.push({id:'svc_'+M.services[j],group:M.services[j]==='kindergarten'?'kids':'services',points:M.services[j]==='kindergarten',label:[SERVICE[j][0]+': yetib borish',SERVICE[j][1]+': доступность',SERVICE[j][2]+': access'],unit:'%',ramp:'blue',kind:'experimental',values:col,
   period:'Stage 8',source:['Uylardan yo‘l tarmog‘i bo‘yicha belgilangan masofada joylashgan ulush (eksperimental model)','Доля домов в пределах порога по дорожной сети (экспериментальная модель)','Share of homes within the threshold along the road network (experimental model)'],agg:'median'}));
  const cnt=V.flags.map(f=>{let c=0;for(let b=0;b<5;b++)if(f&(1<<b))c++;return c});
@@ -285,7 +285,7 @@ function renderDetail(){
    kp(t('O‘zgarish 2020–25','Изменение 2020–25','Change 2020–25'),fmt(ind('ghsl_population_change'),'%')),
    kp(t('O‘simlik qoplami','Растительность','Vegetation cover'),fmt(ind('sentinel_vegetation_fraction'),'fraction')),
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5'),
-   lay.group==='kids'?[kp(t('3–7 yoshli bolalar (taxm.)','Дети 3–7 лет (оценка)','Children 3–7 (est.)'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),
+   lay.group==='kids'?[kp(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),
     kp(t('Bog‘chagacha piyoda (eksp.)','Пешком до сада (эксп.)','Walk to kindergarten (exp.)'),fmt(layers.find(x=>x.id==='svc_kindergarten').values[i],'%'))]:null),
   h('div',{class:'om-detail-actions'},h('a',{class:'om-btn om-btn-primary',href:'/mahalla/'+encodeURIComponent(id)+'?lang='+lang},t('To‘liq pasport','Полный паспорт','Full passport')),
    h('a',{class:'om-btn',href:compareHref(id)},t('Taqqoslash','Сравнить','Compare')),
