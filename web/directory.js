@@ -184,6 +184,11 @@ function includeHealthPins(bounds){
  healthPins.eachLayer(pin=>expanded.extend(pin.getLatLng()));
  return expanded;
 }
+function bindAmenityName(marker,name,permanent=false){
+ const label=document.createElement('span');
+ label.textContent=name;
+ return marker.bindTooltip(label,{permanent,direction:'top',offset:[0,-14]});
+}
 function refreshHealth(){
  healthPins.clearLayers();healthPanel.replaceChildren();healthPanel.hidden=true;
  if(d.value!=='1727265'||!layers.size)return;
@@ -210,6 +215,7 @@ function refreshHealth(){
   info.append(label,document.createTextNode(location?' · '+location:''),document.createElement('br'),osm,' · ',yandex);
   const icon=L.divIcon({className:'health-location-pin',html:'<span style="display:grid;place-items:center;border:2px solid white;border-radius:50%;background:#075d75;color:white;font:bold 20px sans-serif;width:24px;height:24px">+</span>',iconSize:[28,28],iconAnchor:[14,14]});
   const pin=L.marker([lat,lon],{icon,zIndexOffset:1500,title:name,alt:name}).bindPopup(info.cloneNode(true)).addTo(healthPins);
+  bindAmenityName(pin,name);
   const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{by('researchMap').scrollIntoView({block:'center'});map.setView([lat,lon],17);pin.openPopup()};
   label.replaceWith(button);healthPanel.append(info);
  }
@@ -228,7 +234,8 @@ async function displayDistrictSchools(container){
   for(const [x,y,name] of hits){
    const label=document.createElement('span');label.textContent=name;
    const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15]});
-   L.marker([y,x],{icon,title:name,alt:name}).bindPopup(label).addTo(schoolPins);
+   const pin=L.marker([y,x],{icon,title:name,alt:name}).bindPopup(label).addTo(schoolPins);
+   bindAmenityName(pin,name);
   }
   container.textContent=tx('Xaritadagi mahallalar ichidagi Giga maktablari','Школы Giga внутри нанесённых на карту махаллей','Giga schools inside mapped mahalla boundaries')+' · '+hits.length;
  }catch{if(container.isConnected)container.textContent=tx('Maktablar yuklanmadi','Не удалось загрузить школы','Schools could not be loaded')}
@@ -290,7 +297,7 @@ async function displaySchools(container,id){
   popup.append(heading,document.createElement('br'),description,document.createElement('br'),coords);
   const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]});
   const pin=L.marker([lat,lng],{icon,title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
-  if(hits.length===1){const label=document.createElement('span');label.textContent=name;pin.bindTooltip(label,{permanent:true,direction:'top',offset:[0,-14]})}
+  bindAmenityName(pin,name,hits.length===1);
   const li=document.createElement('li'),button=document.createElement('button');
   button.type='button';button.textContent=name;
   button.onclick=()=>{by('researchMap').scrollIntoView({block:'center'});map.setView([lat,lng],Math.max(map.getZoom(),16),{animate:false});pin.openPopup()};
