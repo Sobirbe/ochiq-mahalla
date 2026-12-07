@@ -98,4 +98,9 @@ kids = json.loads(Path('web/atlas/kids.json').read_text())
 assert kids['total'] == 2_693_074 and kids['age'] == '3-5' and len(kids['rows']) == 9471 and len(kids['regions']) == 14
 assert abs(sum(r[0] for r in kids['rows'] if r[0] is not None) - 2_693_074) < 6000
 assert b'kg_children' in client.get('/assets/glossary.js').data
+for path in ('/', '/xarita', '/mahalla/52', '/bogchalar'):
+    assert b'og:image' in client.get(path).data, path
+pdf = client.get('/download/pdf?district=1718236&mahalla=52&lang=ru')
+assert pdf.status_code == 200 and pdf.data[:4] == b'%PDF' and len(pdf.data) < 400_000
+assert client.get('/assets/og.png').status_code == 200
 print('Comparative page and data endpoints passed.')
