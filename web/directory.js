@@ -6,7 +6,10 @@ for(let i=0;i<3;i++){let l=document.createElement('label'),s=document.createElem
 const [r,d,m]=selects;
 const clear=s=>{s.replaceChildren(new Option('',''));s.disabled=true};
 selects.forEach(clear);
-function translate(){by('demoTitle').textContent=({uz:'Namoyish vositalari · sun’iy ma’lumotlar',ru:'Демонстрационные инструменты · синтетические данные',en:'Demonstration tools · synthetic data'})[by('lang').value];let w=words[by('lang').value];by('directoryTitle').textContent=w[0];by('directoryNote').textContent=w[5];by('rawDownload').textContent=w[6];labels.forEach((l,i)=>{l.textContent=w[i+1];selects[i].options[0].text=w[4]})}
+let rawBytes=0;
+const rawSize=()=>rawBytes?' · '+new Intl.NumberFormat(by('lang').value,{maximumFractionDigits:1}).format(rawBytes/1048576)+' '+({uz:'MB',ru:'МБ',en:'MB'})[by('lang').value]:'';
+fetch('/assets/stage8.zip',{method:'HEAD'}).then(resp=>{rawBytes=Number(resp.headers.get('Content-Length'))||0;if(rawBytes)translate()}).catch(()=>{});
+function translate(){by('demoTitle').textContent=({uz:'Namoyish vositalari · sun’iy ma’lumotlar',ru:'Демонстрационные инструменты · синтетические данные',en:'Demonstration tools · synthetic data'})[by('lang').value];let w=words[by('lang').value];by('directoryTitle').textContent=w[0];by('directoryNote').textContent=w[5];by('rawDownload').textContent=w[6]+rawSize();labels.forEach((l,i)=>{l.textContent=w[i+1];selects[i].options[0].text=w[4]})}
 translate();by('lang').addEventListener('change',translate);
 async function get(url){let resp=await fetch(url);if(!resp.ok)throw Error(resp.status);return resp.json()}
 const names=await get('/assets/directory/regions.json');names.forEach((n,i)=>r.add(new Option(n,i)));r.disabled=false;
@@ -517,6 +520,50 @@ investmentButton.onclick=async()=>{
 };
 for(const control of [r,d,m,by('lang')])control.addEventListener('change',updateInvestmentEntry);
 updateInvestmentEntry();
+
+// National name search: one box over every mapped mahalla, so users need not know the district first.
+const searchBox=by('mahallaSearch'),searchLabel=document.createElement('label'),searchCaption=document.createElement('span'),searchInput=document.createElement('input'),searchList=document.createElement('ul'),searchStatus=document.createElement('p');
+searchInput.type='search';searchInput.autocomplete='off';searchInput.spellcheck=false;searchInput.setAttribute('aria-controls','mahallaSearchResults');
+searchList.id='mahallaSearchResults';searchStatus.setAttribute('aria-live','polite');searchStatus.className='search-status';
+searchLabel.append(searchCaption,searchInput);searchBox.append(searchLabel,searchStatus,searchList);searchBox.hidden=false;
+const cyrillic={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ц:'s',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ў:'o',қ:'q',ғ:'g',ҳ:'h'};
+const fold=text=>text.toLowerCase().replace(/[а-яёўқғҳ]/g,c=>cyrillic[c]??c).normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[ʻʼ‘’'`´ʹ]/g,'').replace(/\s+/g,' ').trim();
+let searchIndex=null,searchLoading=null;
+function loadSearchIndex(){
+ searchLoading??=Promise.all(names.map((_,i)=>get('/assets/directory/'+i+'.json'))).then(files=>{
+  searchIndex=[];
+  files.forEach((file,region)=>{for(const [code,[district,rows]] of Object.entries(file))for(const [id,name] of rows)searchIndex.push({region,code,id,name,district,key:fold(name)})});
+  searchIndex.sort((a,b)=>a.name.localeCompare(b.name,'uz'));
+ }).catch(error=>{searchLoading=null;throw error});
+ return searchLoading;
+}
+function searchTranslate(){
+ searchCaption.textContent=tx('Mahallani nomi bo‘yicha qidirish','Поиск махалли по названию','Find a mahalla by name');
+ searchInput.placeholder=tx('Masalan: Navbahor','Например: Навбахор','For example: Navbahor');
+ runSearch();
+}
+async function runSearch(){
+ const query=fold(searchInput.value);
+ searchList.replaceChildren();
+ if(query.length<2){searchStatus.textContent='';return}
+ try{await loadSearchIndex()}catch{searchStatus.textContent=tx('Qidiruv ochilmadi.','Поиск недоступен.','Search is unavailable.');return}
+ if(fold(searchInput.value)!==query)return;
+ const tiers=[[],[],[],[]];
+ for(const row of searchIndex){const at=row.key.indexOf(query);if(at<0)continue;tiers[row.key===query?0:at===0?1:row.key.includes(' '+query)?2:3].push(row)}
+ const hits=tiers.flat(),shown=hits.slice(0,12);
+ searchStatus.textContent=hits.length?tx(`${hits.length} ta mahalla topildi`,`Найдено махаллей: ${hits.length}`,`${hits.length} mahalla${hits.length===1?'':'s'} found`)+(hits.length>shown.length?tx(' · birinchi 12 tasi',' · первые 12',' · first 12 shown'):''):tx('Mos mahalla topilmadi','Совпадений нет','No matching mahallas');
+ for(const hit of shown){
+  const item=document.createElement('li'),button=document.createElement('button'),name=document.createElement('strong'),place=document.createElement('span');
+  button.type='button';name.textContent=hit.name;place.textContent=hit.district+' · '+names[hit.region];button.append(name,place);
+  button.onclick=async()=>{searchList.replaceChildren();searchStatus.textContent='';searchInput.value=hit.name;await chooseHit(hit.region,hit.code,hit.id);updateInvestmentEntry();by('researchAtlas').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  item.append(button);searchList.append(item);
+ }
+}
+searchInput.addEventListener('input',runSearch);
+searchInput.addEventListener('focus',()=>{loadSearchIndex().catch(()=>{})},{once:true});
+searchInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();searchList.querySelector('button')?.click()}else if(event.key==='ArrowDown'){event.preventDefault();searchList.querySelector('button')?.focus()}else if(event.key==='Escape'){searchInput.value='';runSearch()}});
+searchList.addEventListener('keydown',event=>{const items=[...searchList.querySelectorAll('button')],at=items.indexOf(document.activeElement);if(at<0)return;if(event.key==='ArrowDown'){event.preventDefault();items[Math.min(at+1,items.length-1)].focus()}else if(event.key==='ArrowUp'){event.preventDefault();(at?items[at-1]:searchInput).focus()}});
+by('lang').addEventListener('change',searchTranslate);searchTranslate();
 map.on('click',async event=>{
  const serial=++clickSerial,initialVersion=version,{lat,lng}=event.latlng;
  const popup=L.popup().setLatLng(event.latlng).setContent(tx('Mahalla qidirilmoqda…','Поиск махалли…','Finding mahalla…')).openOn(map);

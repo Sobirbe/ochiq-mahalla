@@ -29,4 +29,15 @@ for fmt in ['csv','pdf','geojson','xlsx','png']:
     else:
         assert json.loads(raw)['features'] == features[:1]
 assert client.get('/download/csv').status_code == 400
+# Static assets: revalidatable caching, gzip copies when present, no path escape.
+plain = client.get('/assets/ui.js', headers={'Accept-Encoding': 'identity'})
+assert plain.headers['Cache-Control'] == 'public, no-cache' and 'Content-Encoding' not in plain.headers
+assert client.get('/assets/ui.js', headers={'If-None-Match': plain.headers['ETag']}).status_code == 304
+packed = client.get('/assets/ui.js', headers={'Accept-Encoding': 'gzip'})
+if packed.headers.get('Content-Encoding') == 'gzip':
+    import gzip
+    assert gzip.decompress(packed.data) == plain.data
+assert client.get('/assets/../app.py').status_code == 404
+assert client.get('/download/csv?id=DEMO-001').headers['Cache-Control'] == 'private, no-store'
+assert client.get('/healthz').json['status'] == 'ok'
 print('Public routes, demo geometry, assets and five export formats passed.')

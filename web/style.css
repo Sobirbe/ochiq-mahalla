@@ -11,3 +11,6 @@
 .facility-controls label{display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;min-height:25px}
 .facility-controls input{width:auto;margin:0}
 .facility-controls button{font-size:12px;margin-top:3px;padding:4px 8px}
+
+.mahalla-search{position:relative;margin:16px 0 12px}.mahalla-search label span{display:block;font-size:13px;font-weight:650;margin-bottom:4px}.mahalla-search input{width:100%;font-size:17px;padding:10px 14px}.mahalla-search ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.mahalla-search li button{width:100%;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;padding:8px 12px}.mahalla-search li button span{font-size:13px;color:#52665e}.mahalla-search li button:hover,.mahalla-search li button:focus-visible{background:#eef5ec;border-color:#286044;outline:none}.search-status{font-size:13px;margin:4px 0 0}.search-status:empty{display:none}
+.download-button{display:inline-block;margin-top:4px;padding:9px 16px;border:1px solid #286044;border-radius:6px;background:#154e43;color:white;text-decoration:none;font-weight:650}.download-button:hover,.download-button:focus-visible{background:#0f3b33}.download-button::before{content:'↓ '}
