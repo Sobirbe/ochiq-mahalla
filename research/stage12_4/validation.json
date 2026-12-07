@@ -1,0 +1,23 @@
+{
+  "profiles": 9471,
+  "conditional_fields": 28,
+  "eligible_values": 250032,
+  "peer_eligible": 9436,
+  "peer_links": 47180,
+  "distribution_cells": 6220,
+  "nonempty_distribution_cells": 5474,
+  "district_groups": 205,
+  "district_eligible": 204,
+  "browser_tests": "passed selected Chromium flows",
+  "source_sha256": "e3dcb8f29e4865584278b08401976c3fa0a00217440c4b09dc7c72721f61df0b",
+  "feature_median": [
+    6.787056897466534,
+    2.4040711814687525,
+    1.3899269340668332
+  ],
+  "feature_iqr": [
+    2.3776120722504475,
+    1.6549121297816347,
+    2.228832635469672
+  ]
+}

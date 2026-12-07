@@ -106,7 +106,8 @@ def passport_rows(code, mahalla=None):
     rows = []
     for c in codes:
         district, region = meta['districts'][c][:2]
-        for mid, (name, values, states, _hist, _scale, _area, _repaired, flags) in passport_district(c)['mahallas'].items():
+        for mid, row in passport_district(c)['mahallas'].items():
+            name, values, states, flags = row[0], row[1], row[2], row[7]
             if mahalla and mid != mahalla:
                 continue
             row = [int(mid), name, district, meta['regions'][region]]
@@ -173,6 +174,23 @@ def export(fmt):
     return send_file(out, as_attachment=True, download_name=stem + '.' + fmt, mimetype='application/octet-stream')
 
 @lru_cache(maxsize=1)
+def passport_ids():
+    return json.loads(Path('web/passport/ids.json').read_text())
+
+@app.get('/mahalla/<identifier>')
+def mahalla_page(identifier):
+    """Stand-alone, shareable digital passport. The shell is static; data loads per district."""
+    code = passport_ids().get(identifier)
+    if not code:
+        abort(404)
+    row = passport_district(code)['mahallas'][identifier]
+    district, region = passport_meta()['districts'][code][:2]
+    title = escape(f"{row[0]} · {district} · Ochiq Mahalla")
+    html = Path('web/mahalla.html').read_text()
+    return (html.replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title><meta property="og:title" content="{title}">')
+                .replace('data-mahalla=""', f'data-mahalla="{escape(identifier)}" data-district="{escape(code)}"'))
+
+@lru_cache(maxsize=1)
 def research_index():
     return json.loads(Path('research_index.json').read_text())
 
@@ -186,6 +204,16 @@ def research_record(identifier):
         f.seek(hit[0])
         line = f.read(hit[1]).decode('utf-8').rstrip('\r')
     return next(csv.DictReader([index['header'], line]))
+
+@app.get('/qr')
+def page_qr():
+    """QR code for a passport link on this site (only /mahalla/ paths, so it cannot point elsewhere)."""
+    from reportlab.graphics.barcode import createBarcodeDrawing
+    path = request.args.get('path', '')
+    if not path.startswith('/mahalla/') or len(path) > 200 or '//' in path:
+        abort(400)
+    qr = createBarcodeDrawing('QR', value=request.url_root.rstrip('/') + path, width=110, height=110)
+    return app.response_class(qr.asString('svg'), mimetype='image/svg+xml')
 
 @app.get('/view-qr')
 def view_qr():

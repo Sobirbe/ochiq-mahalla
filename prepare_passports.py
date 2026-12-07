@@ -85,6 +85,10 @@ def num(x):
     return v if math.isfinite(v) else None
 
 
+def pid_ok(mid, rows):
+    return all(r[0] != mid for r in rows) and len({r[0] for r in rows}) == len(rows)
+
+
 def dkey(code):
     return code.replace('+', '_')
 
@@ -186,6 +190,60 @@ for mid, p in profiles.items():
             B[f'{i}|{s}|{scope}'].append(v)
 bench = {k: [round(statistics.median(v), 6), len(v)] for k, v in B.items()}
 
+# Stage 12.4: territorial distributions (unweighted quantiles), national percentiles and structural peers.
+DIST = {}
+for r in csv.DictReader(gzip.open('research/stage12_4/territorial_distributions.csv.gz', 'rt', encoding='utf-8')):
+    scope = {'national': 'N', 'region': 'R:' + r['geography'], 'district': 'D:' + r['geography']}[r['scope']]
+    q = [num(r[k]) for k in ('p10', 'p25', 'median', 'p75', 'p90')]
+    DIST[f"{ki[r['indicator']]}|{r['sampling_m']}|{scope}"] = None if q[2] is None else [round(x, 6) for x in q] + [int(r['eligible_units']), int(r['total_units'])]
+assert len(DIST) == 6220 and sum(v is not None for v in DIST.values()) == 5474
+for k, (med, n) in bench.items():  # Stage 12.3 medians and Stage 12.4 quantiles must agree
+    assert DIST[k] is not None and abs(DIST[k][2] - med) < 1e-4 * max(1, abs(med)) and DIST[k][5] == n, k
+
+# National percentile: 100*(below + 0.5*equal)/n among eligible units of the same stratum (district context once per district).
+for i, ind in enumerate(indicators):
+    groups = defaultdict(list)
+    seen_d = set()
+    for mid, p in profiles.items():
+        v = p['v'][i]
+        if v is None:
+            continue
+        s = str(p['scale']) if ind['stratified'] else 'all'
+        if ind['group'] == 'district':
+            if p['dist'] in seen_d:
+                continue
+            seen_d.add(p['dist'])
+        groups[s].append(v)
+    ranks = {s: sorted(vals) for s, vals in groups.items()}
+    from bisect import bisect_left, bisect_right
+    for p in profiles.values():
+        p.setdefault('pct', [None] * len(indicators))
+        v = p['v'][i]
+        if v is None:
+            continue
+        vals = ranks[str(p['scale']) if ind['stratified'] else 'all']
+        lo, hi = bisect_left(vals, v), bisect_right(vals, v)
+        p['pct'][i] = round(100 * (lo + 0.5 * (hi - lo)) / len(vals))
+
+peers = defaultdict(list)
+for r in csv.DictReader(gzip.open('research/stage12_4/structural_peers.csv.gz', 'rt', encoding='utf-8')):
+    peers[int(r['mahalla_id'])].append((int(r['neighbor_order']), int(r['peer_id']), float(r['distance'])))
+assert sum(map(len, peers.values())) == 47180 and len(peers) == 9436
+pc = ki['ghsl_population_change']
+for mid, p in profiles.items():
+    p['peers'] = [[pid, round(d, 4), profiles[pid]['name'], profiles[pid]['dist'], None if profiles[pid]['v'][pc] is None else round(profiles[pid]['v'][pc], 2)]
+                  for _, pid, d in sorted(peers.get(mid, []))]
+    assert pid_ok(mid, p['peers'])
+
+# Stage 8 network access (experimental, held from verified display) and WorldPop 2015-2030 series.
+SERVICES = ['school', 'kindergarten', 'healthcare', 'hospital', 'bus_stop']
+history_wp = json.loads(gzip.decompress(__import__('base64').b64decode(Path('web/mahalla-history.b64').read_text())))
+for mid, p in profiles.items():
+    c = ctx[mid]
+    p['svc'] = [[None if num(c.get(f'stage8_{k}_{f}')) is None else round(num(c.get(f'stage8_{k}_{f}')), 1)
+                 for f in ('mean_route_m', 'within_pct_routable', 'routable_pct')] for k in SERVICES]
+    p['wp'] = history_wp.get(str(mid))
+
 dir_index = {}
 for i in range(len(json.loads(Path('web/directory/regions.json').read_text()))):
     for code in json.loads(Path(f'web/directory/{i}.json').read_text()):
@@ -196,18 +254,21 @@ meta = dict(version='Stage 12.2 database v0.1 · Stage 12.3 passport · 2026-12-
             history=[dict(key=k, label=l, unit=u, source=s, years=YEARS) for k, l, u, s in HISTORY],
             signals=[dict(key=k, label=l, note=n, count=counts[b]) for b, (k, l, n) in enumerate(SIGNALS)],
             thresholds=dict(heat_q3=round(heat_q3, 2), green_q1=round(green_q1 * 100, 2)),
-            bench={k: v for k, v in bench.items() if not k.split('|')[2].startswith('D:')}, held=held, mahallas=len(profiles))
+            bench={k: v for k, v in bench.items() if not k.split('|')[2].startswith('D:')},
+            dist={k: v for k, v in DIST.items() if not k.split('|')[2].startswith('D:')}, held=held, services=SERVICES, mahallas=len(profiles))
 dump = lambda obj: json.dumps(obj, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 (OUT / 'meta.json').write_text(dump(meta))
 
 by_district = defaultdict(dict)
 for mid, p in profiles.items():
     v = [None if x is None else round(x, 6) for x in p['v']]
-    by_district[p['dist']][mid] = [p['name'], v, p['s'], p['h'], p['scale'], p['area'], int(p['repaired']), p['w']]
+    by_district[p['dist']][mid] = [p['name'], v, p['s'], p['h'], p['scale'], p['area'], int(p['repaired']), p['w'], p['pct'], p['peers'], p['svc'], p['wp']]
 for code, rows in by_district.items():
     dbench = {k.rsplit('|', 1)[0]: v for k, v in bench.items() if k.endswith('|D:' + code)}
-    (OUT / 'd' / (dkey(code) + '.json')).write_text(dump(dict(code=code, mahallas=rows, bench=dbench)))
+    ddist = {k.rsplit('|', 1)[0]: v for k, v in DIST.items() if k.endswith('|D:' + code)}
+    (OUT / 'd' / (dkey(code) + '.json')).write_text(dump(dict(code=code, mahallas=rows, bench=dbench, dist=ddist)))
 
+(OUT / 'ids.json').write_text(dump({str(mid): p['dist'] for mid, p in profiles.items()}))
 warning = [[mid, p['name'], p['dist'], p['w']] for mid, p in sorted(profiles.items()) if p['w']]
 (OUT / 'warning.json').write_text(dump(warning))
 
