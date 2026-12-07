@@ -26,10 +26,11 @@ function printFieldBrief({title,place,geometry,groups,family,population,year,are
  for(const group of groups){
   if(group.shown)for(const pin of group.pins){
    const [x,y]=project([pin.point.lng,pin.point.lat]);
-   if(group.school)shape('circle',{cx:x,cy:y,r:4,fill:'#92561f'});
+   if(group.color)shape('rect',{x:x-3,y:y-3,width:6,height:6,fill:group.color,transform:group.symbol==='◆'?'rotate(45 '+x+' '+y+')':''});
+   else if(group.school)shape('circle',{cx:x,cy:y,r:4,fill:'#92561f'});
    else shape('path',{d:'M'+(x-4)+','+y+'h8 M'+x+','+(y-4)+'v8',stroke:'#075d75','stroke-width':2.5});
   }
-  add('p',(group.school?'● ':'+ ')+group.label+(group.shown?'':' · '+tx('qatlam yashirilgan','слой скрыт','layer hidden')));
+  add('p',(group.symbol?group.symbol+' ':group.school?'● ':'+ ')+group.label+(group.shown?'':' · '+tx('qatlam yashirilgan','слой скрыт','layer hidden')));
   if(group.shown&&group.pins.length)add('small',group.pins.slice(0,3).map(p=>p.name).join(' · ')+(group.pins.length>3?' …':''));
  }
  if(family)add('small',family);
