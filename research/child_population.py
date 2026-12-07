@@ -165,16 +165,22 @@ try:
     # Explicit Rasterio adapter (rather than auto-selected GDAL backend).
     # Use synthetic two-cell fractional sum as a unit test before national extraction.
     from exactextract.raster import NumPyRasterSource
-    test=gpd.GeoDataFrame({"id":["test"],"geometry":[box(.5,0,1.5,1)]},crs=4326)
+    test=gpd.GeoDataFrame({"mahalla_key":["mahalla_test_A","mahalla_test_B"],"geometry":[box(.5,0,1.5,1),box(0,0,1,1)]},crs=4326,index=[101,202])
     toy=NumPyRasterSource(np.array([[10.,20.]]),xmin=0,ymin=0,xmax=2,ymax=1,srs_wkt=shapes.crs.to_wkt())
-    check=exact_extract(toy,test,["sum","count"],include_cols=["id"],output="pandas")
-    assert abs(float(check["sum"].iloc[0])-15.)<1e-8 and abs(float(check["count"].iloc[0])-1.)<1e-8
+    check=exact_extract(toy,test,["sum","count"],include_cols=["mahalla_key"],output="pandas").set_index("mahalla_key")
+    assert set(check.index)=={"mahalla_test_A","mahalla_test_B"},"Feature key round trip failed"
+    assert abs(float(check.loc["mahalla_test_A","sum"])-15.)<1e-8 and abs(float(check.loc["mahalla_test_A","count"])-1.)<1e-8 and abs(float(check.loc["mahalla_test_B","sum"])-10.)<1e-8,"Synthetic extraction failed"
+    report["synthetic_feature_key_and_fractional_test"]="passed"
+    print("Synthetic feature key and fractional test passed",flush=True)
+    # exactextract JSONFeature reserves id for the top-level feature/index, not its properties.
+    # Use an unambiguous property key and verify the exact set and uniqueness on every extraction.
+    shapes=shapes.rename(columns={"id":"mahalla_key"})
     def aggregate(path,sh):
         with rasterio.open(path) as src:
-            result=exact_extract(RasterioRasterSource(src),sh,["sum","count"],include_cols=["id"],output="pandas",strategy="raster-sequential")
-        assert len(result)==len(sh) and set(result["id"].astype(str))==set(sh["id"])
+            result=exact_extract(RasterioRasterSource(src),sh,["sum","count"],include_cols=["mahalla_key"],output="pandas",strategy="raster-sequential")
+        assert len(result)==len(sh) and result["mahalla_key"].is_unique and set(result["mahalla_key"].astype(str))==set(sh["mahalla_key"]),f"Mahalla key mismatch: {path.name}"
         vals={}
-        for i,s,c in zip(result["id"],result["sum"],result["count"]):
+        for i,s,c in zip(result["mahalla_key"],result["sum"],result["count"]):
             vals[str(i)]=(float(s) if pd.notna(s) and math.isfinite(s) and s>=0 and c>0 else None,float(c))
         return vals
     stats={k:aggregate(p,shapes) for k,p in paths.items()}
@@ -187,8 +193,8 @@ try:
     # Independent small-window crosscheck using exact intersection against native pixels.
     sampled=0;max_error=0.;checks=[]
     with rasterio.open(paths["proxy"]) as src:
-        for _,row in shapes.sort_values("id").iterrows():
-            i=row["id"];v=stats["proxy"][i][0]
+        for _,row in shapes.sort_values("mahalla_key").iterrows():
+            i=row["mahalla_key"];v=stats["proxy"][i][0]
             if v is None or v<=0:continue
             from rasterio.windows import from_bounds
             x=from_bounds(*row.geometry.bounds,transform=src.transform)
@@ -208,7 +214,7 @@ try:
     # Require complete age coverage of positive modeled population (tiny floating tolerance).
     # Empty/nodata-only polygons are held, not zero; measured modeled zeros remain valid.
     age={};quality=[]
-    for i in shapes.id:
+    for i in shapes.mahalla_key:
         p,pc=stats["proxy"][i];t,tc=stats["total_valid"][i];m,mc=stats["missing_population"][i]
         if p is None or t is None or m is None or tc<=0:status="no_valid_support"
         elif m>1e-5+1e-8*t:status="missing_age_on_populated_cells"
@@ -225,4 +231,7 @@ try:
 except Exception as e:
     report["age_specific_status"]="blocked"
     report["age_specific_error"]=type(e).__name__+": "+str(e)
+    import traceback
+    traceback.print_exc()
 save()
+if report.get("age_specific_gate")!="passed":sys.exit("Age-specific research gate did not pass; outputs held for review")
