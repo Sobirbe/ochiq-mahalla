@@ -72,3 +72,12 @@ assert len(row[8]) == 28 and len(row[9]) == 5 and len(row[10]) == 5 and len(row[
 assert client.get('/qr?path=/mahalla/52').mimetype == 'image/svg+xml'
 assert client.get('/qr?path=https://example.com').status_code == 400
 print('Passports, early-warning signals, real-data downloads, research rows and static assets passed.')
+
+# Dedicated side-by-side comparison uses existing public passport API.
+compare = client.get('/assets/compare.html?lang=en&ids=52')
+assert compare.status_code == 200 and b'id="comparison"' in compare.data
+assert b'/assets/compare.html' in client.get('/').data
+assert b'/assets/compare.html' in client.get('/assets/mahalla.js').data
+ids = client.get('/assets/passport/ids.json').json
+assert len(ids) == 9471 and ids['52'] == '1718236'
+print('Comparative page and data endpoints passed.')
