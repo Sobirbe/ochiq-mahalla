@@ -26,7 +26,9 @@ function printFieldBrief({title,place,geometry,groups,family,population,year,are
  for(const group of groups){
   if(group.shown)for(const pin of group.pins){
    const [x,y]=project([pin.point.lng,pin.point.lat]);
-   if(group.color)shape('rect',{x:x-3,y:y-3,width:6,height:6,fill:group.color,transform:group.symbol==='◆'?'rotate(45 '+x+' '+y+')':''});
+   if(group.color&&!['■','◆'].includes(group.symbol)){
+    const symbol=doc.createElementNS(ns,'text');symbol.setAttribute('x',x);symbol.setAttribute('y',y+4);symbol.setAttribute('fill',group.color);symbol.setAttribute('text-anchor','middle');symbol.textContent=group.symbol;svg.append(symbol);
+   }else if(group.color)shape('rect',{x:x-3,y:y-3,width:6,height:6,fill:group.color,transform:group.symbol==='◆'?'rotate(45 '+x+' '+y+')':''});
    else if(group.school)shape('circle',{cx:x,cy:y,r:4,fill:'#92561f'});
    else shape('path',{d:'M'+(x-4)+','+y+'h8 M'+x+','+(y-4)+'v8',stroke:'#075d75','stroke-width':2.5});
   }
