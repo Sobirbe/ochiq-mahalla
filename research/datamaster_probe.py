@@ -18,8 +18,8 @@ def fetch(url):
     req=urllib.request.Request(url,headers={"User-Agent":"OchiqMahalla research public data audit/1.0"})
     with urllib.request.urlopen(req,timeout=25) as r:
         if urllib.parse.urlsplit(r.url).hostname!="edcenters.datamaster.uz":raise ValueError("external redirect")
-        raw=r.read(35_000_001)
-        if len(raw)>35_000_000:raise ValueError("size limit")
+        raw=r.read(150_000_001)
+        if len(raw)>150_000_000:raise ValueError("size limit")
         return raw,r.headers.get("Content-Type")
 out=pathlib.Path("probe");out.mkdir(exist_ok=True)
 report={"source":BASE,"mode":"one-time read-only public frontend inspection","assets":[]}
