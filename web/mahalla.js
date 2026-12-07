@@ -25,7 +25,7 @@ const info=(key,label)=>window.OMG?OMG.button(key,label,lang):null;
 const badge=k=>h('span',{class:'om-badge om-badge-'+k},pick(BADGE[k]));
 const EVIDENCE={'official-source district context':['Tuman statistikasi (rasmiy manba)','Районная статистика (официальный источник)','Official-source district statistics'],'gridded climate estimate':['Iqlim katakli bahosi','Климатическая оценка по сетке','Gridded climate estimate'],'satellite-derived':['Sun’iy yo‘ldosh ma’lumoti','Спутниковые данные','Satellite-derived'],'modelled estimate':['Model bahosi','Модельная оценка','Modelled estimate'],'climate model ensemble':['Iqlim modellari ansambli','Ансамбль климатических моделей','Climate model ensemble'],'modelled water balance':['Suv balansi modeli','Модель водного баланса','Modelled water balance'],'reanalysis estimate':['Reanaliz bahosi','Оценка реанализа','Reanalysis estimate'],'soil model':['Tuproq modeli','Модель почв','Soil model'],'hazard and population model':['Xavf va aholi modeli','Модель опасности и населения','Hazard and population model']};
 const STATUS=[null,['Ma’lumot yo‘q','Нет данных','No data'],['Qo‘llanmaydi yoki sifat mezoniga mos emas','Неприменимо или не прошло проверку качества','Not applicable or below the quality gate']];
-const TABS=[['demo',['Aholi','Население','Population']],['services',['Xizmatlar','Услуги','Services']],['env',['Harorat va o‘simlik','Температура и растительность','Heat & vegetation']],['climate',['Iqlim va suv','Климат и вода','Climate & water']],['hazard',['Xavf omillari','Факторы риска','Hazards']],['district',['Tuman iqtisodiyoti','Экономика района','District economy']],['future',['2035 ssenariylari','Сценарии 2035','2035 scenarios']],['sources',['Manbalar','Источники','Sources']]];
+const TABS=[['demo',['Aholi','Население','Population']],['kids',['Bog‘chalar','Детские сады','Kindergartens']],['services',['Xizmatlar','Услуги','Services']],['env',['Harorat va o‘simlik','Температура и растительность','Heat & vegetation']],['climate',['Iqlim va suv','Климат и вода','Climate & water']],['hazard',['Xavf omillari','Факторы риска','Hazards']],['district',['Tuman iqtisodiyoti','Экономика района','District economy']],['future',['2035 ssenariylari','Сценарии 2035','2035 scenarios']],['sources',['Manbalar','Источники','Sources']]];
 const SERVICE=[['Maktab','Школа','School'],['Bog‘cha','Детский сад','Kindergarten'],['Tibbiy punkt','Медпункт','Healthcare'],['Shifoxona','Больница','Hospital'],['Avtobus bekati','Автобусная остановка','Bus stop']];
 
 let M,D,row,geometry,tab=(location.hash.match(/tab=(\w+)/)||[])[1]||'demo';
@@ -94,6 +94,7 @@ function tabContent(){
   h('p',null,h('a',{href:mapLink()},t('Maktablar, tibbiyot, bog‘chalar va bekatlarni xaritada ko‘rish →','Школы, медучреждения, сады и остановки на карте →','See schools, healthcare, kindergartens and stops on the map →')))];
  if(tab==='env')return [grid(...list('env').map(i=>card(i)),seriesCard(pick(M.history[1].label)+' · 2021–2025',r.hist[1],M.history[1].years,'index',M.history[1].source,null,'satellite'))];
  if(tab==='climate')return [grid(...list('climate').map(i=>card(i)),seriesCard(pick(M.history[0].label)+' · 2021–2025',r.hist[0],M.history[0].years,'days',M.history[0].source,null,'model'),seriesCard(pick(M.history[2].label)+' · 2021–2025',r.hist[2],M.history[2].years,'mm',M.history[2].source,null,'model'))];
+ if(tab==='kids')return kidsTab();
  if(tab==='hazard')return [grid(...list('hazard').map(i=>card(i)))];
  if(tab==='district')return [h('p',{class:'om-note'},t('Bu ko‘rsatkichlar tuman uchun bitta qiymat; tumandagi barcha mahallalarda bir xil. Mahalla statistikasi emas.','Это одно значение на район, одинаковое для всех его махаллей. Не статистика махалли.','One value per district, identical for every mahalla in it. Not mahalla statistics.')),grid(...list('district').map(i=>card(i)))];
  if(tab==='future')return [h('p',{class:'om-note'},t('Ssenariylar aniq prognoz emas. Ikki aholi taqsimoti alohida ko‘rsatiladi va o‘rtachasi olinmaydi.','Сценарии — не точный прогноз. Два распределения населения показаны отдельно и не усредняются.','Scenarios, not forecasts. The two population allocations are shown separately and never averaged.')),grid(...list('future').map(i=>card(i)))];
@@ -147,7 +148,7 @@ function render(){
  const app=document.getElementById('app');
  const shareBtn=h('button',{type:'button',class:'om-btn om-btn-primary',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share'));
  const qr=h('img',{class:'om-qr',alt:t('Pasport QR-kodi','QR-код паспорта','Passport QR code'),src:'/qr?path='+encodeURIComponent('/mahalla/'+ID+'?lang='+lang),width:'96',height:'96'});
- const dl=(fmt,label)=>h('a',{class:'om-btn',href:'/download/'+fmt+'?'+new URLSearchParams({district:CODE,mahalla:ID})},label);
+ const dl=(fmt,label)=>h('a',{class:'om-btn',href:'/download/'+fmt+'?'+new URLSearchParams({district:CODE,mahalla:ID,lang})},label);
  const facts=[t('maydon','площадь','area')+' '+(r.area==null?'—':num(r.area,2)+' km²'),r.scale?t('o‘simlik tanlamasi','выборка растительности','vegetation sampling')+' '+r.scale+' m':null,r.repaired?t('chegara tuzatilgan','граница исправлена','boundary repaired'):null,CODE.includes('+')?t('birlashtirilgan tuman guruhi','объединённая группа районов','combined district group'):null].filter(Boolean);
  app.replaceChildren(
   h('section',{class:'om-hero'},h('div',null,
@@ -160,6 +161,33 @@ function render(){
   h('div',{class:'om-body'},h('div',{class:'om-content'},tabContent()),side()));
  document.getElementById('omFoot').replaceChildren(h('span',null,M.version+' · '+t('Manbalar: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).','Источники: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).','Sources: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).')));
  miniMap=null;drawMap();
+}
+// Kindergarten tab: official SIAT children aged 3-5 allocated to the mahalla, regional coverage,
+// Stage 8 walking access (experimental) and the nearest kindergartens mapped in OpenStreetMap.
+let KIDS=null,kidsLoading=false;
+function loadKids(){if(kidsLoading)return;kidsLoading=true;
+ Promise.all([fetch('/assets/atlas/kids.json').then(r=>r.json()),fetch('/assets/atlas/names.json').then(r=>r.json()),fetch('/assets/preschools.b64').then(r=>r.text())]).then(async([k,names,b64])=>{
+  const bytes=Uint8Array.from(atob(b64.trim()),c=>c.charCodeAt(0));
+  const pts=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  const idx=names.findIndex(n=>n[0]===ID);KIDS={k,row:idx>=0?k.rows[idx]:null,pts};if(tab==='kids')render()}).catch(()=>{KIDS={error:true};if(tab==='kids')render()})}
+function kidsTab(){
+ if(!KIDS){loadKids();return [h('p',{class:'om-loading'},'…')]}
+ if(KIDS.error||!KIDS.row)return [h('p',{class:'om-note'},t('Bog‘cha ma’lumotlari yuklanmadi.','Данные о детских садах не загрузились.','Kindergarten data did not load.'))];
+ const [children,access,lat,lon,flag]=KIDS.row,reg=KIDS.k.regions[region()],cov=reg?reg.coverage[reg.coverage.length-1]:null,nat=KIDS.k.national[KIDS.k.national.length-1];
+ const km=(a,b,c,d)=>{const q=Math.PI/180;return 6371*Math.hypot((d-b)*q*Math.cos((a+c)/2*q),(c-a)*q)};
+ const near=KIDS.pts.map(p=>[km(lat,lon,p[0],p[1]),p]).sort((a,b)=>a[0]-b[0]).slice(0,5);
+ const sv=R().svc[1]||[];
+ const box=(title,key,kindName,value,meta)=>h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,title,key?info(key,title):null),badge(kindName)),h('p',{class:'om-value'},value),meta?h('p',{class:'om-meta'},meta):null);
+ return [h('p',{class:'om-note'},t('Mamlakat bo‘yicha 1,7 mln bola bog‘cha navbatida (Hisob palatasi, 2026). Quyida — shu mahalla uchun ehtiyoj va yaqin bog‘chalar.','По стране 1,7 млн детей в очереди в детсады (Счётная палата, 2026). Ниже — потребность этой махалли и ближайшие сады.','Nationally 1.7 million children are waiting for a kindergarten place (Accounts Chamber, 2026). Below: this mahalla’s demand and nearby kindergartens.')),
+  flag?h('p',{class:'om-note om-note-exp'},t('Diqqat: bu poligon aholisi juda katta (25 000+) — baho ishonchsiz.','Внимание: население полигона очень большое (25 000+) — оценка ненадёжна.','Warning: this polygon’s population is very large (25,000+); the estimate is unreliable.')):null,
+  h('div',{class:'om-grid'},
+   box(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),'kg_children','model',children==null?'—':fmt(children,'people'),t('Tuman bo‘yicha rasmiy son (SIAT, 2026), aholi ulushi bo‘yicha taqsimlangan','Официальное число по району (SIAT, 2026), распределено по доле населения','Official district count (SIAT, 2026), allocated by population share')),
+   box(t('Hudud bo‘yicha qamrov, 2025','Охват по региону, 2025','Regional coverage, 2025'),'kg_coverage','official',cov==null?'—':num(cov)+'%',M.regions[region()]+' · '+t(`respublika ${num(nat)}%, maqsad 78%`,`по стране ${num(nat)}%, цель 78%`,`national ${num(nat)}%, target 78%`)),
+   box(t('Bog‘chagacha piyoda yetish','Пешая доступность сада','Walking access to a kindergarten'),'svc_kindergarten','experimental',access==null?'—':num(access,0)+'%',t('Belgilangan masofadagi uylar ulushi; o‘rtacha yo‘l ','Доля домов в пределах порога; средний путь ','Share of homes within the threshold; mean route ')+(sv[0]==null?'—':fmt(sv[0],'m')))),
+  h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,t('Eng yaqin xaritalangan bog‘chalar','Ближайшие сады на карте','Nearest mapped kindergartens'),info('kg_points',t('Xaritadagi bog‘chalar','Сады на карте','Mapped kindergartens'))),badge('experimental')),
+   h('ul',{class:'om-near'},near.map(([d,p])=>h('li',null,h('span',null,p[3]||p[5]||t('Nomsiz','Без названия','Unnamed')),h('b',null,num(d,1)+' km')))),
+   h('p',{class:'om-meta'},t('OpenStreetMap: 2 223 ta bog‘cha, mamlakatda ~37 ming — ro‘yxat to‘liq emas.','OpenStreetMap: 2 223 сада из ~37 тыс. — список неполный.','OpenStreetMap: 2,223 of ~37,000 kindergartens — the list is incomplete.'))),
+  h('p',null,h('a',{href:'/bogchalar?lang='+lang+'&m='+ID},t('Bog‘chalar sahifasi →','Страница «Детские сады» →','Kindergartens page →')),' · ',h('a',{href:'/xarita?lang='+lang+'&layer=kg_children&m='+ID},t('Xaritada ko‘rish →','Показать на карте →','Show on map →')))];
 }
 let miniMap=null;
 function drawMap(){

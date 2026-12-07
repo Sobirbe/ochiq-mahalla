@@ -13,6 +13,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 app = Flask(__name__, static_folder=None)
+# Railway terminates HTTPS at its proxy: trust one hop so absolute links (QR, PDF, previews) use https.
+from werkzeug.middleware.proxy_fix import ProxyFix
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 font = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
 @app.after_request
@@ -74,7 +77,7 @@ def directory():
                         parts.insert(0, name)
         title = escape(' · '.join(parts))
         html = Path('web/index.html').read_text()
-        return html.replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title><meta property="og:title" content="{title}">')
+        return html.replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title>' + preview_tags(title, 'Ochiq Mahalla: mahalla ma’lumotlari katalogi.'))
     return send_from_directory('web','index.html')
 
 @app.get('/assets/<path:name>')
@@ -165,20 +168,9 @@ def export(fmt):
                     for f in boundaries['features'] if str(f['properties']['id']) in by_id]
         out.write(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False).encode())
     elif fmt == 'pdf' and mahalla:
-        pdfmetrics.registerFont(TTFont('Observatory', font))
-        pdf = Canvas(out)
-        row = rows[0]
-        lines = [f'Ochiq Mahalla · {row[1]}', f'{row[2]} · {row[3]} · ID {row[0]}', 'Research prototype: modelled and satellite-derived estimates, not official statistics.', '']
-        for i, ind in enumerate(meta['indicators']):
-            v = row[4 + 2 * i]
-            shown = '—' if v == '' else f'{v * 100 if ind["unit"] == "fraction" else v:,.2f} {"%" if ind["unit"] == "fraction" else ind["unit"]}'
-            lines.append(f'{ind["label"][2]}: {shown}  ({ind["period"]}; {ind["evidence"]})')
-        for i, line in enumerate(lines):
-            if i and i % 34 == 0:
-                pdf.showPage()
-            pdf.setFont('Observatory', 9.5)
-            pdf.drawString(32, 805 - 22 * (i % 34), line[:120])
-        pdf.save()
+        from pdf_passport import build
+        url = request.url_root.rstrip('/') + '/mahalla/' + mahalla
+        out.write(build(meta, passport_district(code), code, mahalla, request.args.get('lang', 'uz'), url))
     else:
         abort(404)
     out.seek(0)
@@ -187,6 +179,15 @@ def export(fmt):
 @lru_cache(maxsize=1)
 def passport_ids():
     return json.loads(Path('web/passport/ids.json').read_text())
+
+def preview_tags(title, description):
+    image = request.url_root.rstrip('/') + '/assets/og.png'
+    return (f'<meta name="description" content="{description}"><meta property="og:title" content="{title}">'
+            f'<meta property="og:description" content="{description}"><meta property="og:type" content="website">'
+            f'<meta property="og:site_name" content="Ochiq Mahalla"><meta property="og:image" content="{image}">'
+            f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+            f'<meta name="twitter:card" content="summary_large_image">')
+
 
 PAGE_META = {
     'home': ('Ochiq Mahalla — O‘zbekiston mahallalari ochiq ma’lumotlari',
@@ -201,9 +202,7 @@ PAGE_META = {
 
 def insight_page(page):
     title, description = (escape(x) for x in PAGE_META.get(page, ('Ochiq Mahalla', '')))
-    head = (f'<title>{title}</title><meta name="description" content="{description}">'
-            f'<meta property="og:title" content="{title}"><meta property="og:description" content="{description}">'
-            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Ochiq Mahalla">')
+    head = f'<title>{title}</title>' + preview_tags(title, description)
     html = (Path('web/insight.html').read_text().replace('data-page=""', f'data-page="{page}"')
             .replace('<title>Ochiq Mahalla</title>', head))
     return app.response_class(html, mimetype='text/html')
@@ -226,7 +225,9 @@ def method_page():
 
 @app.get('/xarita')
 def atlas_page():
-    return app.response_class(Path('web/atlas.html').read_text(), mimetype='text/html')
+    title = 'Milliy xarita · Ochiq Mahalla'
+    head = f'<title>{title}</title>' + preview_tags(title, '9 471 mahalla bo‘yicha 42 qatlam: aholi, bog‘chalar, issiqlik, o‘simlik, suv va xavf omillari, 2015–2030.')
+    return app.response_class(Path('web/atlas.html').read_text().replace('<title>Ochiq Mahalla</title>', head, 1), mimetype='text/html')
 
 @app.get('/mahalla/<identifier>')
 def mahalla_page(identifier):
@@ -238,7 +239,8 @@ def mahalla_page(identifier):
     district, region = passport_meta()['districts'][code][:2]
     title = escape(f"{row[0]} · {district} · Ochiq Mahalla")
     html = Path('web/mahalla.html').read_text()
-    return (html.replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title><meta property="og:title" content="{title}">')
+    description = escape(f"{row[0]} mahallasi ({district}): aholi, bog‘chalar, issiqlik, o‘simlik, suv va xavf omillari — tuman va respublika bilan solishtirish.")
+    return (html.replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title>' + preview_tags(title, description))
                 .replace('data-mahalla=""', f'data-mahalla="{escape(identifier)}" data-district="{escape(code)}"'))
 
 @lru_cache(maxsize=1)
