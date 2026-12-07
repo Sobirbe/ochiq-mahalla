@@ -79,11 +79,14 @@ assert atlas_shapes['ids'] == atlas_values['ids'] and len(atlas_values['ids']) =
 assert all(len(col) == 9471 for col in atlas_values['ind'] + atlas_values['wp'] + atlas_values['svc'])
 print('Passports, early-warning signals, real-data downloads, research rows and static assets passed.')
 
-# Dedicated side-by-side comparison uses existing public passport API.
-compare = client.get('/assets/compare.html?lang=en&ids=52')
-assert compare.status_code == 200 and b'id="comparison"' in compare.data
-assert b'/assets/compare.html' in client.get('/').data
-assert b'/assets/compare.html' in client.get('/assets/mahalla.js').data
+# Side-by-side comparison and early-warning pages (the old compare.html address forwards).
+for path, page in (('/taqqoslash?lang=en&ids=52', b'data-page="compare"'), ('/ogohlantirish', b'data-page="warning"')):
+    response = client.get(path)
+    assert response.status_code == 200 and page in response.data and b'insight.js' in response.data
+assert b'/taqqoslash' in client.get('/assets/compare.html').data
+assert b'/taqqoslash' in client.get('/').data and b'/taqqoslash' in client.get('/assets/mahalla.js').data
 ids = client.get('/assets/passport/ids.json').json
 assert len(ids) == 9471 and ids['52'] == '1718236'
+names = json.loads(Path('web/atlas/names.json').read_text())
+assert len(names) == 9471 and ['52', 'Yangi Vagʻashti', '1718236'] in names
 print('Comparative page and data endpoints passed.')

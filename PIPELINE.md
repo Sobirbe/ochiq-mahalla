@@ -22,6 +22,8 @@ Each indicator card shows the value, unit, period, evidence class, source and li
 ## Pages
 
 - `/xarita`: national map explorer. One layer at a time, by mahalla, district (median, or total for counts) or region. Layers with annual series (WorldPop 2015–2030, hot days, NDVI and rainfall 2021–2025) get a year slider and a value/change switch; class breaks are fixed across all years of a layer so colours stay comparable. The URL keeps layer, level, year, mode and the selected mahalla, so every view can be shared. CSV export covers the current view.
+- `/ogohlantirish`: the five screening signals with counts, a regional breakdown (absolute counts plus share of the region's mahallas) and a ranked, filterable list with CSV export. Ticked rows go into a comparison tray (up to four, kept in the browser).
+- `/taqqoslash`: up to four mahallas side by side, with national percentiles, highest/lowest marks per row, the national median and the 20 m / 100 m vegetation-sample warning. `/assets/compare.html` forwards here.
 - `/mahalla/<id>`: full passport with district, regional and national distributions (Stage 12.4), national percentiles and five structural peers.
 
 ## Early-warning screening

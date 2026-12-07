@@ -154,6 +154,9 @@ def main():
     assert sum(1 for f in v["flags"] if f & 1) == 914 and sum(1 for f in v["flags"] if f & 2) == 572
     assert sum(x is not None for x in v["wp"][0]) > 9000
     (OUT / "values.json").write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")))
+    # Small index for search and per-region totals on the early-warning and comparison pages.
+    names = [[i, n, d] for i, n, d in zip(v["ids"], v["name"], v["dist"])]
+    (OUT / "names.json").write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")))
     print(f"values: {(OUT / 'values.json').stat().st_size / 1e6:.2f} MB")
 
 

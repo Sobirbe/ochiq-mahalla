@@ -177,6 +177,18 @@ def export(fmt):
 def passport_ids():
     return json.loads(Path('web/passport/ids.json').read_text())
 
+def insight_page(page):
+    html = Path('web/insight.html').read_text().replace('data-page=""', f'data-page="{page}"')
+    return app.response_class(html, mimetype='text/html')
+
+@app.get('/ogohlantirish')
+def warning_page():
+    return insight_page('warning')
+
+@app.get('/taqqoslash')
+def compare_page():
+    return insight_page('compare')
+
 @app.get('/xarita')
 def atlas_page():
     return app.response_class(Path('web/atlas.html').read_text(), mimetype='text/html')
