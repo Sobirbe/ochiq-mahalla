@@ -142,9 +142,9 @@ const panel=document.createElement('div');panel.className='facility-controls';
 panel.hidden=true;controls.onAdd=()=>panel;controls.addTo(map);
 L.DomEvent.disableClickPropagation(panel);L.DomEvent.disableScrollPropagation(panel);
 const layerRows=new Map();
-function layerToggle(action){
+function layerToggle(action,parent=panel){
  const label=document.createElement('label'),input=document.createElement('input'),text=document.createElement('span');
- input.type='checkbox';label.append(input,text);panel.append(label);input.onchange=()=>action(input.checked);
+ input.type='checkbox';label.append(input,text);parent.append(label);input.onchange=()=>action(input.checked);
  return {input,text};
 }
 for(const group of [schoolPins,healthPins]){
@@ -644,7 +644,7 @@ shareButton.onclick=async()=>{
 async function restoreView(q){
  const select=(control,value)=>{if(value===null||!Array.from(control.options).some(o=>o.value===value))return false;control.value=value;return true};
  if(select(by('lang'),q.get('lang')))by('lang').dispatchEvent(new Event('change'));
- for(const t of accessTypes)if(q.get(t.key)==='1'){t.toggle.input.checked=true;t.group.addTo(map)}
+ for(const t of accessTypes)if(q.get(t.key)==='1'){if(extraType(t))extraLayers.open=true;t.toggle.input.checked=true;t.group.addTo(map)}
  familyOnly=q.get('family')==='1';
  if(q.get('schools')==='0')schoolPins.remove();
  if(q.get('health')==='0')healthPins.remove();
@@ -790,14 +790,24 @@ const localAccess=document.createElement('section');
 planning.prepend(localAccess);
 const accessTypes=[
  {key:'preschools',labels:['Bog‘chalar','Детские сады','Preschools'],icon:'◆',color:'#8b457a'},
- {key:'stops',labels:['Avtobus bekatlari','Автобусные остановки','Bus stops'],icon:'■',color:'#205c9e'}
+ {key:'stops',labels:['Avtobus bekatlari','Автобусные остановки','Bus stops'],icon:'■',color:'#205c9e'},
+ {key:'markets',labels:['Bozorlar','Базары и рынки','Bazaars and markets'],icon:'B',color:'#823a0b'},
+ {key:'water',labels:['Ichimlik suvi nuqtalari','Точки питьевой воды','Drinking-water points'],icon:'≈',color:'#005e88'},
+ {key:'pharmacies',labels:['Dorixonalar','Аптеки','Pharmacies'],icon:'℞',color:'#12603e'},
+ {key:'parks',labels:['Bog‘lar','Парки','Parks'],icon:'♣',color:'#3c6110'},
+ {key:'playgrounds',labels:['Bolalar maydonchalari','Детские площадки','Playgrounds'],icon:'★',color:'#883a73'},
+ {key:'sports',labels:['Sport maydonlari va inshootlari','Спортплощадки и сооружения','Sports grounds and facilities'],icon:'●',color:'#6346a1'}
 ];
 const insideText=()=>tx('chegara ichida','внутри границы','inside the boundary');
 const outsideText=()=>tx('eng yaqin tashqi nuqta','ближайшая точка снаружи','nearest outside');
 const accessSource=()=>tx('© OpenStreetMap · 01.12.2026. Masofa chegaradan to‘g‘ri chiziq bo‘yicha. Xarita qamrovi noma’lum.','© OpenStreetMap · 01.12.2026. Расстояние по прямой от границы. Полнота карты неизвестна.','© OpenStreetMap · 1 Dec 2026. Straight-line distance from the boundary. Map coverage is unknown.');
+const extraLayers=document.createElement('details'),extraLabel=document.createElement('summary');
+extraLayers.append(extraLabel);panel.append(extraLayers);
+const extraType=t=>!['stops','preschools'].includes(t.key);
+const accessCaveat=()=>tx('Ichimlik suvi belgisi suv sifati yoki ta’minot uzluksizligini tasdiqlamaydi. Jamoat uchun ochiqlik ayrim joylarda noma’lum.','Отметка питьевой воды не подтверждает качество или бесперебойную подачу. Общедоступность отдельных объектов неизвестна.','Water quality and reliability are unverified. Public access is unknown where no access tag is recorded.');
 for(const type of accessTypes){
  type.group=L.layerGroup();type.cache=new Map();
- type.toggle=layerToggle(on=>{if(on)type.group.addTo(map);else type.group.remove();});
+ type.toggle=layerToggle(on=>{if(on)type.group.addTo(map);else type.group.remove();},extraType(type)?extraLayers:panel);
 }
 async function localFacts(type,layer){
  const id=layer.feature.properties.id;
@@ -814,12 +824,13 @@ async function localFacts(type,layer){
 let accessVersion=0,accessText='';
 async function renderAccess(){
  const version=++accessVersion,layer=layers.get(m.value);
+ extraLabel.textContent=tx('Qo‘shimcha obyektlar','Другие объекты','More amenities');
  localAccess.replaceChildren();accessText='';printButton.disabled=true;
  for(const t of accessTypes){
   t.group.clearLayers();t.toggle.input.disabled=!layer;t.toggle.text.textContent=tx(...t.labels);
  }
  if(!layer)return;
- const note=document.createElement('small');note.textContent=accessSource();
+ const note=document.createElement('small');note.textContent=accessSource()+' '+accessCaveat();
  localAccess.append(note);
  const results=await Promise.allSettled(accessTypes.map(t=>localFacts(t,layer)));
  if(version!==accessVersion)return;
@@ -829,21 +840,23 @@ async function renderAccess(){
   localAccess.insertBefore(p,note);
   if(result.status==='rejected'){p.textContent=title+' · '+tx('Ma’lumot yuklanmadi','Данные не загрузились','Data unavailable');lines.push(p.textContent);return}
   const {inside,outside}=result.value;
-  const name=row=>(by('lang').value==='ru'?row[5]:row[4])||row[3]||title+' · OSM '+row[2];
+  const name=row=>({ru:row[5],uz:row[4],en:row[6]}[by('lang').value])||row[3]||title+' · OSM '+row[2];
   p.textContent=title+' · '+inside.length+' '+insideText();
   if(outside)p.append(' · '+outsideText()+': '+name(outside.row)+' ('+Math.round(outside.distance)+' m)');
   lines.push(p.textContent);
   for(const hit of outside?[...inside,outside]:inside){
    const [lat,lon,id]=hit.row,label=name(hit.row),desc=hit.distance?outsideText()+' · '+Math.round(hit.distance)+' m':insideText();
    const marker=L.marker([lat,lon],{title:label,icon:L.divIcon({className:'',html:'<b style="color:'+type.color+';background:white;border:1px solid;border-radius:4px;padding:2px">'+type.icon+'</b>',iconSize:[18,18]})});
-   const popup=document.createElement('div');popup.append(label,document.createElement('br'),desc,document.createElement('br'),schoolMapLinks(lat,lon));
+   const popup=document.createElement('div');popup.append(label,document.createElement('br'),desc);
+   if(extraType(type))popup.append(document.createElement('br'),tx('OSM kirish belgisi','Доступ по OSM','OSM access tag')+' · '+(hit.row[7]||tx('noma’lum','неизвестно','unknown')));
+   popup.append(document.createElement('br'),schoolMapLinks(lat,lon));
    bindAmenityName(marker,label);marker.bindPopup(popup);marker.shareId=type.key+'-'+id;marker.addTo(type.group);
    if(hit===outside)button(p,tx('Xaritada ko‘rish','Показать на карте','Show on map'),()=>{
     type.toggle.input.checked=true;type.group.addTo(map);map.setView(marker.getLatLng(),16);marker.openPopup();
    });
   }
  });
- accessText=lines.concat(accessSource()).join('\n');updateFacilityLegend();
+ accessText=lines.concat(note.textContent).join('\n');updateFacilityLegend();
 }
 
 function planningUpdate(){
