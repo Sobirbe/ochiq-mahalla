@@ -55,8 +55,20 @@ for g,rr in sorted(groups.items()):
     exact=[c for c in possible if norm(dirs[c][1])==norm(dn)]
     short=[c for c in possible if district(dirs[c][1])==district(dn)]
     hit=exact if exact else short
+    aliases={
+        ("andijon","jalolquduq tumani"):"1703211",
+        ("qashqadaryo","shahrisabz sh"):"1710405",
+        ("namangan","namangan tumani"):"1714401+1714212",
+        ("namangan","namangan shahri"):"1714401+1714212",
+        ("samarqand","kattaqorgon shahri"):"1718406",
+        ("sirdaryo","xavast tumani"):"1724235",
+        ("toshkent","pskent tumani"):"1727250",
+        ("xorazm","xiva sh"):"1733406",
+        ("qoraqalpogiston","ellikkala tumani"):"1735250"}
+    alias=aliases.get((region(rn),norm(dn)))
     if len(hit)==1:cross[g]=hit[0]
-    audit.append([ri,di,rn,dn,len(rr),cross.get(g,""),"unique_name" if g in cross else "unresolved"])
+    elif alias in possible:cross[g]=alias
+    audit.append([ri,di,rn,dn,len(rr),cross.get(g,""),("explicit_alias" if alias and cross.get(g)==alias and len(hit)!=1 else "unique_name") if g in cross else "unresolved"])
 # Address format marker evidence. Use complete words and explicit mahalla markers.
 MARK=r"(?:mfy|ofy|qfy|mahalla|mahallasi|mahalla fuqarolar yigini|ovul fuqarolar yigini|ms[gk]|mfg)"
 def is_marked(a,n):
@@ -70,7 +82,16 @@ def entity(r):
     return None
 patterns={}
 for c,(_,_,mm) in dirs.items():
-    patterns[c]=[(mid,n,re.compile(r"(?<![a-z0-9])(?:"+re.escape(k)+r" "+MARK+r"|"+MARK+r" "+re.escape(k)+r")(?![a-z0-9])"),re.compile(r"(?<![a-z0-9])"+re.escape(k)+r"(?![a-z0-9])") if len(k)>=4 else None) for mid,n,k in mm if k]
+    patterns[c]=[]
+    for mid,n,k in mm:
+        base=re.sub(r" (mfy|ofy|qfy|msg|msk|mfg)$","",k)
+        variants={base}
+        if c.startswith("1735"):
+            variants.update([base.replace("w","o"),base.replace("w","u")])
+        variants.discard("")
+        if not variants:continue
+        pat="(?:"+"|".join(re.escape(v) for v in sorted(variants,key=lambda v:(-len(v),v)))+")"
+        patterns[c].append((mid,n,re.compile(r"(?<![a-z0-9])(?:"+pat+r" "+MARK+r"|"+MARK+r" "+pat+r")(?![a-z0-9])"),re.compile(r"(?<![a-z0-9])"+pat+r"(?![a-z0-9])") if len(base)>=4 else None))
 seen=set();units=[];duplicates=0
 for r in active:
     a=norm(addr(r));e=entity(r)
@@ -128,14 +149,15 @@ try:
     # Registration records and child counts are not verified capacity or coverage.
     output=[];included=set();total_records=0;total_children=0
     for c,cc in sorted(dc.items()):
-        if "+" in c or c not in population or population[c]<=0:continue
-        n=sum(cc.values());p=population[c]
+        parts=c.split("+")
+        if any(k not in population or population[k]<=0 for k in parts):continue
+        n=sum(cc.values());p=sum(population[k] for k in parts)
         output.append([c,*dirs[c][:2],latest,p,n,round(n*1000/p,3),cc["explicit_unique"],cc["unmarked_unique"]])
         included.add(c);total_records+=n;total_children+=p
     with (OUT/"district_demographic_context.csv").open("w",encoding="utf-8",newline="") as f:
         w=csv.writer(f);w.writerow(["district_code","region","district","population_reference_year","official_children_age_3_5","deduplicated_active_registration_records","registration_records_per_1000_children_age_3_5","explicit_match_records","unmarked_match_records"]);w.writerows(output)
-    report["pilot_districts"]=[dict(code=row[0],region=row[1],district=row[2],children_age_3_5=row[4],registration_records=row[5],records_per_1000=row[6],explicit_matches=row[7]) for row in output if (district(row[2]) in {"kokdala","urgut","koson","namangan","andijon"})]
-    report["district_demographic_context"]={"source":siat_url,"raw_sha256":hashlib.sha256(raw_siat).hexdigest(),"normalized_sha256":digest,"year":latest,"districts":len(included),"national_age_3_5":population.get("1700"),"matched_district_children":total_children,"matched_district_registration_records":total_records,"excluded_from_demographic_join":sum(sum(c.values()) for k,c in dc.items() if k not in included),"interpretation":"Registration-record density, not kindergarten coverage, capacity, enrollment or queue."}
+    report["pilot_districts"]=[dict(code=row[0],region=row[1],district=row[2],children_age_3_5=row[4],registration_records=row[5],records_per_1000=row[6],explicit_matches=row[7]) for row in output if (district(row[2]) in {"kokdala","urgut","koson","namangan","andijon"} or row[0]=="1714401+1714212")]
+    report["district_demographic_context"]={"source":siat_url,"raw_sha256":hashlib.sha256(raw_siat).hexdigest(),"normalized_sha256":digest,"year":latest,"districts":len(included),"national_age_3_5":population.get("1700"),"matched_district_children":total_children,"matched_district_registration_records":total_records,"excluded_from_demographic_join":len(units)-total_records,"interpretation":"Registration-record density, not kindergarten coverage, capacity, enrollment or queue."}
 except Exception as e:report["district_demographic_error"]=type(e).__name__+": "+str(e)
 
 
