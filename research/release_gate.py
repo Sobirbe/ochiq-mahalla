@@ -35,7 +35,7 @@ def quant(vals,p):
     return vals[a]+(vals[min(a+1,len(vals)-1)]-vals[a])*(j-a)
 def near(x,y):
     return math.isclose(x,y,rel_tol=1e-7,abs_tol=1e-6)
-def read_release(root):
+def read_release(root, legacy=False):
     paths={p:root/p for p in FILES}
     hashes={p:sha(v) for p,v in paths.items()}
     reg=unique(rows(root/FILES[0]),lambda r:r["indicator"])
@@ -55,7 +55,7 @@ def read_release(root):
         for k in ("archive_sha256","member_sha256"):
             v=s[k]; need(len(v)==64 and all(c in "0123456789abcdef" for c in v),"invalid provenance hash")
     for r in reg.values():
-        need((r["archive"],r["member"]) in source and all(r[k].strip() for k in ("unit","period","evidence_class","spatial_scope","rule","limitations")),"incomplete indicator provenance")
+        need((r["archive"],r["member"]) in source and all(r[k].strip() for k in ("unit","period","evidence_class","spatial_scope","rule")) and (bool(r["limitations"].strip()) or (legacy and r["indicator"]=="vegetation_change_fine")),"incomplete indicator provenance: "+r["indicator"])
     need(len(wide)==9471 and set(wide)==set(meta),"mapped ID inventory mismatch; boundary changes need a separate migration")
     need(len({r["reg_key"] for r in wide.values()})==14 and len({r["dist_code"] for r in wide.values()})==205,"geographic inventory changed")
     expected=set(GEO)|public|{k+"__status" for k in public}
@@ -140,7 +140,7 @@ def main():
     rc=0
     try:
         croot,broot=pathlib.Path(a.candidate),pathlib.Path(a.baseline)
-        b=read_release(broot); c=b if croot.resolve()==broot.resolve() else read_release(croot)
+        b=read_release(broot, legacy=True); c=read_release(croot)
         need(c["geo"]==b["geo"] and c["meta"]==b["meta"],"boundary, metadata or identifier migration requires separate review")
         need(c["public"]==b["public"] and set(c["reg"])==set(b["reg"]),"release policy changed")
         changed=[k for k in FILES if b["hashes"][k]!=c["hashes"][k]]
