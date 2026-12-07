@@ -1,5 +1,5 @@
 """Privacy-preserving mahalla address matching. No row-level outputs."""
-import json, re, unicodedata, urllib.request, hashlib, pathlib, csv
+import json, re, unicodedata, urllib.request, hashlib, pathlib, csv, time
 from collections import Counter, defaultdict
 OUT=pathlib.Path("probe");OUT.mkdir(exist_ok=True)
 BASE="https://edcenters.datamaster.uz/"
@@ -39,6 +39,7 @@ for i,r in enumerate(names):
             assert str(mid) not in all_ids
             all_ids.add(str(mid))
 assert len(all_ids)==9471
+print("Directory checked:",len(all_ids),flush=True)
 active=[r for r in payload["centers"] if str(r.get("doc_id"))=="374" and r.get("status")=="ACTIVE"]
 def addr(r):
     # Use operating addresses only; never use owner registration address.
@@ -67,23 +68,28 @@ def entity(r):
         v=str(r.get(k) or "").strip()
         if v and v!="0":return k,v
     return None
+patterns={}
+for c,(_,_,mm) in dirs.items():
+    patterns[c]=[(mid,n,re.compile(r"(?<![a-z0-9])(?:"+re.escape(k)+r" "+MARK+r"|"+MARK+r" "+re.escape(k)+r")(?![a-z0-9])"),re.compile(r"(?<![a-z0-9])"+re.escape(k)+r"(?![a-z0-9])") if len(k)>=4 else None) for mid,n,k in mm if k]
 seen=set();units=[];duplicates=0
 for r in active:
     a=norm(addr(r));e=entity(r)
-    k=(e,a)
+    k=(e,source_group(r),a)
     if e and a and k in seen:duplicates+=1;continue
     if e and a:seen.add(k)
     units.append(r)
+print("Retained record units:",len(units),flush=True)
 counts=Counter();regional=defaultdict(Counter);dc=defaultdict(Counter);mc=defaultdict(Counter);sensitivity=Counter()
-for r in units:
+for ix,r in enumerate(units):
+    if ix%5000==0:print("Processed:",ix,flush=True)
     g=source_group(r);code=cross.get(g);a=norm(addr(r));reg=g[2] or "Unknown"
     if not a:st="no_operating_address"
     elif not code:st="district_unresolved"
     else:
         # Registration geography is a restriction, not verified operating geography.
-        candidates=dirs[code][2]
-        strict=[(mid,n) for mid,n,k in candidates if k and is_marked(a,k)]
-        loose=[(mid,n) for mid,n,k in candidates if len(k)>=4 and re.search(r"(?<![a-z0-9])"+re.escape(k)+r"(?![a-z0-9])",a)]
+        candidates=patterns[code]
+        strict=[(mid,n) for mid,n,p,q in candidates if p.search(a)]
+        loose=[(mid,n) for mid,n,p,q in candidates if q is not None and q.search(a)]
         if len(strict)==1:
             mid,n=strict[0];st="explicit_unique";mc[(code,mid,n)][st]+=1
         elif len(strict)>1:st="explicit_ambiguous"
@@ -109,5 +115,27 @@ with (OUT/"mahalla_matching_aggregates.csv").open("w",encoding="utf-8",newline="
     for (c,i,n),cc in sorted(mc.items()):
         if max(cc.values())>=5:w.writerow([c,i,n,*[cc[s] if cc[s]>=5 else "" for s in ("explicit_unique","unmarked_unique")]])
 report=dict(source=url,sha256=hashlib.sha256(raw).hexdigest(),active_records=len(active),identical_entity_address_duplicates=duplicates,retained_record_units=len(units),source_district_groups=len(groups),crosswalk_groups=len(cross),mapped_districts=len(set(cross.values())),matched_status=dict(counts),mahallas_with_explicit_match=sum(cc["explicit_unique"]>0 for cc in mc.values()),mahallas_with_explicit_count_min5=sum(cc["explicit_unique"]>=5 for cc in mc.values()),regions={k:dict(v) for k,v in regional.items()},limitations=["Text match, not verified facility location","Registration district used to constrain matches; may differ from operating district","Unmarked matches are exploratory and not published as verified","Duplicate entity/address record removal is not confirmed establishment deduplication","No capacity, enrolment, demand or walking-access estimates","No personal identifiers, residential addresses or precise coordinates retained"])
+
+# District demand context: the official 3–5 age group is not the full preschool-age group.
+try:
+    import sys
+    sys.path.insert(0,str(pathlib.Path("research").resolve()))
+    import siat_update
+    raw_siat,siat_url,_=siat_update.download("2838")
+    codes,years,obs,labels,digest=siat_update.parse(raw_siat,1,"age_3_5")
+    latest=max(years)
+    population={c:int(float(v)) for c,y,v in obs if y==latest}
+    # Registration records and child counts are not verified capacity or coverage.
+    output=[];included=set();total_records=0;total_children=0
+    for c,cc in sorted(dc.items()):
+        if "+" in c or c not in population or population[c]<=0:continue
+        n=sum(cc.values());p=population[c]
+        output.append([c,*dirs[c][:2],latest,p,n,round(n*1000/p,3),cc["explicit_unique"],cc["unmarked_unique"]])
+        included.add(c);total_records+=n;total_children+=p
+    with (OUT/"district_demographic_context.csv").open("w",encoding="utf-8",newline="") as f:
+        w=csv.writer(f);w.writerow(["district_code","region","district","population_reference_year","official_children_age_3_5","deduplicated_active_registration_records","registration_records_per_1000_children_age_3_5","explicit_match_records","unmarked_match_records"]);w.writerows(output)
+    report["district_demographic_context"]={"source":siat_url,"raw_sha256":hashlib.sha256(raw_siat).hexdigest(),"normalized_sha256":digest,"year":latest,"districts":len(included),"national_age_3_5":population.get("1700"),"matched_district_children":total_children,"matched_district_registration_records":total_records,"excluded_from_demographic_join":sum(sum(c.values()) for k,c in dc.items() if k not in included),"interpretation":"Registration-record density, not kindergarten coverage, capacity, enrollment or queue."}
+except Exception as e:report["district_demographic_error"]=type(e).__name__+": "+str(e)
+
 (OUT/"matching_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print(json.dumps(report,ensure_ascii=False,indent=2))
