@@ -3,19 +3,17 @@ from html import escape
 import io
 import json
 import mimetypes
+from functools import lru_cache
 from pathlib import Path
 from flask import Flask, abort, request, send_file, send_from_directory
 from werkzeug.security import safe_join
 from openpyxl import Workbook
-from PIL import Image, ImageDraw, ImageFont
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 app = Flask(__name__, static_folder=None)
-data = json.loads(Path('observatory.geojson').read_text())
 font = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-fields = ['id','region','name','population','employment','school_km','status']
 
 @app.after_request
 def headers(response):
@@ -83,66 +81,111 @@ def assets(name):
 
 @app.get('/healthz')
 def healthz():
-    return {'status': 'ok', 'features': len(data['features'])}
+    return {'status': 'ok', 'mahallas': passport_meta()['mahallas']}
 
-@app.get('/data')
-def dataset():
-    return data
+@lru_cache(maxsize=1)
+def passport_meta():
+    return json.loads(Path('web/passport/meta.json').read_text())
+
+@lru_cache(maxsize=32)
+def passport_district(code):
+    path = safe_join('web/passport/d', code.replace('+', '_') + '.json')
+    if not path or not Path(path).is_file():
+        abort(404)
+    return json.loads(Path(path).read_text())
+
+def passport_rows(code, mahalla=None):
+    """Header and rows of eligible passport values (masked values stay empty) for one district or the nation."""
+    meta = passport_meta()
+    codes = list(meta['districts']) if code == 'all' else [code]
+    status = ['eligible', 'missing', 'not_eligible']
+    header = ['mahalla_id', 'mahalla', 'district', 'region']
+    for ind in meta['indicators']:
+        header += [f"{ind['key']} [{ind['unit']}; {ind['period']}]", ind['key'] + '__status']
+    header += ['signal_' + s['key'] for s in meta['signals']]
+    rows = []
+    for c in codes:
+        district, region = meta['districts'][c][:2]
+        for mid, (name, values, states, _hist, _scale, _area, _repaired, flags) in passport_district(c)['mahallas'].items():
+            if mahalla and mid != mahalla:
+                continue
+            row = [int(mid), name, district, meta['regions'][region]]
+            for v, st in zip(values, states):
+                row += ['' if v is None else v, status[st]]
+            row += [int(bool(flags >> b & 1)) for b in range(len(meta['signals']))]
+            rows.append(row)
+    return header, rows
 
 @app.get('/download/<fmt>')
 def export(fmt):
-    ids = set(request.args.getlist('id'))
-    features = [f for f in data['features'] if f['properties']['id'] in ids]
-    if not features:
+    meta = passport_meta()
+    code = request.args.get('district', '')
+    mahalla = request.args.get('mahalla') or None
+    if code != 'all' and code not in meta['districts']:
         abort(400)
-    rows = [[f['properties'][key] for key in fields] for f in features]
+    if code == 'all' and fmt not in ('csv', 'xlsx'):
+        abort(400)
+    header, rows = passport_rows(code, mahalla)
+    if not rows:
+        abort(404)
+    stem = 'ochiq-mahalla-passports-' + ('uzbekistan' if code == 'all' else code.replace('+', '_') + ('-' + mahalla if mahalla else ''))
     out = io.BytesIO()
-    if fmt == 'geojson':
-        out.write(json.dumps(dict(type='FeatureCollection',features=features),ensure_ascii=False).encode())
-    elif fmt == 'csv':
+    if fmt == 'csv':
         s = io.StringIO()
-        csv.writer(s).writerows([fields,*rows])
+        csv.writer(s).writerows([header, *rows])
         out.write(s.getvalue().encode('utf-8-sig'))
     elif fmt == 'xlsx':
-        book = Workbook()
-        sheet = book.active
-        sheet.title = 'DEMO'
-        for row in [fields,*rows]:
+        book = Workbook(write_only=True)
+        sheet = book.create_sheet('passports')
+        for row in [header, *rows]:
             sheet.append(row)
+        notes = book.create_sheet('indicators')
+        notes.append(['indicator', 'label_en', 'unit', 'period', 'evidence', 'scope', 'rule', 'limitations', 'source', 'sha256'])
+        for ind in meta['indicators']:
+            notes.append([ind['key'], ind['label'][2], ind['unit'], ind['period'], ind['evidence'], ind['scope'], ind['rule'], ind['limitations'], ind['archive'] + ' / ' + ind['member'], ind['sha256']])
+        notes.append([])
+        notes.append(['Research prototype (' + meta['version'] + '). Modelled and satellite-derived estimates, not official mahalla statistics. Empty value = missing or not eligible; never zero.'])
         book.save(out)
-    elif fmt in ('pdf','png'):
-        lines = ['Ochiq Mahalla  /  DEMO','Synthetic indicators  |  Population · Employment (%) · School distance (km)','']
-        lines += [f'{r[0]}   {r[1]} / {r[2]}     {r[3]:,}   ·   {r[4]}%   ·   {r[5]} km' for r in rows]
-        if fmt == 'pdf':
-            pdfmetrics.registerFont(TTFont('Observatory',font))
-            pdf = Canvas(out)
-            for i,line in enumerate(lines):
-                if i and i%32 == 0:
-                    pdf.showPage()
-                pdf.setFont('Observatory',11)
-                pdf.drawString(35,800-23*(i%32),line)
-            pdf.save()
-        else:
-            img = Image.new('RGB',(1150,70+38*len(lines)),'#f5f8f4')
-            draw = ImageDraw.Draw(img)
-            face = ImageFont.truetype(font,22)
-            for i,line in enumerate(lines):
-                draw.text((32,24+i*38),line,font=face,fill='#133e39')
-            img.save(out,'PNG')
+    elif fmt == 'geojson':
+        boundaries = json.loads(Path('web/boundaries', code.replace('+', '_') + '.json').read_text())
+        by_id = {str(r[0]): dict(zip(header, r)) for r in rows}
+        features = [dict(f, properties={**f['properties'], **by_id[str(f['properties']['id'])]})
+                    for f in boundaries['features'] if str(f['properties']['id']) in by_id]
+        out.write(json.dumps(dict(type='FeatureCollection', features=features), ensure_ascii=False).encode())
+    elif fmt == 'pdf' and mahalla:
+        pdfmetrics.registerFont(TTFont('Observatory', font))
+        pdf = Canvas(out)
+        row = rows[0]
+        lines = [f'Ochiq Mahalla · {row[1]}', f'{row[2]} · {row[3]} · ID {row[0]}', 'Research prototype: modelled and satellite-derived estimates, not official statistics.', '']
+        for i, ind in enumerate(meta['indicators']):
+            v = row[4 + 2 * i]
+            shown = '—' if v == '' else f'{v * 100 if ind["unit"] == "fraction" else v:,.2f} {"%" if ind["unit"] == "fraction" else ind["unit"]}'
+            lines.append(f'{ind["label"][2]}: {shown}  ({ind["period"]}; {ind["evidence"]})')
+        for i, line in enumerate(lines):
+            if i and i % 34 == 0:
+                pdf.showPage()
+            pdf.setFont('Observatory', 9.5)
+            pdf.drawString(32, 805 - 22 * (i % 34), line[:120])
+        pdf.save()
     else:
         abort(404)
     out.seek(0)
-    return send_file(out,as_attachment=True,download_name='ochiq-mahalla-demo.'+fmt,mimetype='application/octet-stream')
+    return send_file(out, as_attachment=True, download_name=stem + '.' + fmt, mimetype='application/octet-stream')
+
+@lru_cache(maxsize=1)
+def research_index():
+    return json.loads(Path('research_index.json').read_text())
 
 @app.get('/research/<identifier>')
 def research_record(identifier):
-    from zipfile import ZipFile
-    with ZipFile('web/stage8.zip') as archive, archive.open('stage8_mahalla_context.csv') as binary:
-        rows = csv.DictReader(io.TextIOWrapper(binary, encoding='utf-8-sig'))
-        for row in rows:
-            if row['mahalla_id'] == identifier:
-                return row
-    abort(404)
+    index = research_index()
+    hit = index['rows'].get(identifier)
+    if not hit:
+        abort(404)
+    with open('stage8_context.csv', 'rb') as f:
+        f.seek(hit[0])
+        line = f.read(hit[1]).decode('utf-8').rstrip('\r')
+    return next(csv.DictReader([index['header'], line]))
 
 @app.get('/view-qr')
 def view_qr():

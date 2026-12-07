@@ -1,0 +1,20 @@
+{
+  "region": 14,
+  "district": 205,
+  "mahalla": 9471,
+  "source": 14,
+  "indicator": 35,
+  "mahalla_observation": 293601,
+  "district_observation": 820,
+  "observation_all": 331485,
+  "research_display": 265188,
+  "experimental_hold": 66297,
+  "eligible_all": 307162,
+  "missing_all": 10901,
+  "eligible_research": 250032,
+  "noneligible_with_value": 13422,
+  "geometry_matches": 9471,
+  "integrity_check": "ok",
+  "foreign_key_violations": 0,
+  "release_status": "internal research prototype; not approved for public release"
+}

@@ -1,44 +1,65 @@
 """Release checks executed in the same image that serves the application."""
+import csv
+import gzip
 import io
 import json
-from zipfile import ZipFile
-from PIL import Image
+from pathlib import Path
 from app import app
 from openpyxl import load_workbook
 
 client = app.test_client()
-for path in ['/','/assets/maplibre.css','/assets/maplibre.js','/assets/ui.js','/assets/style.css']:
-    assert client.get(path).status_code == 200
-features = client.get('/data').json['features']
-assert len(features) == len({f['properties']['id'] for f in features}) == 18
-for f in features:
-    assert f['properties']['status'] == 'demo'
-    assert f['geometry']['coordinates'][0][0] == f['geometry']['coordinates'][0][-1]
-for fmt in ['csv','pdf','geojson','xlsx','png']:
-    result = client.get('/download/'+fmt+'?id=DEMO-001')
-    assert result.status_code == 200 and 'attachment' in result.headers['Content-Disposition']
-    raw = result.data
+for path in ['/', '/assets/style.css', '/assets/directory.js', '/assets/passport.js', '/assets/passport/meta.json']:
+    assert client.get(path).status_code == 200, path
+page = client.get('/').data
+assert b'demoTools' not in page and b'ui.js' not in page and b'maplibre' not in page
+
+# Passport data: 9,471 mahallas, 28 public indicators, seven experimental indicators withheld.
+meta = client.get('/assets/passport/meta.json').json
+assert meta['mahallas'] == 9471 and len(meta['indicators']) == 28 and len(meta['held']) == 7
+assert not {i['key'] for i in meta['indicators']} & set(meta['held'])
+assert [s['count'] for s in meta['signals'][:3]] == [914, 572, 221]
+total = 0
+for code in meta['districts']:
+    rows = json.loads(Path('web/passport/d', code.replace('+', '_') + '.json').read_text())['mahallas']
+    total += len(rows)
+    for name, values, states, hist, *_ in rows.values():
+        assert len(values) == len(states) == 28 and len(hist) == 3
+        assert all((v is None) == (s != 0) for v, s in zip(values, states))
+assert total == 9471
+
+# Downloads on real data.
+for fmt in ['csv', 'xlsx', 'geojson']:
+    r = client.get(f'/download/{fmt}?district=1726262')
+    assert r.status_code == 200 and 'attachment' in r.headers['Content-Disposition'], fmt
     if fmt == 'csv':
-        assert len(raw.decode('utf-8-sig').splitlines()) == 2
+        rows = list(csv.reader(io.StringIO(r.data.decode('utf-8-sig'))))
+        assert len(rows) > 10 and rows[0][:2] == ['mahalla_id', 'mahalla']
     elif fmt == 'xlsx':
-        assert load_workbook(io.BytesIO(raw)).active['A2'].value == 'DEMO-001'
-    elif fmt == 'pdf':
-        assert raw.startswith(b'%PDF-') and b'%%EOF' in raw
-    elif fmt == 'png':
-        Image.open(io.BytesIO(raw)).verify()
+        book = load_workbook(io.BytesIO(r.data), read_only=True)
+        assert book.sheetnames == ['passports', 'indicators']
     else:
-        assert json.loads(raw)['features'] == features[:1]
-assert client.get('/download/csv').status_code == 400
+        features = json.loads(r.data)['features']
+        assert features and all('ghsl_population_2025__status' in f['properties'] for f in features)
+pdf = client.get('/download/pdf?district=1718236&mahalla=52').data
+assert pdf.startswith(b'%PDF-') and b'%%EOF' in pdf
+assert client.get('/download/csv?district=nowhere').status_code == 400
+assert client.get('/download/geojson?district=all').status_code == 400
+assert client.get('/download/csv?district=1726262').headers['Cache-Control'] == 'private, no-store'
+
+# Seekable research rows match the original Stage 8 archive.
+from zipfile import ZipFile
+with ZipFile('web/stage8.zip') as z:
+    first = next(csv.DictReader(io.TextIOWrapper(z.open('stage8_mahalla_context.csv'), encoding='utf-8-sig')))
+assert client.get('/research/' + first['mahalla_id']).json == first
+assert client.get('/research/0').status_code == 404
+
 # Static assets: revalidatable caching, gzip copies when present, no path escape.
-plain = client.get('/assets/ui.js', headers={'Accept-Encoding': 'identity'})
+plain = client.get('/assets/directory.js', headers={'Accept-Encoding': 'identity'})
 assert plain.headers['Cache-Control'] == 'public, no-cache' and 'Content-Encoding' not in plain.headers
-assert client.get('/assets/ui.js', headers={'If-None-Match': plain.headers['ETag']}).status_code == 304
-packed = client.get('/assets/ui.js', headers={'Accept-Encoding': 'gzip'})
+assert client.get('/assets/directory.js', headers={'If-None-Match': plain.headers['ETag']}).status_code == 304
+packed = client.get('/assets/directory.js', headers={'Accept-Encoding': 'gzip'})
 if packed.headers.get('Content-Encoding') == 'gzip':
-    import gzip
     assert gzip.decompress(packed.data) == plain.data
 assert client.get('/assets/../app.py').status_code == 404
-assert client.get('/download/csv?id=DEMO-001').headers['Cache-Control'] == 'private, no-store'
-assert client.get('/healthz').json['status'] == 'ok'
-assert b'maplibre' not in client.get('/').data  # loaded on demand by ui.js when the demo tools open
-print('Public routes, demo geometry, assets and five export formats passed.')
+assert client.get('/healthz').json == {'status': 'ok', 'mahallas': 9471}
+print('Passports, early-warning signals, real-data downloads, research rows and static assets passed.')

@@ -1,0 +1,227 @@
+"""Build digital-passport and early-warning files from the Stage 12.2 research database export.
+
+Inputs (committed in research/stage12/):
+  research_display_wide.csv.gz  - 28 conditional display indicators, values already masked to eligible only
+  indicator_registry.csv        - unit, period, evidence class, scope, rule and limitations per indicator
+  source_manifest.csv           - source archive/member with SHA-256 hashes
+  mahalla_meta.csv              - area, vegetation sampling scale and boundary-repair flag
+and web/stage8.zip (Stage 7/8 context: 2021-2025 histories and screening flags).
+
+Outputs (web/passport/): meta.json, warning.json, d/<district>.json.
+It also writes research_index.json + stage8_context.csv so /research/<id> can seek one row.
+Standard library only. Seven experimental indicators are never read (they are absent from the export).
+"""
+import csv, gzip, io, json, math, statistics, zipfile
+from collections import defaultdict
+from pathlib import Path
+
+SRC = Path('research/stage12')
+OUT = Path('web/passport')
+(OUT / 'd').mkdir(parents=True, exist_ok=True)
+
+# Display order, editorial trilingual labels and passport group (from the Stage 12.3 prototype).
+LABELS = '''ghsl_population_2025|Aholi soni (GHSL)|Население (GHSL)|Population (GHSL)|demo
+population_2026_conditional|Shartli aholi bahosi|Условная оценка населения|Conditional population estimate|demo
+ghsl_population_change|Aholi sonining o‘zgarishi|Изменение численности населения|Population change|demo
+ghsl_built_surface_2025|Qurilgan sirt maydoni|Площадь застроенной поверхности|Built-up surface area|demo
+ghsl_built_change|Qurilgan sirt o‘zgarishi|Изменение застроенной поверхности|Built-up surface change|demo
+landsat_summer_lst|Yozgi yer sirti harorati (Landsat)|Летняя температура поверхности (Landsat)|Summer surface temperature (Landsat)|env
+sentinel_vegetation_fraction|O‘simlik qoplami ulushi|Доля растительного покрова|Vegetation cover proxy|env
+vegetation_change|O‘simlik qoplami o‘zgarishi|Изменение растительного покрова|Vegetation cover change|env
+modis_ndvi_2025|Yozgi NDVI (MODIS)|Летний NDVI (MODIS)|Summer NDVI (MODIS)|env
+modis_summer_lst_2025|Yozgi yer sirti harorati (MODIS)|Летняя температура поверхности (MODIS)|Summer surface temperature (MODIS)|env
+annual_hot_days_2025|Issiq kunlar (≥35°C)|Жаркие дни (≥35°C)|Hot days (≥35°C)|climate
+rain_anomaly_2025|Yog‘in anomaliyasi|Аномалия осадков|Rainfall anomaly|climate
+climatic_water_deficit_baseline|Iqlimiy suv tanqisligi|Климатический дефицит влаги|Climatic water deficit|climate
+pdsi_2024|Qurg‘oqchilik indeksi (PDSI)|Индекс засухи (PDSI)|Drought index (PDSI)|climate
+fine_mineral_dust|Mayda mineral chang|Мелкодисперсная минеральная пыль|Fine mineral dust|hazard
+aral_distance|Orol dengizi majmuasigacha masofa|Расстояние до комплекса Аральского моря|Distance to Aral Sea complex|hazard
+saline_crop_share|Sho‘rlangan ekin maydoni ulushi|Доля засоленных посевных площадей|Saline cropland share|hazard
+flood_both_model_population|Ikki suv toshqini modelidagi aholi|Население в зоне совпадения двух моделей затопления|Population in overlapping flood models|hazard
+district_unemployment|Ishsizlik (tuman)|Безработица (район)|Unemployment (district)|district
+district_wage|Ish haqi (tuman)|Заработная плата (район)|Wages (district)|district
+district_enterprise_density|Korxonalar zichligi (tuman)|Плотность предприятий (район)|Enterprise density (district)|district
+district_housing_water|Uy-joy suv ta’minoti (tuman)|Водоснабжение жилья (район)|Housing water provision (district)|district
+population_2035_baseline_soato|2035-yil aholi ssenariysi (SOATO)|Сценарий населения 2035 (СОАТО)|2035 population scenario (SOATO)|future
+population_2035_baseline_worldpop|2035-yil aholi ssenariysi (WorldPop)|Сценарий населения 2035 (WorldPop)|2035 population scenario (WorldPop)|future
+hot_days_delta_2035_ssp245|Qo‘shimcha issiq kunlar (SSP2-4.5)|Дополнительные жаркие дни (SSP2-4.5)|Additional hot days (SSP2-4.5)|future
+hot_days_delta_2035_ssp585|Qo‘shimcha issiq kunlar (SSP5-8.5)|Дополнительные жаркие дни (SSP5-8.5)|Additional hot days (SSP5-8.5)|future
+joint_fine_heat_vegetation|Harorat — 20 m o‘simlik bilan qo‘shma tanlama|Температура — совместная выборка с растительностью 20 м|Heat — joint fine vegetation sample|alt
+vegetation_change_fine|O‘simlik o‘zgarishi — 20 m tanlama|Изменение растительности — выборка 20 м|Vegetation change — fine sample|alt'''
+
+CAVEATS = {
+ 'demo': ['Model bahosi, rasmiy mahalla soni emas. Qurilgan sirt yashash maydoni emas.', 'Модельная оценка, не официальная статистика махалли. Застроенная поверхность не равна жилой площади.', 'Model estimate; not an official local count. Built surface is not floor space.'],
+ 'future': ['Ssenariy, aniq prognoz emas. Muqobil modellarni birlashtirmang.', 'Сценарий, не точный прогноз. Не объединяйте альтернативные модели.', 'Scenario, not a deterministic forecast. Do not average alternative models.'],
+ 'env': ['Sun’iy yo‘ldosh ko‘rsatkichi. Sirt harorati havo harorati emas; o‘simlik qoplami ekinlarni ham o‘z ichiga oladi.', 'Спутниковый показатель. Температура поверхности не равна температуре воздуха; растительность включает посевы.', 'Satellite-derived; surface temperature is not air temperature, and vegetation includes crops.'],
+ 'alt': ['Muqobil tanlama; mustaqil o‘lchov emas.', 'Альтернативная выборка, не независимое измерение.', 'Alternative eligibility view, not an independent measurement.'],
+ 'climate': ['Yirik fazoviy kataklar bo‘yicha baho, mahalliy stansiya o‘lchovi emas. Suv balansi ichimlik yoki sug‘orish suvi mavjudligini bildirmaydi.', 'Оценка по крупной сетке, не данные местной станции. Водный баланс не равен доступности питьевой или оросительной воды.', 'Coarse gridded estimate, not a local station reading. Water balance is not water supply.'],
+ 'hazard': ['Model yoki fazoviy proksi; kuzatilgan zarar yoki shaxsiy ta’sir emas.', 'Модель или пространственный прокси, не наблюдаемый ущерб и не личная экспозиция.', 'Model or spatial proxy, not observed damage or personal exposure.'],
+ 'district': ['Tuman ma’lumoti, mahalla statistikasi emas. Birlamchi SIAT metama’lumotlari tekshirilishi kerak.', 'Данные района, не статистика махалли. Необходима проверка первичных метаданных SIAT.', 'District context, not mahalla statistics. Original SIAT metadata requires verification.']}
+STRATIFIED = {'sentinel_vegetation_fraction', 'vegetation_change', 'vegetation_change_fine', 'joint_fine_heat_vegetation'}
+STATUS = {'eligible': 0, 'missing': 1, 'not_eligible': 2}
+YEARS = [2021, 2022, 2023, 2024, 2025]
+HISTORY = [('hot35', ['Issiq kunlar (≥35°C)', 'Жаркие дни (≥35°C)', 'Hot days (≥35°C)'], 'days', 'ERA5-Land · Stage 7'),
+           ('ndvi', ['Yozgi NDVI (MODIS)', 'Летний NDVI (MODIS)', 'Summer NDVI (MODIS)'], 'index', 'MODIS · Stage 7'),
+           ('rain_mm', ['Yillik yog‘in', 'Годовые осадки', 'Annual rainfall'], 'mm', 'CHIRPS · Stage 7')]
+# Early-warning screening signals (bit flags). Thresholds reproduce the research stages; none is a risk probability.
+SIGNALS = [
+ ('compound', ['Bir vaqtda kamida ikki ekologik bosim', 'Не менее двух экологических нагрузок одновременно', 'Two or more environmental pressures'],
+  ['Issiq kunlar ko‘payishi, yog‘in tanqisligi va o‘simlik pasayishidan kamida ikkitasi (2025, 25% chekka). 7-bosqich.', 'Не менее двух из трёх: рост жарких дней, дефицит осадков, снижение растительности (2025, 25% хвост). Этап 7.', 'At least two of: extra hot days, rainfall deficit, vegetation decline (2025, 25% adverse tail). Stage 7.']),
+ ('compound_robust', ['Barqaror: barcha chegaralarda saqlanadi', 'Устойчиво при всех порогах', 'Robust across all thresholds'],
+  ['20%, 25% va 30% chegaralarning barchasida aniqlangan.', 'Выявлено при порогах 20%, 25% и 30%.', 'Flagged at the 20%, 25% and 30% cut-offs alike.']),
+ ('combined', ['Ekologik bosim + tuman ijtimoiy-iqtisodiy zaifligi', 'Экологическая нагрузка + социально-экономическая уязвимость района', 'Environmental pressure + district socioeconomic vulnerability'],
+  ['Barcha uch chegarada; ijtimoiy qism tuman darajasidagi eksperimental indeks (HIZI).', 'При всех трёх порогах; социальная часть — экспериментальный районный индекс (HIZI).', 'At all three cut-offs; the socioeconomic part is an experimental district-level index (HIZI).']),
+ ('heat_green', ['Issiq sirt va kam o‘simlik (2025-yil yozi)', 'Жаркая поверхность и мало растительности (лето 2025)', 'Hot surface, little vegetation (summer 2025)'],
+  ['Landsat harorati yuqori chorakda va Sentinel-2 o‘simlik ulushi quyi chorakda (7 329 taqqoslanadigan mahalla). 11.2B.3-bosqich.', 'Температура Landsat в верхнем квартиле и доля растительности Sentinel-2 в нижнем (7 329 сопоставимых махаллей). Этап 11.2B.3.', 'Landsat surface temperature in the top quartile and Sentinel-2 vegetation in the bottom quartile (7,329 comparable mahallas). Stage 11.2B.3.']),
+ ('veg_loss', ['O‘simlik qoplami ≥5 f.b. kamaygan', 'Растительный покров сократился на ≥5 п.п.', 'Vegetation cover down ≥5 pp'],
+  ['2019–20 va 2024–26 yozlari taqqoslandi; ekinlar ham kiradi.', 'Сравнение лета 2019–20 и 2024–26; включает посевы.', 'Summers 2019–20 vs 2024–26; includes cropland.'])]
+
+
+def num(x):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def dkey(code):
+    return code.replace('+', '_')
+
+
+registry = {r['indicator']: r for r in csv.DictReader(open(SRC / 'indicator_registry.csv', encoding='utf-8'))}
+sources = {(r['archive'], r['member']): r for r in csv.DictReader(open(SRC / 'source_manifest.csv', encoding='utf-8'))}
+order = []
+indicators = []
+for line in LABELS.splitlines():
+    key, uz, ru, en, group = line.split('|')
+    reg = registry[key]
+    assert reg['release_status'] == 'conditional research display', key
+    src = sources[(reg['archive'], reg['member'])]
+    order.append(key)
+    indicators.append(dict(key=key, label=[uz, ru, en], group=group, unit=reg['unit'], period=reg['period'],
+                           evidence=reg['evidence_class'], scope=reg['spatial_scope'], rule=reg['rule'],
+                           limitations=reg['limitations'], archive=reg['archive'], member=reg['member'],
+                           sha256=src['member_sha256'], caveat=CAVEATS[group], stratified=key in STRATIFIED,
+                           expected=int(reg['eligible'])))
+held = [k for k, r in registry.items() if r['release_status'] != 'conditional research display']
+assert len(order) == 28 and len(held) == 7
+
+meta_rows = {int(r['mahalla_id']): r for r in csv.DictReader(open(SRC / 'mahalla_meta.csv'))}
+with zipfile.ZipFile('web/stage8.zip') as z:
+    raw = z.read('stage8_mahalla_context.csv')
+ctx = {int(r['mahalla_id']): r for r in csv.DictReader(io.StringIO(raw.decode('utf-8-sig')))}
+
+profiles = {}
+regions, district_region, district_name = {}, {}, {}
+with gzip.open(SRC / 'research_display_wide.csv.gz', 'rt', encoding='utf-8') as f:
+    for r in csv.DictReader(f):
+        mid = int(r['mahalla_id'])
+        assert r.get(held[0]) is None, 'held indicator present in export'
+        regions[r['reg_key']] = r['reg_lat']
+        district_region[r['dist_code']] = r['reg_key']
+        district_name[r['dist_code']] = r['dist_lat']
+        values, status = [], []
+        for k in order:
+            st = STATUS[r[k + '__status']]
+            v = num(r[k]) if st == 0 else None
+            assert (v is not None) == (st == 0), (mid, k)
+            values.append(v)
+            status.append(st)
+        profiles[mid] = dict(name=r['name_lat'].strip(), dist=r['dist_code'], reg=r['reg_key'], v=values, s=status,
+                             scale=int(num(meta_rows[mid]['vegetation_scale_m']) or 0),
+                             area=num(meta_rows[mid]['area_km2']), repaired=meta_rows[mid]['repaired'] == '1')
+assert len(profiles) == 9471 and set(profiles) == set(ctx) == set(meta_rows)
+for i, ind in enumerate(indicators):
+    assert sum(p['v'][i] is not None for p in profiles.values()) == ind['expected'], ind['key']
+
+# Histories with the prototype's provisional gate: finite value and >=50% valid area; no interpolation.
+for mid, p in profiles.items():
+    c = ctx[mid]
+    hist = []
+    for prefix, *_ in HISTORY:
+        row = []
+        for y in YEARS:
+            v = num(c.get(f'{prefix}_{y}'))
+            cov = num(c.get(f'{prefix}_{y}_valid_area_fraction'))
+            row.append(round(v, 4) if v is not None and cov is not None and cov >= .5 else None)
+        hist.append(row)
+    p['h'] = hist
+
+# Screening signals.
+ki = {k: i for i, k in enumerate(order)}
+joint = [(mid, p['v'][ki['joint_fine_heat_vegetation']], p['v'][ki['sentinel_vegetation_fraction']]) for mid, p in profiles.items()
+         if p['v'][ki['joint_fine_heat_vegetation']] is not None and p['v'][ki['sentinel_vegetation_fraction']] is not None]
+heat_q3 = statistics.quantiles([t for _, t, _ in joint], n=4)[2]
+green_q1 = statistics.quantiles([g for _, _, g in joint], n=4)[0]
+hot_green = {mid for mid, t, g in joint if t >= heat_q3 and g <= green_q1}
+for mid, p in profiles.items():
+    c = ctx[mid]
+    flags = [c['compound_environment_q75'] == '1',
+             all(c['compound_environment_' + q] == '1' for q in ('q70', 'q75', 'q80')),
+             c['combined_priority_all_three_thresholds'] == '1',
+             mid in hot_green,
+             (p['v'][ki['vegetation_change']] or 0) <= -5 and p['v'][ki['vegetation_change']] is not None]
+    p['w'] = sum(1 << b for b, on in enumerate(flags) if on)
+counts = [sum(1 for p in profiles.values() if p['w'] >> b & 1) for b in range(len(SIGNALS))]
+assert counts[0] == 914 and counts[1] == 572 and counts[2] == 221, counts
+
+# Benchmarks: unweighted medians over eligible units; district context counted once per district;
+# vegetation-derived indicators compared only within the same sampling resolution.
+B = defaultdict(list)
+seen = set()
+for mid, p in profiles.items():
+    for i, v in enumerate(p['v']):
+        if v is None:
+            continue
+        ind = indicators[i]
+        s = str(p['scale']) if ind['stratified'] else 'all'
+        scopes = ['N', 'R:' + p['reg'], 'D:' + p['dist']]
+        if ind['group'] == 'district':
+            if (p['dist'], i) in seen:
+                continue
+            seen.add((p['dist'], i))
+            scopes = scopes[:2]
+        for scope in scopes:
+            B[f'{i}|{s}|{scope}'].append(v)
+bench = {k: [round(statistics.median(v), 6), len(v)] for k, v in B.items()}
+
+dir_index = {}
+for i in range(len(json.loads(Path('web/directory/regions.json').read_text()))):
+    for code in json.loads(Path(f'web/directory/{i}.json').read_text()):
+        dir_index[code] = i
+assert set(dir_index) == set(district_name)
+meta = dict(version='Stage 12.2 database v0.1 · Stage 12.3 passport · 2026-12-07', indicators=indicators,
+            regions=regions, districts={k: [district_name[k], district_region[k], dir_index[k]] for k in district_name},
+            history=[dict(key=k, label=l, unit=u, source=s, years=YEARS) for k, l, u, s in HISTORY],
+            signals=[dict(key=k, label=l, note=n, count=counts[b]) for b, (k, l, n) in enumerate(SIGNALS)],
+            thresholds=dict(heat_q3=round(heat_q3, 2), green_q1=round(green_q1 * 100, 2)),
+            bench={k: v for k, v in bench.items() if not k.split('|')[2].startswith('D:')}, held=held, mahallas=len(profiles))
+dump = lambda obj: json.dumps(obj, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+(OUT / 'meta.json').write_text(dump(meta))
+
+by_district = defaultdict(dict)
+for mid, p in profiles.items():
+    v = [None if x is None else round(x, 6) for x in p['v']]
+    by_district[p['dist']][mid] = [p['name'], v, p['s'], p['h'], p['scale'], p['area'], int(p['repaired']), p['w']]
+for code, rows in by_district.items():
+    dbench = {k.rsplit('|', 1)[0]: v for k, v in bench.items() if k.endswith('|D:' + code)}
+    (OUT / 'd' / (dkey(code) + '.json')).write_text(dump(dict(code=code, mahallas=rows, bench=dbench)))
+
+warning = [[mid, p['name'], p['dist'], p['w']] for mid, p in sorted(profiles.items()) if p['w']]
+(OUT / 'warning.json').write_text(dump(warning))
+
+# Seekable Stage 8 context for /research/<id>: one row read instead of scanning a 20 MB CSV per click.
+text = raw.decode('utf-8-sig').encode('utf-8')
+Path('stage8_context.csv').write_bytes(text)
+index, offset = {}, 0
+lines = text.split(b'\n')
+offset = len(lines[0]) + 1
+for line in lines[1:]:
+    if line.strip():
+        index[line.split(b',', 1)[0].decode()] = [offset, len(line)]
+    offset += len(line) + 1
+assert len(index) == 9471
+Path('research_index.json').write_text(json.dumps(dict(header=lines[0].decode().rstrip('\r'), rows=index)))
+print(f'Passports: {len(profiles)} mahallas, {len(by_district)} district files, 28 indicators; '
+      f'signals {dict(zip([s[0] for s in SIGNALS], counts))}; heat q3 {heat_q3:.2f} C, green q1 {green_q1 * 100:.2f}%.')

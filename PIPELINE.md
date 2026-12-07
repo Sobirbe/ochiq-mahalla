@@ -1,5 +1,35 @@
-# GIS handoff
-The build copies only the app, frontend and observatory.geojson. Run python demo.py to reproduce the demonstration release. Do not place private datasets in this public repository.
-A Python or GeoPandas pipeline can join approved aggregate indicators to polygons on a unique stable ID, transform to EPSG:4326 and export a GeoJSON FeatureCollection. Each Polygon or MultiPolygon must carry id, name, region, population (people), employment (percent) and school_km (km). The demonstration edition requires status=demo. Region comparisons are unweighted sample means.
-Before a research release, validate unique IDs, geometry, coverage, denominator, units, missingness and provenance. Add per-indicator vintage, source and uncertainty labels and replace the demo-only export wording before publishing approved research values.
-The prototype is publicly accessible without credentials.
+# Data pipeline
+
+The Docker build turns committed research exports into the files the website serves. Nothing is computed in the browser beyond display.
+
+| Build step | Input (committed) | Output (generated, not committed) |
+|---|---|---|
+| `prepare_boundaries.py` | `web/stage8.zip`, SOATO boundaries at a pinned revision | `web/boundaries/<district>.json`, `extents.json` |
+| `prepare_passports.py` | `research/stage12/` (Stage 12.2 database export), `web/stage8.zip` | `web/passport/meta.json`, `web/passport/d/<district>.json`, `web/passport/warning.json`, `research_index.json`, `stage8_context.csv` |
+| `smoke.py` | the built image | fails the build if any check fails |
+
+## Research database (Stage 12.2, v0.1)
+
+`research/stage12/research_display_wide.csv.gz` is the database's public display view: 9,471 mahallas, 28 conditional indicators, values already masked to eligible observations (missing and not-eligible are blank, never zero). `indicator_registry.csv` holds unit, period, evidence class, spatial scope, eligibility rule and limitations; `source_manifest.csv` holds the source archive, member and SHA-256 of every input. The seven experimental indicators (five Stage 8 network-access measures, the OMVI score and the compound-domain count) are not in the export and are never published as verified statistics. The Stage 8 school and healthcare routes that the profile already showed remain visible but are labelled experimental.
+
+To refresh: rebuild the Stage 12.2 database, replace the files in `research/stage12/`, and redeploy. `prepare_passports.py` asserts the eligible counts against the registry, so a mismatched export fails the build.
+
+## Passports
+
+Each indicator card shows the value, unit, period, evidence class, source and limitations, plus district, regional and national medians (unweighted, over eligible units; district context counted once per district; vegetation indicators compared only within the same 20 m / 100 m sampling). Annual 2021–2025 series (hot days, MODIS NDVI, rainfall) come from Stage 7 with a 50% valid-area gate and no interpolation.
+
+## Early-warning screening
+
+Five signals, none a risk probability or ranking:
+
+1. Two or more of extra hot days, rainfall deficit and vegetation decline at the 25% adverse tail (Stage 7) — 914 mahallas.
+2. The same, flagged at all of the 20%, 25% and 30% cut-offs — 572.
+3. Environmental pressure plus district socioeconomic vulnerability at all three cut-offs (experimental district HIZI) — 221.
+4. Summer 2025 Landsat surface temperature in the top quartile and Sentinel-2 vegetation in the bottom quartile of the 7,329 comparable mahallas (Stage 11.2B.3 reference rule) — 1,273.
+5. Vegetation cover down at least 5 percentage points, summers 2019–20 vs 2024–26 (includes cropland) — 2,952.
+
+## Downloads
+
+`/download/{csv,xlsx,geojson}?district=<code>` and `/download/pdf?district=<code>&mahalla=<id>`; `/download/{csv,xlsx}?district=all` for the whole country. Exports carry status columns so blanks are never read as zero.
+
+Do not place private datasets in this public repository.
