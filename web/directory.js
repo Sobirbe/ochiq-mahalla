@@ -301,6 +301,29 @@ function schoolMapLinks(lat,lon){
  for(const link of [osm,yandex]){link.target='_blank';link.rel='noopener noreferrer'}
  links.append(osm,' · ',yandex);return links;
 }
+function schoolDirections(lat,lon,name){
+ const section=document.createElement('details'),heading=document.createElement('summary');
+ heading.textContent=tx('Maktab kirishigacha piyoda yo‘l','Пеший маршрут ко входу в школу','Walking route to school entrance');
+ const note=document.createElement('p');
+ note.textContent=tx('Asosiy darvozadan kirish nazarda tutilgan. Manzil sifatida maktabning xaritadagi nuqtasi ishlatiladi.','Предполагается вход через главные ворота. Ориентиром служит точка школы на карте.','Main-gate entry is assumed. Directions use the mapped school point as the destination.');
+ const link=document.createElement('a'),url=new URL('https://yandex.uz/maps/');
+ url.searchParams.set('rtext','~'+lat+','+lon);url.searchParams.set('rtt','pd');
+ link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+ link.textContent=tx('Yandex Xaritalarda boshlanish joyini tanlash','Выбрать точку отправления в Яндекс Картах','Choose a starting point in Yandex Maps');
+ section.append(heading,note,link);
+ const pilot=m.value==='2610045'&&name.match(/^(297|312)\b/);
+ if(pilot&&walkData){
+  for(const route of walkData.routes.filter(r=>String(r.school)===pilot[1])){
+   const start=walkData.origins[route.origin];
+   button(section,start+' → № '+route.school+' · '+route.metres+' m',()=>{
+    routeKey=route.origin+'-'+route.school;map.closePopup();renderWalk();
+    if(routeLine)map.fitBounds(routeLine.getBounds(),{padding:[30,30]});
+   });
+  }
+ }
+ section.addEventListener('toggle',()=>map.eachLayer(layer=>{if(layer instanceof L.Popup&&layer.getElement()?.contains(section))layer.update()}));
+ return section;
+}
 async function displayDistrictSchools(container){
  try{
   const schools=await fetchSchools();
@@ -316,7 +339,7 @@ async function displayDistrictSchools(container){
   for(const [x,y,name] of hits){
    const label=document.createElement('span');label.textContent=name;
    const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15]});
-   const popup=document.createElement('div');popup.append(label,document.createElement('br'),schoolMapLinks(y,x));
+   const popup=document.createElement('div');popup.append(label,document.createElement('br'),schoolMapLinks(y,x),schoolDirections(y,x,name));
    const pin=L.marker([y,x],{icon,title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
    pin.shareId=schoolShareId(y,x,name);
    bindAmenityName(pin,name);
@@ -380,7 +403,7 @@ async function displaySchools(container,id){
   const description=locationNote+(types[type]||type)+' · '+tr('Noyabrda hisobot berilgan kunlar','Дни с измерениями в ноябре','November reporting days')+' '+school[5]+'/30';
   const popup=document.createElement('div'),heading=document.createElement('strong'),coords=document.createElement('small');
   heading.textContent=name;coords.textContent='Giga · '+lat.toFixed(5)+', '+lng.toFixed(5);
-  popup.append(heading,document.createElement('br'),description,document.createElement('br'),coords,document.createElement('br'),schoolMapLinks(lat,lng));
+  popup.append(heading,document.createElement('br'),description,document.createElement('br'),coords,document.createElement('br'),schoolMapLinks(lat,lng),schoolDirections(lat,lng,name));
   const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]});
   const pin=L.marker([lat,lng],{icon,title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
   pin.shareId=schoolShareId(lat,lng,name);
@@ -751,10 +774,10 @@ lookup.oninput=async()=>{
 };
 function renderWalk(){
  if(routeLine){routeLine.remove();routeLine=null}walk.replaceChildren();
- if(m.value!=='2610045'||!walkData)return;
+ if(m.value!=='2610045'||!walkData||!map.hasLayer(schoolPins))return;
  const title=document.createElement('h3'),note=document.createElement('p'),pick=document.createElement('select');
  title.textContent=tx('O‘rikzor · Maktabga piyoda yo‘l','Урикзор · Пешком к школе','O‘rikzor · Walking to school');
- note.textContent=tx('OSM ko‘chalari bo‘yicha maktab hududi yaqiniga yo‘l. Kirish darvozasi va yo‘l sharoitini joyida tekshiring.','Путь по улицам OSM до точки у территории школы. Вход и состояние пути требуют проверки на месте.','Routes follow mapped OSM streets to a point near the school grounds. Verify the entrance and walking conditions on site.');
+ note.textContent=tx('OSM ko‘chalari bo‘yicha maktab hududi yaqiniga yo‘l. Asosiy darvozadan kirish nazarda tutilgan.','Путь по улицам OSM до точки у территории школы. Предполагается вход через главные ворота.','Routes follow mapped OSM streets to a point near the school grounds. Main-gate entry is assumed.');
  pick.setAttribute('aria-label',title.textContent);
  pick.add(new Option(tx('Yo‘lni tanlang','Выберите маршрут','Choose a route'),''));
  for(const route of walkData.routes){pick.add(new Option(walkData.origins[route.origin]+' → № '+route.school+' · '+route.metres+' m',route.origin+'-'+route.school))}
@@ -762,6 +785,7 @@ function renderWalk(){
  pick.onchange=()=>{routeKey=pick.value;draw();if(routeLine)map.fitBounds(routeLine.getBounds(),{padding:[30,30]})};
  draw();walk.append(title,note,pick);
 }
+map.on('layerremove layeradd',event=>{if(event.layer===schoolPins)renderWalk()});
 const localAccess=document.createElement('section');
 planning.prepend(localAccess);
 const accessTypes=[
