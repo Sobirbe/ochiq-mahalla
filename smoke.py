@@ -40,4 +40,5 @@ if packed.headers.get('Content-Encoding') == 'gzip':
 assert client.get('/assets/../app.py').status_code == 404
 assert client.get('/download/csv?id=DEMO-001').headers['Cache-Control'] == 'private, no-store'
 assert client.get('/healthz').json['status'] == 'ok'
+assert b'maplibre' not in client.get('/').data  # loaded on demand by ui.js when the demo tools open
 print('Public routes, demo geometry, assets and five export formats passed.')
