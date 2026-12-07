@@ -189,7 +189,7 @@ function bindAmenityName(marker,name,permanent=false){
  label.textContent=name;
  return marker.bindTooltip(label,{permanent,direction:'top',offset:[0,-14]});
 }
-let healthRows,healthRequest;
+let healthRows,healthRequest,familyOnly=false;
 function nearestHealth(rows,layer){
  const bounds=layer.getBounds(),geometry=layer.feature.geometry;
  // Distance to the bounding box is a lower bound for the polygon distance.
@@ -212,30 +212,42 @@ function refreshHealth(){
  healthPins.clearLayers();healthPanel.replaceChildren();healthPanel.hidden=true;
  if(!layers.size)return;
  if(!healthRows){
-  if(!healthRequest)healthRequest=get('/assets/national-health.json').then(rows=>{
+  if(!healthRequest)healthRequest=Promise.all([get('/assets/national-health.json'),get('/assets/family-points.json')]).then(([rows,points])=>{
+   for(const row of rows){const details=points[row[2]];if(details){row[4]='family_point';row.push(...details)}}
    healthRows=rows;if(layers.size)focusArea();
   }).catch(()=>{healthRequest=null;healthPanel.hidden=!layers.size;healthPanel.textContent=tx('Tibbiyot xaritasi yuklanmadi','Карта медучреждений не загрузилась','Health facility map could not be loaded')});
   return;
  }
  const selected=layers.get(m.value);
- const visible=selected?nearestHealth(healthRows,selected):healthRows.filter(row=>
+ const candidates=familyOnly?healthRows.filter(row=>row[4]==='family_point'):healthRows;
+ const visible=selected?nearestHealth(candidates,selected):candidates.filter(row=>
   row[3]===d.value||(!row[3]&&Array.from(layers.values()).some(layer=>layer.getBounds().contains([row[0],row[1]])&&healthBoundaryDistance(row,layer.feature.geometry)===0))
  ).map(row=>({row,distance:0}));
- const labels={hospital:tx('Shifoxona','Больница','Hospital'),clinic:tx('Klinika','Клиника','Clinic'),doctors:tx('Shifokor qabuli','Врачебный кабинет','Doctors’ practice')};
- for(const {row:[lat,lon,key,group,category,original,uz,ru,en],distance} of visible){
-  const name=tx(uz,ru,en)||original||uz||ru||labels[category];
-  const location=!selected?'':distance===0?tx('Mahalla ichida','Внутри махалли','Inside mahalla'):tx('Chegaradan tashqaridagi eng yaqin xaritalangan muassasa','Ближайшее нанесённое учреждение за границей махалли','Nearest mapped facility outside the boundary')+' · ≈ '+Math.round(distance)+' m';
-  if(healthPanel.hidden){
+
    healthPanel.hidden=false;
    const title=document.createElement('h3');title.textContent=tx('Tibbiyot muassasalari','Медицинские учреждения','Health facilities');
    const note=document.createElement('p');note.textContent=tx('OpenStreetMap · 01.12.2026. Xaritalangan muassasalar; masofa mahalla chegarasidan to‘g‘ri chiziq bo‘yicha.','OpenStreetMap · 01.12.2026. Нанесённые учреждения; расстояние по прямой от границы махалли.','OpenStreetMap · 1 Dec 2026. Mapped facilities; straight-line distance from the mahalla boundary.');
-   healthPanel.append(title,note);
-  }
+   const filter=document.createElement('label'),check=document.createElement('input');
+   check.type='checkbox';check.checked=familyOnly;check.onchange=()=>{familyOnly=check.checked;focusArea()};
+   filter.append(check,' ',tx('Faqat OShP / QVP','Только ПСВ / СВП','Family doctor points / rural medical posts only'));
+   healthPanel.append(title,note,filter);
+   if(!visible.length){const empty=document.createElement('p');empty.textContent=tx('Bu hududda ushbu turdagi muassasa xaritaga kiritilmagan.','В этом районе такие учреждения не нанесены.','No matching facilities mapped in this district.');healthPanel.append(empty)}
+ const labels={family_point:tx('Oilaviy shifokor punkti (OShP / QVP)','Пункт семейного врача (ПСВ / СВП)','Family doctor point (OShP / QVP)'),hospital:tx('Shifoxona','Больница','Hospital'),clinic:tx('Klinika','Клиника','Clinic'),doctors:tx('Shifokor qabuli','Врачебный кабинет','Doctors’ practice')};
+ for(const {row:[lat,lon,key,group,category,original,uz,ru,en,address,locality],distance} of visible){
+  const mappedName=tx(uz,ru,en)||original||uz||ru;
+  const name=category==='family_point'&&mappedName?labels[category]+' · '+mappedName:mappedName||labels[category];
+  const location=!selected?'':distance===0?tx('Mahalla ichida','Внутри махалли','Inside mahalla'):tx('Chegaradan tashqaridagi eng yaqin xaritalangan muassasa','Ближайшее нанесённое учреждение за границей махалли','Nearest mapped facility outside the boundary')+' · ≈ '+Math.round(distance)+' m';
   const info=document.createElement('div');const label=document.createElement('strong');label.textContent=name;
   const osm=document.createElement('a');osm.href='https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[key[0]]+'/'+key.slice(1);osm.textContent='© OpenStreetMap contributors';
   const yandex=document.createElement('a');yandex.href='https://yandex.uz/maps/?pt='+lon+','+lat+'&z=17';yandex.textContent=tx('Yandex Xaritalarda ochish','Открыть в Яндекс Картах','Open in Yandex Maps');
   for(const link of [osm,yandex]){link.target='_blank';link.rel='noopener noreferrer'}
   info.append(label,document.createTextNode(location?' · '+location:''),document.createElement('br'),osm,' · ',yandex);
+  if(category==='family_point'){
+   const addressLine=document.createElement('div');
+   addressLine.textContent=address?tx('OSM manzili','Адрес в OSM','OSM address')+' · '+address:tx('Ko‘cha manzili qayd etilmagan','Уличный адрес не указан','Street address unrecorded');
+   info.append(addressLine);
+   if(locality){const area=document.createElement('div');area.textContent=tx('Xaritadagi hudud','Территория на карте','Mapped locality')+' · '+locality;info.append(area)}
+  }
   const icon=L.divIcon({className:'health-location-pin',html:'<span style="display:grid;place-items:center;border:2px solid white;border-radius:50%;background:#075d75;color:white;font:bold 20px sans-serif;width:24px;height:24px">+</span>',iconSize:[28,28],iconAnchor:[14,14]});
   const pin=L.marker([lat,lon],{icon,zIndexOffset:1500,title:name,alt:name}).bindPopup(info.cloneNode(true)).addTo(healthPins);
   bindAmenityName(pin,name);
