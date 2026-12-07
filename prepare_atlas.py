@@ -207,19 +207,30 @@ def hero(v, geoms):
     (OUT / "hero.json").write_text(json.dumps({"breaks": [round(b) for b in breaks]}))
 
 
-# Children aged 3-7 nationally, Q3 2026 (Accounts Chamber opinion on the draft 2027 budget).
-KIDS_TOTAL = 3_400_000
+# Official SIAT snapshot (reviewed): children aged 3-5 by district (dataset 2838, 2026) and
+# regional preschool coverage (767), enrolment (1413) and places (1420).
+SIAT = Path("research/siat/20261207/raw")
 SUSPECT = 25_000
 
 
+def siat(dataset):
+    import csv
+    with open(SIAT / f"sdmx_data_{dataset}.csv", encoding="utf-8-sig") as f:
+        return {r["Code"]: r for r in csv.DictReader(f)}
+
+
 def kids(v, geoms):
-    """Kindergarten page: estimated children 3-7 (national total x share of the conditional 2026
-    population, which allocates official SIAT district totals to mahallas), Stage 8 kindergarten
-    walking access (experimental) and a rough centre point per mahalla. Mahallas above SUSPECT
-    residents are flagged as implausible for a single mahalla."""
+    """Kindergarten page: children aged 3-5 per mahalla = the district's official SIAT count (2026)
+    x the mahalla's share of the district's conditional 2026 population; Stage 8 kindergarten
+    walking access (experimental); a rough centre point. Mahallas whose conditional population is
+    above SUSPECT are flagged as implausible for a single mahalla."""
     meta = json.loads(Path("web/passport/meta.json").read_text())
-    gh = v["ind"][[x["key"] for x in meta["indicators"]].index("population_2026_conditional")]
-    total = sum(x for x in gh if x is not None)
+    pop = v["ind"][[x["key"] for x in meta["indicators"]].index("population_2026_conditional")]
+    age = siat(2838)
+    district_kids = {code: sum(float(age[c]["2026"]) for c in code.split("+")) for code in meta["districts"]}
+    district_pop = {}
+    for code, p in zip(v["dist"], pop):
+        district_pop[code] = district_pop.get(code, 0) + (p or 0)
     j = meta["services"].index("kindergarten")
     rows = []
     for i, polys in enumerate(geoms):
@@ -230,13 +241,24 @@ def kids(v, geoms):
                 x += ring[k]; y += ring[k + 1]
             xs.append(x); ys.append(y)
         lon, lat = (min(xs) + max(xs)) / 2 / Q, (min(ys) + max(ys)) / 2 / Q
-        children = None if gh[i] is None else round(KIDS_TOTAL * gh[i] / total)
-        rows.append([children, v["svc"][j][i], round(lat, 4), round(lon, 4), int(gh[i] is not None and gh[i] > SUSPECT)])
-    assert abs(sum(r[0] for r in rows if r[0] is not None) - KIDS_TOTAL) < 5000
+        code = v["dist"][i]
+        children = None if pop[i] is None or not district_pop[code] else round(district_kids[code] * pop[i] / district_pop[code])
+        rows.append([children, v["svc"][j][i], round(lat, 4), round(lon, 4), int(pop[i] is not None and pop[i] > SUSPECT)])
+    national = float(age["1700"]["2026"])
+    assert abs(sum(r[0] for r in rows if r[0] is not None) - national) < 0.002 * national
     assert sum(r[4] for r in rows) < 100
-    (OUT / "kids.json").write_text(json.dumps({"total": KIDS_TOTAL, "suspect": SUSPECT, "rows": rows}, separators=(",", ":")))
+    # Regional preschool coverage (% of children 3-7), enrolment and places: official SIAT series.
+    region_of = {code[:4]: d[1] for code, d in meta["districts"].items()}
+    cov, enr, plc = siat(767), siat(1413), siat(1420)
+    years = [y for y in cov["1700"] if y.isdigit()]
+    series = lambda d, c: [float(d[c][y]) if d[c].get(y) else None for y in years]
+    regions = {region_of[c]: {"coverage": series(cov, c), "enrolment": float(enr[c]["2025"]), "places": float(plc[c]["2025"])}
+               for c in cov if len(c) == 4 and c in region_of}
+    assert len(regions) == 14
+    (OUT / "kids.json").write_text(json.dumps({
+        "total": round(national), "age": "3-5", "year": 2026, "suspect": SUSPECT, "years": [int(y) for y in years],
+        "national": series(cov, "1700"), "regions": regions, "rows": rows}, separators=(",", ":")))
     return rows
-    print(f"values: {(OUT / 'values.json').stat().st_size / 1e6:.2f} MB")
 
 
 if __name__ == "__main__":
