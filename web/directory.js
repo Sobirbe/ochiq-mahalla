@@ -133,13 +133,14 @@ const schoolPins=L.layerGroup().addTo(map);
 const healthPins=L.layerGroup().addTo(map);
 const healthPanel=document.createElement("section");healthPanel.hidden=true;by("researchAtlas").after(healthPanel);
 const schoolPanel=document.createElement('section');schoolPanel.hidden=true;by('researchAtlas').after(schoolPanel);
+let schoolRender;
 function refreshSchools(){
  refreshHealth();
  schoolPins.clearLayers();schoolPanel.replaceChildren();
  schoolPanel.hidden=!layers.size || (m.value && !layers.has(m.value));
  if(schoolPanel.hidden)return;
  const body=document.createElement('div');body.className='profileGroup';schoolPanel.append(body);
- if(m.value)displaySchools(body,m.value);else displayDistrictSchools(body);
+ schoolRender=m.value?displaySchools(body,m.value):displayDistrictSchools(body);
 }
 by('lang').addEventListener('change',refreshSchools);
 function clearMap(){healthPins.clearLayers();healthPanel.hidden=true;schoolPanel.hidden=true;schoolPanel.replaceChildren();schoolPins.clearLayers();stopHistory();historyPanel.hidden=true;geoVersion++;activeRow=null;layers.clear();if(polygons)polygons.remove();polygons=null;overview();by('researchStats').hidden=true}
@@ -250,6 +251,7 @@ function refreshHealth(){
   }
   const icon=L.divIcon({className:'health-location-pin',html:'<span style="display:grid;place-items:center;border:2px solid white;border-radius:50%;background:#075d75;color:white;font:bold 20px sans-serif;width:24px;height:24px">+</span>',iconSize:[28,28],iconAnchor:[14,14]});
   const pin=L.marker([lat,lon],{icon,zIndexOffset:1500,title:name,alt:name}).bindPopup(info.cloneNode(true)).addTo(healthPins);
+  pin.shareId=key;
   bindAmenityName(pin,name);
   const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{by('researchMap').scrollIntoView({block:'center'});map.setView([lat,lon],17);pin.openPopup()};
   label.replaceWith(button);healthPanel.append(info);
@@ -281,6 +283,7 @@ async function displayDistrictSchools(container){
    const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15]});
    const popup=document.createElement('div');popup.append(label,document.createElement('br'),schoolMapLinks(y,x));
    const pin=L.marker([y,x],{icon,title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
+   pin.shareId=schoolShareId(y,x,name);
    bindAmenityName(pin,name);
   }
   container.textContent=tx('Xaritadagi mahallalar ichidagi Giga maktablari','Школы Giga внутри нанесённых на карту махаллей','Giga schools inside mapped mahalla boundaries')+' · '+hits.length;
@@ -343,6 +346,7 @@ async function displaySchools(container,id){
   popup.append(heading,document.createElement('br'),description,document.createElement('br'),coords,document.createElement('br'),schoolMapLinks(lat,lng));
   const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]});
   const pin=L.marker([lat,lng],{icon,title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
+  pin.shareId=schoolShareId(lat,lng,name);
   bindAmenityName(pin,name,hits.length===1);
   const li=document.createElement('li'),button=document.createElement('button');
   button.type='button';button.textContent=name;
@@ -452,7 +456,7 @@ async function loadArea(code){const token=geoVersion;const collection=await get(
 }
 
 r.onchange=async()=>{let v=++version;clearMap();clear(d);clear(m);by('record').hidden=true;by('researchProfile').hidden=true;translate();if(!r.value)return;let rows=await get('/assets/directory/'+r.value+'.json');if(v!==version)return;groups=rows;Object.entries(groups).sort((a,b)=>a[1][0].localeCompare(b[1][0],'uz')).forEach(([k,[n]])=>d.add(new Option(n,k)));d.disabled=false};
-d.onchange=()=>{version++;clearMap();clear(m);by('record').hidden=true;by('researchProfile').hidden=true;translate();if(!d.value)return;groups[d.value][1].sort((a,b)=>a[1].localeCompare(b[1],'uz')).forEach(([k,n])=>m.add(new Option(n,k)));m.disabled=false;loadArea(d.value)};
+d.onchange=()=>{version++;clearMap();clear(m);by('record').hidden=true;by('researchProfile').hidden=true;translate();if(!d.value)return;groups[d.value][1].sort((a,b)=>a[1].localeCompare(b[1],'uz')).forEach(([k,n])=>m.add(new Option(n,k)));m.disabled=false;return loadArea(d.value)};
 m.onchange=async()=>{let v=++version;activeRow=null;by('researchStats').hidden=true;by('record').hidden=true;by('researchProfile').hidden=true;focusArea();if(!m.value)return;let row=await get('/research/'+encodeURIComponent(m.value));if(v!==version)return;showStats(row);by('recordName').textContent=[row.region_latn,row.district_latn,row.name_latn].join(' › ');let list=by('rawFields');list.replaceChildren();Object.entries(row).forEach(([k,val])=>{let term=document.createElement('dt'),value=document.createElement('dd');term.textContent=k;value.textContent=val||'—';term.style.overflowWrap='anywhere';list.append(term,value)});by('record').hidden=false;by('record').open=false};
 
 let extentRequest,clickSerial=0;
@@ -501,4 +505,52 @@ map.on('click',async event=>{
   popup.setContent(content);
  }catch{if(map.hasLayer(popup))popup.setContent(tx('Chegaralarni yuklab bo‘lmadi','Не удалось загрузить границы','Could not load boundaries'))}
 });
+function schoolShareId(lat,lon,name){return ['school',lat,lon,name].join('|')}
+const shareButton=document.createElement('button'),shareStatus=document.createElement('span'),linkField=document.createElement('input');
+shareButton.type='button';shareStatus.setAttribute('role','status');linkField.readOnly=true;linkField.hidden=true;
+investmentButton.after(shareButton,shareStatus,linkField);
+function shareTranslate(){
+ shareButton.textContent=tx('Bu ko‘rinishni ulashish','Поделиться видом карты','Share this view');
+ linkField.setAttribute('aria-label',tx('Havola','Ссылка','Share link'));
+ shareStatus.textContent='';linkField.hidden=true;
+}
+by('lang').addEventListener('change',shareTranslate);shareTranslate();
+function markers(){return [...healthPins.getLayers(),...schoolPins.getLayers()]}
+shareButton.onclick=async()=>{
+ const url=new URL('/',location.origin),q=url.searchParams,center=map.getCenter();
+ q.set('view','1');q.set('lang',by('lang').value);
+ for(const [key,value] of [['region',r.value],['district',d.value],['mahalla',m.value]])if(value)q.set(key,value);
+ q.set('lat',center.lat.toFixed(6));q.set('lon',center.lng.toFixed(6));q.set('zoom',map.getZoom());
+ q.set('year',slider.value);q.set('metric',metric.value);
+ if(familyOnly)q.set('family','1');
+ const pin=markers().find(marker=>marker.isPopupOpen());
+ if(pin?.shareId)q.set('pin',pin.shareId);
+ linkField.value=url.href;linkField.hidden=false;
+ try{await navigator.clipboard.writeText(url.href);shareStatus.textContent=tx(' Havola nusxalandi.',' Ссылка скопирована.',' Link copied.')}
+ catch{linkField.focus();linkField.select();shareStatus.textContent=tx(' Havolani nusxalang.',' Скопируйте ссылку.',' Copy the link.')}
+};
+async function restoreView(q){
+ const select=(control,value)=>{if(value===null||!Array.from(control.options).some(o=>o.value===value))return false;control.value=value;return true};
+ if(select(by('lang'),q.get('lang')))by('lang').dispatchEvent(new Event('change'));
+ familyOnly=q.get('family')==='1';
+ if(select(metric,q.get('metric')))metric.onchange();
+ const year=Number(q.get('year'));if(year>=Number(slider.min)&&year<=Number(slider.max))slider.value=year;
+ if(select(r,q.get('region'))){
+  await r.onchange();
+  if(select(d,q.get('district'))){
+   await d.onchange();
+   if(select(m,q.get('mahalla')))await m.onchange();
+   await healthRequest;await schoolRender;
+  }
+ }
+ const pin=markers().find(marker=>marker.shareId===q.get('pin'));
+ if(pin)pin.openPopup();
+ const lat=Number(q.get('lat')),lon=Number(q.get('lon')),zoom=Number(q.get('zoom'));
+ if(['lat','lon','zoom'].every(key=>q.has(key))&&Math.abs(lat)<=85&&Math.abs(lon)<=180&&Number.isInteger(zoom)&&zoom>=0&&zoom<=19){
+  map.stop();map.setView([lat,lon],zoom,{animate:false});
+ }
+ by('researchMap').scrollIntoView({block:'center'});
+}
+const shared=new URLSearchParams(location.search);
+if(shared.get('view')==='1')restoreView(shared).catch(()=>{shareStatus.textContent=tx('Havola qisman ochildi.','Ссылка открыта частично.','Part of this view could not be loaded.')});
 })();
