@@ -1,4 +1,4 @@
-function printFieldBrief({title,place,geometry,groups,family,population,year,area,url,tx}){
+function printFieldBrief({title,place,geometry,groups,family,population,year,area,extra=[],url,tx}){
  const win=window.open('','_blank');
  if(!win)return;
  win.opener=null;
@@ -35,6 +35,7 @@ function printFieldBrief({title,place,geometry,groups,family,population,year,are
  if(family)add('small',family);
  add('h2',tx('Joyida aniqlash','Вопрос для выезда','Field question'));
  add('p',tx('Aholi qaysi muassasaga, qaysi yo‘l bilan boradi? Qayerda qatnov qiyinlashadi?','Каким учреждением пользуются жители, каким маршрутом добираются и где возникают трудности?','Which facility do residents use, which route do they take, and where is access difficult?'));
+ for(const text of extra){const block=add('p',text);block.style.whiteSpace='pre-line'}
  const footer=add('footer','Ochiq Mahalla · SOATO (CC BY 4.0) · Giga · © OpenStreetMap contributors (2026-12-01) · WorldPop');
  const link=add('a',tx('Interaktiv xaritani ochish','Открыть интерактивную карту','Open interactive map'),footer);link.href=url.href;
 }
