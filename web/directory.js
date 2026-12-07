@@ -189,27 +189,50 @@ function bindAmenityName(marker,name,permanent=false){
  label.textContent=name;
  return marker.bindTooltip(label,{permanent,direction:'top',offset:[0,-14]});
 }
+let healthRows,healthRequest;
+function nearestHealth(rows,layer){
+ const bounds=layer.getBounds(),geometry=layer.feature.geometry;
+ // Distance to the bounding box is a lower bound for the polygon distance.
+ const candidates=rows.map(row=>{
+  const [lat,lon]=row;
+  const dx=Math.max(bounds.getWest()-lon,lon-bounds.getEast(),0)*111320*Math.cos(lat*Math.PI/180);
+  const dy=Math.max(bounds.getSouth()-lat,lat-bounds.getNorth(),0)*111132;
+  return {row,lower:Math.hypot(dx,dy)};
+ }).sort((a,b)=>a.lower-b.lower);
+ let best=Infinity,visible=[];
+ for(const {row,lower} of candidates){
+  if(lower>best+0.000001)break;
+  const distance=healthBoundaryDistance(row,geometry);
+  if(distance<best){visible=[];best=distance}
+  if(distance===best)visible.push({row,distance});
+ }
+ return visible;
+}
 function refreshHealth(){
  healthPins.clearLayers();healthPanel.replaceChildren();healthPanel.hidden=true;
- if(d.value!=='1727265'||!layers.size)return;
- const facilities=[
-  [41.39899395,69.2025094,674037184,tx('Toshkent tumani markaziy shifoxonasi','Центральная больница Ташкентского района','Toshkent district central hospital')],
-  [41.39732515,69.20246085,423529130,tx('Keles 75-sonli oilaviy poliklinikasi','Семейная поликлиника № 75, Келес','Keles family polyclinic No. 75')]
- ];
+ if(!layers.size)return;
+ if(!healthRows){
+  if(!healthRequest)healthRequest=get('/assets/national-health.json').then(rows=>{
+   healthRows=rows;if(layers.size)focusArea();
+  }).catch(()=>{healthRequest=null;healthPanel.hidden=!layers.size;healthPanel.textContent=tx('Tibbiyot xaritasi yuklanmadi','Карта медучреждений не загрузилась','Health facility map could not be loaded')});
+  return;
+ }
  const selected=layers.get(m.value);
- const matches=facilities.map(facility=>({facility,distance:selected?healthBoundaryDistance(facility,selected.feature.geometry):0}));
- const inside=matches.filter(row=>row.distance===0);
- const visible=inside.length?inside:matches.sort((a,b)=>a.distance-b.distance).slice(0,1);
- for(const {facility:[lat,lon,way,name],distance} of visible){
+ const visible=selected?nearestHealth(healthRows,selected):healthRows.filter(row=>
+  row[3]===d.value||(!row[3]&&Array.from(layers.values()).some(layer=>layer.getBounds().contains([row[0],row[1]])&&healthBoundaryDistance(row,layer.feature.geometry)===0))
+ ).map(row=>({row,distance:0}));
+ const labels={hospital:tx('Shifoxona','Больница','Hospital'),clinic:tx('Klinika','Клиника','Clinic'),doctors:tx('Shifokor qabuli','Врачебный кабинет','Doctors’ practice')};
+ for(const {row:[lat,lon,key,group,category,original,uz,ru,en],distance} of visible){
+  const name=tx(uz,ru,en)||original||uz||ru||labels[category];
   const location=!selected?'':distance===0?tx('Mahalla ichida','Внутри махалли','Inside mahalla'):tx('Chegaradan tashqaridagi eng yaqin xaritalangan muassasa','Ближайшее нанесённое учреждение за границей махалли','Nearest mapped facility outside the boundary')+' · ≈ '+Math.round(distance)+' m';
   if(healthPanel.hidden){
    healthPanel.hidden=false;
    const title=document.createElement('h3');title.textContent=tx('Tibbiyot muassasalari','Медицинские учреждения','Health facilities');
-   const note=document.createElement('p');note.textContent=tx('Dastlabki ro‘yxat. Belgilar OSM xaritasidagi bino yoki hudud markazini ko‘rsatadi.','Предварительный список. Метки указывают центры зданий или территорий на карте OSM.','Initial inventory. Pins mark building or site centres from OpenStreetMap.');
+   const note=document.createElement('p');note.textContent=tx('OpenStreetMap · 01.12.2026. Xaritalangan muassasalar; masofa mahalla chegarasidan to‘g‘ri chiziq bo‘yicha.','OpenStreetMap · 01.12.2026. Нанесённые учреждения; расстояние по прямой от границы махалли.','OpenStreetMap · 1 Dec 2026. Mapped facilities; straight-line distance from the mahalla boundary.');
    healthPanel.append(title,note);
   }
   const info=document.createElement('div');const label=document.createElement('strong');label.textContent=name;
-  const osm=document.createElement('a');osm.href='https://www.openstreetmap.org/way/'+way;osm.textContent='© OpenStreetMap contributors';
+  const osm=document.createElement('a');osm.href='https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[key[0]]+'/'+key.slice(1);osm.textContent='© OpenStreetMap contributors';
   const yandex=document.createElement('a');yandex.href='https://yandex.uz/maps/?pt='+lon+','+lat+'&z=17';yandex.textContent=tx('Yandex Xaritalarda ochish','Открыть в Яндекс Картах','Open in Yandex Maps');
   for(const link of [osm,yandex]){link.target='_blank';link.rel='noopener noreferrer'}
   info.append(label,document.createTextNode(location?' · '+location:''),document.createElement('br'),osm,' · ',yandex);
@@ -219,6 +242,16 @@ function refreshHealth(){
   const button=document.createElement('button');button.type='button';button.textContent=name;button.onclick=()=>{by('researchMap').scrollIntoView({block:'center'});map.setView([lat,lon],17);pin.openPopup()};
   label.replaceWith(button);healthPanel.append(info);
  }
+}
+function schoolMapLinks(lat,lon){
+ const links=document.createElement('span');
+ const osm=document.createElement('a'),yandex=document.createElement('a');
+ osm.href='https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=18/'+lat+'/'+lon;
+ osm.textContent=tx('OpenStreetMap xaritasida ochish','Открыть в OpenStreetMap','Open in OpenStreetMap');
+ yandex.href='https://yandex.uz/maps/?pt='+lon+','+lat+'&z=18';
+ yandex.textContent=tx('Yandex Xaritalarda ochish','Открыть в Яндекс Картах','Open in Yandex Maps');
+ for(const link of [osm,yandex]){link.target='_blank';link.rel='noopener noreferrer'}
+ links.append(osm,' · ',yandex);return links;
 }
 async function displayDistrictSchools(container){
  try{
@@ -234,7 +267,8 @@ async function displayDistrictSchools(container){
   for(const [x,y,name] of hits){
    const label=document.createElement('span');label.textContent=name;
    const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15]});
-   const pin=L.marker([y,x],{icon,title:name,alt:name}).bindPopup(label).addTo(schoolPins);
+   const popup=document.createElement('div');popup.append(label,document.createElement('br'),schoolMapLinks(y,x));
+   const pin=L.marker([y,x],{icon,title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
    bindAmenityName(pin,name);
   }
   container.textContent=tx('Xaritadagi mahallalar ichidagi Giga maktablari','Школы Giga внутри нанесённых на карту махаллей','Giga schools inside mapped mahalla boundaries')+' · '+hits.length;
@@ -294,14 +328,14 @@ async function displaySchools(container,id){
   const description=locationNote+(types[type]||type)+' · '+tr('Noyabrda hisobot berilgan kunlar','Дни с измерениями в ноябре','November reporting days')+' '+school[5]+'/30';
   const popup=document.createElement('div'),heading=document.createElement('strong'),coords=document.createElement('small');
   heading.textContent=name;coords.textContent='Giga · '+lat.toFixed(5)+', '+lng.toFixed(5);
-  popup.append(heading,document.createElement('br'),description,document.createElement('br'),coords);
+  popup.append(heading,document.createElement('br'),description,document.createElement('br'),coords,document.createElement('br'),schoolMapLinks(lat,lng));
   const icon=L.divIcon({className:'school-location-pin',html:'<span aria-hidden="true">🏫</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]});
   const pin=L.marker([lat,lng],{icon,title:name,alt:name}).bindPopup(popup).addTo(schoolPins);
   bindAmenityName(pin,name,hits.length===1);
   const li=document.createElement('li'),button=document.createElement('button');
   button.type='button';button.textContent=name;
   button.onclick=()=>{by('researchMap').scrollIntoView({block:'center'});map.setView([lat,lng],Math.max(map.getZoom(),16),{animate:false});pin.openPopup()};
-  li.append(button,' · '+description);list.append(li);
+  li.append(button,' · '+description,document.createElement('br'),schoolMapLinks(lat,lng));list.append(li);
  }
  details.append(summary,list);container.append(details);
  }catch{container.append(tr('Giga ma’lumotlarini yuklab bo‘lmadi','Не удалось загрузить данные Giga','Giga profiles could not be loaded'))}
