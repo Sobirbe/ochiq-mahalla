@@ -639,9 +639,26 @@ async function restoreView(q){
  }
  by('researchMap').scrollIntoView({block:'center'});
 }
+// Use the same SOATO names and translations as the SIAT population chart.
+const briefTerritories=new Map();
+get('/assets/population.json').then(rows=>{
+ for(const row of rows)briefTerritories.set(row.c,row.n);
+}).catch(()=>{ /* The directory names remain available offline. */ });
+function briefLocation(){
+ const lang=by('lang').value,index=['uz','ru','en'].indexOf(lang);
+ const codes=d.value.split('+'),regionCode=codes[0].slice(0,4);
+ const regionName=r.selectedOptions[0].text;
+ const region=briefTerritories.get(regionCode)?.[index] ||
+  (/viloyati|shahri|Respublikasi/i.test(regionName)?regionName:regionName+' viloyati');
+ const districtNames=codes.map(code=>briefTerritories.get(code)?.[index]);
+ const district=districtNames.every(Boolean)?districtNames.join(' / '):d.selectedOptions[0].text;
+ const name=m.selectedOptions[0].text;
+ const mahalla=tx(name+' mahallasi','махалля '+name,name+' mahalla');
+ return [region,district,mahalla].join(' → ');
+}
 printButton.onclick=()=>printFieldBrief({
  title:tx('Dala tashrifi uchun ma’lumotnoma','Справка для выезда','Field visit brief'),
- place:[r,d,m].map(el=>el.selectedOptions[0].text).join(' · '),
+ place:briefLocation(),
  geometry:layers.get(m.value).feature.geometry,
  groups:[schoolPins,healthPins].map((group,i)=>({school:!i,shown:map.hasLayer(group),label:layerRows.get(group).text.textContent,pins:group.getLayers().map(pin=>({point:pin.getLatLng(),name:pin.options.title}))})),
  family:familyOnly?familyToggle.text.textContent:'',
