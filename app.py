@@ -177,6 +177,10 @@ def export(fmt):
 def passport_ids():
     return json.loads(Path('web/passport/ids.json').read_text())
 
+@app.get('/xarita')
+def atlas_page():
+    return app.response_class(Path('web/atlas.html').read_text(), mimetype='text/html')
+
 @app.get('/mahalla/<identifier>')
 def mahalla_page(identifier):
     """Stand-alone, shareable digital passport. The shell is static; data loads per district."""

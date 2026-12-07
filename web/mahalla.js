@@ -133,9 +133,9 @@ function render(){
  document.documentElement.lang=lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  const nav=document.getElementById('omNav');nav.replaceChildren(
-  h('a',{href:'/?lang='+lang},t('Xarita','Карта','Map')),h('a',{href:location.pathname,'aria-current':'page'},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
+  h('a',{href:'/xarita?lang='+lang+'&m='+ID},t('Xarita','Карта','Map')),h('a',{href:location.pathname,'aria-current':'page'},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
   h('a',{href:'/assets/compare.html?'+new URLSearchParams({lang,ids:ID})},t('Taqqoslash','Сравнить','Compare')),
-  h('a',{href:'/?lang='+lang+'#earlyWarning'},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),h('a',{href:'/?lang='+lang+'#rawDownload'},t('Ma’lumotlar','Данные','Data')));
+  h('a',{href:'/xarita?lang='+lang+'&layer=signals'},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),h('a',{href:'/?lang='+lang+'#rawDownload'},t('Ma’lumotlar','Данные','Data')));
  if(!row){document.getElementById('app').replaceChildren(h('p',null,t('Mahalla topilmadi.','Махалля не найдена.','Mahalla not found.')));return}
  const r=R(),[dname,reg]=district();
  document.title=r.name+' · '+dname+' · Ochiq Mahalla';

@@ -1,0 +1,161 @@
+"""Build the national map explorer files from the district boundaries and passports.
+
+Outputs (web/atlas/):
+  shapes.json  simplified mahalla polygons, quantised to 1e-4 degrees and delta-encoded
+  values.json  every map layer as one array aligned with shapes.json ids
+Run after prepare_boundaries.py and prepare_passports.py. Standard library only.
+"""
+import json
+from pathlib import Path
+
+TOL = 0.0003   # Douglas-Peucker tolerance in degrees (~30 m)
+Q = 10_000     # coordinate quantisation (1e-4 degrees, ~10 m)
+OUT = Path("web/atlas")
+
+
+def simplify(points, tol):
+    """Iterative Douglas-Peucker on a closed ring; keeps first and last points."""
+    if len(points) < 5:
+        return points
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    tol2 = tol * tol
+    while stack:
+        a, b = stack.pop()
+        ax, ay = points[a]
+        bx, by = points[b]
+        dx, dy = bx - ax, by - ay
+        den = dx * dx + dy * dy
+        best, idx = -1.0, -1
+        for i in range(a + 1, b):
+            px, py = points[i]
+            if den == 0:
+                d = (px - ax) ** 2 + (py - ay) ** 2
+            else:
+                t = ((px - ax) * dx + (py - ay) * dy) / den
+                t = 0 if t < 0 else 1 if t > 1 else t
+                d = (px - ax - t * dx) ** 2 + (py - ay - t * dy) ** 2
+            if d > best:
+                best, idx = d, i
+        if best > tol2:
+            keep[idx] = True
+            stack += [(a, idx), (idx, b)]
+    return [p for p, k in zip(points, keep) if k]
+
+
+def ring_area(ring):
+    return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(ring, ring[1:] + ring[:1]))) / 2
+
+
+def encode(ring):
+    """Simplify, quantise, drop repeats, delta-encode. None if the ring collapses."""
+    pts = simplify([(x, y) for x, y, *_ in ring], TOL)
+    q = []
+    for x, y in pts:
+        p = (round(x * Q), round(y * Q))
+        if not q or p != q[-1]:
+            q.append(p)
+    if len(q) > 1 and q[0] == q[-1]:
+        q.pop()
+    if len(q) < 3:
+        # Tiny mahallas still need a visible shape: keep a quantised bounding triangle.
+        xs = [round(x * Q) for x, y, *_ in ring]
+        ys = [round(y * Q) for x, y, *_ in ring]
+        q = [(min(xs), min(ys)), (max(xs), min(ys)), (max(xs), max(ys)), (min(xs), max(ys))]
+        q = list(dict.fromkeys(q))
+        if len(q) < 3:
+            return None
+    flat = [q[0][0], q[0][1]]
+    for (x0, y0), (x1, y1) in zip(q, q[1:]):
+        flat += [x1 - x0, y1 - y0]
+    return flat, ring_area(q)
+
+
+def shapes():
+    ids, geoms = [], []
+    for path in sorted(Path("web/boundaries").glob("*.json")):
+        if path.name == "extents.json":
+            continue
+        for feature in json.loads(path.read_text())["features"]:
+            g = feature["geometry"]
+            polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+            out = []
+            for poly in polys:
+                outer = encode(poly[0])
+                if not outer:
+                    continue
+                rings = [outer[0]]
+                for hole in poly[1:]:
+                    h = encode(hole)
+                    if h and h[1] > 4:  # holes under ~0.04 km² vanish at map scale
+                        rings.append(h[0])
+                out.append((outer[1], rings))
+            assert out, feature["properties"]["id"]
+            # Keep the main part plus any part at least 2% of it: drops slivers, keeps exclaves.
+            out.sort(key=lambda p: -p[0])
+            out = [rings for area, rings in out if area >= out[0][0] * 0.02]
+            ids.append(feature["properties"]["id"])
+            geoms.append(out)
+    return ids, geoms
+
+
+def sig(v, digits=4):
+    """Round to significant digits so the values file stays small."""
+    if v is None:
+        return None
+    if v == 0:
+        return 0
+    from math import floor, log10
+    r = round(v, max(0, digits - 1 - floor(log10(abs(v)))))
+    return int(r) if r == int(r) and abs(r) >= 1 else r
+
+
+def values(ids):
+    meta = json.loads(Path("web/passport/meta.json").read_text())
+    rows = {}
+    for code in meta["districts"]:
+        d = json.loads(Path(f"web/passport/d/{code.replace('+', '_')}.json").read_text())
+        for mid, row in d["mahallas"].items():
+            rows[mid] = (code, row)
+    assert set(rows) == set(ids)
+    n_ind = len(meta["indicators"])
+    out = {"version": meta["version"], "ids": ids, "name": [], "dist": [], "area": [], "flags": [],
+           "ind": [[] for _ in range(n_ind)], "svc": [[] for _ in meta["services"]],
+           "hist": {h["key"]: [[] for _ in h["years"]] for h in meta["history"]},
+           "wp": [[] for _ in range(16)]}
+    hist_keys = [h["key"] for h in meta["history"]]
+    for mid in ids:
+        code, row = rows[mid]
+        name, vals, states, hist, scale, area, repaired, flags, pct, peers, svc, wp = row
+        out["name"].append(name)
+        out["dist"].append(code)
+        out["area"].append(sig(area, 3))
+        out["flags"].append(flags)
+        for i, v in enumerate(vals):
+            out["ind"][i].append(sig(v) if states[i] == 0 else None)
+        for j, s in enumerate(svc):
+            out["svc"][j].append(s[1] if s else None)  # share of routable homes within the access threshold
+        for k, series in zip(hist_keys, hist):
+            for y, v in enumerate(series or [None] * len(out["hist"][k])):
+                out["hist"][k][y].append(sig(v))
+        for y in range(16):
+            out["wp"][y].append(round(wp[y]) if wp and wp[y] is not None else None)
+    return out
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    ids, geoms = shapes()
+    assert len(ids) == len(set(ids)) == 9471, len(ids)
+    (OUT / "shapes.json").write_text(json.dumps({"q": Q, "ids": ids, "g": geoms}, separators=(",", ":")))
+    print(f"shapes: {len(ids)} mahallas, {(OUT / 'shapes.json').stat().st_size / 1e6:.2f} MB")
+    v = values(ids)
+    assert sum(1 for f in v["flags"] if f & 1) == 914 and sum(1 for f in v["flags"] if f & 2) == 572
+    assert sum(x is not None for x in v["wp"][0]) > 9000
+    (OUT / "values.json").write_text(json.dumps(v, ensure_ascii=False, separators=(",", ":")))
+    print(f"values: {(OUT / 'values.json').stat().st_size / 1e6:.2f} MB")
+
+
+if __name__ == "__main__":
+    main()

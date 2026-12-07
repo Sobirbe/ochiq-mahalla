@@ -15,6 +15,9 @@ COPY research/stage12 research/stage12
 COPY research/stage12_4 research/stage12_4
 COPY prepare_passports.py .
 RUN python prepare_passports.py
+# National map explorer: simplified mahalla shapes and every layer as aligned arrays.
+COPY prepare_atlas.py .
+RUN python prepare_atlas.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
 RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' \) -size +2k -exec gzip -9 -k -n {} +
 COPY smoke.py .

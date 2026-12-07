@@ -71,6 +71,12 @@ row = d52['mahallas']['52']
 assert len(row[8]) == 28 and len(row[9]) == 5 and len(row[10]) == 5 and len(row[11]) == 16 and d52['dist']
 assert client.get('/qr?path=/mahalla/52').mimetype == 'image/svg+xml'
 assert client.get('/qr?path=https://example.com').status_code == 400
+# National map explorer.
+assert client.get('/xarita').status_code == 200 and b'atlas.js' in client.get('/xarita').data
+atlas_shapes = json.loads(Path('web/atlas/shapes.json').read_text())
+atlas_values = json.loads(Path('web/atlas/values.json').read_text())
+assert atlas_shapes['ids'] == atlas_values['ids'] and len(atlas_values['ids']) == 9471
+assert all(len(col) == 9471 for col in atlas_values['ind'] + atlas_values['wp'] + atlas_values['svc'])
 print('Passports, early-warning signals, real-data downloads, research rows and static assets passed.')
 
 # Dedicated side-by-side comparison uses existing public passport API.

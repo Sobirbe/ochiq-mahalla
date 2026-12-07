@@ -9,6 +9,13 @@ const pick=arr=>arr[L3()];
 const locale=()=>['uz-Latn-UZ','ru-RU','en-US'][L3()];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
 const dkey=code=>code.replaceAll('+','_');
+// Header link to the national map explorer, kept in the chosen language.
+function atlasLink(){const a=$('atlasLink');if(!a)return;a.textContent=tx('Milliy xarita →','Национальная карта →','National map →');a.href='/xarita?lang='+$('lang').value}
+document.addEventListener('DOMContentLoaded',()=>{
+ // Honour ?lang= from links on the passport and map pages.
+ const want=new URLSearchParams(location.search).get('lang'),sel=$('lang');
+ if(sel&&['uz','ru','en'].includes(want)&&sel.value!==want)setTimeout(()=>{sel.value=want;sel.dispatchEvent(new Event('change'))},0);
+ atlasLink();setTimeout(atlasLink,300);$('lang')&&$('lang').addEventListener('change',atlasLink)});
 const cache=new Map();
 let metaPromise=null,current=null,warningRows=null;
 const meta=()=>metaPromise??=fetch('/assets/passport/meta.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()});

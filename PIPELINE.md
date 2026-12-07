@@ -5,7 +5,8 @@ The Docker build turns committed research exports into the files the website ser
 | Build step | Input (committed) | Output (generated, not committed) |
 |---|---|---|
 | `prepare_boundaries.py` | `web/stage8.zip`, SOATO boundaries at a pinned revision | `web/boundaries/<district>.json`, `extents.json` |
-| `prepare_passports.py` | `research/stage12/` (Stage 12.2 database export), `web/stage8.zip` | `web/passport/meta.json`, `web/passport/d/<district>.json`, `web/passport/warning.json`, `research_index.json`, `stage8_context.csv` |
+| `prepare_passports.py` | `research/stage12/` (Stage 12.2 database export), `research/stage12_4/` (territorial quantiles, structural peers), `web/stage8.zip` | `web/passport/meta.json`, `web/passport/d/<district>.json`, `web/passport/warning.json`, `research_index.json`, `stage8_context.csv` |
+| `prepare_atlas.py` | outputs of the two steps above | `web/atlas/shapes.json` (mahalla polygons simplified at ~30 m, quantised to 1e-4°), `web/atlas/values.json` (every map layer as arrays aligned with the shapes) |
 | `smoke.py` | the built image | fails the build if any check fails |
 
 ## Research database (Stage 12.2, v0.1)
@@ -17,6 +18,11 @@ To refresh: rebuild the Stage 12.2 database, replace the files in `research/stag
 ## Passports
 
 Each indicator card shows the value, unit, period, evidence class, source and limitations, plus district, regional and national medians (unweighted, over eligible units; district context counted once per district; vegetation indicators compared only within the same 20 m / 100 m sampling). Annual 2021–2025 series (hot days, MODIS NDVI, rainfall) come from Stage 7 with a 50% valid-area gate and no interpolation.
+
+## Pages
+
+- `/xarita`: national map explorer. One layer at a time, by mahalla, district (median, or total for counts) or region. Layers with annual series (WorldPop 2015–2030, hot days, NDVI and rainfall 2021–2025) get a year slider and a value/change switch; class breaks are fixed across all years of a layer so colours stay comparable. The URL keeps layer, level, year, mode and the selected mahalla, so every view can be shared. CSV export covers the current view.
+- `/mahalla/<id>`: full passport with district, regional and national distributions (Stage 12.4), national percentiles and five structural peers.
 
 ## Early-warning screening
 
