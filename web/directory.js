@@ -114,7 +114,7 @@ function historyTranslate(){
  historyTitle.textContent=tx('Mahalla aholisi dinamikasi','Динамика населения махаллей','Mahalla population change');
  metric.replaceChildren(new Option(tx('Yillik o‘zgarish, kishi','Изменение за год, человек','Annual change, residents'),'1'),new Option(tx('Aholi soni','Численность населения','Population'),'0'),new Option(tx('Yillik o‘sish, %','Годовой прирост, %','Annual growth, %'),'2'));
  metric.value=prev;slider.min=prev==='0'?'2015':'2016';metric.setAttribute('aria-label',historyTitle.textContent);slider.setAttribute('aria-label',tx('Yil','Год','Year'));
- method.textContent=tx('WorldPop · 100 m · model bahosi. Barcha yillar uchun bir xil mahalla chegaralari.','WorldPop · 100 м · модельные оценки в единых границах махаллей для всех лет.','WorldPop · 100 m · modeled estimates using the same mahalla boundaries every year.');
+ method.textContent=tx('Model bahosi: 2026-yil darajasi rasmiy tuman jamiga (SIAT) bog‘langan, yillik o‘zgarish — WorldPop 100 m. Barcha yillar uchun bir xil chegaralar.','Модельная оценка: уровень 2026 г. привязан к официальным итогам районов (SIAT), годовая динамика — WorldPop 100 м. Единые границы для всех лет.','Modelled: the 2026 level is anchored to official district totals (SIAT); year-to-year change comes from WorldPop 100 m. Same boundaries every year.');
  historyDraw();
 }
 function stopHistory(){clearInterval(timer);timer=null;}
@@ -123,7 +123,7 @@ slider.oninput=()=>{stopHistory();historyDraw()};
 play.onclick=()=>{if(timer)stopHistory();else{if(slider.value===slider.max)slider.value=slider.min;timer=setInterval(()=>{slider.value=Number(slider.value)+1;if(slider.value===slider.max)stopHistory();historyDraw()},850);}historyDraw()};
 by('lang').addEventListener('change',historyTranslate);
 historyTranslate();
-fetch('/assets/mahalla-history.b64').then(async response=>{
+fetch('/assets/passport/mahalla-history.b64').then(async response=>{
  if(!response.ok)throw Error(response.status);
  const bytes=Uint8Array.from(atob(await response.text()),c=>c.charCodeAt(0));
  series=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();

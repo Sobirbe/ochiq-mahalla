@@ -19,7 +19,7 @@ RUN python prepare_passports.py
 COPY prepare_atlas.py .
 RUN python prepare_atlas.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
-RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' \) -size +2k -exec gzip -9 -k -n {} +
+RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' -o -name '*.svg' \) -size +2k -exec gzip -9 -k -n {} +
 COPY smoke.py .
 RUN python smoke.py
 CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT:-8080} --workers ${WEB_CONCURRENCY:-2} --threads 4 --timeout 60 --access-logfile - app:app"]

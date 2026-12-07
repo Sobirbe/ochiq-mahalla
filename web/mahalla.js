@@ -14,7 +14,7 @@ const SVG='http://www.w3.org/2000/svg';
 function s(tag,attrs,...kids){const n=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);for(const c of kids)n.append(c.nodeType?c:document.createTextNode(c));return n}
 // Comparison link: the shared tray (kept by /ogohlantirish and /taqqoslash) plus this mahalla, at most four.
 function compareHref(id){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(id&&!ids.includes(String(id)))ids=[...ids.slice(-3),String(id)];return '/taqqoslash?lang='+lang+(ids.length?'&ids='+ids.join(','):'')}
-const num=(v,d=1)=>new Intl.NumberFormat(loc(),{maximumFractionDigits:d}).format(v);
+const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
 
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m']};
 function fmt(v,unit){if(v==null)return '—';const x=unit==='fraction'?v*100:v;const d=['people','UZS','m2','m'].includes(unit)?0:unit==='index'?3:Math.abs(x)>=100?0:1;const u=pick(UNITS[unit]||[unit,unit,unit]);return num(x,d)+(u?' '+u:'')}
@@ -88,7 +88,7 @@ function tabContent(){
  const r=R(),list=g=>M.indicators.map((ind,i)=>[ind,i]).filter(([ind])=>ind.group===g).map(([,i])=>i);
  const grid=(...cards)=>h('div',{class:'om-grid'},cards);
  if(tab==='demo')return [card(ki('ghsl_population_change'),true),grid(...list('demo').filter(i=>i!==ki('ghsl_population_change')).map(i=>card(i)),
-  r.wp&&seriesCard(t('Aholi soni, 2015–2030 (WorldPop)','Население, 2015–2030 (WorldPop)','Population, 2015–2030 (WorldPop)'),r.wp,yrs(2015,2030),'people',t('Yashil — tarixiy baho, binafsha — prognoz. GHSL bahosidan boshqa model.','Зелёный — оценка, фиолетовый — прогноз. Модель отличается от GHSL.','Green: estimate; purple: projection. A different model from GHSL.'),2025,'model'))];
+  r.wp&&seriesCard(t('Aholi soni, 2015–2030 (yillik baho)','Население, 2015–2030 (годовая оценка)','Population, 2015–2030 (annual estimate)'),r.wp,yrs(2015,2030),'people',t('Yashil — baho, binafsha — prognoz. 2026 darajasi rasmiy tuman jamiga bog‘langan, yillik o‘zgarish — WorldPop.','Зелёный — оценка, фиолетовый — прогноз. Уровень 2026 г. привязан к итогам районов, динамика — WorldPop.','Green: estimate; purple: projection. The 2026 level is anchored to official district totals; annual change from WorldPop.'),2025,'model'))];
  if(tab==='services')return [h('p',{class:'om-note om-note-exp'},badge('experimental'),' ',t('Yo‘l tarmog‘i bo‘yicha model (8-bosqich, 2025 aholi, 2026 OSM). 12.1-audit uni tasdiqlangan statistika sifatida chiqarmaslikni tavsiya qiladi: obyektlar ro‘yxati to‘liq emas bo‘lishi mumkin.','Сетевая модель (этап 8, население 2025, OSM 2026). Аудит 12.1 не рекомендует публиковать её как проверенную статистику: перечень объектов может быть неполным.','Road-network model (Stage 8, 2025 population, 2026 OSM). The Stage 12.1 audit holds it from verified display: facility lists may be incomplete.')),
   grid(...r.svc.map((sv,j)=>h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,pick(SERVICE[j])),badge('experimental')),h('p',{class:'om-value'+(sv[0]==null?' om-na':'')},sv[0]==null?pick(STATUS[1]):fmt(sv[0],'m')),h('p',{class:'om-meta'},t('O‘rtacha yo‘l masofasi · marshrut qamrovi ','Средний путь · охват маршрутами ','Mean route distance · routing coverage ')+(sv[2]==null?'—':num(sv[2])+'%'))))),
   h('p',null,h('a',{href:mapLink()},t('Maktablar, tibbiyot, bog‘chalar va bekatlarni xaritada ko‘rish →','Школы, медучреждения, сады и остановки на карте →','See schools, healthcare, kindergartens and stops on the map →')))];
@@ -140,7 +140,7 @@ function render(){
   h('a',{href:'/bogchalar?lang='+lang+'&m='+ID},t('Bog‘chalar','Детские сады','Kindergartens')),
   h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
   h('a',{href:compareHref(ID)},t('Taqqoslash','Сравнить','Compare')),
-  h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')),h('a',{href:'/?lang='+lang+'#rawDownload'},t('Ma’lumotlar','Данные','Data')));
+  h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')),h('a',{href:'/malumotlar?lang='+lang+'#rawDownload'},t('Ma’lumotlar','Данные','Data')));
  if(!row){document.getElementById('app').replaceChildren(h('p',null,t('Mahalla topilmadi.','Махалля не найдена.','Mahalla not found.')));return}
  const r=R(),[dname,reg]=district();
  document.title=r.name+' · '+dname+' · Ochiq Mahalla';

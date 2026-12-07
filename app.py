@@ -26,8 +26,19 @@ def headers(response):
         response.headers['Cache-Control'] = 'private, no-store'
     return response
 
+DIRECTORY_PARAMS = ('view', 'region', 'district', 'mahalla', 'pin')
+
+
 @app.get('/')
 def home():
+    # Old shared links carry directory parameters; keep them on the directory page.
+    if any(request.args.get(k) for k in DIRECTORY_PARAMS):
+        return directory()
+    return insight_page('home')
+
+
+@app.get('/malumotlar')
+def directory():
     if request.args.get('view') == '1':
         region = request.args.get('region', '')
         names = json.loads(Path('web/directory/regions.json').read_text())
@@ -177,8 +188,24 @@ def export(fmt):
 def passport_ids():
     return json.loads(Path('web/passport/ids.json').read_text())
 
+PAGE_META = {
+    'home': ('Ochiq Mahalla — O‘zbekiston mahallalari ochiq ma’lumotlari',
+             '9 471 mahalla: aholi, issiqlik, o‘simlik, suv, xavf omillari va xizmatlar — xaritada, manbasi va izohi bilan.'),
+    'kids': ('Bog‘chalar: joy yetishmasligi · Ochiq Mahalla',
+             '1,7 mln bola navbatda, qamrov 73,5%: hududlar va mahallalar bo‘yicha bog‘chaga ehtiyoj.'),
+    'warning': ('Erta ogohlantirish · Ochiq Mahalla', 'Bir nechta ekologik bosim to‘plangan mahallalar — joyida tekshirish uchun.'),
+    'compare': ('Mahallalarni taqqoslash · Ochiq Mahalla', 'To‘rttagacha mahallani yonma-yon solishtiring.'),
+    'method': ('Metodologiya · Ochiq Mahalla', 'Har bir ko‘rsatkich: nima, qanday hisoblangan, xalqaro ta’rif va manba.'),
+}
+
+
 def insight_page(page):
-    html = Path('web/insight.html').read_text().replace('data-page=""', f'data-page="{page}"')
+    title, description = (escape(x) for x in PAGE_META.get(page, ('Ochiq Mahalla', '')))
+    head = (f'<title>{title}</title><meta name="description" content="{description}">'
+            f'<meta property="og:title" content="{title}"><meta property="og:description" content="{description}">'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Ochiq Mahalla">')
+    html = (Path('web/insight.html').read_text().replace('data-page=""', f'data-page="{page}"')
+            .replace('<title>Ochiq Mahalla</title>', head))
     return app.response_class(html, mimetype='text/html')
 
 @app.get('/ogohlantirish')

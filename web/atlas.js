@@ -14,7 +14,7 @@ const SVG='http://www.w3.org/2000/svg';
 function s(tag,attrs,...kids){const n=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);for(const c of kids)n.append(c.nodeType?c:document.createTextNode(c));return n}
 // Comparison link: the shared tray (kept by /ogohlantirish and /taqqoslash) plus this mahalla, at most four.
 function compareHref(id){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(id&&!ids.includes(String(id)))ids=[...ids.slice(-3),String(id)];return '/taqqoslash?lang='+lang+(ids.length?'&ids='+ids.join(','):'')}
-const num=(v,d=1)=>new Intl.NumberFormat(loc(),{maximumFractionDigits:d}).format(v);
+const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m'],km2:['kishi/km²','чел./км²','people/km²'],n:['','','']};
 function fmt(v,unit,short){if(v==null||!isFinite(v))return '—';const x=unit==='fraction'?v*100:v;const a=Math.abs(x);const d=unit==='index'?2:a>=100?0:a>=10?1:2;const u=pick(UNITS[unit]||[unit,unit,unit]);return (short&&a>=1e6?num(x/1e6,1)+'M':short&&a>=1e4?num(x/1e3,0)+'k':num(x,d))+(u?' '+u:'')}
 const BADGE={official:['Rasmiy','Официальные','Official'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
@@ -41,10 +41,10 @@ const COUNT_UNITS=['people','m2'];
 function buildLayers(){
  const L=[],n=V.ids.length,area=V.area;
  const years16=Array.from({length:16},(_,i)=>2015+i);
- L.push({id:'wp_pop',group:'demo',label:['Aholi soni (WorldPop)','Население (WorldPop)','Population (WorldPop)'],unit:'people',ramp:'blue',kind:'model',years:years16,proj:2025,
-  series:V.wp,period:'2015–2030',source:'WorldPop 2015–2030 (2026–2030: prognoz)',agg:'sum',changePct:true});
- L.push({id:'wp_density',group:'demo',label:['Aholi zichligi (WorldPop)','Плотность населения (WorldPop)','Population density (WorldPop)'],unit:'km2',ramp:'blue',kind:'model',years:years16,proj:2025,
-  series:V.wp.map(col=>col.map((v,i)=>v==null||!area[i]?null:v/area[i])),num:V.wp,den:area,period:'2015–2030',source:'WorldPop / mahalla maydoni',agg:'ratio',changePct:true});
+ L.push({id:'wp_pop',group:'demo',label:['Aholi soni, yillik baho','Население, годовая оценка','Population, annual estimate'],unit:'people',ramp:'blue',kind:'model',years:years16,proj:2025,
+  series:V.wp,period:'2015–2030',source:['2026 darajasi rasmiy tuman jamiga bog‘langan (SIAT); yillik o‘zgarish — WorldPop (2026–2030: prognoz)','Уровень 2026 г. привязан к итогам районов (SIAT); годовая динамика — WorldPop (2026–2030: прогноз)','2026 level anchored to official district totals (SIAT); annual change from WorldPop (2026–2030 projected)'],agg:'sum',changePct:true});
+ L.push({id:'wp_density',group:'demo',label:['Aholi zichligi, yillik baho','Плотность населения, годовая оценка','Population density, annual estimate'],unit:'km2',ramp:'blue',kind:'model',years:years16,proj:2025,
+  series:V.wp.map(col=>col.map((v,i)=>v==null||!area[i]?null:v/area[i])),num:V.wp,den:area,period:'2015–2030',source:['Yillik aholi bahosi ÷ mahalla maydoni','Годовая оценка населения ÷ площадь махалли','Annual population estimate ÷ mahalla area'],agg:'ratio',changePct:true});
  M.indicators.forEach((ind,i)=>{
   if(ind.group==='alt')return;
   const st=STYLE[ind.key]||['blue'];
@@ -312,7 +312,7 @@ function chrome(){
   h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
   h('a',{href:compareHref(selected!=null?V.ids[selected]:null)},t('Taqqoslash','Сравнить','Compare')),
   h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')),
-  h('a',{href:'/?lang='+lang},t('Ma’lumotlar','Данные','Data')));
+  h('a',{href:'/malumotlar?lang='+lang},t('Ma’lumotlar','Данные','Data')));
  els.tools.replaceChildren(h('button',{type:'button',class:'om-btn',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share')),
   h('button',{type:'button',class:'om-btn',onclick:csv},'CSV'),
   h('button',{type:'button',class:'om-btn om-panel-toggle',onclick:()=>document.body.classList.toggle('om-show-panel')},t('Qatlamlar','Слои','Layers')));

@@ -123,3 +123,32 @@
 .om-need{background:#FFF9EF;border-color:#EDD3A2}.om-need h2{font-size:18px;margin:0}.om-need ul{margin:0;padding-left:18px;font-size:14px}
 @media (max-width:900px){.om-kids-grid{grid-template-columns:1fr}.om-stats{grid-template-columns:1fr 1fr}.om-srclist{columns:1}.om-defs{grid-template-columns:1fr}}
 @media (max-width:640px){.om-stats-sm{grid-template-columns:1fr}.om-bars-static .om-barrow{grid-template-columns:110px 1fr 62px}.om-stat strong{font-size:24px}}
+/* home */
+.om-home-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;background:#123e36;color:#fff;border-radius:20px;padding:36px 36px 28px;overflow:visible}
+.om-kicker{margin:0 0 10px;color:var(--lime);font-weight:600;font-size:13.5px;letter-spacing:.02em}
+.om-home-hero h1{color:#fff;font-size:clamp(30px,4.2vw,48px);margin:0 0 12px}
+.om-home-hero .om-lead{color:#C9DDD5;font-size:16px;margin-bottom:18px}
+.om-home-search{max-width:none}.om-home-search input{min-height:54px;font-size:16px;border:0;border-radius:12px;padding:0 16px;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.om-home-search .om-results{color:var(--ink)}
+.om-home-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.om-btn-lime{background:var(--lime);border-color:var(--lime);color:#123e36;font-weight:700}.om-btn-lime:hover{background:#d4f0a8}
+.om-btn-ghost{background:transparent;color:#fff;border-color:#4C7A6D}.om-btn-ghost:hover{background:#1C5247}
+.om-home-map{position:relative;display:block;border-radius:14px;overflow:hidden;background:#123e36}
+.om-home-map img{display:block;width:100%;height:auto;transition:transform .4s}
+.om-home-map:hover img{transform:scale(1.015)}
+.om-hero-legend{position:absolute;left:12px;bottom:12px;background:rgba(10,40,34,.85);border-radius:10px;padding:8px 10px;font-size:12px;color:#C9DDD5}
+.om-hero-legend ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 10px}.om-hero-legend li{display:flex;align-items:center;gap:4px;color:#fff}
+.om-hero-legend i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.om-home-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.om-home-stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column}
+.om-home-stats strong{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;line-height:1.1}.om-home-stats span{font-size:13px;color:#3F534C}
+.om-home-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.om-home-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+.om-home-card:hover{border-color:var(--accent);box-shadow:0 6px 20px rgba(16,60,48,.10);transform:translateY(-2px)}
+.om-home-card h2{margin:4px 0 0;font-size:19px}.om-home-card p{margin:0;font-size:14px;color:#3F534C}.om-home-card small{margin-top:auto;padding-top:6px;font-size:13px;font-weight:600;color:#c24e14}
+.om-home-icon{width:44px;height:44px;border-radius:12px;background:#E4F1DD;display:flex;align-items:center;justify-content:center}
+.om-home-icon svg{width:24px;height:24px;fill:none;stroke:#0F5A4A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.om-home-about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:22px 4px 6px;border-top:1px solid var(--line)}
+.om-home-about h2{margin:0 0 4px;font-size:16px}.om-home-about p{margin:0 0 6px;font-size:14px;color:#3F534C}.om-home-about a{font-weight:600;color:#0F5A4A}
+@media (max-width:1000px){.om-home-hero{grid-template-columns:1fr;padding:26px 20px}.om-home-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.om-home-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.om-home-stats{grid-template-columns:1fr 1fr}.om-home-stats strong{font-size:22px}.om-home-cards,.om-home-about{grid-template-columns:1fr}.om-home-hero{border-radius:14px}.om-hero-legend{position:static;border-radius:0}}
