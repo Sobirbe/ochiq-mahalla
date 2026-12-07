@@ -7,3 +7,4 @@ stage8_context.csv
 *.gz
 !research/stage12/*.gz
 !research/**/*.gz
+web/atlas/

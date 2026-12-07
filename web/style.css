@@ -38,3 +38,5 @@
 .pcard>small{background:none;padding:0;font-weight:500;display:block}
 @media(max-width:720px){.passportCards{grid-template-columns:1fr}.pcard>strong{font-size:22px}.warnList{grid-template-columns:1fr}}
 .passportFull{display:inline-block;margin:0 0 8px;font-weight:600}
+
+header .atlas-link{margin-left:auto;margin-right:14px;background:#bbe480;color:#123e36;font-weight:700;text-decoration:none;padding:8px 14px;border-radius:8px}header .atlas-link:hover{background:#d4f0a8}@media(max-width:520px){header{flex-wrap:wrap;gap:8px}header .atlas-link{order:3;margin:0}}
