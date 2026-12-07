@@ -1,0 +1,8 @@
+__pycache__/
+# Generated at image build time
+web/passport/
+web/boundaries/
+research_index.json
+stage8_context.csv
+*.gz
+!research/stage12/*.gz

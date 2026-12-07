@@ -14,3 +14,26 @@
 
 .mahalla-search{position:relative;margin:16px 0 12px}.mahalla-search label span{display:block;font-size:13px;font-weight:650;margin-bottom:4px}.mahalla-search input{width:100%;font-size:17px;padding:10px 14px}.mahalla-search ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.mahalla-search li button{width:100%;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:1px;padding:8px 12px}.mahalla-search li button span{font-size:13px;color:#52665e}.mahalla-search li button:hover,.mahalla-search li button:focus-visible{background:#eef5ec;border-color:#286044;outline:none}.search-status{font-size:13px;margin:4px 0 0}.search-status:empty{display:none}
 .download-button{display:inline-block;margin-top:4px;padding:9px 16px;border:1px solid #286044;border-radius:6px;background:#154e43;color:white;text-decoration:none;font-weight:650}.download-button:hover,.download-button:focus-visible{background:#0f3b33}.download-button::before{content:'↓ '}
+
+.passport{margin-top:18px}.passportPlace{margin:-6px 0 6px;font-weight:600}.passportNotice{background:#fff7e6;border-left:4px solid #c98a12;padding:8px 12px;border-radius:4px;color:#5a4410;font-size:14px}.passportFacts{font-size:13px}
+.passportGroup{margin:18px 0}.passportGroup>h3,.passportGroup>summary{font-size:19px;margin:0 0 4px}.groupCaveat{font-size:13px;margin:0 0 10px}
+.passportCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pcard{background:#f6f9f4;border:1px solid #dde7dc;border-radius:9px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pcard h4{margin:0;font-size:14px;line-height:1.3}.pcard>strong{font-size:26px;line-height:1.15;color:#123e36;letter-spacing:-.02em}.pcard>strong.na{font-size:14px;color:#7a6f5c;font-weight:600}.pcard>small{font-size:12px;color:#55665f}
+.bench{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:6px 0 0;font-size:12px}.bench dt{color:#55665f}.bench dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pcard details{font-size:12px}.pcard details summary{cursor:pointer;color:#286044;font-weight:600}.pcard details p{margin:4px 0;overflow-wrap:anywhere}
+.passportSignals{background:#fbefee;border:1px solid #edc8c3;border-radius:9px;padding:10px 14px}.passportSignals h3{margin:0 0 6px;font-size:16px}.passportSignals small{display:block;margin-top:6px;background:none;padding:0;color:#7c3a33;font-weight:500}
+.signalChips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:inline-block;background:#b3261e;color:#fff;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:600}.chip.quiet{background:#e3ebe2;color:#355a4c}
+.spark{width:100%;height:76px}.sparkLine{stroke:#146b62;stroke-width:2.2}.sparkDot{fill:#146b62}.sparkYear{font-size:10px;fill:#6a7b74}
+.passportDownloads{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.passportDownloads h3{width:100%;margin:0}.passportDownloads a{padding:7px 12px;border:1px solid #bacbbf;border-radius:6px;text-decoration:none;font-weight:600;color:#193b34;background:#fff}.passportDownloads a:hover{background:#eef5ec}.passportDownloads small{width:100%;background:none;padding:0;color:#55665f;font-weight:500}
+.passportVersion{background:none;padding:0;color:#7a8a83;font-weight:500;margin-top:10px}
+#earlyWarning .warnControls{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0}#earlyWarning .warnControls label{display:flex;align-items:center;gap:4px;font-size:14px;cursor:pointer}#earlyWarning .warnControls input{width:auto}#earlyWarning .warnControls select{max-width:260px}
+#earlyWarning>label{display:flex;align-items:center;gap:6px;font-size:14px}#earlyWarning>label input{width:auto}.warnSummary{font-weight:600}
+.warnList{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}.warnList button{width:100%;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;padding:9px 12px}.warnList button>span{font-size:13px;color:#52665e}.warnList button:hover{background:#fbf3f2;border-color:#b3261e}
+@media(max-width:720px){.passportCards{grid-template-columns:1fr 1fr}.pcard>strong{font-size:20px}}
+/* Neutralise site-wide section/details/summary/small styles inside the passport. */
+#passport.passport{padding:0;border:0;background:none;margin:18px 0 0}
+#passport details.passportGroup{background:none;border:0;padding:0}
+.pcard details{background:none;border:0;padding:0;margin:4px 0 0;border-radius:0}.pcard details summary{font-size:12.5px;margin:0}
+.pcard>small{background:none;padding:0;font-weight:500;display:block}
+@media(max-width:720px){.passportCards{grid-template-columns:1fr}.pcard>strong{font-size:22px}.warnList{grid-template-columns:1fr}}
