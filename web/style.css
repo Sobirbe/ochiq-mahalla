@@ -6,3 +6,8 @@
 
 .profileGroup h3{margin:16px 0 0}.profileGroup p{margin:3px 0 9px;font-size:14px}.profileMeasures{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}.profileMeasures article{padding:12px 16px;border-radius:8px;background:#eff5ec}.profileMeasures strong{display:block;font-size:28px}
 #researchStats{position:static;margin-top:8px}#researchStats .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.school-location-pin{display:grid;place-items:center;box-sizing:border-box;background:#fff;border:2px solid #184c79;border-radius:50%;box-shadow:0 1px 5px #162e4799;font-size:17px;line-height:1}
+
+.facility-controls{background:white;color:#183b31;border:1px solid #a9bbb4;border-radius:6px;padding:6px 9px;max-width:min(58vw,310px);box-shadow:0 1px 5px #0003;font:12px/1.35 system-ui}
+.facility-controls label{display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;min-height:25px}
+.facility-controls input{width:auto;margin:0}
+.facility-controls button{font-size:12px;margin-top:3px;padding:4px 8px}

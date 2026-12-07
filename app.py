@@ -122,3 +122,12 @@ def research_record(identifier):
             if row['mahalla_id'] == identifier:
                 return row
     abort(404)
+
+@app.get('/view-qr')
+def view_qr():
+    from reportlab.graphics.barcode import createBarcodeDrawing
+    if request.args.get('view') != '1' or len(request.query_string) > 1400:
+        abort(400)
+    target = request.url_root + '?' + request.query_string.decode('ascii')
+    qr = createBarcodeDrawing('QR', value=target, width=110, height=110)
+    return app.response_class(qr.asString('svg'), mimetype='image/svg+xml')
