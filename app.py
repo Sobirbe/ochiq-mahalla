@@ -176,6 +176,14 @@ def dataset_catalogue():
     import datasets
     return jsonify(dict(licence=datasets.LICENCE, citation=datasets.CITATION, datasets=datasets.catalogue()))
 
+@app.get('/yangiliklar')
+def news_page():
+    return insight_page('news', ('Yangiliklar · Ochiq Mahalla', 'Ochiq Mahalla ma’lumotlar nashrlari, usuldagi o‘zgarishlar va yangi imkoniyatlar.'))
+
+@app.get('/tibbiyot-xaritasi')
+def health_map_page():
+    return insight_page('healthmap', ('Tibbiyot muassasalari xaritasidagi bo‘shliqlar · Ochiq Mahalla', 'Har bir tumanda OpenStreetMap’dagi poliklinikalar rasmiy ambulator muassasalar soni bilan solishtiriladi.'))
+
 @app.get('/yuklash')
 def data_page():
     return insight_page('data', ('Ochiq ma’lumotlar · Ochiq Mahalla', 'Ochiq Mahalla jadvallarini CSV formatida yuklab oling: mahalla aholisi, tuman va hudud statistikasi, bolalar, maktabgacha yo‘l, ma’lumotlar lug‘ati (CC BY 4.0).'))
@@ -324,7 +332,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/yuklash', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/yuklash', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]

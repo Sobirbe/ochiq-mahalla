@@ -179,3 +179,9 @@ pop = {x['name']: x for x in cat['datasets']}
 assert pop['mahalla_population']['rows'] == 9471 and pop['children_3_5']['rows'] == 9471 and pop['school_access']['rows'] == 9471
 assert client.get('/download/dataset/nope.csv').status_code == 404 and client.get('/yuklash').status_code == 200
 print('Open-data catalogue passed.')
+
+# What's new and health facility map gaps.
+news = json.loads(Path('web/changelog.json').read_text())
+assert news and all(len(e['title']) == 3 and len(e['text']) == 3 and e['date'] for e in news)
+assert client.get('/yangiliklar').status_code == 200 and client.get('/tibbiyot-xaritasi').status_code == 200
+print('News and health-map pages passed.')
