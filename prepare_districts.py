@@ -181,6 +181,11 @@ def main():
     for code, d in meta["districts"].items():
         region_code.setdefault(d[1], code[:4])
     districts = {code: {"s": series(code.split("+")), "m": summary[code]} for code in meta["districts"]}
+    # Stage 13.7: OpenStreetMap primary-care points vs official outpatient facilities (research/health_accessibility).
+    with open("research/health_accessibility/district_completeness.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            districts[r["district_code"]]["m"]["health"] = [int(r["osm_primary_care_points"]), int(float(r["official_outpatient_facilities"])) if r["official_outpatient_facilities"] else None,
+                                                             float(r["primary_care_mapped_pct"]) if r["primary_care_mapped_pct"] else None]
     regions = {key: series([rc]) for key, rc in region_code.items()}
     national = series(["1700"])
 

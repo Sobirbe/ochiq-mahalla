@@ -1,0 +1,20 @@
+{
+  "boundaries.zip": {
+    "url": "https://codeload.github.com/pdlpad/SOATO/zip/57b7cf0b79360e37fc6e34567146b7955b1263f9",
+    "bytes": 32992446,
+    "sha256": "df67fce42264165e7339af11495b108eb077938d5d82267b3f6dbec832db54dd",
+    "last_modified": null
+  },
+  "population.tif": {
+    "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_pop_2026_CN_100m_R2025A_v1.tif",
+    "bytes": 36219169,
+    "sha256": "bfc656b81253a253228d1e40984059a5825a0d16f14b8cb0ac28f51d876bd68c",
+    "last_modified": "Fri, 01 Aug 2025 22:51:57 GMT"
+  },
+  "uzbekistan.osm.pbf": {
+    "url": "https://download.geofabrik.de/asia/uzbekistan/uzbekistan-261207.osm.pbf",
+    "bytes": 126351406,
+    "sha256": "50bae786533de1e78de33684161e243808ff3c0431aca8b26c4fa8b9cdfd7c5b",
+    "last_modified": "Mon, 07 Dec 2026 23:58:29 GMT"
+  }
+}

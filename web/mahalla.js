@@ -2,6 +2,8 @@
 // Stand-alone digital mahalla passport: /mahalla/<id>. Data: Stage 12.2 database (values, sources),
 // Stage 12.3 (benchmarks, series), Stage 12.4 (quantiles, percentiles, structural peers), Stage 7/8 context.
 (function(){
+const ordEn=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
+
 const body=document.body, ID=body.dataset.mahalla, CODE=body.dataset.district;
 const LANGS=['uz','ru','en'];
 let lang=new URLSearchParams(location.search).get('lang');
@@ -97,7 +99,7 @@ function card(i,big){
  return h('article',{class:'om-card'+(big?' om-card-big':''),id:'ind-'+ind.key},
   h('div',{class:'om-card-head'},h('h3',null,pick(ind.label),info(ind.key,pick(ind.label))),badge(kind)),
   h('p',{class:'om-value'+(v==null?' om-na':'')},v==null?pick(STATUS[r.st[i]]):fmt(v,ind.unit)),
-  h('p',{class:'om-meta'},ind.period+' · '+pick(EVIDENCE[ind.evidence]||[ind.evidence,ind.evidence,ind.evidence])+(pct!=null&&ind.group!=='district'?' · '+t(`respublikada ${pct}-persentil`,`${pct}-й процентиль по стране`,`${pct}th percentile nationally`):'')),
+  h('p',{class:'om-meta'},ind.period+' · '+pick(EVIDENCE[ind.evidence]||[ind.evidence,ind.evidence,ind.evidence])+(pct!=null&&ind.group!=='district'?' · '+t(`respublikada ${pct}-persentil`,`${pct}-й процентиль по стране`,`${ordEn(pct)} percentile nationally`):'')),
   strip(i),
   h('p',{class:'om-legend'},t('● bu mahalla · ▮ mediana · quti: o‘rtadagi 50% · chiziq: 10–90-persentil','● эта махалля · ▮ медиана · блок: средние 50% · линия: 10–90-й процентиль','● this mahalla · ▮ median · box: middle 50% · line: 10th–90th percentile')),
   h('details',{class:'om-source'},h('summary',null,t('Manba va cheklovlar','Источник и ограничения','Source & limitations')),
@@ -132,6 +134,14 @@ function eduCard(){const e=row[12];if(!e)return null;const st=e[4];
    e[0]===0?h('p',{class:'om-legend om-svc-flag'},t('0% — model natijasi; maktab yo‘qligini anglatmaydi.','0% — модельный результат; не означает отсутствия школы.','0% is a modelled result; it does not mean there is no school.')):null]
   :[h('p',{class:'om-value om-na'},st===1?t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data'):pick(STATUS[1])),h('p',{class:'om-legend om-svc-flag'},st===1?t(`Ko‘rsatilmaydi: marshrut bolalarning faqat ${num(e[3])}% i uchun topildi (tekshiruv 80% talab qiladi).`,`Не показано: маршрут найден лишь для ${num(e[3])}% детей (проверка требует 80%).`,`Not shown: routes were found for only ${num(e[3])}% of children (the check requires 80%).`):t('Baho yo‘q.','Оценки нет.','No estimate.'))],
   h('p',{class:'om-legend'},t('WorldPop 2026 va OpenStreetMap piyoda tarmog‘i, 13.6-bosqich.','WorldPop 2026 и пешеходная сеть OpenStreetMap, этап 13.6.','WorldPop 2026 and the OpenStreetMap walking network, Stage 13.6.')))}
+// Stage 13.7: primary-care walking access, shown only where the district's OpenStreetMap health map holds at
+// least 80% of the official outpatient facilities and the mahalla passes the 80% routing check.
+// row[13]: within 2 km, within 5 km, mean route, routed %, status, map completeness %, mapped points, official facilities.
+function healthCard(){const e=row[13];if(!e)return null;const [w2,w5,mean,routed,st,comp,mapped,off]=e,show=st===2&&comp!=null&&comp>=80;
+ return h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,t('Birlamchi tibbiy yordamgacha piyoda','Пешком до первичной медпомощи','Walking to primary health care'),info('health_access',t('Tibbiy yordamgacha piyoda','Пешком до медпомощи','Walking to health care'))),badge(show?'model':'experimental')),
+  show?[h('p',{class:'om-value'},num(w2,0)+'% · '+num(w5,0)+'%'),h('p',{class:'om-meta'},t('aholining 2 km va 5 km ichidagi ulushi · o‘rtacha yo‘l ','доля жителей в пределах 2 км и 5 км · средний путь ','share of residents within 2 km and 5 km · mean route ')+fmt(mean,'m'))]
+  :[h('p',{class:'om-value om-na'},t('Ko‘rsatilmaydi','Не показано','Not shown')),h('p',{class:'om-legend om-svc-flag'},comp==null?t('Tuman bo‘yicha rasmiy poliklinikalar soni yo‘q.','Нет официального числа поликлиник по району.','No official count of outpatient facilities for this district.'):comp<80?t(`OpenStreetMap xaritasida tumandagi ${off} ta rasmiy ambulator muassasadan faqat ${mapped} tasi (${num(comp,0)}%) bor — masofa xarita bo‘shliqlarini o‘lchagan bo‘lardi.`,`На карте OpenStreetMap лишь ${mapped} из ${off} официальных амбулаторных учреждений района (${num(comp,0)}%) — расстояние измеряло бы пробелы карты.`,`Only ${mapped} of the district’s ${off} official outpatient facilities (${num(comp,0)}%) are on OpenStreetMap, so distances would measure gaps in the map.`):t(`Marshrut aholining faqat ${num(routed)}% i uchun topildi (tekshiruv 80% talab qiladi).`,`Маршрут найден лишь для ${num(routed)}% жителей (проверка требует 80%).`,`Routes were found for only ${num(routed)}% of residents (the check requires 80%).`))],
+  h('p',{class:'om-legend'},t('Shifoxonalarga yetib borish ko‘rsatilmaydi: xaritani tekshirish uchun rasmiy shifoxonalar soni yo‘q. 13.7-bosqich.','Доступность больниц не показывается: нет официального числа больниц для проверки карты. Этап 13.7.','Hospital access is not shown: there is no official hospital count to check the map against. Stage 13.7.')))}
 const yrs=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 // Population series r.wp, 2015-2035: official SIAT district totals to 1 January 2026, UN WPP 2024-based
 // projection after; allocated to mahallas (SIAT publishes no mahalla population).
@@ -148,7 +158,8 @@ function tabContent(){
   r.wp&&seriesCard(t('Aholi soni, 2015–2035','Население, 2015–2035','Population, 2015–2035'),r.wp,yrs(2015,2035),'people',POPNOTE(),2026,'model'))];
  if(tab==='services')return [h('p',{class:'om-note om-note-exp'},badge('experimental'),' ',t('Yo‘l tarmog‘i modeli (aholi — 2025, tarmoq — OpenStreetMap 2026). Obyektlar ro‘yxati to‘liq bo‘lmagani sababli eksperimental ko‘rsatkich sifatida keltirilgan.','Сетевая модель (население — 2025, дорожная сеть — OpenStreetMap 2026). Приводится как экспериментальный показатель, поскольку перечень объектов может быть неполным.','Road-network model (2025 population, 2026 OpenStreetMap network). Presented as an experimental indicator because facility inventories may be incomplete.')),
   eduCard(),
-  grid(...r.svc.map((sv,j)=>{if(M.services[j]==='school')return null;/* superseded by Stage 13.6 (eduCard) */const st=svcState(sv);return h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,pick(SERVICE[j])),badge('experimental')),
+  healthCard(),
+  grid(...r.svc.map((sv,j)=>{if(['school','healthcare','hospital'].includes(M.services[j]))return null;/* superseded by Stage 13.6-13.7 *//* superseded by Stage 13.6 (eduCard) */const st=svcState(sv);return h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,pick(SERVICE[j])),badge('experimental')),
    h('p',{class:'om-value'+(st!==2?' om-na':'')},st===2?num(sv[1],0)+'%':st===1?t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data'):pick(STATUS[1])),
    h('p',{class:'om-meta'},st===2?t('belgilangan masofadagi uylar ulushi · o‘rtacha yo‘l ','доля домов в пределах порога · средний путь ','share of homes within the threshold · mean route ')+(sv[0]==null?'—':fmt(sv[0],'m')):''),
    h('p',{class:'om-legend'+(st!==2||sv[1]===0?' om-svc-flag':'')},svcNote(sv)))})),
