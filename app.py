@@ -159,7 +159,7 @@ def export(fmt):
         for ind in meta['indicators']:
             notes.append([ind['key'], ind['label'][2], ind['unit'], ind['period'], ind['evidence'], ind['scope'], ind['rule'], ind['limitations'], ind['archive'] + ' / ' + ind['member'], ind['sha256']])
         notes.append([])
-        notes.append(['Research prototype (' + meta['version'] + '). Modelled and satellite-derived estimates, not official mahalla statistics. Empty value = missing or not eligible; never zero.'])
+        notes.append(['Research project (' + meta['version'] + '). Modelled and satellite-derived estimates, not official mahalla statistics. Empty value = missing or not eligible; never zero.'])
         book.save(out)
     elif fmt == 'geojson':
         boundaries = json.loads(Path('web/boundaries', code.replace('+', '_') + '.json').read_text())

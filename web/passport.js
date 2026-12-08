@@ -67,7 +67,7 @@ async function render(id,code){
  sec.append(el('h2',tx('Raqamli mahalla pasporti','Цифровой паспорт махалли','Digital mahalla passport')+' · '+name));
  sec.append(el('p',[distName,M.regions[reg],'ID '+id].join(' · '),'passportPlace'));
  const full=el('a',tx('To‘liq pasport sahifasini ochish →','Открыть полный паспорт →','Open the full passport page →'),'passportFull');full.href='/mahalla/'+id+'?lang='+$('lang').value;sec.append(full);
- sec.append(el('p',tx('Tadqiqot prototipi: model va sun’iy yo‘ldosh baholari, rasmiy mahalla statistikasi emas. Har bir qiymat yonida manba, davr va dalil turi ko‘rsatilgan.','Исследовательский прототип: модельные и спутниковые оценки, не официальная статистика махалли. У каждого значения указаны источник, период и тип данных.','Research prototype: modelled and satellite-derived estimates, not official mahalla statistics. Every value shows its source, period and evidence type.'),'passportNotice'));
+ sec.append(el('p',tx('Tadqiqot loyihasi: model va sun’iy yo‘ldosh baholari, rasmiy mahalla statistikasi emas. Har bir qiymat yonida manba, davr va dalil turi ko‘rsatilgan.','Исследовательский проект: модельные и спутниковые оценки, не официальная статистика махалли. У каждого значения указаны источник, период и тип данных.','Research project: modelled and satellite-derived estimates, not official mahalla statistics. Every value shows its source, period and evidence type.'),'passportNotice'));
  const facts=[];
  if(area!=null)facts.push(tx('Tahliliy maydon','Аналитическая площадь','Analysis area')+': '+new Intl.NumberFormat(locale(),{maximumFractionDigits:2}).format(area)+' km²');
  if(scale)facts.push(tx('O‘simlik tanlamasi','Шаг выборки растительности','Vegetation sampling')+': '+scale+' m');
@@ -125,7 +125,7 @@ async function render(id,code){
  for(const [fmt,label] of [['csv','CSV'],['xlsx','Excel']]){const a=el('a',label+' · '+tx('butun respublika','вся страна','all Uzbekistan'));a.href='/download/'+fmt+'?district=all';dl.append(a)}
  dl.append(el('small',tx('Bo‘sh qiymat — ma’lumot yo‘q yoki mezonga mos emas; hech qachon nol emas. 7 ta eksperimental ko‘rsatkich nashr etilmaydi.','Пустое значение — нет данных или не прошло критерий; это не ноль. 7 экспериментальных показателей не публикуются.','An empty value means missing or not eligible, never zero. Seven experimental indicators are withheld.')));
  sec.append(dl);
- sec.append(el('small',M.version,'passportVersion'));
+ sec.append(el('small','Data release '+M.version.split('·').pop().trim(),'passportVersion'));
  root.append(sec);
 }
 
@@ -157,7 +157,7 @@ async function buildPanel(){
  box.onchange=drawOverlay;
  function draw(){
   title.textContent=tx('Erta ogohlantirish: skrining signallari','Раннее предупреждение: сигналы скрининга','Early warning: screening signals');
-  intro.textContent=tx('Qaysi mahallalarni birinchi navbatda joyida tekshirish kerakligini ko‘rsatadi. Signallar 7- va 11.2B-bosqich tadqiqotlaridan olingan nisbiy chegaralarga asoslanadi; ular xavf ehtimoli, reyting yoki rasmiy baho emas.','Показывает, какие махалли стоит проверить на месте в первую очередь. Сигналы основаны на относительных порогах исследований этапов 7 и 11.2B; это не вероятность риска, не рейтинг и не официальная оценка.','Shows which mahallas to check on the ground first. Signals use relative thresholds from research Stages 7 and 11.2B; they are not risk probabilities, rankings or official assessments.');
+  intro.textContent=tx('Qaysi mahallalarni birinchi navbatda joyida tekshirish kerakligini ko‘rsatadi. Signallar nisbiy chegaralarga asoslanadi; ular xavf ehtimoli, reyting yoki rasmiy baho emas.','Показывает, какие махалли стоит проверить на месте в первую очередь. Сигналы основаны на относительных порогах; это не вероятность риска, не рейтинг и не официальная оценка.','Identifies mahallas to prioritise for field verification. Signals are based on relative thresholds and do not constitute risk probabilities, rankings or official assessments.');
   mapToggle.lastChild.textContent=' '+tx('Tanlangan tumanda xaritada belgilash','Отметить на карте выбранного района','Outline on the map of the selected district');
   for(const [lab,span,s] of checks){span.textContent=' '+pick(s.label)+' · '+new Intl.NumberFormat(locale()).format(s.count);lab.title=pick(s.note)}
   const keep=regionSel.value;regionSel.replaceChildren(new Option(tx('Barcha hududlar','Все регионы','All regions'),''));

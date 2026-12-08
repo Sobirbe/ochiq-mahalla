@@ -60,21 +60,21 @@ CAVEATS = {
 STRATIFIED = {'sentinel_vegetation_fraction', 'vegetation_change', 'vegetation_change_fine', 'joint_fine_heat_vegetation'}
 STATUS = {'eligible': 0, 'missing': 1, 'not_eligible': 2}
 YEARS = [2021, 2022, 2023, 2024, 2025]
-HISTORY = [('hot35', ['Issiq kunlar (≥35°C)', 'Жаркие дни (≥35°C)', 'Hot days (≥35°C)'], 'days', 'ERA5-Land · Stage 7'),
-           ('ndvi', ['Yozgi NDVI (MODIS)', 'Летний NDVI (MODIS)', 'Summer NDVI (MODIS)'], 'index', 'MODIS · Stage 7'),
-           ('rain_mm', ['Yillik yog‘in', 'Годовые осадки', 'Annual rainfall'], 'mm', 'CHIRPS · Stage 7')]
+HISTORY = [('hot35', ['Issiq kunlar (≥35°C)', 'Жаркие дни (≥35°C)', 'Hot days (≥35°C)'], 'days', 'ERA5-Land'),
+           ('ndvi', ['Yozgi NDVI (MODIS)', 'Летний NDVI (MODIS)', 'Summer NDVI (MODIS)'], 'index', 'MODIS'),
+           ('rain_mm', ['Yillik yog‘in', 'Годовые осадки', 'Annual rainfall'], 'mm', 'CHIRPS')]
 # Early-warning screening signals (bit flags). Thresholds reproduce the research stages; none is a risk probability.
 SIGNALS = [
  ('compound', ['Bir vaqtda kamida ikki ekologik bosim', 'Не менее двух экологических нагрузок одновременно', 'Two or more environmental pressures'],
-  ['Issiq kunlar ko‘payishi, yog‘in tanqisligi va o‘simlik pasayishidan kamida ikkitasi (2025, 25% chekka). 7-bosqich.', 'Не менее двух из трёх: рост жарких дней, дефицит осадков, снижение растительности (2025, 25% хвост). Этап 7.', 'At least two of: extra hot days, rainfall deficit, vegetation decline (2025, 25% adverse tail). Stage 7.']),
+  ['Issiq kunlar ko‘payishi, yog‘in tanqisligi va o‘simlik pasayishidan kamida ikkitasi (2025, 25% chekka).', 'Не менее двух из трёх: рост жарких дней, дефицит осадков, снижение растительности (2025, 25% хвост).', 'At least two of three conditions: an increase in hot days, a rainfall deficit and a decline in vegetation (2025; adverse 25% tail).']),
  ('compound_robust', ['Barqaror: barcha chegaralarda saqlanadi', 'Устойчиво при всех порогах', 'Robust across all thresholds'],
-  ['20%, 25% va 30% chegaralarning barchasida aniqlangan.', 'Выявлено при порогах 20%, 25% и 30%.', 'Flagged at the 20%, 25% and 30% cut-offs alike.']),
+  ['20%, 25% va 30% chegaralarning barchasida aniqlangan.', 'Выявлено при порогах 20%, 25% и 30%.', 'Identified at each of the 20%, 25% and 30% thresholds.']),
  ('combined', ['Ekologik bosim + tuman ijtimoiy-iqtisodiy zaifligi', 'Экологическая нагрузка + социально-экономическая уязвимость района', 'Environmental pressure + district socioeconomic vulnerability'],
   ['Barcha uch chegarada; ijtimoiy qism tuman darajasidagi eksperimental indeks (HIZI).', 'При всех трёх порогах; социальная часть — экспериментальный районный индекс (HIZI).', 'At all three cut-offs; the socioeconomic part is an experimental district-level index (HIZI).']),
- ('heat_green', ['Issiq sirt va kam o‘simlik (2025-yil yozi)', 'Жаркая поверхность и мало растительности (лето 2025)', 'Hot surface, little vegetation (summer 2025)'],
-  ['Landsat harorati yuqori chorakda va Sentinel-2 o‘simlik ulushi quyi chorakda (7 329 taqqoslanadigan mahalla). 11.2B.3-bosqich.', 'Температура Landsat в верхнем квартиле и доля растительности Sentinel-2 в нижнем (7 329 сопоставимых махаллей). Этап 11.2B.3.', 'Landsat surface temperature in the top quartile and Sentinel-2 vegetation in the bottom quartile (7,329 comparable mahallas). Stage 11.2B.3.']),
+ ('heat_green', ['Issiq sirt va kam o‘simlik (2025-yil yozi)', 'Жаркая поверхность и мало растительности (лето 2025)', 'High surface temperature and low vegetation (summer 2025)'],
+  ['Landsat harorati yuqori chorakda va Sentinel-2 o‘simlik ulushi quyi chorakda (7 329 taqqoslanadigan mahalla).', 'Температура Landsat в верхнем квартиле и доля растительности Sentinel-2 в нижнем (7 329 сопоставимых махаллей).', 'Landsat surface temperature in the top quartile and Sentinel-2 vegetation in the bottom quartile (7,329 comparable mahallas).']),
  ('veg_loss', ['O‘simlik qoplami ≥5 f.b. kamaygan', 'Растительный покров сократился на ≥5 п.п.', 'Vegetation cover down ≥5 pp'],
-  ['2019–20 va 2024–26 yozlari taqqoslandi; ekinlar ham kiradi.', 'Сравнение лета 2019–20 и 2024–26; включает посевы.', 'Summers 2019–20 vs 2024–26; includes cropland.'])]
+  ['2019–20 va 2024–26 yozlari taqqoslandi; ekinlar ham kiradi.', 'Сравнение лета 2019–20 и 2024–26; включает посевы.', 'Comparison of summers 2019–20 and 2024–26; cropland is included.'])]
 
 
 def num(x):

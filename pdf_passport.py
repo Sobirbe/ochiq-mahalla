@@ -43,9 +43,9 @@ T = {
     'nmed': ('Respublika medianasi', 'Медиана по стране', 'National median'),
     'type': ('Turi', 'Тип', 'Type'),
     'all': ('Barcha ko‘rsatkichlar', 'Все показатели', 'All indicators'),
-    'foot': ('Tadqiqot prototipi: model va sun’iy yo‘ldosh baholari, rasmiy mahalla statistikasi emas. Mahalla chegaralari rasmiy emas.',
-             'Исследовательский прототип: модельные и спутниковые оценки, не официальная статистика махаллей. Границы махаллей не официальные.',
-             'Research prototype: modelled and satellite estimates, not official mahalla statistics. Mahalla boundaries are not official.'),
+    'foot': ('Tadqiqot loyihasi: model va sun’iy yo‘ldosh baholari, rasmiy mahalla statistikasi emas. Mahalla chegaralari rasmiy emas.',
+             'Исследовательский проект: модельные и спутниковые оценки, не официальная статистика махаллей. Границы махаллей не официальные.',
+             'Research project: modelled and satellite estimates, not official mahalla statistics. Mahalla boundaries are not official.'),
     'kidsnote': ('Tuman bo‘yicha rasmiy son (SIAT, 2026), mahallaga aholi ulushi bo‘yicha taqsimlangan.',
                  'Официальное число по району (SIAT, 2026), распределено по доле населения.',
                  'Official district count (SIAT, 2026), allocated by population share.'),
@@ -299,7 +299,7 @@ def build(meta, district_data, code, mid, lang, url):
     for line in wrap(T['sources'][li], 7.2, W - 2 * M):
         text(c, M, y, line, 7.2, color=MUTED)
         y -= 10
-    text(c, M, y - 2, meta['version'], 7, color=MUTED)
+    text(c, M, y - 2, 'Data release ' + meta['version'].split('·')[-1].strip(), 7, color=MUTED)
     footer()
     c.save()
     return out.getvalue()
