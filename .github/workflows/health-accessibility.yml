@@ -20,7 +20,7 @@ jobs:
           grep -v "^Populated" run.log | head -40
           cd health_audit
           sha256sum *.csv *.json
-          for f in mahalla_accessibility.csv district_accessibility.csv region_accessibility.csv report.json input_manifest.json; do
+          for f in facility_points.csv mahalla_accessibility.csv district_accessibility.csv region_accessibility.csv report.json input_manifest.json; do
             echo "BEGIN $f"
             gzip -9 -c "$f" | base64 -w 0 | fold -w 20000 | sed 's/^/B64 /'
             echo

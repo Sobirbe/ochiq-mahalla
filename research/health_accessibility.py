@@ -147,6 +147,10 @@ class Health(osmium.SimpleHandler):
         if ll:self.pts[k].append((sum(p[0] for p in ll)/len(ll),sum(p[1] for p in ll)/len(ll)))
 health=Health();health.apply_file(str(paths["uzbekistan.osm.pbf"]),locations=True,idx="flex_mem")
 print("Health facility points",{k:len(v) for k,v in health.pts.items()},flush=True)
+with (OUT/"facility_points.csv").open("w",encoding="utf-8",newline="") as f:
+    w=csv.writer(f);w.writerow(["facility_type","lat","lon"])
+    for k,v in health.pts.items():
+        for la,lo in v:w.writerow([k,round(la,6),round(lo,6)])
 def facility_points(kind):
     pts=[(p[1],p[0]) for p in health.pts[kind] if 37.1<=p[0]<=45.7 and 55.9<=p[1]<=73.3]  # (lon, lat), as xyz() expects
     coords=np.unique(np.round(np.array(pts),6),axis=0)
