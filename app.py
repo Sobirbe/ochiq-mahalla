@@ -164,6 +164,15 @@ def passport_rows(code, mahalla=None):
 @app.get('/download/<fmt>')
 def export(fmt):
     meta = passport_meta()
+    region = request.args.get('region')
+    if fmt == 'pdf' and region:
+        if region != 'uz' and region not in meta['regions']:
+            abort(400)
+        from pdf_region import build
+        url = request.url_root.rstrip('/') + ('/hudud' if region == 'uz' else '/hudud/' + region)
+        out = io.BytesIO(build(meta, region, request.args.get('lang', 'uz'), url))
+        stem = 'ochiq-mahalla-' + ('uzbekiston' if region == 'uz' else 'hudud-' + region)
+        return send_file(out, as_attachment=True, download_name=stem + '.pdf', mimetype='application/octet-stream')
     code = request.args.get('district', '')
     mahalla = request.args.get('mahalla') or None
     if code != 'all' and code not in meta['districts']:

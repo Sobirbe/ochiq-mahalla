@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY web web
 COPY --from=assets /build/node_modules/leaflet/dist/ web/leaflet/
 COPY --from=assets /build/fonts/ web/fonts/
-COPY app.py stats.py pdf_passport.py pdf_district.py prepare_boundaries.py ./
+COPY app.py stats.py pdf_passport.py pdf_district.py pdf_region.py prepare_boundaries.py ./
 RUN python prepare_boundaries.py
 COPY prepare_lite.py .
 RUN python prepare_lite.py

@@ -159,3 +159,11 @@ assert client.get('/admin').headers.get('X-Robots-Tag') == 'noindex'
 q = client.get('/qr?path=/mahalla/52', headers={'Accept-Encoding': 'gzip'})
 assert q.headers.get('Content-Encoding') == 'gzip' and len(q.data) < 15_000 and 'max-age' in q.headers['Cache-Control']
 print('Comparative page and data endpoints passed.')
+
+# Region and national PDFs (pdf_region.py).
+for q in ('region=samarqand&lang=en', 'region=uz&lang=ru', 'region=toshkent_city&lang=uz'):
+    r = client.get('/download/pdf?' + q)
+    assert r.status_code == 200 and r.data[:4] == b'%PDF' and len(r.data) > 30000, q
+assert client.get('/download/pdf?region=xx').status_code == 400
+assert client.get('/hudud').status_code == 200 and client.get('/hudud/samarqand').status_code == 200 and client.get('/hudud/xx').status_code == 404
+print('Region and national pages and PDFs passed.')
