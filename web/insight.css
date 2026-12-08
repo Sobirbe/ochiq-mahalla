@@ -242,3 +242,33 @@
 .om-home-card h3:not(:has(a))::after{content:none}
 @media (max-width:1000px){.om-find-ways{grid-template-columns:1fr}.om-find-or{margin:0;justify-self:center}}
 .om-scope-h{margin:8px 0 -4px;font-size:16px;color:var(--muted)}
+/* Shortlist for field visits (/saralash). */
+.om-sl-form{display:flex;flex-direction:column;gap:14px}
+.om-sl-label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.om-chips{display:flex;flex-wrap:wrap;gap:6px}
+.om-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;cursor:pointer}
+.om-chip input{margin:0;accent-color:var(--brand)}.om-chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff}
+.om-sl-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.om-sl-field input[type=number]{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit}
+.om-sl-field small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.om-sl-empty{padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted)}
+.om-sl-sense h2,.om-sl-head h2{margin:0 0 6px;font-size:19px}
+.om-sl-meter{height:10px;border-radius:5px;background:#F5E3D0;overflow:hidden;margin:8px 0}.om-sl-meter i{display:block;height:100%;background:#0F5A4A}
+.om-sl-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.om-sl-actions{display:flex;gap:8px;flex-wrap:wrap}
+.om-sl-map{height:380px;border-radius:12px;border:1px solid var(--line);background:#E8EEE6}
+.om-sl-legend{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:12.5px;color:var(--muted);margin:8px 0 12px}
+.om-sl-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.om-sl-table td small{display:block;color:var(--muted);font-size:12px}
+.om-sl-table tr.is-both td:first-child{box-shadow:inset 4px 0 0 #0F5A4A}
+.om-sl-both{display:inline-block;margin-top:3px;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#E3F1EA;color:#0F5A4A}
+.om-sl-why{font-size:12.5px;color:#3F534C;min-width:240px}
+.om-sl-alt>summary{cursor:pointer;font-weight:600;font-size:15px}
+.om-sl-na{columns:2;font-size:13px;margin:8px 0 0;padding-left:18px}
+@media(max-width:900px){.om-sl-row{grid-template-columns:1fr 1fr}.om-sl-na{columns:1}}
+@media(max-width:520px){.om-sl-row{grid-template-columns:1fr}.om-sl-map{height:300px}}
+.om-sl-form .om-seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.om-sl-form .om-seg button{flex:1;min-height:40px;border:0;background:#fff;font:inherit;font-size:14px;color:#3F534C;cursor:pointer;padding:0 10px}
+.om-sl-form .om-seg button+button{border-left:1px solid var(--line)}
+.om-sl-form .om-seg button[aria-pressed=true]{background:var(--brand);color:#fff;font-weight:600}
+.om-insight .om-hero .om-kicker{color:var(--accent)}
