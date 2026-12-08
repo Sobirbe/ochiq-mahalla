@@ -45,7 +45,7 @@ function chrome(){
   link('/taqqoslash?'+new URLSearchParams(tray.length?{lang,ids:tray.join(',')}:{lang}),t('Taqqoslash','Сравнение','Compare'),PAGE==='compare'),
   link('/metodologiya?lang='+lang,t('Metodologiya','Методология','Methodology'),PAGE==='method'),
   link('/yuklash?lang='+lang,t('Ma’lumotlar','Данные','Data'),PAGE==='data'));
- document.getElementById('omFoot').replaceChildren(h('p',null,t('Tadqiqot loyihasi. Model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi.','Исследовательский проект. Модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project. Modelled and satellite-derived estimates do not substitute for official mahalla statistics.'),' ',h('span',null,t('Ma’lumotlar nashri','Выпуск данных','Data release')+' '+M.version.split('·').pop().trim()),' · ',h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'))));
+ document.getElementById('omFoot').replaceChildren(h('p',null,t('Tadqiqot loyihasi. Model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi.','Исследовательский проект. Модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project. Modelled and satellite-derived estimates do not substitute for official mahalla statistics.'),' ',h('span',null,t('Ma’lumotlar nashri','Выпуск данных','Data release')+' '+M.version.split('·').pop().trim()),' · ',h('a',{href:'/yangiliklar?lang='+lang},t('Yangiliklar','Что нового','What’s new')),' · ',h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'))));
 }
 function setUrl(params){const u=new URL(location.href);u.searchParams.set('lang',lang);for(const [k,v] of Object.entries(params))v==null||v===''?u.searchParams.delete(k):u.searchParams.set(k,v);history.replaceState(null,'',u.toString().replace(/%2C/g,','))}
 function download(name,rows){const text='﻿'+rows.map(r=>r.map(c=>{c=c==null?'':String(c);return /[",\n;]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n');
@@ -485,7 +485,7 @@ function renderDistrict(){
   D.proj&&D.proj.districts[code]?h('div',{class:'om-stat'},h('strong',null,num(D.proj.districts[code][D.proj.years.indexOf(2035)],0)),h('span',null,t('Aholi prognozi, 2035','Прогноз населения, 2035','Population projection, 2035')),h('small',null,t('BMT WPP 2024 asosida','на основе WPP 2024 ООН','based on UN WPP 2024'))):null,
   h('div',{class:'om-stat'},h('strong',null,num(m.n,0)),h('span',null,t('Mahalla (xaritada)','Махалли (на карте)','Mahallas (mapped)')),h('small',null,t(`Rasmiy (SIAT, ${MC?MC.year:''}): ${m.official}`,`Официально (SIAT, ${MC?MC.year:''}): ${m.official}`,`Official (SIAT, ${MC?MC.year:''}): ${m.official}`)),h('small',null,m.ovl?t(`${m.ovl} tasining chegarasi ustma-ust`,`у ${m.ovl} границы перекрываются`,`${m.ovl} with overlapping boundaries`):t('Chegaralar ustma-ust tushmaydi','Границы без перекрытий','No boundary overlaps'))),
   h('div',{class:'om-stat'},h('strong',null,num(d.s[K][lastYear(K)],0)),h('span',null,t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5')),h('small',null,t('bog‘cha yoshidagi, rasmiy','дошкольный возраст, официально','preschool age, official'))),
-  m.health&&m.health[1]?h('div',{class:'om-stat'},h('strong',null,num(m.health[2],0)+'%'),h('span',null,t('Tibbiyot xaritasi to‘liqligi','Полнота карты медучреждений','Health facility map completeness'),info('health_map',t('Tibbiyot xaritasi','Карта медучреждений','Health facility map'))),h('small',null,t(`${m.health[0]} / ${m.health[1]} rasmiy ambulator muassasa`,`${m.health[0]} из ${m.health[1]} офиц. амбулаторных учреждений`,`${m.health[0]} of ${m.health[1]} official outpatient facilities`))):null,
+  m.health&&m.health[1]?h('div',{class:'om-stat'},h('strong',null,num(m.health[2],0)+'%'),h('span',null,t('Tibbiyot xaritasi to‘liqligi','Полнота карты медучреждений','Health facility map completeness'),info('health_map',t('Tibbiyot xaritasi','Карта медучреждений','Health facility map'))),h('small',null,t(`${m.health[0]} / ${m.health[1]} rasmiy ambulator muassasa`,`${m.health[0]} из ${m.health[1]} офиц. амбулаторных учреждений`,`${m.health[0]} of ${m.health[1]} official outpatient facilities`),' · ',h('a',{href:'/tibbiyot-xaritasi?lang='+lang+'&region='+reg},t('bo‘shliqlar','пробелы','gaps')))):null,
   h('div',{class:'om-stat'},h('strong',null,num(m.any,0)),h('span',null,t('Signalli mahallalar','Махалли с сигналами','Mahallas with signals')),h('small',null,t(`${m.multi} tasida 2+ signal`,`в ${m.multi} — 2+ сигнала`,`${m.multi} with 2+ signals`))));
  const sections=DGROUPS().map(([g,lab])=>h('section',{class:'om-panel',id:'g-'+g},h('h2',null,lab),h('div',{class:'om-dgrid'},D.ind.map((ind,i)=>DL[ind.key]&&DL[ind.key][0]===g?dCard(i,code):null))));
  const li=(c,l)=>h('span',null,h('i',{class:c}),l);
@@ -615,6 +615,42 @@ function renderData(){
   CAT?h('div',{class:'om-datasets'},CAT.datasets.map(card)):h('p',{class:'om-note'},t('Katalogni yuklab bo‘lmadi.','Не удалось загрузить каталог.','The catalogue could not be loaded.')),
   extra,lic);
 }
+// ================= what's new (/yangiliklar) and health facility map gaps (/tibbiyot-xaritasi) =================
+let NEWS=null;
+const NEWS_KIND={release:['Nashr','Выпуск','Release'],data:['Ma’lumotlar','Данные','Data'],method:['Usul','Метод','Method'],feature:['Imkoniyat','Возможность','Feature']};
+function renderNews(){
+ const app=document.getElementById('app');chrome();document.title=t('Yangiliklar','Что нового','What’s new')+' · Ochiq Mahalla';setUrl({});
+ const fmtDate=d=>new Date(d+'T00:00:00').toLocaleDateString(["uz-Latn-UZ","ru-RU","en-GB"][['uz','ru','en'].indexOf(lang)],{day:'numeric',month:'long',year:'numeric'});
+ const items=(NEWS||[]).map(e=>h('li',{class:'om-news-item'},h('p',{class:'om-news-meta'},h('time',{datetime:e.date},fmtDate(e.date)),' · ',h('span',{class:'om-news-kind'},pick(NEWS_KIND[e.kind]||[e.kind,e.kind,e.kind]))),
+  h('h2',null,pick(e.title)),h('p',null,pick(e.text)),e.link?h('p',null,h('a',{href:e.link+(e.link.includes('?')?'&':'?')+'lang='+lang},t('Ko‘rish →','Открыть →','Open →'))):null));
+ app.replaceChildren(h('section',{class:'om-hero'},h('h1',null,t('Yangiliklar','Что нового','What’s new')),
+   h('p',{class:'om-lead'},t('Ma’lumotlar nashrlari, usuldagi o‘zgarishlar va yangi imkoniyatlar. Har bir o‘zgarish GitHub’da ochiq qayd etiladi.','Выпуски данных, изменения методики и новые возможности. Каждое изменение открыто фиксируется на GitHub.','Data releases, changes of method and new features. Every change is recorded openly on GitHub.'),' ',h('a',{href:'https://github.com/Sobirbe/ochiq-mahalla/commits/main',target:'_blank',rel:'noopener'},t('O‘zgarishlar tarixi →','История изменений →','Change history →')))),
+  NEWS?h('ol',{class:'om-news'},items):h('p',{class:'om-note'},t('Ro‘yxatni yuklab bo‘lmadi.','Не удалось загрузить список.','The list could not be loaded.')));
+}
+let hmRegion='';
+function renderHealthMap(){
+ const app=document.getElementById('app');chrome();document.title=t('Tibbiyot muassasalari xaritasi','Карта медучреждений','Health facility map')+' · Ochiq Mahalla';setUrl({region:hmRegion||null});
+ const rows=Object.keys(D.districts).map(c=>[c,D.districts[c].m.health]).filter(([,x])=>x&&x[1]).map(([c,x])=>({c,mapped:x[0],off:x[1],pct:x[2],gap:Math.max(0,x[1]-x[0])}));
+ const shown=rows.filter(r=>!hmRegion||dReg(r.c)===hmRegion).sort((a,b)=>b.gap-a.gap||a.pct-b.pct);
+ const tot=rows.reduce((a,r)=>[a[0]+Math.min(r.mapped,r.off),a[1]+r.off],[0,0]),pass=rows.filter(r=>r.pct>=80).length;
+ const regSel=h('select',{'aria-label':t('Hudud','Регион','Region'),onchange:e=>{hmRegion=e.target.value;renderHealthMap()}},h('option',{value:''},t('Barcha hududlar','Все регионы','All regions')),
+  Object.keys(M.regions).sort((a,b)=>M.regions[a].localeCompare(M.regions[b])).map(k=>h('option',{value:k,selected:k===hmRegion},M.regions[k])));
+ const bar=p=>h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill',style:`width:${Math.min(100,p).toFixed(1)}%`}));
+ app.replaceChildren(h('section',{class:'om-hero'},h('h1',null,t('Tibbiyot muassasalari xaritasidagi bo‘shliqlar','Пробелы на карте медучреждений','Gaps in the health facility map')),
+   h('p',{class:'om-lead'},t('Har bir tumanda OpenStreetMap’dagi birlamchi tibbiy yordam nuqtalari Statistika agentligining ambulator muassasalar soni bilan solishtiriladi. Eng ko‘p muassasa yetishmayotgan tumanlar birinchi. Xarita to‘ldirilgan sari tibbiy yordamgacha masofa ko‘proq tumanlarda ko‘rsatiladi.','В каждом районе точки первичной медпомощи в OpenStreetMap сопоставляются с числом амбулаторных учреждений по данным Агентства статистики. Сначала районы, где не хватает больше всего учреждений. По мере заполнения карты расстояние до медпомощи будет показано в большем числе районов.','In every district, OpenStreetMap primary-care points are compared with the Statistics Agency’s count of outpatient facilities. Districts missing the most facilities come first. As the map is filled in, distance to health care can be shown in more districts.'))),
+  h('div',{class:'om-stats'},h('div',{class:'om-stat'},h('strong',null,num(100*tot[0]/tot[1],0)+'%'),h('span',null,t('rasmiy muassasalar xaritada','официальных учреждений на карте','of official facilities mapped')),h('small',null,`${num(tot[0],0)} / ${num(tot[1],0)}`)),
+   h('div',{class:'om-stat'},h('strong',null,num(pass,0)),h('span',null,t('tuman 80% dan yuqori','районов выше 80%','districts above 80%')),h('small',null,t(`${rows.length} tumandan`,`из ${rows.length}`,`of ${rows.length}`))),
+   h('div',{class:'om-stat'},h('strong',null,num(tot[1]-tot[0],0)),h('span',null,t('xaritaga qo‘shilishi kerak','нужно добавить на карту','to be added to the map')),h('small',null,t('taxminan, rasmiy hisob bo‘yicha','примерно, по официальному учёту','approximately, from the official count')))),
+  h('section',{class:'om-panel'},h('div',{class:'om-filters'},regSel,h('a',{class:'om-btn',href:'/download/dataset/health_map_completeness.csv'},'CSV')),
+   h('div',{class:'om-scroll'},h('table',{class:'om-table'},h('thead',null,h('tr',null,h('th',{scope:'col'},t('Tuman','Район','District')),h('th',{scope:'col'},t('Xaritada','На карте','Mapped')),h('th',{scope:'col'},t('Rasmiy','Официально','Official')),h('th',{scope:'col'},t('Yetishmaydi','Не хватает','Missing')),h('th',{scope:'col'},t('To‘liqlik','Полнота','Completeness')))),
+    h('tbody',null,shown.map(r=>h('tr',null,h('td',null,h('a',{href:'/tuman/'+r.c+'?lang='+lang},dName(r.c)),h('small',null,' '+M.regions[dReg(r.c)])),h('td',null,num(r.mapped,0)),h('td',null,num(r.off,0)),h('td',null,h('strong',null,num(r.gap,0))),
+     h('td',null,h('span',{class:'om-hm'},bar(r.pct),' '+num(r.pct,0)+'%')))))))),
+  h('section',{class:'om-panel'},h('h2',null,t('Xaritani qanday to‘ldirish mumkin','Как дополнить карту','How the map can be filled in')),
+   h('ul',{class:'om-limits'},
+    h('li',null,t('Poliklinika, QVP, oilaviy shifokor punktlarini OpenStreetMap’ga ','Добавьте поликлиники, СВП и пункты семейного врача в OpenStreetMap с тегом ','Add polyclinics, rural health posts and family-doctor points to OpenStreetMap with the tag '),h('code',null,'amenity=clinic'),t(' (yoki ',' (или ',' (or '),h('code',null,'amenity=doctors'),t(') yorlig‘i bilan qo‘shing: ',') : ','): '),h('a',{href:'https://www.openstreetmap.org/',target:'_blank',rel:'noopener'},'openstreetmap.org'),'.'),
+    h('li',null,t('Rasmiy manzillar ro‘yxati (Sog‘liqni saqlash vazirligi) eng ishonchli yo‘l bo‘lardi; ochiq ma’lumot sifatida e’lon qilinsa, sayt uni avtomatik ishlatadi.','Самый надёжный путь — официальный реестр адресов (Минздрав); если он будет опубликован как открытые данные, сайт будет использовать его автоматически.','The most reliable route is an official address register from the Ministry of Health; if it is published as open data, the site will use it.')),
+    h('li',null,t('Xarita yangilanganda hisob-kitob qayta ishga tushiriladi va natija shu sahifada aks etadi.','После обновления карты расчёт перезапускается, и результат отражается на этой странице.','When the map is updated the calculation is re-run and this page updates.')))));
+}
 function renderDistricts(){
  const app=document.getElementById('app');chrome();document.title=t('Tumanlar','Районы','Districts')+' · Ochiq Mahalla';
  const i=Math.max(0,dIdx(dKey)),ind=D.ind[i],y=lastYear(i);setUrl({k:dKey==='population'?null:dKey,region:dRegion||null,q:dQuery||null,ogir:dOgir?'1':null});
@@ -711,19 +747,20 @@ function renderAbout(){
 
 function indexNames(){if(!NAMES)return;BYID=new Map(NAMES.map(r=>[r[0],r]));regionTotals={};for(const r of NAMES){const k=M.districts[r[2]][1];regionTotals[k]=(regionTotals[k]||0)+1}}
 let namesLoading=null;function ensureNames(){if(NAMES)return Promise.resolve();namesLoading=namesLoading||get('/assets/atlas/names.json').then(n=>{NAMES=n;indexNames()});return namesLoading}
-function render(){({about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions,data:renderData})[PAGE]()}
+function render(){({about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions,data:renderData,news:renderNews,healthmap:renderHealthMap})[PAGE]()}
 async function main(){
  for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}chrome();render()});
  const g=Q.get('group');if(g&&GROUPS.some(x=>x[0]===g))group=g;
  // The home page needs the 9,471 names (~70 KB) only when someone starts typing in the search box.
- [M,NAMES,W]=await Promise.all([get('/assets/passport/meta.json'),['home','about','method','district','districts','region','regions','data'].includes(PAGE)?Promise.resolve(null):get('/assets/atlas/names.json'),PAGE==='warning'?get('/assets/passport/warning.json'):Promise.resolve(null)]);
+ [M,NAMES,W]=await Promise.all([get('/assets/passport/meta.json'),['home','about','method','district','districts','region','regions','data','news','healthmap'].includes(PAGE)?Promise.resolve(null):get('/assets/atlas/names.json'),PAGE==='warning'?get('/assets/passport/warning.json'):Promise.resolve(null)]);
  indexNames();
  if(!(sig>=-1&&sig<5))sig=-1;if(region&&!M.regions[region])region='';
  chrome();
  if(PAGE==='kids'){await loadKids();kSel=Q.get('m');kRegion=M.regions[Q.get('region')]?Q.get('region'):''}
  if(PAGE==='compare')await loadSelection();
  if(['home','method','district','districts','region','regions'].includes(PAGE))MC=await get('/assets/atlas/mahalla_count.json').catch(()=>null);
- if(['district','districts','region','regions'].includes(PAGE)){D=await get('/assets/atlas/districts.json');if(PAGE==='districts'){dKey=DL[Q.get('k')]?Q.get('k'):'population';dRegion=M.regions[Q.get('region')]?Q.get('region'):'';dQuery=Q.get('q')||'';dOgir=Q.get('ogir')==='1'}}
+ if(['district','districts','region','regions','healthmap'].includes(PAGE)){D=await get('/assets/atlas/districts.json');if(PAGE==='healthmap')hmRegion=M.regions[Q.get('region')]?Q.get('region'):'';if(PAGE==='districts'){dKey=DL[Q.get('k')]?Q.get('k'):'population';dRegion=M.regions[Q.get('region')]?Q.get('region'):'';dQuery=Q.get('q')||'';dOgir=Q.get('ogir')==='1'}}
+ if(PAGE==='news')NEWS=await get('/assets/changelog.json').catch(()=>null);
  if(PAGE==='data')CAT=await get('/api/datasets').catch(()=>null);
  if(PAGE==='home')HERO=await get('/assets/atlas/hero.json').catch(()=>HERO);
  render();
