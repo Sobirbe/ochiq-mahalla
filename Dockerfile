@@ -25,6 +25,7 @@ COPY research/projections research/projections
 COPY population.py prepare_passports.py ./
 RUN python prepare_passports.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.
+COPY research/kids_models research/kids_models
 COPY prepare_atlas.py .
 RUN python prepare_atlas.py
 COPY research/mergers research/mergers
