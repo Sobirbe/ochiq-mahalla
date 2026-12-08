@@ -48,7 +48,11 @@ INDICATORS = [
 
 
 def load(ds):
-    with open(RAW / f"sdmx_data_{ds}.csv", encoding="utf-8-sig") as f:
+    return load_path(RAW / f"sdmx_data_{ds}.csv")
+
+
+def load_path(path):
+    with open(path, encoding="utf-8-sig") as f:
         rows = {r["Code"]: r for r in csv.DictReader(f)}
     out = {}
     for code, r in rows.items():
@@ -116,6 +120,14 @@ def main():
             s["top"].append([mid, name, f, len(bits)])
     for s in summary.values():
         s["top"] = [r[:3] for r in sorted(s["top"], key=lambda r: (-r[3], r[1]))[:8]]
+
+    # Official number of mahallas per district (SIAT 4620, 2026), fetched as an "extra" raw dataset.
+    official = load_path(RAW.parent / "extra" / "sdmx_data_4620.csv")
+    for code, s in summary.items():
+        s["official"] = round(sum(official[c][2026] for c in code.split("+")))
+    # SIAT's own district rows add up to 8,941, not 8,994: Namangan region reports 754 mahallas but its
+    # districts only 701 (a SIAT inconsistency, kept as published).
+    assert sum(s["official"] for s in summary.values()) == 8941 and round(official["1700"][2026]) == 8994
 
     region_code = {}
     for code, d in meta["districts"].items():
