@@ -130,14 +130,21 @@ def passport_district(code):
         abort(404)
     return json.loads(Path(path).read_text())
 
+POP_YEARS = list(range(2015, 2036))
+
+
 def passport_rows(code, mahalla=None):
     """Header and rows of eligible passport values (masked values stay empty) for one district or the nation."""
     meta = passport_meta()
     codes = list(meta['districts']) if code == 'all' else [code]
     status = ['eligible', 'missing', 'not_eligible']
     header = ['mahalla_id', 'mahalla', 'district', 'region']
+    # Official-first population series (population.py): SIAT district totals to 1 January 2026 allocated
+    # to mahallas, then the UN WPP 2024-based projection.
+    header += [f"population_{y} [people; 1 January; {'official district total, allocated' if y <= 2026 else 'projection, UN WPP 2024 national path'}]" for y in POP_YEARS]
     for ind in meta['indicators']:
-        header += [f"{ind['key']} [{ind['unit']}; {ind['period']}]", ind['key'] + '__status']
+        note = '; superseded scenario, see population_2035' if ind.get('hidden') else ''
+        header += [f"{ind['key']} [{ind['unit']}; {ind['period']}{note}]", ind['key'] + '__status']
     header += ['signal_' + s['key'] for s in meta['signals']]
     rows = []
     for c in codes:
@@ -147,6 +154,7 @@ def passport_rows(code, mahalla=None):
             if mahalla and mid != mahalla:
                 continue
             row = [int(mid), name, district, meta['regions'][region]]
+            row += list(row_pop) if (row_pop := passport_district(c)['mahallas'][mid][11]) else [''] * len(POP_YEARS)
             for v, st in zip(values, states):
                 row += ['' if v is None else v, status[st]]
             row += [int(bool(flags >> b & 1)) for b in range(len(meta['signals']))]
@@ -182,6 +190,7 @@ def export(fmt):
             notes.append([ind['key'], ind['label'][2], ind['unit'], ind['period'], ind['evidence'], ind['scope'], ind['rule'], ind['limitations'], ind['archive'] + ' / ' + ind['member'], ind['sha256']])
         notes.append([])
         notes.append(['Research project (' + meta['version'] + '). Modelled and satellite-derived estimates, not official mahalla statistics. Empty value = missing or not eligible; never zero.'])
+        notes.append(['Population columns: 2015-2026 = official SIAT district population (dataset 246, 1 January) allocated to mahallas, which add up to the district total; 2027-2035 = projection following the UN World Population Prospects 2024 medium-variant national path, districts continuing their official 2023-2026 share trend. SIAT publishes no mahalla population. Method: population.py and research/projections/README.md.'])
         book.save(out)
     elif fmt == 'geojson':
         boundaries = json.loads(Path('web/boundaries', code.replace('+', '_') + '.json').read_text())
@@ -251,6 +260,18 @@ def compare_page():
 def kids_page():
     return insight_page('kids')
 
+@app.get('/hudud')
+def regions_page():
+    return insight_page('regions', ('Hududlar · Ochiq Mahalla', 'O‘zbekistonning 14 hududi: rasmiy aholi, 2035-yilgacha prognoz, tumanlar va mahallalar.'))
+
+@app.get('/hudud/<key>')
+def region_page(key):
+    """Region profile: official SIAT series, UN WPP 2024-based projection and the region's districts."""
+    name = passport_meta()['regions'].get(key)
+    if not name:
+        abort(404)
+    return insight_page('region', (f'{name} · Ochiq Mahalla', f'{name}: rasmiy aholi va ijtimoiy-iqtisodiy ko‘rsatkichlar (SIAT), 2035-yilgacha aholi prognozi, tuman va shaharlar.'), key)
+
 @app.get('/tuman')
 def districts_page():
     return insight_page('districts')
@@ -276,6 +297,7 @@ def robots():
 def sitemap():
     root = request.url_root.rstrip('/')
     paths = ['/', '/xarita', '/mahalla', '/tuman', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/haqida']
+    paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]
     body = ''.join(f'<url><loc>{escape(root + p)}</loc></url>' for p in paths)

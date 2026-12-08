@@ -245,7 +245,7 @@ function render(){
  app.replaceChildren(
   navigator(),
   h('section',{class:'om-hero'},h('div',null,
-    h('nav',{class:'om-crumbs','aria-label':t('Joylashuv','Расположение','Location')},h('a',{href:'/?lang='+lang},'O‘zbekiston'),' › ',h('a',{href:'/?'+new URLSearchParams({view:'1',lang,region:String(district()[2])})},M.regions[reg]),' › ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},dname)),
+    h('nav',{class:'om-crumbs','aria-label':t('Joylashuv','Расположение','Location')},h('a',{href:'/?lang='+lang},'O‘zbekiston'),' › ',h('a',{href:'/hudud/'+reg+'?lang='+lang},M.regions[reg]),' › ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},dname)),
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
    h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),qr)),
   h('p',{class:'om-notice'},t('Tadqiqot loyihasi: model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi. Har bir ko‘rsatkich manbasi, davri va ma’lumot turi bilan keltirilgan.','Исследовательский проект: модельные и спутниковые оценки не заменяют официальную статистику махаллей. Для каждого показателя указаны источник, период и тип данных.','Research project: modelled and satellite-derived estimates do not substitute for official mahalla statistics. Each figure is reported with its source, reference period and evidence type.')),
@@ -267,7 +267,7 @@ function loadKids(){if(kidsLoading)return;kidsLoading=true;
 function kidsTab(){
  if(!KIDS){loadKids();return [h('p',{class:'om-loading'},'…')]}
  if(KIDS.error||!KIDS.row)return [h('p',{class:'om-note'},t('Maktabgacha ta’lim ma’lumotlarini yuklab bo‘lmadi.','Не удалось загрузить данные о дошкольном образовании.','Pre-school data could not be loaded.'))];
- const [children,access,lat,lon,flag]=KIDS.row,reg=KIDS.k.regions[region()],cov=reg?reg.coverage[reg.coverage.length-1]:null,nat=KIDS.k.national[KIDS.k.national.length-1];
+ const [children,access,lat,lon,flag,lo,hi,nm]=KIDS.row,reg=KIDS.k.regions[region()],cov=reg?reg.coverage[reg.coverage.length-1]:null,nat=KIDS.k.national[KIDS.k.national.length-1];
  const km=(a,b,c,d)=>{const q=Math.PI/180;return 6371*Math.hypot((d-b)*q*Math.cos((a+c)/2*q),(c-a)*q)};
  const near=KIDS.pts.map(p=>[km(lat,lon,p[0],p[1]),p]).sort((a,b)=>a[0]-b[0]).slice(0,5);
  const sv=R().svc[1]||[];
@@ -275,7 +275,7 @@ function kidsTab(){
  return [h('p',{class:'om-note'},t('Mamlakat bo‘yicha 1,7 mln bola bog‘cha navbatida (Hisob palatasi, 2026). Quyida — shu mahalla uchun ehtiyoj va yaqin bog‘chalar.','По стране 1,7 млн детей в очереди в детсады (Счётная палата, 2026). Ниже — потребность этой махалли и ближайшие сады.','Nationally 1.7 million children are waiting for a kindergarten place (Accounts Chamber, 2026). Below: this mahalla’s demand and nearby kindergartens.')),
   flag?h('p',{class:'om-note om-note-exp'},t('Diqqat: bu poligon aholisi juda katta (25 000+) — baho ishonchsiz.','Внимание: население полигона очень большое (25 000+) — оценка ненадёжна.','Warning: this polygon’s population is very large (25,000+); the estimate is unreliable.')):null,
   h('div',{class:'om-grid'},
-   box(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),'kg_children','model',children==null?'—':fmt(children,'people'),t('Tuman bo‘yicha rasmiy son (SIAT, 2026), aholi ulushi bo‘yicha taqsimlangan','Официальное число по району (SIAT, 2026), распределено по доле населения','Official district count (SIAT, 2026), allocated by population share')),
+   box(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),'kg_children','model',children==null?'—':fmt(children,'people'),t('Tuman bo‘yicha rasmiy son (SIAT, 2026), aholi ulushi bo‘yicha taqsimlangan','Официальное число по району (SIAT, 2026), распределено по доле населения','Official district count (SIAT, 2026), allocated by population share')+(lo!=null?' · '+t(`${nm} usul bo‘yicha oraliq: ${num(lo,0)}–${num(hi,0)}`,`разброс по ${nm} методам: ${num(lo,0)}–${num(hi,0)}`,`range across ${nm} allocation methods: ${num(lo,0)}–${num(hi,0)}`):'')),
    box(t('Hudud bo‘yicha qamrov, 2025','Охват по региону, 2025','Regional coverage, 2025'),'kg_coverage','official',cov==null?'—':num(cov)+'%',M.regions[region()]+' · '+t(`respublika ${num(nat)}%, maqsad 78%`,`по стране ${num(nat)}%, цель 78%`,`national ${num(nat)}%, target 78%`)),
    box(t('Bog‘chagacha piyoda yetish','Пешая доступность сада','Walking access to a kindergarten'),'svc_kindergarten','experimental',access==null?'—':num(access,0)+'%',t('Belgilangan masofadagi uylar ulushi; o‘rtacha yo‘l ','Доля домов в пределах порога; средний путь ','Share of homes within the threshold; mean route ')+(sv[0]==null?'—':fmt(sv[0],'m')))),
   h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,t('Eng yaqin xaritalangan bog‘chalar','Ближайшие сады на карте','Nearest mapped kindergartens'),info('kg_points',t('Xaritadagi bog‘chalar','Сады на карте','Mapped kindergartens'))),badge('experimental')),
