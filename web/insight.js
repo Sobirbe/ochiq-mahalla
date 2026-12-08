@@ -42,7 +42,7 @@ function chrome(){
   link('/ogohlantirish?lang='+lang,t('Erta ogohlantirish','Раннее предупреждение','Early warning'),PAGE==='warning'),
   link('/taqqoslash?'+new URLSearchParams(tray.length?{lang,ids:tray.join(',')}:{lang}),t('Taqqoslash','Сравнение','Compare'),PAGE==='compare'),
   link('/metodologiya?lang='+lang,t('Metodologiya','Методология','Methodology'),PAGE==='method'),
-  link('/malumotlar?lang='+lang,t('Ma’lumotlar','Данные','Data')));
+  link('/yuklash?lang='+lang,t('Ma’lumotlar','Данные','Data'),PAGE==='data'));
  document.getElementById('omFoot').replaceChildren(h('p',null,t('Tadqiqot loyihasi. Model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi.','Исследовательский проект. Модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project. Modelled and satellite-derived estimates do not substitute for official mahalla statistics.'),' ',h('span',null,t('Ma’lumotlar nashri','Выпуск данных','Data release')+' '+M.version.split('·').pop().trim()),' · ',h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'))));
 }
 function setUrl(params){const u=new URL(location.href);u.searchParams.set('lang',lang);for(const [k,v] of Object.entries(params))v==null||v===''?u.searchParams.delete(k):u.searchParams.set(k,v);history.replaceState(null,'',u.toString().replace(/%2C/g,','))}
@@ -588,6 +588,30 @@ function renderRegion(){
   h('p',{class:'om-fine'},t(`Manba: ${D.source}. Prognoz: ${D.proj?D.proj.source:''}.`,`Источник: ${D.source}. Прогноз: ${D.proj?D.proj.source:''}.`,`Source: ${D.source}. Projection: ${D.proj?D.proj.source:''}.`),' ',h('a',{href:'/metodologiya?lang='+lang+'#population'},t('Usul →','Метод →','Method →'))));
  if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),0)}
 }
+// ================= open data (/yuklash) =================
+let CAT=null;
+function renderData(){
+ const app=document.getElementById('app');chrome();document.title=t('Ochiq ma’lumotlar','Открытые данные','Open data')+' · Ochiq Mahalla';setUrl({});
+ const size=b=>b>=1e6?num(b/1e6,1)+' MB':num(Math.max(1,b/1e3),0)+' KB';
+ const card=d=>h('article',{class:'om-panel om-dataset'},h('h3',null,pick(d.title)),h('p',null,pick(d.description)),
+  h('p',{class:'om-fine'},t(`${num(d.rows,0)} qator · ${d.columns} ustun · ${size(d.bytes)}`,`${num(d.rows,0)} строк · ${d.columns} столбцов · ${size(d.bytes)}`,`${num(d.rows,0)} rows · ${d.columns} columns · ${size(d.bytes)}`),' · ',t('Manba: ','Источник: ','Source: ')+d.source),
+  h('div',{class:'om-actions'},h('a',{class:'om-btn om-btn-primary',href:d.url,download:''},'CSV'),h('code',{class:'om-sha',title:'SHA-256'},'SHA-256 '+d.sha256.slice(0,16)+'…')));
+ const extra=h('section',{class:'om-panel'},h('h2',null,t('Boshqa yuklamalar','Другие загрузки','Other downloads')),
+  h('ul',{class:'om-limits'},
+   h('li',null,h('a',{href:'/download/xlsx?district=all'},t('Barcha mahalla pasportlari (Excel)','Все паспорта махаллей (Excel)','All mahalla passports (Excel)')),' · ',h('a',{href:'/download/csv?district=all'},'CSV'),' — ',t('28 ko‘rsatkich, holat, signallar, aholi 2015–2035, ko‘rsatkichlar lug‘ati bilan.','28 показателей, статусы, сигналы, население 2015–2035, со словарём.','28 indicators with status, signals and population 2015–2035, with an indicator sheet.')),
+   h('li',null,h('a',{href:'/download/pdf?'+new URLSearchParams({region:'uz',lang})},t('O‘zbekiston profili (PDF)','Профиль Узбекистана (PDF)','Uzbekistan profile (PDF)')),' · ',h('a',{href:'/hudud?lang='+lang},t('hududlar profillari','профили регионов','region profiles')),' · ',h('a',{href:'/tuman?lang='+lang},t('tuman profillari','профили районов','district profiles'))),
+   h('li',null,t('Mahalla chegaralari (GeoJSON): har bir tuman profilida va xaritada yuklab olinadi; manba — ','Границы махаллей (GeoJSON): скачиваются в профиле района и на карте; источник — ','Mahalla boundaries (GeoJSON): download from any district page or the map; source: '),h('a',{href:'https://github.com/pdlpad/SOATO',target:'_blank',rel:'noopener'},'pdlpad/SOATO'),'.'),
+   h('li',null,h('a',{href:'/malumotlar?lang='+lang},t('Interaktiv katalog (avvalgi versiya)','Интерактивный каталог (прежняя версия)','Interactive directory (earlier version)'))),
+   h('li',null,t('Mashina o‘qiydigan katalog: ','Каталог для программ: ','Machine-readable catalogue: '),h('a',{href:'/api/datasets'},h('code',null,'/api/datasets')),t(' (JSON: nom, hajm, SHA-256, havola).',' (JSON: название, размер, SHA-256, ссылка).',' (JSON: name, size, SHA-256, link).'))));
+ const lic=h('section',{class:'om-panel'},h('h2',null,t('Litsenziya va iqtibos','Лицензия и цитирование','Licence and citation')),
+  h('p',null,t('Ma’lumotlar ','Данные распространяются по лицензии ','Data are released under '),h('a',{href:'https://creativecommons.org/licenses/by/4.0/',target:'_blank',rel:'noopener'},'CC BY 4.0'),t(' litsenziyasi ostida: manbani ko‘rsatgan holda erkin foydalaning. Kod — MIT.','. Используйте свободно с указанием источника. Код — MIT.',': use freely with attribution. Code: MIT.')),
+  CAT?h('p',{class:'om-cite'},CAT.citation+' '+SITE+'/yuklash'):null,
+  h('p',{class:'om-fine'},t('Har bir fayl sayt bilan bir xil ma’lumotlardan yaratiladi; SHA-256 yig‘indisi faylning o‘zgarmaganini tekshirish uchun. Usul: ','Каждый файл собирается из тех же данных, что и сайт; SHA-256 позволяет проверить неизменность файла. Метод: ','Every file is built from the same data as the site; the SHA-256 lets you verify a file has not changed. Method: '),h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology'))));
+ app.replaceChildren(h('section',{class:'om-hero'},h('h1',null,t('Ochiq ma’lumotlar','Открытые данные','Open data')),
+   h('p',{class:'om-lead'},t('Saytdagi barcha jadvallar CSV formatida: ro‘yxatdan o‘tmasdan, bepul, CC BY 4.0 litsenziyasi bilan.','Все таблицы сайта в формате CSV: без регистрации, бесплатно, по лицензии CC BY 4.0.','Every table on the site as CSV: no registration, free of charge, under CC BY 4.0.'))),
+  CAT?h('div',{class:'om-datasets'},CAT.datasets.map(card)):h('p',{class:'om-note'},t('Katalogni yuklab bo‘lmadi.','Не удалось загрузить каталог.','The catalogue could not be loaded.')),
+  extra,lic);
+}
 function renderDistricts(){
  const app=document.getElementById('app');chrome();document.title=t('Tumanlar','Районы','Districts')+' · Ochiq Mahalla';
  const i=Math.max(0,dIdx(dKey)),ind=D.ind[i],y=lastYear(i);setUrl({k:dKey==='population'?null:dKey,region:dRegion||null,q:dQuery||null,ogir:dOgir?'1':null});
@@ -666,7 +690,7 @@ function renderAbout(){
    h('p',{class:'om-fine'},t('Asosiy manbalardan (SIAT, GHSL, WorldPop, ERA5-Land va boshqalar) foydalanilganda ularning o‘z iqtiboslari ham keltirilishi lozim — ro‘yxat metodologiya sahifasida.','При использовании первичных источников (SIAT, GHSL, WorldPop, ERA5-Land и др.) следует цитировать и их — перечень приведён на странице методологии.','Where primary sources (SIAT, GHSL, WorldPop, ERA5-Land and others) are used, they should be cited as well; the full list is on the methodology page.'),' ',h('a',{href:'/metodologiya?lang='+lang+'#sources'},t('Manbalar →','Источники →','Sources →')))),
   sec('releases',t('Ma’lumotlar nashrlari','Выпуски данных','Data releases'),
    p(`Joriy nashr: ${rel}. Rasmiy mahallalar soni (SIAT) har hafta tekshiriladi; boshqa ma’lumotlar yangi manba nashr etilganda, avtomatik nazorat va qo‘lda ko‘rib chiqishdan so‘ng yangilanadi. Barcha o‘zgarishlar GitHub repozitoriyasida qayd etiladi.`,`Текущий выпуск: ${rel}. Официальное число махаллей (SIAT) проверяется еженедельно; прочие данные обновляются по мере публикации источников, после автоматизированной проверки и экспертного просмотра. Все изменения фиксируются в репозитории GitHub.`,`Current release: ${rel}. The official mahalla count (SIAT) is checked weekly; other data are updated as sources publish new editions, after automated validation and manual review. All changes are recorded in the GitHub repository.`),
-   h('div',{class:'om-actions'},h('a',{class:'om-btn',href:'/malumotlar?lang='+lang},t('Ma’lumotlarni yuklab olish','Скачать данные','Download data')),h('a',{class:'om-btn',href:'https://github.com/Sobirbe/ochiq-mahalla',target:'_blank',rel:'noopener'},'GitHub'))),
+   h('div',{class:'om-actions'},h('a',{class:'om-btn',href:'/yuklash?lang='+lang},t('Ma’lumotlarni yuklab olish','Скачать данные','Download data')),h('a',{class:'om-btn',href:'https://github.com/Sobirbe/ochiq-mahalla',target:'_blank',rel:'noopener'},'GitHub'))),
   sec('licence',t('Litsenziya va atributsiya','Лицензия и атрибуция','Licence and attribution'),
    h('ul',{class:'om-about-list'},
     h('li',null,t('Hosila ma’lumotlar va xaritalar: ','Производные данные и карты: ','Derived data and maps: '),h('a',{href:'https://creativecommons.org/licenses/by/4.0/',target:'_blank',rel:'noopener'},'CC BY 4.0'),t(' — manbani ko‘rsatgan holda erkin foydalanish mumkin.',' — свободное использование при указании источника.',' — free to use with attribution.')),
@@ -684,12 +708,12 @@ function renderAbout(){
 
 function indexNames(){if(!NAMES)return;BYID=new Map(NAMES.map(r=>[r[0],r]));regionTotals={};for(const r of NAMES){const k=M.districts[r[2]][1];regionTotals[k]=(regionTotals[k]||0)+1}}
 let namesLoading=null;function ensureNames(){if(NAMES)return Promise.resolve();namesLoading=namesLoading||get('/assets/atlas/names.json').then(n=>{NAMES=n;indexNames()});return namesLoading}
-function render(){({about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions})[PAGE]()}
+function render(){({about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions,data:renderData})[PAGE]()}
 async function main(){
  for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}chrome();render()});
  const g=Q.get('group');if(g&&GROUPS.some(x=>x[0]===g))group=g;
  // The home page needs the 9,471 names (~70 KB) only when someone starts typing in the search box.
- [M,NAMES,W]=await Promise.all([get('/assets/passport/meta.json'),['home','about','method','district','districts','region','regions'].includes(PAGE)?Promise.resolve(null):get('/assets/atlas/names.json'),PAGE==='warning'?get('/assets/passport/warning.json'):Promise.resolve(null)]);
+ [M,NAMES,W]=await Promise.all([get('/assets/passport/meta.json'),['home','about','method','district','districts','region','regions','data'].includes(PAGE)?Promise.resolve(null):get('/assets/atlas/names.json'),PAGE==='warning'?get('/assets/passport/warning.json'):Promise.resolve(null)]);
  indexNames();
  if(!(sig>=-1&&sig<5))sig=-1;if(region&&!M.regions[region])region='';
  chrome();
@@ -697,6 +721,7 @@ async function main(){
  if(PAGE==='compare')await loadSelection();
  if(['home','method','district','districts','region','regions'].includes(PAGE))MC=await get('/assets/atlas/mahalla_count.json').catch(()=>null);
  if(['district','districts','region','regions'].includes(PAGE)){D=await get('/assets/atlas/districts.json');if(PAGE==='districts'){dKey=DL[Q.get('k')]?Q.get('k'):'population';dRegion=M.regions[Q.get('region')]?Q.get('region'):'';dQuery=Q.get('q')||'';dOgir=Q.get('ogir')==='1'}}
+ if(PAGE==='data')CAT=await get('/api/datasets').catch(()=>null);
  if(PAGE==='home')HERO=await get('/assets/atlas/hero.json').catch(()=>HERO);
  render();
  window.OMG&&addEventListener('hashchange',()=>{if(PAGE==='method')renderMethod()})

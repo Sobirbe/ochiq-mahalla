@@ -161,6 +161,25 @@ def passport_rows(code, mahalla=None):
             rows.append(row)
     return header, rows
 
+@app.get('/download/dataset/<name>.csv')
+def dataset_csv(name):
+    import datasets
+    if name not in datasets.DATASETS:
+        abort(404)
+    data, *_ = datasets.build_csv(name)
+    resp = send_file(io.BytesIO(data), as_attachment=True, download_name=f'ochiq-mahalla-{name}.csv', mimetype='text/csv')
+    resp.headers['X-Cacheable'] = '1'
+    return resp
+
+@app.get('/api/datasets')
+def dataset_catalogue():
+    import datasets
+    return jsonify(dict(licence=datasets.LICENCE, citation=datasets.CITATION, datasets=datasets.catalogue()))
+
+@app.get('/yuklash')
+def data_page():
+    return insight_page('data', ('Ochiq ma’lumotlar · Ochiq Mahalla', 'Ochiq Mahalla jadvallarini CSV formatida yuklab oling: mahalla aholisi, tuman va hudud statistikasi, bolalar, maktabgacha yo‘l, ma’lumotlar lug‘ati (CC BY 4.0).'))
+
 @app.get('/download/<fmt>')
 def export(fmt):
     meta = passport_meta()
@@ -305,7 +324,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/yuklash', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]

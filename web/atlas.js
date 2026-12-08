@@ -355,7 +355,7 @@ function chrome(){
   h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
   h('a',{href:compareHref(selected!=null?V.ids[selected]:null)},t('Taqqoslash','Сравнить','Compare')),
   h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')),
-  h('a',{href:'/malumotlar?lang='+lang},t('Ma’lumotlar','Данные','Data')));
+  h('a',{href:'/yuklash?lang='+lang},t('Ma’lumotlar','Данные','Data')));
  els.tools.replaceChildren(h('button',{type:'button',class:'om-btn',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share')),
   h('button',{type:'button',class:'om-btn',onclick:csv},'CSV'),
   h('button',{type:'button',class:'om-btn om-help','aria-label':t('Qo‘llanma','Подсказки','Guide'),title:t('Qo‘llanma','Подсказки','Guide'),onclick:()=>guide(0)},'?'),
