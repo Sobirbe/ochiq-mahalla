@@ -192,11 +192,22 @@ def main():
     assert sum(s["n"] for s in summary.values()) == len(names)
     assert len(regions) == 14
 
+    # Population projection 2027-2035 (population.py: official to 2026, then UN WPP 2024-based).
+    import population as POP
+    pops = POP.build()
+    PY = list(range(2027, 2036))
+    proj = {"years": PY, "source": "UN World Population Prospects 2024 (medium variant) national growth; districts follow their official 2023-2026 share trend",
+            "national": [round(pops["1700"][y]) for y in PY],
+            "regions": {k: [round(pops[rc][y]) for y in PY] for k, rc in region_code.items()},
+            "districts": {c: [round(POP.code_series(pops, c)[y]) for y in PY] for c in meta["districts"]}}
+    assert abs(round(pops["1700"][2026]) - national[0][YEARS.index(2026)]) < 1000
+
     (OUT / "districts.json").write_text(json.dumps({
         "source": "SIAT (stat.uz), snapshot 2026-12-08",
         "years": YEARS,
         "ind": [{"key": k, "dec": dec, "dir": dr, "review": rv, "ds": list(ds)} for k, _, ds, _, dec, dr, rv in INDICATORS],
         "national": national, "regions": regions, "districts": districts,
+        "proj": proj,
     }, ensure_ascii=False, separators=(",", ":")))
     print("districts.json:", len(districts), "districts,", (OUT / "districts.json").stat().st_size // 1024, "KB")
 

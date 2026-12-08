@@ -20,8 +20,8 @@ OUT = Path('web/passport')
 (OUT / 'd').mkdir(parents=True, exist_ok=True)
 
 # Display order, editorial trilingual labels and passport group (from the Stage 12.3 prototype).
-LABELS = '''ghsl_population_2025|Aholi soni (GHSL)|Население (GHSL)|Population (GHSL)|demo
-population_2026_conditional|Shartli aholi bahosi|Условная оценка населения|Conditional population estimate|demo
+LABELS = '''ghsl_population_2025|Aholi soni — sun’iy yo‘ldosh modeli (GHSL, 2025)|Население — спутниковая модель (GHSL, 2025)|Population — satellite model (GHSL, 2025)|demo
+population_2026_conditional|Aholi soni, 1-yanvar 2026 (rasmiy tuman jami, taqsimlangan)|Население на 1 января 2026 (официальный итог района, распределён)|Population, 1 January 2026 (official district total, allocated)|demo
 ghsl_population_change|Aholi sonining o‘zgarishi|Изменение численности населения|Population change|demo
 ghsl_built_surface_2025|Qurilgan sirt maydoni|Площадь застроенной поверхности|Built-up surface area|demo
 ghsl_built_change|Qurilgan sirt o‘zgarishi|Изменение застроенной поверхности|Built-up surface change|demo
@@ -85,6 +85,10 @@ def num(x):
     return v if math.isfinite(v) else None
 
 
+# Replaced on screen by the official-first population series (UN WPP 2024 after 2026); kept in downloads.
+HIDDEN = {'population_2035_baseline_soato', 'population_2035_baseline_worldpop'}
+
+
 def pid_ok(mid, rows):
     return all(r[0] != mid for r in rows) and len({r[0] for r in rows}) == len(rows)
 
@@ -107,7 +111,7 @@ for line in LABELS.splitlines():
                            evidence=reg['evidence_class'], scope=reg['spatial_scope'], rule=reg['rule'],
                            limitations=reg['limitations'], archive=reg['archive'], member=reg['member'],
                            sha256=src['member_sha256'], caveat=CAVEATS[group], stratified=key in STRATIFIED,
-                           expected=int(reg['eligible'])))
+                           expected=int(reg['eligible']), hidden=key in HIDDEN))
 held = [k for k, r in registry.items() if r['release_status'] != 'conditional research display']
 assert len(order) == 28 and len(held) == 7
 
@@ -238,24 +242,44 @@ for mid, p in profiles.items():
 # Stage 8 network access (experimental, held from verified display) and WorldPop 2015-2030 series.
 SERVICES = ['school', 'kindergarten', 'healthcare', 'hospital', 'bus_stop']
 history_wp = json.loads(gzip.decompress(__import__('base64').b64decode(Path('web/mahalla-history.b64').read_text())))
-# WorldPop mahalla levels are unreliable in Uzbekistan: only 30% of district sums fall within 25% of
-# the official totals and 39 districts are more than double (GHSL: 70%). Year-to-year change is kept,
-# but the level is anchored to the conditional 2026 estimate, which allocates official district totals:
-#   series(y) = conditional_2026 x WorldPop(y) / WorldPop(2026).
-# Growth ratios are clipped to [0.25, 4] so a single bad pixel cannot dominate.
+# Mahalla population by year, 2015-2035 (agreed rule: official first, then the UN-based projection).
+# SIAT publishes no mahalla population, so each district's figure (official SIAT 246 to 1 January 2026,
+# then population.py's projection anchored to UN WPP 2024) is allocated to its mahallas:
+#   share_m(y) = cond_m x g_m(y) / sum_k cond_k x g_k(y),  g_m(y) = WorldPop_m(y) / WorldPop_m(2026)
+# cond_m is the conditional 2026 estimate (the district's official 2026 total allocated by settlement).
+# WorldPop levels are unreliable in Uzbekistan (only 30% of district sums within 25% of the official
+# totals), so it only shapes how shares drift; ratios are clipped to [0.25, 4] and held after 2030.
+# Mahallas therefore always add up to the official (or projected) district total.
+import population as POP
+POPS = POP.build()
+POP_YEARS = list(range(2015, 2036))
 WP_2026 = 2026 - 2015
-
-
-def calibrate(series, anchor):
-    if not series or anchor is None or not series[WP_2026]:
-        return None
-    base = series[WP_2026]
-    return [None if v is None else round(anchor * min(4.0, max(0.25, v / base))) for v in series]
 for mid, p in profiles.items():
     c = ctx[mid]
     p['svc'] = [[None if num(c.get(f'stage8_{k}_{f}')) is None else round(num(c.get(f'stage8_{k}_{f}')), 1)
                  for f in ('mean_route_m', 'within_pct_routable', 'routable_pct')] for k in SERVICES]
-    p['wp'] = calibrate(history_wp.get(str(mid)), p['v'][ki['population_2026_conditional']])
+cond_i = ki['population_2026_conditional']
+members = defaultdict(list)
+for mid, p in profiles.items():
+    members[p['dist']].append(mid)
+for code, mids in members.items():
+    dser = POP.code_series(POPS, code)
+    weights = {}
+    for mid in mids:
+        cond, wp = profiles[mid]['v'][cond_i], history_wp.get(str(mid))
+        if cond is None:
+            continue
+        base = wp[WP_2026] if wp and wp[WP_2026] else None
+        g = [1.0 if base is None or wp[min(k, len(wp) - 1)] is None else min(4.0, max(0.25, wp[min(k, len(wp) - 1)] / base))
+             for k in range(len(POP_YEARS))]
+        weights[mid] = [cond * x for x in g]
+    for mid in mids:
+        w = weights.get(mid)
+        profiles[mid]['wp'] = None if w is None else [
+            round(dser[y] * w[k] / sum(v[k] for v in weights.values())) for k, y in enumerate(POP_YEARS)]
+for code, mids in members.items():
+    got = sum(profiles[m]['wp'][WP_2026] for m in mids if profiles[m]['wp'])
+    assert abs(got - POP.code_series(POPS, code)[2026]) <= len(mids), code
 
 # The calibrated series replaces the raw file for every page (directory timeline included).
 calibrated = {str(mid): p['wp'] for mid, p in profiles.items() if p['wp']}

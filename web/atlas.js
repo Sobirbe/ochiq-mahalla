@@ -53,7 +53,7 @@ function buildLayers(){
  L.push({id:'wp_density',group:'demo',label:['Aholi zichligi, yillik baho','Плотность населения, годовая оценка','Population density, annual estimate'],unit:'km2',ramp:'blue',kind:'model',years:years16,proj:2025,
   load:async function(){const wp=await seriesFile('wp');this.series=wp.map(col=>col.map((v,i)=>v==null||!area[i]?null:v/area[i]));this.num=wp},den:area,period:'2015–2030',source:['Yillik aholi bahosi ÷ mahalla maydoni','Годовая оценка населения ÷ площадь махалли','Annual population estimate ÷ mahalla area'],agg:'ratio',changePct:true});
  M.indicators.forEach((ind,i)=>{
-  if(ind.group==='alt')return;
+  if(ind.group==='alt'||ind.hidden)return;
   const st=STYLE[ind.key]||['blue'];
   const key=ind.key,hist={annual_hot_days_2025:'hot35',modis_ndvi_2025:'ndvi'}[key];
   const lay={id:key,group:ind.group,label:ind.label,unit:ind.unit,kind:badgeKind(ind),load:async function(){this.values=await file('ind_'+key)},period:ind.period,source:ind.caveat||ind.evidence,
@@ -275,7 +275,7 @@ function spark(lay,i){
    s('circle',{cx:X(year),cy:pts[year]==null?-10:Y(pts[year]),r:'4',fill:'#0b1f19',stroke:'#fff','stroke-width':'2'})),
   h('figcaption',null,lay.years[0]+': '+fmt(pts[0],lay.unit,true)+' → '+lay.years.at(-1)+': '+fmt(pts.at(-1),lay.unit,true)));
 }
-const DETAIL={},DETAIL_KEYS=['ghsl_population_2025','ghsl_population_change','sentinel_vegetation_fraction'];
+const DETAIL={},DETAIL_KEYS=['population_2026_conditional','ghsl_population_change','sentinel_vegetation_fraction'];
 let MERGED=null;fetch('/assets/atlas/mergers.json').then(r=>r.json()).then(o=>{MERGED=o;if(selected!=null)renderDetail()}).catch(()=>{});
 let OVERLAP=null;fetch('/assets/atlas/overlaps.json').then(r=>r.json()).then(o=>{OVERLAP=o;if(selected!=null)renderDetail()}).catch(()=>{});
 function renderDetail(){
@@ -294,8 +294,8 @@ function renderDetail(){
   h('div',{class:'om-detail-value'},h('span',null,pick(lay.label)+' · '+yearLabel()+(level!=='mahalla'?' · '+groupName(i):''),info(lay.glossary||lay.id,pick(lay.label))),h('strong',null,valueText(v,lay)),
    p!=null?h('small',null,t(`${level==='mahalla'?'mahallalar':'birliklar'} orasida ${p}-persentil`,`${p}-й процентиль среди ${level==='mahalla'?'махаллей':'единиц'}`,`${p}th percentile among ${level==='mahalla'?'mahallas':'units'}`)):null),
   (level!=='mahalla'&&lay.years?null:spark(lay,i))||'',
-  h('div',{class:'om-minis'},kp(t('Aholi, 2025','Население, 2025','Population, 2025'),fmt(ind('ghsl_population_2025'),'people')),
-   kp(t('O‘zgarish 2020–25','Изменение 2020–25','Change 2020–25'),fmt(ind('ghsl_population_change'),'%')),
+  h('div',{class:'om-minis'},kp(t('Aholi, 1-yanvar 2026','Население, 1.01.2026','Population, 1 Jan 2026'),fmt(ind('population_2026_conditional'),'people')),
+   kp(t('O‘zgarish 2020–25 (GHSL)','Изменение 2020–25 (GHSL)','Change 2020–25 (GHSL)'),fmt(ind('ghsl_population_change'),'%')),
    kp(t('O‘simlik qoplami','Растительность','Vegetation cover'),fmt(ind('sentinel_vegetation_fraction'),'fraction')),
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5'),
    lay.group==='kids'?[kp(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),

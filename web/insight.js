@@ -140,7 +140,7 @@ function renderCompare(){
  if(!C.length){app.replaceChildren(head,picker,h('p',{class:'om-fine om-empty'},t('Mahalla qo‘shing yoki “Erta ogohlantirish” ro‘yxatidan tanlang.','Добавьте махаллю или выберите из списка «Раннее предупреждение».','Add a mahalla, or select from the early-warning list.')));return}
  const tabs=h('div',{class:'om-seg om-seg-wrap',role:'group','aria-label':t('Bo‘lim','Раздел','Section')},GROUPS.map(([k,lab])=>h('button',{type:'button','aria-pressed':String(group===k),onclick:()=>{group=k;renderCompare()}},pick(lab))));
  const rows=[];
- M.indicators.forEach((ind,i)=>{if(group!=='all'&&ind.group!==group)return;
+ M.indicators.forEach((ind,i)=>{if(ind.hidden||group!=='all'&&ind.group!==group)return;
   const vals=C.map(x=>x.row[1][i]),ok=vals.filter(v=>v!=null);
   const scales=new Set(C.map(x=>x.row[4])),mixed=ind.stratified&&scales.size>1;
   const same=ok.length>1&&ok.every(v=>v===ok[0]);
@@ -470,7 +470,8 @@ function renderDistrict(){
  document.title=name+' · '+t('Tuman profili','Профиль района','District profile')+' · Ochiq Mahalla';setUrl({});
  const pop=d.s[P][py],growth=d.s[P][p15]?100*(pop-d.s[P][p15])/d.s[P][p15]:null,K=dIdx('kids_3_5');
  const stats=h('div',{class:'om-stats'},
-  h('div',{class:'om-stat'},h('strong',null,num(pop,0)),h('span',null,t(`Aholi, ${D.years[py]}`,`Население, ${D.years[py]}`,`Population, ${D.years[py]}`)),h('small',null,growth==null?'':(growth>0?'+':'')+num(growth,1)+'% '+t('2015-yildan','с 2015 г.','since 2015'))),
+  h('div',{class:'om-stat'},h('strong',null,num(pop,0)),h('span',null,t(`Aholi, 1-yanvar ${D.years[py]} (rasmiy)`,`Население на 1 января ${D.years[py]} (офиц.)`,`Population, 1 January ${D.years[py]} (official)`)),h('small',null,growth==null?'':(growth>0?'+':'')+num(growth,1)+'% '+t('2015-yildan','с 2015 г.','since 2015'))),
+  D.proj&&D.proj.districts[code]?h('div',{class:'om-stat'},h('strong',null,num(D.proj.districts[code][D.proj.years.indexOf(2035)],0)),h('span',null,t('Aholi prognozi, 2035','Прогноз населения, 2035','Population projection, 2035')),h('small',null,t('BMT WPP 2024 asosida','на основе WPP 2024 ООН','based on UN WPP 2024'))):null,
   h('div',{class:'om-stat'},h('strong',null,num(m.n,0)),h('span',null,t('Mahalla (xaritada)','Махалли (на карте)','Mahallas (mapped)')),h('small',null,t(`Rasmiy (SIAT, ${MC?MC.year:''}): ${m.official}`,`Официально (SIAT, ${MC?MC.year:''}): ${m.official}`,`Official (SIAT, ${MC?MC.year:''}): ${m.official}`)),h('small',null,m.ovl?t(`${m.ovl} tasining chegarasi ustma-ust`,`у ${m.ovl} границы перекрываются`,`${m.ovl} with overlapping boundaries`):t('Chegaralar ustma-ust tushmaydi','Границы без перекрытий','No boundary overlaps'))),
   h('div',{class:'om-stat'},h('strong',null,num(d.s[K][lastYear(K)],0)),h('span',null,t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5')),h('small',null,t('bog‘cha yoshidagi, rasmiy','дошкольный возраст, официально','preschool age, official'))),
   h('div',{class:'om-stat'},h('strong',null,num(m.any,0)),h('span',null,t('Signalli mahallalar','Махалли с сигналами','Mahallas with signals')),h('small',null,t(`${m.multi} tasida 2+ signal`,`в ${m.multi} — 2+ сигнала`,`${m.multi} with 2+ signals`))));
