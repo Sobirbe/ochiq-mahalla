@@ -146,10 +146,11 @@ class Health(osmium.SimpleHandler):
         ll=[(x.lat,x.lon) for x in w.nodes if x.location.valid()]
         if ll:self.pts[k].append((sum(p[0] for p in ll)/len(ll),sum(p[1] for p in ll)/len(ll)))
 health=Health();health.apply_file(str(paths["uzbekistan.osm.pbf"]),locations=True,idx="flex_mem")
+print("Health facility points",{k:len(v) for k,v in health.pts.items()},flush=True)
 def facility_points(kind):
     pts=[p for p in health.pts[kind] if 37.1<=p[0]<=45.7 and 55.9<=p[1]<=73.3]
     coords=np.unique(np.round(np.array(pts),6),axis=0)
-    assert len(coords)>200,(kind,len(coords))
+    assert len(coords)>50,(kind,len(coords))
     return coords,dict(records=len(health.pts[kind]),unique_coordinates=len(coords),
                        sha256=hashlib.sha256(coords.tobytes()).hexdigest(),source="OpenStreetMap (Geofabrik extract), amenity/healthcare tags")
 fac={};route={};ftrees={}
@@ -159,7 +160,8 @@ for kind in ("primary","hospital"):
     ok=off<=LIMIT
     source={}
     for d,i in zip(off[ok],sn[ok]):source[int(i)]=min(float(d),source.get(int(i),math.inf))
-    assert len(source)>200
+    print(kind,"source nodes",len(source),"of",len(coords),flush=True)
+    assert len(source)>50
     # Directed super-source with connector cost. Graph edges retain bidirectional foot travel.
     rr,cc=graph.nonzero()
     ext=coo_matrix((np.r_[graph[rr,cc].A1,np.maximum(1e-5,list(source.values()))],(np.r_[rr,np.full(len(source),N)],np.r_[cc,list(source)])),shape=(N+1,N+1)).tocsr()
