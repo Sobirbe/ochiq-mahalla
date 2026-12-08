@@ -17,7 +17,7 @@ const S={
  aqueduct:['Aqueduct Floods hazard maps (World Resources Institute)','https://www.wri.org/data/aqueduct-floods-hazard-maps'],
  jrcflood:['Global river flood hazard maps (EU Joint Research Centre)','https://data.jrc.ec.europa.eu/'],
  osm:['OpenStreetMap contributors','https://www.openstreetmap.org/'],
- siat:['SIAT — National Statistics Committee of Uzbekistan','https://siat.stat.uz/'],
+ siat:['SIAT — Statistics Agency under the President of the Republic of Uzbekistan','https://siat.stat.uz/'],
  soato:['SOATO territorial classifier and mahalla boundaries (pdlpad/SOATO)','https://github.com/pdlpad/SOATO'],
  hisob:['Accounts Chamber opinion on the draft 2027 State Budget (reported by UzDaily, 04.12.2026)','https://www.uzdaily.uz/ru/v-uzbekistane-okolo-17-mln-detei-ozhidaiut-mesta-v-detsadakh/'],
  project:['Ochiq Mahalla research pipeline (technical documentation)','https://github.com/Sobirbe/ochiq-mahalla/blob/main/PIPELINE.md'],

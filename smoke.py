@@ -113,7 +113,7 @@ core = json.loads(Path('web/atlas/core.json').read_text())
 lo = json.loads(Path('web/atlas/shapes_lo.json').read_text())
 assert core['ids'] == lo['ids'] == atlas_values['ids']
 assert json.loads(Path('web/atlas/l/ind_ghsl_population_2025.json').read_text()) == atlas_values['ind'][0]
-assert len(list(Path('web/atlas/l').glob('*.json'))) == 37
+assert len(list(Path('web/atlas/l').glob('*.json'))) == 42  # 37 layers + 5 routing-check states
 # District profiles: official SIAT series for every district, plus the index page.
 districts = json.loads(Path('web/atlas/districts.json').read_text())
 assert set(districts['districts']) == set(meta['districts']) and len(districts['regions']) == 14
