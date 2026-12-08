@@ -18,6 +18,7 @@ TMP=pathlib.Path("inputs");TMP.mkdir(exist_ok=True)
 R=6371008.8
 LIMIT=250.
 THRESH=(500,1000,2000)
+SNAP=os.environ.get("SNAP","segment")  # facility connector: nearest road segment (default) or nearest node
 manifest={}
 def download(key,url,limit=500_000_000):
     p=TMP/key;sha=hashlib.sha256();size=0
@@ -117,16 +118,37 @@ def facility_points(name):
 fac={};route={};ftrees={}
 for kind,name in [("school","giga-profiles"),("preschool","preschools")]:
     coords,info=facility_points(name);fxyz=xyz(coords[:,0],coords[:,1]);ftrees[kind]=cKDTree(fxyz)
-    off,sn=tree.query(fxyz,workers=2);off=arc(off)
-    ok=off<=LIMIT
     source={}
-    for d,i in zip(off[ok],sn[ok]):source[int(i)]=min(float(d),source.get(int(i),math.inf))
+    if SNAP=="segment":
+        # Connect each facility to the nearest point on a road segment (Stage 13.6b): look at the segments
+        # around the 12 nearest nodes; both segment ends become sources, costed by the perpendicular connector
+        # plus the distance along the segment. Facilities without a segment within LIMIT fall back to nodes.
+        dk,nk=tree.query(fxyz,k=12,workers=2);ip,ix_=graph.indptr,graph.indices
+        off=np.full(len(fxyz),np.inf)
+        for f in range(len(fxyz)):
+            P=fxyz[f];best=None
+            for nd in nk[f]:
+                A=nodes[nd]
+                for nb in ix_[ip[nd]:ip[nd+1]]:
+                    AB=nodes[nb]-A;L2=float(AB@AB)
+                    t=0. if L2==0 else min(1.,max(0.,float((P-A)@AB)/L2));d=float(np.linalg.norm(P-(A+t*AB)))
+                    if best is None or d<best[0]:best=(d,int(nd),int(nb),t,math.sqrt(L2))
+            if best is None:
+                d=float(arc(dk[f][0]));best=(d,int(nk[f][0]),int(nk[f][0]),0.,0.)
+            d,a_,b_,t,L=best;off[f]=d
+            if d<=LIMIT:
+                source[a_]=min(d+t*L,source.get(a_,math.inf));source[b_]=min(d+(1-t)*L,source.get(b_,math.inf))
+        ok=off<=LIMIT
+    else:
+        off,sn=tree.query(fxyz,workers=2);off=arc(off)
+        ok=off<=LIMIT
+        for d,i in zip(off[ok],sn[ok]):source[int(i)]=min(float(d),source.get(int(i),math.inf))
     assert len(source)>1000
     # Directed super-source with connector cost. Graph edges retain bidirectional foot travel.
     rr,cc=graph.nonzero()
     ext=coo_matrix((np.r_[graph[rr,cc].A1,np.maximum(1e-5,list(source.values()))],(np.r_[rr,np.full(len(source),N)],np.r_[cc,list(source)])),shape=(N+1,N+1)).tocsr()
     route[kind]=dijkstra(ext,directed=True,indices=N)[:N];del ext,rr,cc
-    info.update(snapped_coordinate_locations=int(ok.sum()),source_nodes=len(source),reachable_network_nodes=int(np.isfinite(route[kind]).sum()),snap_limit_m=LIMIT)
+    info.update(snapped_coordinate_locations=int(ok.sum()),source_nodes=len(source),reachable_network_nodes=int(np.isfinite(route[kind]).sum()),snap_limit_m=LIMIT,snap_method=SNAP)
     fac[kind]=info;print(kind,info,flush=True)
 # Synthetic graph check with two source costs verifies shortest distance semantics.
 toy=coo_matrix(([10.,10.,4.,8.],([0,1,2,2],[1,0,0,1])),shape=(3,3)).tocsr()

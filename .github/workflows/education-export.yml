@@ -1,0 +1,28 @@
+name: Stage 13.6 export
+on:
+  push:
+    branches: [stage13-6-segment]
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy rasterio shapely osmium
+      - run: python -u research/education_accessibility.py > run.log 2>&1 || (tail -60 run.log; exit 1)
+      - name: Print outputs (gzip + base64) so they can be read from the log
+        run: |
+          grep -v "^Populated" run.log | head -30
+          cd accessibility_audit
+          sha256sum *.csv *.json
+          for f in mahalla_accessibility.csv district_accessibility.csv region_accessibility.csv report.json input_manifest.json; do
+            echo "BEGIN $f"
+            gzip -9 -c "$f" | base64 -w 0 | fold -w 20000 | sed 's/^/B64 /'
+            echo
+            echo "END $f"
+          done
