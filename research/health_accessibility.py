@@ -67,6 +67,7 @@ else:
             if a in ("00","01","05") or head_ok(u):names.append(u.rsplit("/",1)[1]);urls[names[-1]]=u
     assert len(names)>=30,names
 print("Population inputs",len(names),names[:3],flush=True)
+boundary_rev="57b7cf0b79360e37fc6e34567146b7955b1263f9"
 requests=[(n,urls[n]) for n in names]+[("uzbekistan.osm.pbf","https://download.geofabrik.de/asia/uzbekistan-latest.osm.pbf"),("boundaries.zip",f"https://codeload.github.com/pdlpad/SOATO/zip/{boundary_rev}")]
 with ThreadPoolExecutor(max_workers=5) as pool:paths=dict(zip([n for n,u in requests],pool.map(lambda item:download(*item),requests)))
 (OUT/"input_manifest.json").write_text(json.dumps(manifest,indent=2))
