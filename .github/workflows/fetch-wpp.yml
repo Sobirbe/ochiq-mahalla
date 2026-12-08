@@ -12,7 +12,7 @@ jobs:
           base='https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES'
           curl -fsSL -o pop.csv.gz "$base/WPP2024_TotalPopulationBySex.csv.gz"
           zcat pop.csv.gz | head -1 > wpp2024_uzbekistan.csv
-          zcat pop.csv.gz | awk -F, '$5=="860" || $3=="860"' >> wpp2024_uzbekistan.csv
+          zcat pop.csv.gz | awk -F, '$2=="860"' >> wpp2024_uzbekistan.csv
           sha256sum pop.csv.gz > sha256.txt
           wc -l wpp2024_uzbekistan.csv
           cat sha256.txt
