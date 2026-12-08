@@ -22,7 +22,7 @@ W, H = 595.28, 841.89
 M = 36
 INK, MUTED, LINE, BRAND, LIME, ACCENT, BG = (HexColor(c) for c in
     ('#13302A', '#55665F', '#DCE4DD', '#123E36', '#B9E07E', '#0F5A4A', '#F3F6F1'))
-BADGE = {'official': '#1b64be', 'satellite': '#0F7A6B', 'model': '#6a4ce2', 'scenario': '#b4572a', 'experimental': '#9a6b00'}
+BADGE = {'official': '#1b64be', 'allocated': '#1b64be', 'satellite': '#0F7A6B', 'model': '#6a4ce2', 'scenario': '#b4572a', 'experimental': '#9a6b00'}
 LANGS = ('uz', 'ru', 'en')  # 'uzc' (Uzbek Cyrillic) is served through set_script()
 
 T = {
@@ -57,7 +57,7 @@ T = {
     'na': ('ma’lumot yo‘q', 'нет данных', 'no data'),
     'ineligible': ('sifat mezoni yo‘q', 'не прошло проверку', 'not eligible'),
 }
-EVIDENCE = {'official': ('Rasmiy', 'Офиц.', 'Official'), 'satellite': ('Sun’iy y.', 'Спутник', 'Satellite'),
+EVIDENCE = {'official': ('Rasmiy', 'Офиц.', 'Official'), 'allocated': ('Rasmiy, taqs.', 'Офиц., распр.', 'Official, alloc.'), 'satellite': ('Sun’iy y.', 'Спутник', 'Satellite'),
             'model': ('Model', 'Модель', 'Model'), 'scenario': ('Ssenariy', 'Сценарий', 'Scenario')}
 GROUPS = [('demo', ('Aholi', 'Население', 'Population')), ('env', ('Harorat va o‘simlik', 'Температура и растительность', 'Heat & vegetation')),
           ('climate', ('Iqlim va suv', 'Климат и вода', 'Climate & water')), ('hazard', ('Xavf omillari', 'Факторы риска', 'Hazards')),
@@ -90,7 +90,13 @@ def fmt(v, unit, li):
     return number(x, d, li) + (' ' + u if u else '')
 
 
+# Official district totals (SIAT) split among mahallas: official at district level, an allocation below it.
+ALLOCATED = {'population_2026_conditional'}
+
+
 def kind(ind):
+    if ind['key'] in ALLOCATED:
+        return 'allocated'
     if ind['group'] == 'future' or ind['evidence'] == 'climate model ensemble':
         return 'scenario'
     if ind['evidence'] == 'official-source district context':

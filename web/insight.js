@@ -17,10 +17,12 @@ function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v
 const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'||lang==='uzc'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m']};
 function fmt(v,unit){if(v==null)return '—';const x=unit==='fraction'?v*100:v;const d=['people','UZS','m2','m'].includes(unit)?0:unit==='index'?3:Math.abs(x)>=100?0:1;const u=pick(UNITS[unit]||[unit,unit,unit]);return num(x,d)+(u?' '+u:'')}
-const BADGE={official:['Rasmiy','Официальные','Official'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
+const BADGE={official:['Rasmiy','Официальные','Official'],allocated:['Rasmiy, taqsimlangan','Офиц., распределено','Official, allocated'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
 const info=(key,label)=>window.OMG?OMG.button(key,label,lang):null;
 const badge=k=>h('span',{class:'om-badge om-badge-'+k},pick(BADGE[k]));
-function badgeKind(ind){if(ind.group==='future'||ind.evidence==='climate model ensemble')return 'scenario';if(ind.evidence==='official-source district context')return 'official';if(ind.evidence==='satellite-derived')return 'satellite';return 'model'}
+// Official district totals (SIAT) split among mahallas: official at district level, an allocation below it.
+const ALLOCATED=new Set(['population_2026_conditional']);
+function badgeKind(ind){if(ALLOCATED.has(ind.key))return 'allocated';if(ind.group==='future'||ind.evidence==='climate model ensemble')return 'scenario';if(ind.evidence==='official-source district context')return 'official';if(ind.evidence==='satellite-derived')return 'satellite';return 'model'}
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
 const norm=x=>x.toLocaleLowerCase().replace(/[ʻʼ‘’'`]/g,'');
 
@@ -189,7 +191,7 @@ function renderMethod(){
  add('warning','signals',t('Beshta skrining signali','Пять сигналов скрининга','Five screening signals'),'experimental');
  const toc=h('nav',{class:'om-toc','aria-label':t('Mundarija','Содержание','Contents')},h('a',{href:'#population'},t('Aholi: manbalar tartibi','Население: порядок источников','Population sources')),groups.filter(([g])=>byGroup[g]).map(([g,lab])=>h('a',{href:'#g-'+g},lab)),h('a',{href:'#sources'},t('Manbalar','Источники','Sources')),h('a',{href:'#limits'},t('Cheklovlar','Ограничения','Limitations')));
  const evid=h('section',{class:'om-panel',id:'evidence'},h('h2',null,t('Ma’lumot turlari (belgilar)','Типы данных (метки)','Evidence types (badges)')),
-  h('ul',{class:'om-evid'},['official','satellite','model','scenario','experimental'].map(k=>h('li',null,badge(k),' ',pick(G.evidence[k])))));
+  h('ul',{class:'om-evid'},['official','allocated','satellite','model','scenario','experimental'].map(k=>h('li',null,badge(k),' ',pick(G.evidence[k])))));
  const sections=groups.filter(([g])=>byGroup[g]).map(([g,lab])=>h('section',{class:'om-panel',id:'g-'+g},h('h2',null,lab),h('div',{class:'om-defs'},byGroup[g].map(([k,l,kind])=>methodEntry(k,l,kind)))));
  const sources=h('section',{class:'om-panel',id:'sources'},h('h2',null,t('Manbalar','Источники','Sources')),
   h('ul',{class:'om-srclist'},SRC_ORDER.map(k=>h('li',null,h('a',{href:G.sources[k][1],target:'_blank',rel:'noopener'},G.sources[k][0])))),

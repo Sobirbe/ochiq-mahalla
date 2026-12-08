@@ -20,10 +20,12 @@ function compareHref(id){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om
 const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'||lang==='uzc'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m'],km2:['kishi/km²','чел./км²','people/km²'],n:['','','']};
 function fmt(v,unit,short){if(v===undefined)return '…';if(v==null||!isFinite(v))return '—';const x=unit==='fraction'?v*100:v;const a=Math.abs(x);const d=unit==='index'?2:a>=100?0:a>=10?1:2;const u=pick(UNITS[unit]||[unit,unit,unit]);return (short&&a>=1e6?num(x/1e6,1)+'M':short&&a>=1e4?num(x/1e3,0)+'k':num(x,d))+(u?' '+u:'')}
-const BADGE={official:['Rasmiy','Официальные','Official'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
+const BADGE={official:['Rasmiy','Официальные','Official'],allocated:['Rasmiy, taqsimlangan','Офиц., распределено','Official, allocated'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
 const info=(key,label)=>window.OMG?OMG.button(key,label,lang):null;
 const badge=k=>h('span',{class:'om-badge om-badge-'+k},pick(BADGE[k]));
-function badgeKind(ind){if(ind.group==='future'||ind.evidence==='climate model ensemble')return 'scenario';if(ind.evidence==='official-source district context')return 'official';if(ind.evidence==='satellite-derived')return 'satellite';return 'model'}
+// Official district totals (SIAT) split among mahallas: official at district level, an allocation below it.
+const ALLOCATED=new Set(['population_2026_conditional']);
+function badgeKind(ind){if(ALLOCATED.has(ind.key))return 'allocated';if(ind.group==='future'||ind.evidence==='climate model ensemble')return 'scenario';if(ind.evidence==='official-source district context')return 'official';if(ind.evidence==='satellite-derived')return 'satellite';return 'model'}
 
 // One-hue sequential ramps (light -> dark) and a blue/red diverging ramp around zero.
 const RAMP={blue:['#cce3fd','#84b9f3','#338ced','#1b64be','#0e3d7e'],orange:['#fde3cf','#f9b184','#f47230','#c24e14','#7a2e08'],green:['#dcf0d5','#a6d996','#5fb352','#2e8a2a','#11551a']};
@@ -33,6 +35,9 @@ let M,V,S,OF=null,layers=[],layer,level=Q.get('level')||'mahalla',year=null,mode
 let selected=null,hover=null,classOf=null,breaks=[],shown=null,groupKey=null,playing=null;
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
 
+// The layer panel opens with these; "All layers" shows every group.
+const CORE=['wp_pop','wp_density','edu_school_1km','kg_children','sentinel_vegetation_fraction','annual_hot_days_2025','district_unemployment','signals'];
+let showAll=false;
 const GROUPS=[['demo',['Aholi','Население','Population']],['health',['Tibbiyot muassasalari','Медучреждения','Health facilities']],['schools',['Maktablar','Школы','Schools']],['kids',['Bog‘chalar','Детские сады','Kindergartens']],['services',['Xizmatlar','Услуги','Services']],['climate',['Iqlim va suv','Климат и вода','Climate & water']],['env',['Harorat va o‘simlik','Температура и растительность','Heat & vegetation']],['hazard',['Xavf omillari','Факторы риска','Hazards']],['district',['Tuman iqtisodiyoti','Экономика района','District economy']],['future',['2035 ssenariylari','Сценарии 2035','2035 scenarios']],['warning',['Erta ogohlantirish','Раннее предупреждение','Early warning']]];
 const SERVICE=[['Maktab','Школа','School'],['Bog‘cha','Детский сад','Kindergarten'],['Tibbiy punkt','Медпункт','Healthcare'],['Shifoxona','Больница','Hospital'],['Avtobus bekati','Автобусная остановка','Bus stop']];
 // Colour choice per indicator: ramp name, or 'div' with flip=true when a negative value is the favourable side.
@@ -51,12 +56,13 @@ async function ensure(lay){if(lay.ready||!lay.load)return;if(!lay.loading)lay.lo
 function buildLayers(){
  const L=[],n=V.ids.length,area=V.area;
  const years16=Array.from({length:21},(_,i)=>2015+i);
- L.push({id:'wp_pop',group:'demo',label:['Aholi soni, 1-yanvar','Население на 1 января','Population, 1 January'],unit:'people',ramp:'blue',kind:'model',years:years16,proj:2026,
+ L.push({id:'wp_pop',group:'demo',label:['Aholi soni, 1-yanvar','Население на 1 января','Population, 1 January'],unit:'people',ramp:'blue',kind:'allocated',years:years16,proj:2026,
   load:async function(){this.series=await seriesFile('wp')},period:'2015–2035',source:['2015–2026: Statistika agentligining rasmiy tuman jami mahallalarga taqsimlangan; 2027–2035: BMT WPP 2024 asosidagi prognoz','2015–2026: официальные итоги районов (Агентство статистики), распределённые по махаллям; 2027–2035: прогноз на основе WPP 2024 ООН','2015–2026: official district totals (Statistics Agency) allocated to mahallas; 2027–2035: projection based on UN WPP 2024'],agg:'sum',changePct:true});
- L.push({id:'wp_density',group:'demo',label:['Aholi zichligi','Плотность населения','Population density'],unit:'km2',ramp:'blue',kind:'model',years:years16,proj:2026,
+ L.push({id:'wp_density',group:'demo',label:['Aholi zichligi','Плотность населения','Population density'],unit:'km2',ramp:'blue',kind:'allocated',years:years16,proj:2026,
   load:async function(){const wp=await seriesFile('wp');this.series=wp.map(col=>col.map((v,i)=>v==null||!area[i]?null:v/area[i]));this.num=wp},den:area,period:'2015–2035',source:['Yillik aholi bahosi ÷ mahalla maydoni','Годовая оценка населения ÷ площадь махалли','Annual population estimate ÷ mahalla area'],agg:'ratio',changePct:true});
  M.indicators.forEach((ind,i)=>{
-  if(ind.group==='alt'||ind.hidden)return;
+  // population_2026_conditional is the 2026 year of wp_pop, so the map shows it once.
+  if(ind.group==='alt'||ind.hidden||ind.key==='population_2026_conditional')return;
   const st=STYLE[ind.key]||['blue'];
   const key=ind.key,hist={annual_hot_days_2025:'hot35',modis_ndvi_2025:'ndvi'}[key];
   const lay={id:key,group:ind.group,label:ind.label,unit:ind.unit,kind:badgeKind(ind),load:async function(){this.values=await file('ind_'+key)},period:ind.period,source:ind.caveat||ind.evidence,
@@ -68,9 +74,9 @@ function buildLayers(){
    L.push({id:'rain_mm',group:'climate',label:hm.label,unit:'mm',ramp:'blue',kind:'model',years:hm.years,load:async function(){this.series=await seriesFile('hist_rain_mm')},period:hm.years[0]+'–'+hm.years.at(-1),source:hm.source,agg:'median'})}
  });
  // Kindergartens: children aged 3-5 = official SIAT district count (2026) x mahalla share of the district (built in prepare_atlas.py).
- L.push({id:'kg_children',group:'kids',points:'kg',label:['3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'],unit:'people',ramp:'orange',kind:'model',
+ L.push({id:'kg_children',group:'kids',points:'kg',label:['3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'],unit:'people',ramp:'orange',kind:'allocated',
   values:V.kids,period:'2026',source:['SIAT: tuman bo‘yicha 3–5 yoshli bolalar (2026), mahallalarga aholi ulushi bo‘yicha taqsimlangan','SIAT: дети 3–5 лет по районам (2026), распределены по махаллям пропорционально населению','SIAT: children aged 3–5 by district (2026), allocated to mahallas by population share'],agg:'sum',points:true});
- L.push({id:'kg_density',group:'kids',points:'kg',label:['3–5 yoshli bolalar, km² ga','Дети 3–5 лет на км²','Children aged 3–5 per km²'],unit:'km2',ramp:'orange',kind:'model',
+ L.push({id:'kg_density',group:'kids',points:'kg',label:['3–5 yoshli bolalar, km² ga','Дети 3–5 лет на км²','Children aged 3–5 per km²'],unit:'km2',ramp:'orange',kind:'allocated',
   values:V.kids.map((x,i)=>x==null||!V.area[i]?null:x/V.area[i]),num:[V.kids],den:V.area,period:'2026',source:['SIAT (3–5 yosh, 2026) ÷ mahalla maydoni','SIAT (3–5 лет, 2026) ÷ площадь махалли','SIAT (ages 3–5, 2026) ÷ mahalla area'],agg:'ratio',points:true,glossary:'kg_children'});
  // Stage 8 walking-access layers are no longer shown: the facility maps behind them are too incomplete (see Methodology).
  // Stage 13.6: walking route to the nearest mapped school for children aged 7-13 (shown where >=80% routed).
@@ -281,20 +287,26 @@ async function syncHealth(){
 
 function renderPanel(){
  const list=h('div',{class:'om-layers'});
- for(const [g,lab] of GROUPS){const items=layers.filter(l=>l.group===g);if(!items.length)continue;
+ const row=l=>h('label',{class:'om-layer'+(l===layer?' is-active':'')},h('input',{type:'radio',name:'layer',value:l.id,checked:l===layer,onchange:()=>chooseLayer(l)}),
+    h('span',{class:'om-layer-name'},pick(l.label),l.years?h('span',{class:'om-years',title:t('Yillik qator','Годовой ряд','Annual series')},'⏱'):null),h('span',{class:'om-layer-end'},badge(l.kind),info(l.glossary||l.id,pick(l.label))));
+ const core=CORE.map(id=>layers.find(l=>l.id===id)).filter(Boolean);
+ if(!showAll&&!core.includes(layer))showAll=true;
+ const toggle=h('button',{type:'button',class:'om-btn om-layers-toggle','aria-expanded':String(showAll),onclick:()=>{showAll=!showAll;renderPanel()}},
+  showAll?t('Faqat asosiy qatlamlar','Только основные слои','Main layers only'):t(`Barcha qatlamlar (${layers.length}) →`,`Все слои (${layers.length}) →`,`All layers (${layers.length}) →`));
+ if(!showAll)list.append(h('div',{class:'om-layer-group om-core'},core.map(row)));
+ else for(const [g,lab] of GROUPS){const items=layers.filter(l=>l.group===g);if(!items.length)continue;
   const open=items.includes(layer);
   list.append(h('details',{class:'om-layer-group',open},h('summary',null,pick(lab),h('span',{class:'om-count'},items.length)),
    g==='health'?h('div',{class:'om-group-extra'},healthControl()):null,
-   items.map(l=>h('label',{class:'om-layer'+(l===layer?' is-active':'')},h('input',{type:'radio',name:'layer',value:l.id,checked:l===layer,onchange:()=>chooseLayer(l)}),
-    h('span',{class:'om-layer-name'},pick(l.label),l.years?h('span',{class:'om-years',title:t('Yillik qator','Годовой ряд','Annual series')},'⏱'):null),h('span',{class:'om-layer-end'},badge(l.kind),info(l.glossary||l.id,pick(l.label)))))))}
+   items.map(row)))}
  const levels=[['mahalla',['Mahalla','Махалля','Mahalla']],['tuman',['Tuman','Район','District']],['hudud',['Hudud','Регион','Region']]];
  els.panel.replaceChildren(
   h('div',{class:'om-search'},h('label',{class:'om-sr',for:'omSearch'},t('Mahalla qidirish','Поиск махалли','Search mahalla')),
    h('input',{id:'omSearch',type:'search',autocomplete:'off',placeholder:t('Mahalla yoki tuman nomi…','Махалля или район…','Mahalla or district…'),oninput:e=>search(e.target.value),onkeydown:e=>{if(e.key==='Enter'){const f=els.results.querySelector('button');f&&f.click()}}}),
    els.results=h('div',{class:'om-results',role:'listbox'})),
   h('div',{class:'om-seg',role:'group','aria-label':t('Daraja','Уровень','Level')},levels.map(([k,lab])=>h('button',{type:'button','aria-pressed':String(level===k),onclick:()=>{level=k;groupCache.clear();outline(level==='mahalla'?selected:null);renderPanel();refresh()}},pick(lab)))),
-  h('p',{class:'om-panel-note'},t(`${layers.length} qatlam · rang bitta ko‘rsatkichni ko‘rsatadi`,`${layers.length} слоёв · цвет показывает один показатель`,`${layers.length} layers · colour shows one indicator`)),
-  list);
+  h('p',{class:'om-panel-note'},showAll?t(`Barcha ${layers.length} qatlam · rang bitta ko‘rsatkichni ko‘rsatadi`,`Все ${layers.length} слоёв · цвет показывает один показатель`,`All ${layers.length} layers · colour shows one indicator`):t('Asosiy qatlamlar · rang bitta ko‘rsatkichni ko‘rsatadi','Основные слои · цвет показывает один показатель','Main layers · colour shows one indicator')),
+  list,toggle);
  syncHealth();
 }
 function search(q){
