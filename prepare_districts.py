@@ -1,0 +1,145 @@
+"""District profiles (/tuman/<code>): official SIAT district series, 2010-2026, plus a mahalla summary.
+
+Inputs
+  research/siat/20261208/raw/sdmx_data_<id>.csv   reviewed SIAT snapshot (22 district datasets)
+  web/passport/meta.json, web/passport/warning.json, web/atlas/{names,kids,overlaps}.json  (built earlier)
+Output
+  web/atlas/districts.json
+
+Every indicator is rebuilt from its components, so a district that the site keys as "a+b" (two SIAT
+codes merged in the boundary file) gets sums, ratios of sums or weighted means rather than an average
+of rates. Datasets 1905 (housing) and 1907 (school places) were marked "review_required" by the
+snapshot audit: they are kept, flagged, and never ranked.
+"""
+import csv
+import json
+from pathlib import Path
+
+RAW = Path("research/siat/20261208/raw")
+OUT = Path("web/atlas")
+YEARS = list(range(2010, 2027))
+
+# key, kind, datasets, factor, decimals, direction (+1 higher is better, -1 lower is better, 0 neutral), review
+#   sum    : factor * sum(a)
+#   ratio  : factor * sum(a) / sum(b)
+#   net    : factor * (sum(a) - sum(b)) / sum(c)
+#   wmean  : sum(a * w) / sum(w), w = second dataset
+INDICATORS = [
+    ("population",       "sum",   (246,),            1000,  0, 0, False),
+    ("births_rate",      "ratio", (223, 246),        1,     1, 0, False),   # per 1,000 (pop in thousands)
+    ("net_migration",    "net",   (238, 239, 246),   1,     1, 1, False),   # per 1,000
+    ("age65_share",      "ratio", (1191, 246),       0.1,   1, 0, False),   # % of residents
+    ("kids_3_5",         "sum",   (2838,),           1,     0, 0, False),
+    ("kids_7_13",        "sum",   (2837,),           1,     0, 0, False),
+    ("unemployment",     "wmean", (1875, 554),       1,     1, -1, False),  # % of labour force
+    ("employed",         "sum",   (567,),            1000,  0, 0, False),
+    ("wage",             "wmean", (500, 567),        1,     0, 1, False),   # soum / month
+    ("enterprises_rate", "ratio", (256, 246),        1,     1, 1, False),   # active per 1,000
+    ("new_firms_rate",   "ratio", (259, 246),        1,     2, 1, False),   # new per 1,000
+    ("doctors_rate",     "ratio", (2846, 246),       10,    1, 1, False),   # per 10,000
+    ("beds_rate",        "ratio", (1432, 246),       10000, 1, 1, False),   # per 10,000 (beds in thousands)
+    ("outpatient",       "sum",   (1362,),           1,     0, 0, False),
+    ("water_share",      "wmean", (2631, 246),       1,     1, 1, False),   # % of dwellings
+    ("retail_pc",        "wmean", (2706, 246),       1000,  0, 1, False),   # soum per resident
+    ("services_pc",      "wmean", (3414, 246),       1000,  0, 1, False),   # soum per resident
+    ("housing_rate",     "ratio", (1905, 246),       1,     2, 1, True),    # m2 commissioned per resident
+    ("school_places",    "sum",   (1907,),           1000,  0, 0, True),
+]
+
+
+def load(ds):
+    with open(RAW / f"sdmx_data_{ds}.csv", encoding="utf-8-sig") as f:
+        rows = {r["Code"]: r for r in csv.DictReader(f)}
+    out = {}
+    for code, r in rows.items():
+        out[code] = {y: float(r[str(y)]) for y in YEARS if r.get(str(y)) not in (None, "", "-")}
+    return out
+
+
+def compute(kind, data, factor, codes, year):
+    try:
+        if kind == "sum":
+            return factor * sum(data[0][c][year] for c in codes)
+        if kind == "ratio":
+            den = sum(data[1][c][year] for c in codes)
+            return factor * sum(data[0][c][year] for c in codes) / den if den else None
+        if kind == "net":
+            den = sum(data[2][c][year] for c in codes)
+            return factor * (sum(data[0][c][year] for c in codes) - sum(data[1][c][year] for c in codes)) / den if den else None
+        if kind == "wmean":
+            w = [data[1][c][year] for c in codes]
+            if len(codes) == 1:
+                return factor * data[0][codes[0]][year]
+            return factor * sum(data[0][c][year] * x for c, x in zip(codes, w)) / sum(w) if sum(w) else None
+    except KeyError:
+        return None
+
+
+def series(codes):
+    out = []
+    for key, kind, ds, factor, dec, _, _ in INDICATORS:
+        data = [CACHE[d] for d in ds]
+        vals = [compute(kind, data, factor, codes, y) for y in YEARS]
+        out.append([None if v is None else round(v, dec) if dec else round(v) for v in vals])
+    return out
+
+
+CACHE = {}
+
+
+def main():
+    for spec in INDICATORS:
+        for d in spec[2]:
+            if d not in CACHE:
+                CACHE[d] = load(d)
+    meta = json.loads(Path("web/passport/meta.json").read_text())
+    names = json.loads((OUT / "names.json").read_text())
+    kids = json.loads((OUT / "kids.json").read_text())["rows"]
+    overlaps = json.loads((OUT / "overlaps.json").read_text())
+    flags = {str(r[0]): r[3] for r in json.loads(Path("web/passport/warning.json").read_text())}
+    assert len(names) == len(kids)
+
+    summary = {code: {"n": 0, "sig": [0] * 5, "any": 0, "multi": 0, "ovl": 0, "suspect": 0, "first": None, "top": []} for code in meta["districts"]}
+    for (mid, name, code), k in zip(names, kids):
+        s = summary[code]
+        s["n"] += 1
+        s["first"] = s["first"] or str(mid)
+        f = flags.get(str(mid), 0)
+        bits = [b for b in range(5) if f & (1 << b)]
+        for b in bits:
+            s["sig"][b] += 1
+        s["any"] += bool(bits)
+        s["multi"] += len(bits) >= 2
+        s["ovl"] += str(mid) in overlaps
+        s["suspect"] += k[4]
+        if bits:
+            s["top"].append([mid, name, f, len(bits)])
+    for s in summary.values():
+        s["top"] = [r[:3] for r in sorted(s["top"], key=lambda r: (-r[3], r[1]))[:8]]
+
+    region_code = {}
+    for code, d in meta["districts"].items():
+        region_code.setdefault(d[1], code[:4])
+    districts = {code: {"s": series(code.split("+")), "m": summary[code]} for code in meta["districts"]}
+    regions = {key: series([rc]) for key, rc in region_code.items()}
+    national = series(["1700"])
+
+    # Checks: every district has a population series; districts add up to the national total.
+    pop = [d["s"][0][YEARS.index(2025)] for d in districts.values()]
+    assert all(pop), "district without 2025 population"
+    total = national[0][YEARS.index(2025)]
+    assert abs(sum(pop) - total) < 0.01 * total, (sum(pop), total)
+    assert sum(s["n"] for s in summary.values()) == len(names)
+    assert len(regions) == 14
+
+    (OUT / "districts.json").write_text(json.dumps({
+        "source": "SIAT (stat.uz), snapshot 2026-12-08",
+        "years": YEARS,
+        "ind": [{"key": k, "dec": dec, "dir": dr, "review": rv, "ds": list(ds)} for k, _, ds, _, dec, dr, rv in INDICATORS],
+        "national": national, "regions": regions, "districts": districts,
+    }, ensure_ascii=False, separators=(",", ":")))
+    print("districts.json:", len(districts), "districts,", (OUT / "districts.json").stat().st_size // 1024, "KB")
+
+
+if __name__ == "__main__":
+    main()

@@ -287,7 +287,7 @@ function renderDetail(){
  const kp=(lab,val)=>h('div',{class:'om-mini'},h('span',null,lab),h('strong',null,val));
  d.replaceChildren(
   h('button',{type:'button',class:'om-close','aria-label':t('Yopish','Закрыть','Close'),onclick:()=>select(null)},'×'),
-  h('p',{class:'om-detail-sub'},M.districts[V.dist[i]][0]+' · '+M.regions[regionOf(i)]+' · ID '+id),
+  h('p',{class:'om-detail-sub'},h('a',{href:'/tuman/'+V.dist[i]+'?lang='+lang},M.districts[V.dist[i]][0]),' · '+M.regions[regionOf(i)]+' · ID '+id),
   h('h2',null,V.name[i]),
   h('div',{class:'om-detail-value'},h('span',null,pick(lay.label)+' · '+yearLabel()+(level!=='mahalla'?' · '+groupName(i):''),info(lay.glossary||lay.id,pick(lay.label))),h('strong',null,valueText(v,lay)),
    p!=null?h('small',null,t(`${level==='mahalla'?'mahallalar':'birliklar'} orasida ${p}-persentil`,`${p}-й процентиль среди ${level==='mahalla'?'махаллей':'единиц'}`,`${p}th percentile among ${level==='mahalla'?'mahallas':'units'}`)):null),
@@ -341,6 +341,7 @@ function chrome(){
  document.getElementById('omNav').replaceChildren(
   h('a',{href:'/xarita?lang='+lang,'aria-current':'page'},t('Xarita','Карта','Map')),
   h('a',{href:selected!=null?'/mahalla/'+V.ids[selected]+'?lang='+lang:'/mahalla/52?lang='+lang},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
+  h('a',{href:'/tuman'+(selected!=null?'/'+V.dist[selected]:'')+'?lang='+lang},t('Tumanlar','Районы','Districts')),
   h('a',{href:'/bogchalar?lang='+lang},t('Bog‘chalar','Детские сады','Kindergartens')),
   h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
   h('a',{href:compareHref(selected!=null?V.ids[selected]:null)},t('Taqqoslash','Сравнить','Compare')),

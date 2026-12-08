@@ -110,4 +110,13 @@ lo = json.loads(Path('web/atlas/shapes_lo.json').read_text())
 assert core['ids'] == lo['ids'] == atlas_values['ids']
 assert json.loads(Path('web/atlas/l/ind_ghsl_population_2025.json').read_text()) == atlas_values['ind'][0]
 assert len(list(Path('web/atlas/l').glob('*.json'))) == 37
+# District profiles: official SIAT series for every district, plus the index page.
+districts = json.loads(Path('web/atlas/districts.json').read_text())
+assert set(districts['districts']) == set(meta['districts']) and len(districts['regions']) == 14
+assert districts['national'][0][districts['years'].index(2026)] == 39_023_600
+assert sum(d['m']['n'] for d in districts['districts'].values()) == 9471
+for path in ('/tuman', '/tuman/1718236', '/tuman/1714401+1714212'):
+    response = client.get(path)
+    assert response.status_code == 200 and b'og:image' in response.data and b'insight.js' in response.data, path
+assert b'Urgut' in client.get('/tuman/1718236').data and client.get('/tuman/9999999').status_code == 404
 print('Comparative page and data endpoints passed.')

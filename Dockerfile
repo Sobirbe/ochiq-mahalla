@@ -14,12 +14,15 @@ RUN python prepare_boundaries.py
 COPY research/stage12 research/stage12
 COPY research/stage12_4 research/stage12_4
 COPY research/siat/20261207 research/siat/20261207
+COPY research/siat/20261208 research/siat/20261208
 COPY research/boundary_audit/overlaps.json research/boundary_audit/overlaps.json
 COPY prepare_passports.py .
 RUN python prepare_passports.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.
 COPY prepare_atlas.py .
 RUN python prepare_atlas.py
+COPY prepare_districts.py .
+RUN python prepare_districts.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
 RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' -o -name '*.svg' \) -size +2k -exec gzip -9 -k -n {} +
 COPY smoke.py .
