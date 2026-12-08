@@ -7,19 +7,20 @@ school,sha=load("web/giga-profiles.b64")
 kg,ksha=load("web/preschools.b64")
 report={"commit_inventory":"existing website assets","giga":{"sha256":sha,"rows":len(school),"row_lengths":dict(Counter(len(r) for r in school))},"osm_preschools":{"sha256":ksha,"rows":len(kg),"row_lengths":dict(Counter(len(r) for r in kg))}}
 # Public school layer: coordinates and school names only. No individual contacts.
-def coord(r):
+def coord(r,lon_first=False):
     try:
-        lat,lon=float(r[0]),float(r[1])
+        lat,lon=(float(r[1]),float(r[0])) if lon_first else (float(r[0]),float(r[1]))
         return math.isfinite(lat) and math.isfinite(lon) and 37<=lat<=46 and 55<=lon<=74
     except (TypeError,ValueError,IndexError):return False
-report["giga"]["valid_coordinate_records"]=sum(coord(r) for r in school)
-report["giga"]["unique_coordinate_pairs"]=len({(float(r[0]),float(r[1])) for r in school if coord(r)})
+report["giga"]["valid_coordinate_records"]=sum(coord(r,True) for r in school)
+report["giga"]["unique_coordinate_pairs"]=len({(float(r[0]),float(r[1])) for r in school if coord(r,True)})
+assert report["giga"]["valid_coordinate_records"]>10000,"Giga coordinate schema validation failed"
 report["osm_preschools"]["valid_coordinate_records"]=sum(coord(r) for r in kg)
 report["osm_preschools"]["unique_coordinate_pairs"]=len({(float(r[0]),float(r[1])) for r in kg if coord(r)})
 with (O/"giga_school_public_points.csv").open("w",newline="",encoding="utf-8") as f:
     w=csv.writer(f);w.writerow(["source_row","lat","lon","school_name"])
     for i,r in enumerate(school):
-        if coord(r):w.writerow([i,float(r[0]),float(r[1]),str(r[2] or "")])
+        if coord(r,True):w.writerow([i,float(r[1]),float(r[0]),str(r[2] or "")])
 # Verify document category labels, without collecting identifiers or addresses.
 try:
     base="https://edcenters.datamaster.uz/"
