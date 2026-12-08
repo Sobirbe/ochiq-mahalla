@@ -5,7 +5,8 @@ import json
 import mimetypes
 from functools import lru_cache
 from pathlib import Path
-from flask import Flask, abort, request, send_file, send_from_directory
+from flask import Flask, abort, jsonify, request, send_file, send_from_directory
+import stats
 from werkzeug.security import safe_join
 from openpyxl import Workbook
 from reportlab.pdfbase import pdfmetrics
@@ -27,7 +28,22 @@ def headers(response):
         response.headers['Cache-Control'] = 'public, no-cache'
     else:
         response.headers['Cache-Control'] = 'private, no-store'
+    stats.record(request, response)
     return response
+
+
+@app.post('/api/contact')
+def contact():
+    form = request.get_json(silent=True) or request.form
+    ok, error = stats.contact(form, request)
+    return jsonify(ok=ok, error=error), (200 if ok else 429 if error == 'rate' else 400)
+
+
+@app.get('/admin')
+def admin():
+    if not stats.authorised(request.args.get('token')):
+        abort(404)
+    return app.response_class(stats.admin_html(min(365, max(1, request.args.get('days', 30, type=int)))), mimetype='text/html')
 
 DIRECTORY_PARAMS = ('view', 'region', 'district', 'mahalla', 'pin')
 

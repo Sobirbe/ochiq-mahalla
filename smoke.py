@@ -4,6 +4,10 @@ import gzip
 import io
 import json
 from pathlib import Path
+import os
+import tempfile
+os.environ['DATA_DIR'] = tempfile.mkdtemp()  # build-time checks never write to the real store
+os.environ['ADMIN_TOKEN'] = ''
 from app import app
 from openpyxl import load_workbook
 
@@ -129,4 +133,8 @@ for lang in ('uz', 'ru', 'en'):
     dpdf = client.get(f'/download/pdf?district=1714401%2B1714212&lang={lang}')
     assert dpdf.status_code == 200 and dpdf.data[:4] == b'%PDF' and len(dpdf.data) < 300_000, lang
 assert b'Urgut' in client.get('/tuman/1718236').data and client.get('/tuman/9999999').status_code == 404
+# Contact form and admin page.
+assert client.post('/api/contact', json={'name': 'Test', 'email': 'a@b.c', 'message': 'hi', 'topic': 'other'}).status_code == 200
+assert client.post('/api/contact', json={'name': '', 'email': 'x', 'message': ''}).status_code == 400
+assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').status_code == 404
 print('Comparative page and data endpoints passed.')
