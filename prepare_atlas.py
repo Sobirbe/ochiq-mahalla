@@ -321,9 +321,10 @@ def kids(v, geoms):
         code = v["dist"][i]
         children = None if pop[i] is None or not district_pop[code] else round(district_kids[code] * pop[i] / district_pop[code])
         rows.append([children, v["svc"][j][i], round(lat, 4), round(lon, 4), int(pop[i] is not None and pop[i] > SUSPECT)])
-    # Stage 13.4: the same official counts allocated by three weights (research/kids_models). Rows get
+    # Stage 13.4: the same official counts allocated by three weights (research/kids_models; held districts
+    # completed by the Stage 13.5 repair, research/kids_models/repair.py). Rows get
     # [min, max, number of methods] across the available methods; the shown figure is the SOATO method.
-    with open("research/kids_models/mahalla_age_3_5_models.csv", encoding="utf-8") as f:
+    with open("research/kids_models/mahalla_age_3_5_models_repaired.csv", encoding="utf-8") as f:  # Stage 13.5 repair.py
         models = {int(r["mahalla_id"]): [int(r[k]) for k in ("soato_2026", "worldpop_2025", "ghsl_2025") if r[k] != ""] for r in csv.DictReader(f)}
     for i, row in enumerate(rows):
         m = models.get(int(v["ids"][i]), [])
