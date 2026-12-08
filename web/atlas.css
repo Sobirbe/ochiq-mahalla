@@ -114,3 +114,4 @@
 .om-picked span{font-size:12px;color:var(--muted)}.om-picked strong{font-size:15px}.om-picked small{font-size:13px;color:#3F534C}
 .om-linkbtn{justify-self:start;margin-top:4px;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer}
 .om-minis-head{grid-column:1/-1;margin:0;font-size:12px;color:var(--muted)}
+.om-detail-profile{margin-bottom:6px}.om-detail-profile .om-btn{width:100%;justify-content:center}
