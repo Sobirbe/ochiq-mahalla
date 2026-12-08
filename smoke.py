@@ -215,3 +215,5 @@ _sl = json.loads(Path('web/atlas/shortlist.json').read_text())
 assert len(_sl['rows']) == 9471 and sum(r[9] == 2 for r in _sl['rows']) == 8492
 assert all(r[6] is None or 0 <= r[6] <= 100 for r in _sl['rows'])
 print('shortlist ok')
+assert client.get('/loyiham').status_code == 200 and b'data-page="project"' in client.get('/loyiham').data
+print('project page ok')

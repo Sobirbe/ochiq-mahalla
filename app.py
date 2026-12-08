@@ -245,6 +245,8 @@ def preview_tags(title, description):
 
 
 PAGE_META = {
+    'project': ('Loyihamni xaritaga tushirish · Ochiq Mahalla',
+                'Loyiha joylari ro‘yxatini yuklang: mahallalarga bog‘lash, qamrov va maktabga yetib borish past, ammo portfelda loyiha qayd etilmagan mahallalar. Fayl brauzerdan chiqmaydi.'),
     'shortlist': ('Maktabga yetib borish: dala tekshiruvi uchun saralash · Ochiq Mahalla',
                   'Hududlar va tashriflar sonini tanlang: piyoda yo‘l bo‘yicha nomzod mahallalar, tanlanish sababi, ikki mezon bo‘yicha taqqoslash va baholab bo‘lmaydigan joylar.'),
     'home': ('Ochiq Mahalla — O‘zbekiston mahallalari bo‘yicha ochiq ma’lumotlar observatoriyasi',
@@ -276,6 +278,10 @@ def warning_page():
 @app.get('/taqqoslash')
 def compare_page():
     return insight_page('compare')
+
+@app.get('/loyiham')
+def project_page():
+    return insight_page('project')
 
 @app.get('/saralash')
 def shortlist_page():
@@ -321,7 +327,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/saralash', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/saralash', '/loyiham', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]
