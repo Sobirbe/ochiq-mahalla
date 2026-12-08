@@ -55,3 +55,16 @@ jobs:
           git push origin "$branch"
           { cat "$RUNNER_TEMP/report.md"; echo; echo "The new file is on branch \`$branch\` (research/siat/mahallas/pending_4620.csv). If it is correct, replace sdmx_data_4620.csv with it and add a line to history.csv."; } > "$RUNNER_TEMP/issue.md"
           gh issue create --title "Mahalla count changed: review needed ($(date -u +%Y-%m-%d))" --body-file "$RUNNER_TEMP/issue.md"
+      - name: Check for newer SOATO boundaries upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pinned=$(grep -oP '^REV = "\K[0-9a-f]{40}' prepare_boundaries.py)
+          latest=$(git ls-remote https://github.com/pdlpad/SOATO HEAD | cut -f1)
+          echo "SOATO pinned $pinned, upstream $latest" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$latest" ] && [ "$latest" != "$pinned" ]; then
+            title="Newer SOATO boundaries upstream (${latest:0:7})"
+            if ! gh issue list --state open --search "$title in:title" --json number --jq '.[0].number' | grep -q .; then
+              gh issue create --title "$title" --body "pdlpad/SOATO has a new commit $latest (the site pins $pinned in prepare_boundaries.py). Review the upstream changes before switching: boundary changes alter every mahalla indicator. https://github.com/pdlpad/SOATO/commits"
+            fi
+          fi

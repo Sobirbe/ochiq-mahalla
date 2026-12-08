@@ -119,8 +119,14 @@ count = json.loads(Path('web/atlas/mahalla_count.json').read_text())
 assert count['national'] > 8000 and count['district_sum'] <= count['national'] * 1.02 and len(count['regions']) == 14
 assert sum(d['m']['official'] for d in districts['districts'].values()) <= count['district_sum']
 assert client.get('/assets/atlas/mahalla_count.json').status_code == 200
+mergers = json.loads(Path('web/atlas/mergers.json').read_text())
+assert len(mergers['ids']) >= 200 and all(v[1] in mergers['sources'] for v in mergers['ids'].values())
+assert sum(len(d['m']['merged']) for d in districts['districts'].values()) == len(mergers['ids'])
 for path in ('/tuman', '/tuman/1718236', '/tuman/1714401+1714212'):
     response = client.get(path)
     assert response.status_code == 200 and b'og:image' in response.data and b'insight.js' in response.data, path
+for lang in ('uz', 'ru', 'en'):
+    dpdf = client.get(f'/download/pdf?district=1714401%2B1714212&lang={lang}')
+    assert dpdf.status_code == 200 and dpdf.data[:4] == b'%PDF' and len(dpdf.data) < 300_000, lang
 assert b'Urgut' in client.get('/tuman/1718236').data and client.get('/tuman/9999999').status_code == 404
 print('Comparative page and data endpoints passed.')

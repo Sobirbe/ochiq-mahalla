@@ -433,6 +433,14 @@ function dCard(i,code){const ind=D.ind[i],[g,gk,label,unit,rate]=DL[ind.key],y=l
 function dCsv(code){const rows=[['indicator','unit','area',...D.years]];const reg=M.regions[dReg(code)];
  D.ind.forEach((ind,i)=>{const u=DL[ind.key][3][2];rows.push([ind.key,u,dName(code),...D.districts[code].s[i]],[ind.key,u,reg,...D.regions[dReg(code)][i]],[ind.key,u,'Uzbekistan',...D.national[i]])});
  download(`ochiq-mahalla_tuman_${code}.csv`,rows)}
+function mergedBlock(code,m){if(!MC)return null;const reg=dReg(code),srcs=Object.values(MC.merger_sources||{}).filter(x=>x.region===reg),y=MC.year,py=MC.prev_year,drop=m.official_prev-m.official;
+ const head=h('p',null,t(`Rasmiy soni: ${py}-yilda ${m.official_prev}, ${y}-yilda ${m.official}`,`Официально: ${m.official_prev} в ${py} г., ${m.official} в ${y} г.`,`Official count: ${m.official_prev} in ${py}, ${m.official} in ${y}`),
+  drop>0?t(` — ${drop} ta mahalla birlashtirilgan.`,` — ${drop} махаллей объединены.`,` — ${drop} mahallas were merged.`):'.',' ',
+  Math.abs(m.n-m.official_prev)<=1&&drop>0?t(`Xaritadagi ${m.n} ta poligon birlashtirishdan oldingi ro‘yxatga mos keladi.`,`${m.n} полигонов на карте соответствуют списку до объединения.`,`The map's ${m.n} polygons match the list before the mergers.`):t(`Xaritada ${m.n} ta poligon.`,`На карте ${m.n} полигонов.`,`The map has ${m.n} polygons.`));
+ const list=m.merged.length?h('ul',{class:'om-dmah'},m.merged.map(([id,nm,to,key,fz])=>h('li',null,h('a',{href:'/mahalla/'+id+'?lang='+lang},nm),h('small',null,'→ '+to.join(', ')+(fz?' *':''))))):null;
+ const src=srcs.length?h('p',{class:'om-fine'},t('Manba: ','Источник: ','Source: '),srcs.map((x,j)=>[j?'; ':'',h('a',{href:x.url,target:'_blank',rel:'noopener'},x.body+', '+x.number+', '+x.date)]),m.merged.some(r=>r[4])?t(' · * nom yozilishi bo‘yicha moslashtirilgan',' · * сопоставлено по написанию',' · * matched by spelling'):''):
+  drop>0?h('p',{class:'om-fine'},t('Bu hudud bo‘yicha birlashtirish qarori hali kiritilmagan, shuning uchun qaysi poligonlar eskirganini ko‘rsatib bo‘lmaydi.','Решение об объединении по этому региону ещё не внесено, поэтому устаревшие полигоны не отмечены.','The merger decision for this region has not been added yet, so the outdated polygons are not marked.')):null;
+ return h('div',{class:'om-dmerged'},h('h3',{class:'om-h3'},t('Birlashtirilgan mahallalar','Объединённые махалли','Merged mahallas')),head,list,src)}
 function renderDistrict(){
  const code=DCODE,app=document.getElementById('app');chrome();
  if(!D.districts[code]){app.replaceChildren(h('p',{class:'om-note'},t('Tuman topilmadi.','Район не найден.','District not found.')));return}
@@ -453,6 +461,7 @@ function renderDistrict(){
   h('ol',{class:'om-bars om-bars-static om-dsig'},M.signals.map((s,b)=>h('li',null,h('div',{class:'om-barrow'},h('span',{class:'om-bar-label'},pick(s.label)),h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill',style:`width:${(100*m.sig[b]/maxSig).toFixed(1)}%`})),h('span',{class:'om-bar-value'},num(m.sig[b],0),h('small',null,m.n?num(100*m.sig[b]/m.n,0)+'%':'')))))),
   m.top.length?h('div',null,h('h3',{class:'om-h3'},t('Eng ko‘p signal to‘plangan mahallalar','Махалли с наибольшим числом сигналов','Mahallas with the most signals')),
    h('ul',{class:'om-dmah'},m.top.map(([id,nm,f])=>h('li',null,h('a',{href:'/mahalla/'+id+'?lang='+lang},nm),dots(f))))):h('p',{class:'om-fine'},t('Bu tumanda signal yo‘q.','В этом районе сигналов нет.','No signals in this district.')),
+  mergedBlock(code,m),
   m.suspect?h('p',{class:'om-fine'},t(`${m.suspect} ta mahalla poligoni haddan tashqari katta aholini qamraydi — chegara xatosi bo‘lishi mumkin.`,`${m.suspect} полигонов махаллей охватывают неправдоподобно большое население — возможна ошибка границ.`,`${m.suspect} mahalla polygons hold an implausibly large population — likely a boundary error.`)):null);
  const peers=Object.keys(D.districts).filter(c=>dReg(c)===reg),W2=dIdx('wage'),U=dIdx('unemployment'),DR=dIdx('doctors_rate');
  peers.sort((a,b)=>(D.districts[b].s[P][py]||0)-(D.districts[a].s[P][py]||0));
@@ -466,7 +475,7 @@ function renderDistrict(){
   h('section',{class:'om-hero'},h('p',{class:'om-crumbs'},h('a',{href:'/tuman?lang='+lang+'&region='+reg},t('Tumanlar','Районы','Districts')),' / ',M.regions[reg]),
    h('h1',null,name),h('p',{class:'om-lead'},t('Rasmiy tuman statistikasi (SIAT), 2010–2026: qanday o‘zgargan, hudud va respublika bilan solishtirganda qayerda turadi, mahallalarida nima kuzatilmoqda.','Официальная статистика района (SIAT), 2010–2026: как менялся район, где он находится по сравнению с регионом и страной, что видно по его махаллям.','Official district statistics (SIAT), 2010–2026: how the district has changed, where it stands against its region and the country, and what its mahallas show.')),
    h('div',{class:'om-actions'},h('a',{class:'om-btn om-btn-primary',href:'/xarita?'+new URLSearchParams({lang,layer:'wp',m:m.first||''})},t('Xaritada ochish','Открыть на карте','Open on map')),
-    h('button',{type:'button',class:'om-btn',onclick:()=>dCsv(code)},'CSV'),shareBtn)),
+    h('a',{class:'om-btn',href:'/download/pdf?'+new URLSearchParams({district:code,lang})},'PDF'),h('button',{type:'button',class:'om-btn',onclick:()=>dCsv(code)},'CSV'),shareBtn)),
   stats,toc,legend,...sections,mah,peerTable,
   h('p',{class:'om-fine'},t(`Manba: ${D.source}. Hisob-kitob: “a+b” tumanlarda yig‘indi yoki og‘irlikli o‘rtacha. Uy-joy va maktab o‘rinlari oxirgi yangilanishda o‘zgargan — tekshiruvda.`,`Источник: ${D.source}. Для районов «a+b» — суммы или взвешенные средние. Ввод жилья и мест в школах изменились в последнем обновлении — на проверке.`,`Source: ${D.source}. For “a+b” districts, sums or weighted means. Housing and school places changed in the latest refresh and are under review.`),' ',h('a',{href:'/metodologiya?lang='+lang+'#g-tuman'},t('Metodologiya','Методология','Methodology'))));
  if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),0)}

@@ -31,7 +31,17 @@ const SERVICE=[['Maktab','Школа','School'],['Bog‘cha','Детский с�
 let M,D,row,geometry,tab=(location.hash.match(/tab=(\w+)/)||[])[1]||'demo';
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 // Boundary overlaps from research/boundary_audit: same land mapped to two mahallas.
-let OVERLAP=[];
+let OVERLAP=[],MERGED=null;
+// Mahallas that a regional council decision abolished or merged into another (research/mergers).
+function mergedNote(){if(!MERGED)return null;const [to,key,entry,fuzzy]=MERGED.row,src=MERGED.sources[key];
+ const norm=x=>String(x).toLocaleLowerCase().replace(/[ʻʼ‘’'`\s.-]/g,'');
+ const link=n=>{const hit=Object.entries(D.mahallas).find(([id,r])=>id!==ID&&norm(r[0])===norm(n));return hit?h('a',{href:'/mahalla/'+hit[0]+'?lang='+lang},n):n};
+ return h('p',{class:'om-note om-note-merged'},h('strong',null,t('Birlashtirilgan mahalla: ','Объединённая махалля: ','Merged mahalla: ')),
+  t('rasmiy qarorga ko‘ra bu mahalla tugatilib, ','по официальному решению эта махалля упразднена и присоединена к ','by an official decision this mahalla was abolished and joined to '),
+  to.map((n,j)=>[j?', ':'',link(n)]),t(' mahallasiga qo‘shilgan',' ',' '),
+  ' (',h('a',{href:src.url,target:'_blank',rel:'noopener'},src.body+', '+src.number+', '+src.date),t(`, ${entry}-band)`,`, п. ${entry})`,`, item ${entry})`),'. ',
+  t('Xaritadagi poligon birlashishdan oldingi chegarani ko‘rsatadi, ko‘rsatkichlar ham eski hudud bo‘yicha.','Полигон на карте показывает границу до объединения, показатели тоже рассчитаны по старой территории.','The map polygon shows the boundary before the merger, and the indicators refer to that old area.'),
+  fuzzy?' '+t('(Nom yozilishi bo‘yicha moslashtirilgan — tekshiring.)','(Сопоставлено по написанию названия — проверьте.)','(Matched by spelling of the name — please check.)'):'')}
 function overlapNote(){if(!OVERLAP.length)return null;const top=OVERLAP.slice().sort((a,b)=>b[3]-a[3]);
  return h('p',{class:'om-note om-note-exp'},h('strong',null,t('Chegara ogohlantirishi: ','Предупреждение о границах: ','Boundary warning: ')),
   t('bu mahalla poligoni boshqa mahalla(lar) bilan ustma-ust tushadi — ','полигон махалли перекрывается с другими махаллями — ','this mahalla’s polygon overlaps other mahallas — '),
@@ -43,6 +53,7 @@ async function load(){
  row=D.mahallas[ID];
  get('/assets/boundaries/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{geometry=fc.features.find(f=>String(f.properties.id)===ID);drawMap()}).catch(()=>{});
  get('/assets/atlas/overlaps.json').then(o=>{OVERLAP=o[ID]||[];if(OVERLAP.length)render()}).catch(()=>{});
+ get('/assets/atlas/mergers.json').then(o=>{if(o.ids[ID]){MERGED={row:o.ids[ID],sources:o.sources};render()}}).catch(()=>{});
  render();
 }
 const R=()=>({name:row[0],v:row[1],st:row[2],hist:row[3],scale:row[4],area:row[5],repaired:row[6],flags:row[7],pct:row[8],peers:row[9],svc:row[10],wp:row[11]});
@@ -166,7 +177,7 @@ function render(){
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
    h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),qr)),
   h('p',{class:'om-notice'},t('Tadqiqot prototipi: model va sun’iy yo‘ldosh baholari, rasmiy mahalla statistikasi emas. Har bir raqam yonida manba, davr va dalil turi bor.','Исследовательский прототип: модельные и спутниковые оценки, не официальная статистика махалли. У каждой цифры указаны источник, период и тип данных.','Research prototype: modelled and satellite-derived estimates, not official mahalla statistics. Every figure shows its source, period and evidence type.')),
-  overlapNote(),kpis(),
+  mergedNote(),overlapNote(),kpis(),
   h('nav',{class:'om-tabs','aria-label':t('Pasport bo‘limlari','Разделы паспорта','Passport sections')},TABS.map(([k,lab])=>h('a',{href:'#tab='+k,'aria-current':tab===k?'page':null,onclick:e=>{e.preventDefault();tab=k;history.replaceState(null,'','#tab='+k);render()}},pick(lab)))),
   h('div',{class:'om-body'},h('div',{class:'om-content'},tabContent()),side()));
  document.getElementById('omFoot').replaceChildren(h('span',null,M.version+' · '+t('Manbalar: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).','Источники: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).','Sources: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).')));

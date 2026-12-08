@@ -171,6 +171,11 @@ def export(fmt):
         from pdf_passport import build
         url = request.url_root.rstrip('/') + '/mahalla/' + mahalla
         out.write(build(meta, passport_district(code), code, mahalla, request.args.get('lang', 'uz'), url))
+    elif fmt == 'pdf' and code != 'all':
+        from pdf_district import build
+        url = request.url_root.rstrip('/') + '/tuman/' + code
+        out.write(build(meta, code, request.args.get('lang', 'uz'), url))
+        stem = 'ochiq-mahalla-tuman-' + code.replace('+', '_')
     else:
         abort(404)
     out.seek(0)

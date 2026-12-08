@@ -1,0 +1,186 @@
+entry,district,mahalla,receiving_mahalla
+1,Angren shahar,Yangi O'zbekiston,Qorabog'
+2,Angren shahar,Geolog,Yangigo'shsoy
+3,Angren shahar,Nishbosh,Lashkerak
+4,Angren shahar,Zarbuloq,Yangiobod
+5,Angren shahar,Chinniobod,8-mart
+6,Bekobod shahar,A.Navoiy,Navro'z
+7,Bekobod shahar,Istiqlol,Farxod
+8,Nurafshon shahar,Bobur,Ma'rifat
+9,Nurafshon shahar,Yoshlik,Nurafshon
+10,Nurafshon shahar,Chig'iriq,Xurriyat
+11,Nurafshon shahar,Uchqun,To'y-tepa
+12,Nurafshon shahar,Yuksalish,Taraqqiyot
+13,Nurafshon shahar,Evalak,Obodturmush
+14,Olmaliq shahar,Xamid Olimjon,Yulduz
+14,Olmaliq shahar,Xamid Olimjon,M.Bexbudiy
+15,Olmaliq shahar,Qalmoqir,Oltin
+15,Olmaliq shahar,Qalmoqir,Yulduz
+16,Olmaliq shahar,Metallurg,Cho'lpon
+16,Olmaliq shahar,Metallurg,Kimyogar
+17,Olmaliq shahar,M.Jalil,Yangi xayot
+17,Olmaliq shahar,M.Jalil,A.Avloniy
+18,Olmaliq shahar,Sh.Rashidov,Bobur
+18,Olmaliq shahar,Sh.Rashidov,Kamalak
+19,Olmaliq shahar,Ramazon,Muqimiy
+20,Olmaliq shahar,G'.G'ulom,Olmaliqovul
+21,Olmaliq shahar,Bog'oro,Toshkent
+22,Olmaliq shahar,Birdamlik,M.Ulug'bek
+23,Olmaliq shahar,Shoshiloq,Oydin
+24,Olmaliq shahar,Gultepa,O'zbekiston
+25,Ohangaron shahar,Vatan,Iloq
+25,Ohangaron shahar,Iloq,Navbaxor
+26,Ohangaron shahar,Oxunboboyev,Shodlik
+26,Ohangaron shahar,Oxunboboyev,Do'stlik
+26,Ohangaron shahar,Oxunboboyev,Umid
+27,Ohangaron shahar,Mustaqillik,Adolat
+27,Ohangaron shahar,Guliston,Baxt
+27,Ohangaron shahar,Adolat,Baxt
+28,Ohangaron shahar,Bunyodkor,No'g'oyqo'rg'on
+28,Ohangaron shahar,Bunyodkor,Guliston
+28,Ohangaron shahar,Xonobod,Guliston
+28,Ohangaron shahar,Bunyodkor,Xonobod
+29,Chirchiq shahar,Hayot guli,Do'stlik
+30,Chirchiq shahar,Kabutar,Tinchlik
+31,Chirchiq shahar,Kamalak,Kamolot
+32,Chirchiq shahar,Lola,Quyosh
+32,Chirchiq shahar,Iftixor,Quyosh
+32,Chirchiq shahar,Lola,Kimyogar
+33,Chirchiq shahar,Yulduz,Kimyogar
+33,Chirchiq shahar,Quyosh,Kimyogar
+33,Chirchiq shahar,Yulduz,Quyosh
+34,Yangiyo'l shahar,Mevazor,Kovunchitepa
+35,Bo'ka tumani,Guliston,Do'stlik
+36,Bo'ka tumani,Shodlik,Ramadon
+37,Bo'ka tumani,Ezgulik,Xo'jaqo'rg'on
+38,Bo'ka tumani,Achamayli Fayzbaraka,Achamayli
+38,Bo'ka tumani,Achamayli Fayzbaraka,Toshloq
+39,Bo'ka tumani,Yangibog',Oltish
+39,Bo'ka tumani,Yangibog',Navro'z
+40,Bo'ka tumani,Ibrat,Qoraqo'yli
+40,Bo'ka tumani,Ibrat,Beshkapa
+41,Bo'stonliq tumani,Qapal,Beshtut
+42,Bo'stonliq tumani,Talpin,Pargos
+43,Bo'stonliq tumani,Gulobod,Boyterak
+43,Bo'stonliq tumani,Boyterak,Qoramanas
+44,Bo'stonliq tumani,Namuna,S.Raximov
+45,Zangiota tumani,Chorbog',Gulbog'
+45,Zangiota tumani,Gulbog',Xo'jamozor
+46,Zangiota tumani,Gulzor,O'rtaovul
+47,Zangiota tumani,Nihol,Obod turmush
+47,Zangiota tumani,Nihol,Abdujalilbob
+48,Zangiota tumani,Navro'z,Eshonguzar
+49,Zangiota tumani,Oybek,Amir Temur
+50,Zangiota tumani,Do'stlik,O'ratepa
+51,Zangiota tumani,Qirguzar,Farobiy
+52,Zangiota tumani,Ulug'bek,O'rikzor
+53,Zangiota tumani,Vatanparvar,Quyoshli
+54,Zangiota tumani,Yangi xayot,Erkin
+55,Zangiota tumani,Ibrat,Dexkonobod
+56,Zangiota tumani,Iqbol,Navqiron
+57,Zangiota tumani,Aloqa,M.M.Xorazmiy
+58,Qibray tumani,Ziyokor,Madaniyat
+59,Qibray tumani,Fidokor,Mirzo Ulug'bek
+60,Qibray tumani,GES Qodriya,Mustaqillik
+61,Qibray tumani,Yoshlik,Botanika
+62,Qibray tumani,Istiqlol,Chinobod
+63,Qibray tumani,Nurobod,Ko'prikboshi
+64,Qibray tumani,Yangi O'nqo'rg'on,O'nqo'rg'on
+65,Qibray tumani,Shodlik,Yangiobod
+66,Quyi Chirchiq tumani,Yilqichi,Kushek
+67,Quyi Chirchiq tumani,Baliqchi,To'qbay
+68,Quyi Chirchiq tumani,Birlik,Mingchinor
+68,Quyi Chirchiq tumani,Birlik,Oydinobod
+68,Quyi Chirchiq tumani,Birlik,Galabotir
+68,Quyi Chirchiq tumani,Birlik,Uchchinor
+69,Ohangaron tumani,Ozodlik,Eyvalek
+70,Ohangaron tumani,Sartamg'ali,Quyun
+71,Ohangaron tumani,O'zbekiston,Qoraxtoy
+72,Parkent tumani,Yangi navbaxor,Oqtepa
+73,Parkent tumani,Objuvoz,Gulbog'
+73,Parkent tumani,Objuvoz,Oybek
+73,Parkent tumani,Objuvoz,Cho'qqayma
+74,Parkent tumani,Teman,Nurobod
+75,Parkent tumani,Yashnobod,Boyqozon
+76,Parkent tumani,Bozorboshi,Chinorli
+77,Parkent tumani,Chotqol,Qirg'izovul
+78,Parkent tumani,O'choq,Soy
+79,Parkent tumani,Davlatobod,Tojiboy Rizayev
+80,Parkent tumani,Buloqboshi,Bo'rsiliq
+81,Piskent tumani,Guliston,Kelovchi
+82,Piskent tumani,Saidobod,Ahil
+83,Piskent tumani,Fayzobod,Istiqlol
+84,Piskent tumani,Do'ngqo'rg'on,Suvti
+85,Piskent tumani,Maylobod,Mo'minobod
+86,Piskent tumani,Oqtepa,Zominovul
+87,Toshkent tumani,E'zoz,Zaxariq
+88,Toshkent tumani,Quruvchi,Ayriota
+89,Toshkent tumani,Sag'bon,Ko'kterak
+90,Toshkent tumani,Iftixor,Xuvaydo
+91,Toshkent tumani,Gulobod,Ma'rifat
+91,Toshkent tumani,Gulobod,Xalimkop
+92,Toshkent tumani,Farovon,Uch Chinor
+93,Toshkent tumani,Sanoat,Mustaqillik
+94,O'rta Chirchiq tumani,Farovon,Kim Pen Xva
+95,O'rta Chirchiq tumani,Oq ota,Mash'al
+96,O'rta Chirchiq tumani,Boyqo'rg'on,Mustaqillik
+97,O'rta Chirchiq tumani,Gulobod,Yangi turmush
+98,O'rta Chirchiq tumani,Chuqurovul,Mingtepa
+99,O'rta Chirchiq tumani,Yangiobod,Boyovul
+100,O'rta Chirchiq tumani,O'rtabo'z,Burgalik
+101,O'rta Chirchiq tumani,Mayramko'l,Qaytmas
+102,O'rta Chirchiq tumani,Qoraqo'yli,Adolat
+102,O'rta Chirchiq tumani,Qoraqo'yli,Oltio'g'il
+103,O'rta Chirchiq tumani,Guliston,Beshboy
+104,O'rta Chirchiq tumani,Turkiston,Tinchlik
+105,Chinoz tumani,Qozi,Xamza
+106,Chinoz tumani,Bunyodkor,Xamza
+107,Chinoz tumani,Yovvosh,Gulzorobod
+108,Chinoz tumani,Ochamayli,Yollama
+109,Chinoz tumani,Ulug'vor,Islomobod
+109,Chinoz tumani,Ulug'vor,Ko'tarma
+110,Chinoz tumani,Yoshlik,Paxtaobod
+110,Chinoz tumani,Yoshlik,Xo'ja
+111,Chinoz tumani,Yangiobod,Kattatepalik
+112,Chinoz tumani,Tinchlik,Alisher Navoiy
+113,Chinoz tumani,Yangi mahalla,Afg'on
+114,Chinoz tumani,Qir,Soxibkor
+115,Chinoz tumani,Yangi Hayot,Yo'ltushgan
+116,Chinoz tumani,Obihayot,Markaziy
+117,Chinoz tumani,Usmon Nosir,Do'stlik
+117,Chinoz tumani,Usmon Nosir,Istiqlol
+118,Chinoz tumani,Humo,Chorvador
+119,Chinoz tumani,Bog'bon,Mevazor
+119,Chinoz tumani,Bog'bon,Do'stlik
+119,Chinoz tumani,Bog'bon,Navro'z
+120,Yuqori Chirchiq tumani,Yoshlik,Iyk ota
+120,Yuqori Chirchiq tumani,Iyk ota,Tinchlik
+121,Yuqori Chirchiq tumani,Farovon,Oqovul
+122,Yuqori Chirchiq tumani,Usmonobod,Darxan
+123,Yuqori Chirchiq tumani,Uchchinor,Yashnobod
+124,Yuqori Chirchiq tumani,Sultonravot,Navbaxor
+124,Yuqori Chirchiq tumani,Sultonravot,Chumchuqjar
+125,Yuqori Chirchiq tumani,Sergeli,Toshtog'izoq
+126,Yuqori Chirchiq tumani,Chirchiq,O'zbekiston
+126,Yuqori Chirchiq tumani,Chirchiq,Ittifoq
+127,Yuqori Chirchiq tumani,Istiqlol,Gulobod
+127,Yuqori Chirchiq tumani,Istiqlol,Istiqbol
+128,Yuqori Chirchiq tumani,Miyamqangli,Qangli
+129,Yuqori Chirchiq tumani,Yangiobod,Kavardan
+130,Yangiyo'l tumani,Namuna,Niyozbosh
+131,Yangiyo'l tumani,Bo'ston,Madaniyat
+132,Yangiyo'l tumani,Samarqand,Said ota
+133,Yangiyo'l tumani,O'zbekiston bekati,Yuksalish
+134,Yangiyo'l tumani,Changtepa,Qo'shtepa
+134,Yangiyo'l tumani,Changtepa,Chamanzor
+135,Yangiyo'l tumani,Nurafshon,Xonqo'rg'on
+136,Yangiyo'l tumani,Xo'jaobod,Ittifoq
+137,Yangiyo'l tumani,Haqiqat,Ibrat
+138,Yangiyo'l tumani,Islohot,Mingbuloq
+138,Yangiyo'l tumani,Islohot,M.Ulug'bek
+139,Yangiyo'l tumani,Shodlik,Ahil
+139,Yangiyo'l tumani,Shodlik,Saxovat
+139,Yangiyo'l tumani,Shodlik,Jambul
+140,Yangiyo'l tumani,Sohibkor,Bunyodkor
+141,Yangiyo'l tumani,Pistalik,Darxon
+142,Yangiyo'l tumani,Mirishkor,Olmazor
