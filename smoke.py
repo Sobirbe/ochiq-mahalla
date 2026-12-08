@@ -122,7 +122,7 @@ assert client.get('/assets/atlas/mahalla_count.json').status_code == 200
 mergers = json.loads(Path('web/atlas/mergers.json').read_text())
 assert len(mergers['ids']) >= 200 and all(v[1] in mergers['sources'] for v in mergers['ids'].values())
 assert sum(len(d['m']['merged']) for d in districts['districts'].values()) == len(mergers['ids'])
-for path in ('/tuman', '/tuman/1718236', '/tuman/1714401+1714212'):
+for path in ('/tuman', '/tuman/1718236', '/tuman/1714401+1714212', '/haqida'):
     response = client.get(path)
     assert response.status_code == 200 and b'og:image' in response.data and b'insight.js' in response.data, path
 for lang in ('uz', 'ru', 'en'):

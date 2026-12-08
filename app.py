@@ -203,6 +203,8 @@ PAGE_META = {
     'compare': ('Mahallalarni taqqoslash · Ochiq Mahalla', 'To‘rttagacha mahallani yonma-yon solishtiring.'),
     'districts': ('Tuman profillari · Ochiq Mahalla',
                   '205 tuman va shahar: aholi, mehnat, sog‘liqni saqlash va turmush — rasmiy SIAT ma’lumotlari, 2010–2026, reyting va trendlar.'),
+    'about': ('Loyiha haqida va iqtibos · Ochiq Mahalla',
+              'Ochiq Mahalla: maqsad, muallif, iqtibos keltirish tartibi, ma’lumotlar nashrlari, litsenziya va hamkorlik.'),
     'method': ('Metodologiya · Ochiq Mahalla', 'Har bir ko‘rsatkich: nima, qanday hisoblangan, xalqaro ta’rif va manba.'),
 }
 
@@ -241,6 +243,10 @@ def district_page(code):
     return insight_page('district', (f'{row[0]} · {region} · Ochiq Mahalla',
                                      f'{row[0]} ({region}): aholi, tug‘ilish, migratsiya, ish haqi, ishsizlik, korxonalar, shifokorlar va suv ta’minoti — '
                                      'rasmiy SIAT ma’lumotlari 2010–2026, hudud va respublika bilan solishtirish.'), code)
+
+@app.get('/haqida')
+def about_page():
+    return insight_page('about')
 
 @app.get('/metodologiya')
 def method_page():
