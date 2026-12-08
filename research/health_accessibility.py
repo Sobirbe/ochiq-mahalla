@@ -148,7 +148,7 @@ class Health(osmium.SimpleHandler):
 health=Health();health.apply_file(str(paths["uzbekistan.osm.pbf"]),locations=True,idx="flex_mem")
 print("Health facility points",{k:len(v) for k,v in health.pts.items()},flush=True)
 def facility_points(kind):
-    pts=[p for p in health.pts[kind] if 37.1<=p[0]<=45.7 and 55.9<=p[1]<=73.3]
+    pts=[(p[1],p[0]) for p in health.pts[kind] if 37.1<=p[0]<=45.7 and 55.9<=p[1]<=73.3]  # (lon, lat), as xyz() expects
     coords=np.unique(np.round(np.array(pts),6),axis=0)
     assert len(coords)>50,(kind,len(coords))
     return coords,dict(records=len(health.pts[kind]),unique_coordinates=len(coords),
