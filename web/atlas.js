@@ -343,7 +343,7 @@ function chrome(){
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  document.getElementById('omNav').replaceChildren(
   h('a',{href:'/xarita?lang='+lang,'aria-current':'page'},t('Xarita','Карта','Map')),
-  h('a',{href:selected!=null?'/mahalla/'+V.ids[selected]+'?lang='+lang:'/mahalla/52?lang='+lang},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
+  h('a',{href:selected!=null?'/mahalla/'+V.ids[selected]+'?lang='+lang:'/mahalla?lang='+lang},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
   h('a',{href:'/tuman'+(selected!=null?'/'+V.dist[selected]:'')+'?lang='+lang},t('Tumanlar','Районы','Districts')),
   h('a',{href:'/bogchalar?lang='+lang},t('Bog‘chalar','Детские сады','Kindergartens')),
   h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),

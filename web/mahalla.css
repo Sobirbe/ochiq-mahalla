@@ -51,3 +51,4 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Space Grotesk',Inter,
 .om-nsteps{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px}
 .om-nstep{max-width:40%;white-space:nowrap;gap:4px}.om-nstep span{overflow:hidden;text-overflow:ellipsis}.om-npos{font-size:14px;color:var(--muted);text-align:center}
 @media(max-width:860px){.om-navigator{grid-template-columns:1fr}.om-ncascade{grid-template-columns:1fr}.om-nstep{max-width:44%;font-size:14px;padding:0 10px}}
+.om-nmap{grid-column:1/-1;margin:0;font-size:14.5px}

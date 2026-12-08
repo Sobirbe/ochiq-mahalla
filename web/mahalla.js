@@ -48,7 +48,20 @@ function overlapNote(){if(!OVERLAP.length)return null;const top=OVERLAP.slice().
   top.slice(0,4).map((o,j)=>[j?', ':'',h('a',{href:'/mahalla/'+o[0]+'?lang='+lang},o[1]),' ('+o[2]+', '+o[3]+'%)']),top.length>4?' …':'',
   t('. Foiz — kichikroq poligonning ulushi. Aholi va boshqa yig‘indilar ikki marta hisoblangan bo‘lishi mumkin.','. Процент — доля меньшего полигона. Население и другие суммы могут учитываться дважды.','. The percentage is the share of the smaller polygon. Population and other totals may be counted twice.'),' ',
   h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Batafsil →','Подробнее →','Details →')))}
+function renderChooser(){
+ document.documentElement.lang=lang;document.title=t('Mahalla pasportlari','Паспорта махаллей','Mahalla passports')+' · Ochiq Mahalla';
+ for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
+ document.getElementById('omNav').replaceChildren(h('a',{href:'/xarita?lang='+lang},t('Xarita','Карта','Map')),h('a',{href:'/mahalla?lang='+lang,'aria-current':'page'},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),h('a',{href:'/tuman?lang='+lang},t('Tumanlar','Районы','Districts')),h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')));
+ const n=Object.values(M.districts).length;navEl=null;
+ document.getElementById('app').replaceChildren(
+  h('section',{class:'om-hero'},h('div',null,h('h1',null,t('Mahalla pasportlari','Паспорта махаллей','Mahalla passports')),
+   h('p',{class:'om-facts'},t(`9 471 mahalla, ${n} tuman va shahar. Mahallani nomi bo‘yicha qidiring, hudud → tuman → mahalla tartibida tanlang yoki xaritada bosing.`,`9 471 махалля, ${n} районов и городов. Найдите махаллю по названию, выберите по схеме регион → район → махалля или нажмите на карте.`,`9,471 mahallas in ${n} districts and cities. Search by name, choose region → district → mahalla, or click on the map.`)))),
+  navigator(),
+  h('p',null,h('a',{class:'om-btn',href:'/mahalla/52?lang='+lang},t('Namuna: Yangi Vag‘ashti (Urgut)','Пример: Янги Вагашти (Ургут)','Example: Yangi Vag‘ashti (Urgut)'))));
+ document.getElementById('omFoot').replaceChildren(h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation')));
+}
 async function load(){
+ if(!ID){M=await get('/assets/passport/meta.json');renderChooser();return}
  [M,D]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/passport/d/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json')]);
  row=D.mahallas[ID];
  get('/assets/boundaries/lo/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{geometry=fc.features.find(f=>String(f.properties.id)===ID);drawMap()}).catch(()=>{});
@@ -169,11 +182,11 @@ const nnorm=x=>String(x).toLocaleLowerCase().replace(/[ʻʼ‘’'`\s.,-]/g,'');
 const ensureNames=()=>namesP=namesP||get('/assets/atlas/names.json').then(n=>NAMES=n);
 const mhref=id=>'/mahalla/'+encodeURIComponent(id)+'?lang='+lang;
 const byName=(a,b)=>a[1].localeCompare(b[1],loc());
-const dname=()=>district()[0];
+const dname=()=>CODE?district()[0]:'';
 function opts(sel,list,cur,ph){sel.replaceChildren(h('option',{value:''},ph),...list.map(([v,l])=>h('option',{value:v,selected:v===cur},l)))}
 function navigator(){
  if(navEl&&navLang===lang)return navEl;navLang=lang;
- const sib=Object.entries(D.mahallas).map(([id,r])=>[id,r[0]]).sort(byName),i=sib.findIndex(x=>x[0]===ID),n=sib.length;
+ const sib=D?Object.entries(D.mahallas).map(([id,r])=>[id,r[0]]).sort(byName):[],i=sib.findIndex(x=>x[0]===ID),n=ID?sib.length:0;
  const prev=sib[(i-1+n)%n],next=sib[(i+1)%n];
  const res=h('ul',{class:'om-nsearch-res',id:'omNavRes'});
  const dn=c=>(M.districts[c]||[''])[0];
@@ -189,18 +202,18 @@ function navigator(){
   onkeydown:e=>{const a=res.querySelector('a');if(!a)return;if(e.key==='Enter'){e.preventDefault();location.href=a.href}else if(e.key==='ArrowDown'){e.preventDefault();a.focus()}}});
  res.addEventListener('keydown',e=>{const items=[...res.querySelectorAll('a')],k=items.indexOf(document.activeElement);if(k<0)return;
   if(e.key==='ArrowDown'&&k<items.length-1){e.preventDefault();items[k+1].focus()}else if(e.key==='ArrowUp'){e.preventDefault();(k?items[k-1]:input).focus()}else if(e.key==='Escape')input.focus()});
- const curReg=district()[1];
+ const curReg=CODE?district()[1]:'';
  const regSel=h('select',{'aria-label':t('Hudud','Регион','Region')}),disSel=h('select',{'aria-label':t('Tuman yoki shahar','Район или город','District or city')}),mahSel=h('select',{'aria-label':t('Mahalla','Махалля','Mahalla')});
  const districtsOf=rk=>Object.entries(M.districts).filter(([,d])=>d[1]===rk).map(([c,d])=>[c,d[0]]).sort(byName);
  const fillMah=async code=>{if(!code){opts(mahSel,[],'',t('Mahalla…','Махалля…','Mahalla…'));return}
-  if(code===CODE){opts(mahSel,sib,ID,'');return}
+  if(code===CODE&&ID){opts(mahSel,sib,ID,'');return}
   opts(mahSel,[],'',t('Yuklanmoqda…','Загрузка…','Loading…'));
   try{await ensureNames()}catch{opts(mahSel,[],'',t('Yuklanmadi','Не загружено','Could not load'));return}
   if(disSel.value!==code)return;
   opts(mahSel,NAMES.filter(r=>r[2]===code).map(r=>[String(r[0]),r[1]]).sort(byName),'',t('Mahallani tanlang…','Выберите махаллю…','Choose a mahalla…'))};
  opts(regSel,Object.entries(M.regions).sort(byName),curReg,t('Hudud…','Регион…','Region…'));
- opts(disSel,districtsOf(curReg),CODE,t('Tuman…','Район…','District…'));
- fillMah(CODE);
+ opts(disSel,curReg?districtsOf(curReg):[],CODE||'',t('Tuman…','Район…','District…'));
+ fillMah(CODE||'');
  regSel.addEventListener('change',()=>{opts(disSel,districtsOf(regSel.value),'',t('Tumanni tanlang…','Выберите район…','Choose a district…'));fillMah('')});
  disSel.addEventListener('change',()=>fillMah(disSel.value));
  mahSel.addEventListener('change',()=>{if(mahSel.value&&mahSel.value!==ID)location.href=mhref(mahSel.value)});
@@ -208,6 +221,7 @@ function navigator(){
  navEl=h('section',{class:'om-navigator','aria-label':t('Mahallalar bo‘ylab harakatlanish','Навигация по махаллям','Browse mahallas')},
   h('div',{class:'om-nsearch'},input,res),
   h('div',{class:'om-ncascade'},regSel,disSel,mahSel),
+  h('p',{class:'om-nmap'},h('a',{href:'/xarita?lang='+lang+(ID?'&m='+ID:'')},t('Yoki xaritada tanlang: istalgan mahallani bosing →','Или выберите на карте: нажмите на любую махаллю →','Or pick on the map: click any mahalla →'))),
   n>1?h('div',{class:'om-nsteps'},step(prev,'prev'),h('span',{class:'om-npos'},t(`${dname()}: ${i+1} / ${n}`,`${dname()}: ${i+1} из ${n}`,`${dname()}: ${i+1} of ${n}`)),step(next,'next')):null);
  return navEl}
 function render(){
@@ -278,7 +292,7 @@ function drawMap(){
  const layer=L.geoJSON(geometry,{style:{color:'#D97706',weight:3,fillColor:'#4F9C7A',fillOpacity:.25}}).addTo(miniMap);
  miniMap.fitBounds(layer.getBounds(),{padding:[16,16]});
 }
-for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);if(M)render()});
+for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);if(M)(ID?render:renderChooser)()});
 window.addEventListener('hashchange',()=>{const k=(location.hash.match(/tab=(\w+)/)||[])[1];if(k&&k!==tab){tab=k;render()}});
 if(!TABS.some(([k])=>k===tab))tab='demo';
 load().catch(()=>{document.getElementById('app').replaceChildren(h('p',null,t('Ma’lumotlarni yuklab bo‘lmadi.','Не удалось загрузить данные.','The data could not be loaded.')))});
