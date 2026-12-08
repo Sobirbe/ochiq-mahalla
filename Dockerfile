@@ -8,7 +8,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY web web
 COPY --from=assets /build/node_modules/leaflet/dist/ web/leaflet/
-COPY app.py pdf_passport.py prepare_boundaries.py ./
+COPY app.py pdf_passport.py pdf_district.py prepare_boundaries.py ./
 RUN python prepare_boundaries.py
 # Digital passports and early-warning signals from the Stage 12.2 research database export.
 COPY research/stage12 research/stage12
@@ -22,6 +22,8 @@ RUN python prepare_passports.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.
 COPY prepare_atlas.py .
 RUN python prepare_atlas.py
+COPY research/mergers research/mergers
+RUN python research/mergers/match.py > research/mergers/match_report.txt
 COPY prepare_districts.py .
 RUN python prepare_districts.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.

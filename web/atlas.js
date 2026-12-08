@@ -275,6 +275,7 @@ function spark(lay,i){
   h('figcaption',null,lay.years[0]+': '+fmt(pts[0],lay.unit,true)+' → '+lay.years.at(-1)+': '+fmt(pts.at(-1),lay.unit,true)));
 }
 const DETAIL={},DETAIL_KEYS=['ghsl_population_2025','ghsl_population_change','sentinel_vegetation_fraction'];
+let MERGED=null;fetch('/assets/atlas/mergers.json').then(r=>r.json()).then(o=>{MERGED=o;if(selected!=null)renderDetail()}).catch(()=>{});
 let OVERLAP=null;fetch('/assets/atlas/overlaps.json').then(r=>r.json()).then(o=>{OVERLAP=o;if(selected!=null)renderDetail()}).catch(()=>{});
 function renderDetail(){
  const d=els.detail;
@@ -298,6 +299,7 @@ function renderDetail(){
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5'),
    lay.group==='kids'?[kp(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),
     kp(t('Bog‘chagacha piyoda (eksp.)','Пешком до сада (эксп.)','Walk to kindergarten (exp.)'),fmt((()=>{const l=layers.find(x=>x.id==='svc_kindergarten');if(!l.ready){ensure(l).then(renderDetail).catch(()=>{});return undefined}return l.values[i]})(),'%'))]:null),
+  MERGED&&MERGED.ids[id]?h('p',{class:'om-overlap om-merged'},t('Birlashtirilgan: ','Объединена с: ','Merged into: '),MERGED.ids[id][0].join(', '),' ('+MERGED.sources[MERGED.ids[id][1]].date.slice(0,4)+')'):null,
   OVERLAP&&OVERLAP[id]?h('p',{class:'om-overlap'},t('Chegara boshqa mahalla bilan ustma-ust: ','Граница перекрывается с: ','Boundary overlaps: '),OVERLAP[id].slice(0,3).map(o=>o[1]+' ('+o[3]+'%)').join(', ')):null,
   h('div',{class:'om-detail-actions'},h('a',{class:'om-btn om-btn-primary',href:'/mahalla/'+encodeURIComponent(id)+'?lang='+lang},t('To‘liq pasport','Полный паспорт','Full passport')),
    h('a',{class:'om-btn',href:compareHref(id)},t('Taqqoslash','Сравнить','Compare')),

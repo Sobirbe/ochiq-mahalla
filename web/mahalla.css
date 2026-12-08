@@ -40,3 +40,4 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Space Grotesk',Inter,
 @media(max-width:760px){.om-top{padding:8px 12px;gap:6px 10px}.om-brand{flex:1}.om-nav{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.om-nav::-webkit-scrollbar{display:none}.om-nav a{padding:6px 10px;white-space:nowrap;font-size:13.5px}.om-lang button{padding:6px 9px}}
 .om-near{list-style:none;margin:6px 0 8px;padding:0;font-size:14px}.om-near li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
 @media(min-width:761px) and (max-width:1440px){.om-top{gap:12px 18px}.om-nav{gap:2px}.om-nav a{padding:9px 10px;font-size:14px}}
+.om-note-merged{background:#FDECEA;border-left:4px solid #B42318}

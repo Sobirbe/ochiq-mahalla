@@ -75,3 +75,17 @@ in the commit message and logged in `research/siat/mahallas/history.csv`; Railwa
 district profiles, the district index and the methodology page pick up the new count from
 `web/atlas/mahalla_count.json`. Anything else goes to a `mahalla-count-review-*` branch and an issue.
 The workflow can also be started by hand (Actions → "Official mahalla count" → Run workflow).
+
+## Merged mahallas (2025 council decisions)
+The map's 9,471 polygons follow the 2025 mahalla list (198 of 205 districts within ±1 of SIAT's 2025
+count). In 2025 regional councils merged 458 mahallas (SIAT: 9,452 → 8,994). `research/mergers/` holds the
+merger lists transcribed from the decisions (`sources.csv` names each decision and its lex.uz link) and
+`match.py`, which matches every abolished mahalla to a polygon in its district by a spelling-insensitive
+name key (Latin/Cyrillic, o'/u, q/k, h/x, initials). Unique matches go to `web/atlas/mergers.json`; the
+passport, the map card, the district page and the district PDF mark those polygons. Ambiguous or
+unmatched names are listed in the build log (`match_report.txt`). Present so far: Tashkent region,
+Andijan and Fergana. To add a region, put its list in `research/mergers/<key>.csv` (entry, district,
+mahalla, receiving_mahalla) and a line in `sources.csv`.
+
+The weekly mahalla-count workflow also checks pdlpad/SOATO for a commit newer than the pinned boundary
+revision and opens an issue if there is one; boundary changes are never applied automatically.

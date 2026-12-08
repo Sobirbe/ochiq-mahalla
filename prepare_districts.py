@@ -127,8 +127,20 @@ def main():
     # .github/workflows/mahalla-count.yml (research/mahalla_count.py); history in research/siat/mahallas.
     official = load_path(MAHALLAS / "sdmx_data_4620.csv", years=None)
     m_year = max(official["1700"])
+    prev = m_year - 1
     for code, s in summary.items():
         s["official"] = round(sum(official[c][m_year] for c in code.split("+")))
+        s["official_prev"] = round(sum(official[c].get(prev, 0) for c in code.split("+")))
+    # Polygons whose mahalla a council decision abolished or merged away (research/mergers/match.py).
+    merged = json.loads((OUT / "mergers.json").read_text()) if (OUT / "mergers.json").exists() else {"sources": {}, "ids": {}}
+    name_of = {str(m): (n, c) for m, n, c in names}
+    for s in summary.values():
+        s["merged"] = []
+    for mid, (to, key, entry, fuzzy) in merged["ids"].items():
+        n, c = name_of[mid]
+        summary[c]["merged"].append([mid, n, to, key, fuzzy])
+    for s in summary.values():
+        s["merged"].sort(key=lambda r: r[1])
     national_count = round(official["1700"][m_year])
     district_sum = sum(round(v[m_year]) for c, v in official.items() if len(c) == 7 and m_year in v)
     assert 0 < sum(s["official"] for s in summary.values()) <= district_sum <= national_count * 1.02
@@ -143,7 +155,8 @@ def main():
         regions_count[key] = [own, parts]
     (OUT / "mahalla_count.json").write_text(json.dumps({
         "source": "SIAT 4620", "year": m_year, "national": national_count, "district_sum": district_sum,
-        "updated": history[-1]["updated_utc"] if history else None,
+        "updated": history[-1]["updated_utc"] if history else None, "prev_year": prev,
+        "merger_sources": merged["sources"],
         "series": {str(y): round(v) for y, v in sorted(official["1700"].items())},
         "regions": regions_count}, separators=(",", ":")))
 
