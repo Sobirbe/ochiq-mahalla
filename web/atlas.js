@@ -198,7 +198,7 @@ function yearLabel(){const lay=layer;if(!lay.years)return lay.period;const y=lay
 
 function setState(push){
  const u=new URL(location.href);const p=u.searchParams;p.set('lang',lang);p.set('layer',layer.id);
- healthFilter?p.set('health',healthFilter):p.delete('health');
+ healthFilter?p.set('health',healthFilter):p.delete('health');placeKind?p.set('places',placeKind):p.delete('places');
  level==='mahalla'?p.delete('level'):p.set('level',level);layer.years?p.set('year',String(layer.years[year])):p.delete('year');
  mode==='change'&&layer.years?p.set('mode','change'):p.delete('mode');selected!=null?p.set('m',V.ids[selected]):p.delete('m');
  history[push?'pushState':'replaceState'](null,'',u);
@@ -230,10 +230,10 @@ function syncLabels(){
 }
 const ptTip=txt=>{const el=document.createElement('div');el.className='om-pttip';for(const [i,line] of String(txt).split('\n').entries()){const d=document.createElement(i?'small':'strong');d.textContent=line;el.append(d)}return el};
 async function syncPoints(){
- const kind=layer.points||null;
+ const kind=ptsKind();
  if(kind!==ptKind&&ptLayer){ptLayer.remove();ptLayer=null;syncLabels()}
  ptKind=kind;if(!kind||ptLayer)return;
- try{const pts=await points(kind);if(layer.points!==kind||ptLayer)return;
+ try{const pts=await points(kind);if(ptsKind()!==kind||ptLayer)return;
   const r=L.canvas({padding:.3});ptLayer=L.layerGroup(pts.map(p=>L.circleMarker([p[0],p[1]],{renderer:r,radius:kind==='school'?4:4,weight:1.2,color:'#fff',fillColor:p[3],fillOpacity:1}).bindTooltip(ptTip(p[2]),{direction:'top',offset:[0,-4]}))).addTo(map);syncLabels()}catch(err){console.warn(err)}}
 function refresh(){classify();choro.draw();renderLegend();renderDetail();setState();syncPoints()}
 
@@ -246,13 +246,20 @@ const healthTypes={
  specialist:['Ixtisoslashgan yordam','Специализированная помощь','Specialist care']
 };
 let healthFilter=Object.hasOwn(healthTypes,Q.get('health'))?Q.get('health'):'',healthData=null,healthMarkers=null,healthRequest=0;
-function healthControl(){
- const select=h('select',{id:'atlasHealth',onchange:e=>{healthFilter=e.target.value;setState();syncHealth()}},
-  h('option',{value:''},t('Yashirish','Скрыть','Hide')),
-  Object.entries(healthTypes).map(([value,label])=>h('option',{value},pick(label))));
- select.value=healthFilter;
- return h('label',{class:'om-layer-name'},t('Xaritadagi nuqtalar:','Точки на карте:','Points on the map:'),' ',select,
-  h('small',{id:'healthStatus','aria-live':'polite'}));
+// Places drawn on top of the colours: null follows the colour layer (school access shows schools), 'none' hides them.
+let placeKind=['school','kg','none'].includes(Q.get('places'))?Q.get('places'):null;
+function ptsKind(){if(healthFilter)return null;if(placeKind==='none')return null;return placeKind||layer.points||null}
+function placesControl(){
+ const cur=healthFilter?'h:'+healthFilter:ptsKind()||'';
+ const select=h('select',{id:'atlasPlaces','aria-label':t('Xaritada ko‘rsatiladigan joylar','Места на карте','Places shown on the map'),onchange:e=>{const v=e.target.value;
+   if(v.startsWith('h:')){healthFilter=v.slice(2);placeKind='none'}else{healthFilter='';placeKind=v||'none'}
+   setState();syncPoints();syncHealth();renderLegend()}},
+  h('option',{value:''},t('Ko‘rsatilmaydi','Не показывать','None')),
+  h('option',{value:'school'},t('Maktablar','Школы','Schools')),
+  h('option',{value:'kg'},t('Bog‘chalar (OpenStreetMap)','Детские сады (OpenStreetMap)','Kindergartens (OpenStreetMap)')),
+  h('optgroup',{label:t('Tibbiyot muassasalari','Медицинские учреждения','Health facilities')},Object.entries(healthTypes).map(([k,l])=>h('option',{value:'h:'+k},pick(l)))));
+ select.value=cur;
+ return h('div',{class:'om-places'},h('label',{for:'atlasPlaces',class:'om-panel-h'},t('Xaritadagi joylar','Места на карте','Show places on the map')),select,h('small',{id:'healthStatus','aria-live':'polite'}));
 }
 async function syncHealth(){
  const ticket=++healthRequest;
@@ -297,7 +304,6 @@ function renderPanel(){
  else for(const [g,lab] of GROUPS){const items=layers.filter(l=>l.group===g);if(!items.length)continue;
   const open=items.includes(layer);
   list.append(h('details',{class:'om-layer-group',open},h('summary',null,pick(lab),h('span',{class:'om-count'},items.length)),
-   g==='health'?h('div',{class:'om-group-extra'},healthControl()):null,
    items.map(row)))}
  const levels=[['mahalla',['Mahalla','Махалля','Mahalla']],['tuman',['Tuman','Район','District']],['hudud',['Hudud','Регион','Region']]];
  els.panel.replaceChildren(
@@ -305,6 +311,8 @@ function renderPanel(){
    h('input',{id:'omSearch',type:'search',autocomplete:'off',placeholder:t('Mahalla yoki tuman nomi…','Махалля или район…','Mahalla or district…'),oninput:e=>search(e.target.value),onkeydown:e=>{if(e.key==='Enter'){const f=els.results.querySelector('button');f&&f.click()}}}),
    els.results=h('div',{class:'om-results',role:'listbox'})),
   h('div',{class:'om-seg',role:'group','aria-label':t('Daraja','Уровень','Level')},levels.map(([k,lab])=>h('button',{type:'button','aria-pressed':String(level===k),onclick:()=>{level=k;groupCache.clear();outline(level==='mahalla'?selected:null);renderPanel();refresh()}},pick(lab)))),
+  placesControl(),
+  h('p',{class:'om-panel-h'},t('Xaritani bo‘yash','Раскрасить карту по','Colour the map by')),
   h('p',{class:'om-panel-note'},showAll?t(`Barcha ${layers.length} qatlam · rang bitta ko‘rsatkichni ko‘rsatadi`,`Все ${layers.length} слоёв · цвет показывает один показатель`,`All ${layers.length} layers · colour shows one indicator`):t('Asosiy qatlamlar · rang bitta ko‘rsatkichni ko‘rsatadi','Основные слои · цвет показывает один показатель','Main layers · colour shows one indicator')),
   list,toggle);
  syncHealth();
@@ -330,7 +338,7 @@ function outline(i){if(exact){exact.remove();exact=null}if(i==null)return;const 
 function select(i,fly){selected=i;chrome();outline(level==='mahalla'?i:null);if(fly&&i!=null)zoomTo([i],14);choro.draw();renderDetail();setState(true)}
 
 let pending=0;
-async function chooseLayer(l){if(l.group==='health'&&!healthFilter){healthFilter='all';}const ticket=++pending;if(!l.ready&&l.load){els.legend.classList.add('is-loading');try{await ensure(l)}catch(err){console.error(err);els.legend.classList.remove('is-loading');return}els.legend.classList.remove('is-loading');if(ticket!==pending)return}
+async function chooseLayer(l){if(l.group==='health'&&!healthFilter){healthFilter='all';placeKind='none'}else if(l.points&&!healthFilter&&placeKind==='none'){placeKind=null}const ticket=++pending;if(!l.ready&&l.load){els.legend.classList.add('is-loading');try{await ensure(l)}catch(err){console.error(err);els.legend.classList.remove('is-loading');return}els.legend.classList.remove('is-loading');if(ticket!==pending)return}
  layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(l.proj===2026?2026:2025);if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh()}
 
 function renderLegend(){
@@ -346,11 +354,11 @@ function renderLegend(){
    h('button',{type:'button',class:'om-play','aria-label':playing?t('To‘xtatish','Стоп','Pause'):t('Ijro','Воспроизвести','Play'),onclick:()=>playing?stop():play()},playing?'❚❚':'▶'),
    h('div',{class:'om-slider'},h('input',{type:'range',min:String(mode==='change'?1:0),max:String(yrs.length-1),value:String(year),'aria-label':t('Yil','Год','Year'),'aria-valuetext':String(yrs[year]),oninput:e=>{year=+e.target.value;refresh()}}),
     h('div',{class:'om-ticks'},yrs.map((y,j)=>(yrs.length<8||j%5===0||j===yrs.length-1)?h('span',{style:`left:${100*j/(yrs.length-1)}%`,class:lay.proj&&y>lay.proj?'is-proj':''},String(y)):null))),
-   h('div',{class:'om-mode',role:'group'},['value','change'].map(m=>h('button',{type:'button','aria-pressed':String(mode===m),onclick:()=>{mode=m;if(m==='change'&&year===0)year=yrs.length-1;refresh()}},m==='value'?t('Qiymat','Значение','Value'):t('O‘zgarish','Изменение','Change'))))));
+   h('div',{class:'om-mode',role:'group'},['value','change'].map(m=>h('button',{type:'button','aria-pressed':String(mode===m),onclick:()=>{mode=m;if(m==='change'&&year===0)year=yrs.length-1;refresh()}},m==='value'?t('Qiymat','Значение','Value'):t(`${yrs[0]}-yildan o‘zgarish`,`Изменение с ${yrs[0]}`,`Change since ${yrs[0]}`))))));
   if(proj)parts.push(h('p',{class:'om-proj'},t('2027–2035: prognoz, kuzatuv emas','2027–2035: прогноз, не наблюдение','2027–2035: projection, not observation')));
  }
- if(lay.points==='school')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg',style:'background:#0F5A4A'}),t(' Maktablar (Giga, 10 438 ta davlat maktabi; to‘q sariq — ixtisoslashtirilgan va internat)',' Школы (Giga, 10 438 государственных школ; оранжевые — специализированные и интернаты)',' Schools (Giga, 10,438 public schools; orange: specialised and boarding)')));
- if(lay.points==='kg')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg'}),t('Bog‘chalar (OpenStreetMap: 2 223 ta, mamlakatda ~37 ming — xarita to‘liq emas)','Детские сады (OpenStreetMap: 2 223, в стране ~37 тыс. — карта неполная)','Kindergartens (OpenStreetMap: 2,223 of ~37,000 nationwide — map incomplete)'),info('kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'))));
+ if(ptsKind()==='school')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg',style:'background:#0F5A4A'}),t(' Maktablar (Giga, 10 438 ta davlat maktabi; to‘q sariq — ixtisoslashtirilgan va internat)',' Школы (Giga, 10 438 государственных школ; оранжевые — специализированные и интернаты)',' Schools (Giga, 10,438 public schools; orange: specialised and boarding)')));
+ if(ptsKind()==='kg')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg'}),t('Bog‘chalar (OpenStreetMap: 2 223 ta, mamlakatda ~37 ming — xarita to‘liq emas)','Детские сады (OpenStreetMap: 2 223, в стране ~37 тыс. — карта неполная)','Kindergartens (OpenStreetMap: 2,223 of ~37,000 nationwide — map incomplete)'),info('kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'))));
  if(lay.svc)parts.push(h('p',{class:'om-proj'},t('Kulrang: baho yo‘q yoki marshrut qamrovi 80% dan past. 0% — model natijasi, muassasa yo‘qligi isboti emas.','Серый: нет оценки или охват маршрутами ниже 80%. 0% — модельный результат, а не доказательство отсутствия учреждения.','Grey: no estimate, or routing coverage below 80%. 0% is a modelled result, not proof that no facility exists.')));
  parts.push(h('p',{class:'om-legend-src'},badge(lay.kind),' ',Array.isArray(lay.source)?pick(lay.source):lay.source||''));
  els.legend.replaceChildren(...parts);
@@ -376,6 +384,16 @@ function spark(lay,i){
 const DETAIL={},DETAIL_KEYS=['population_2026_conditional','ghsl_population_change','sentinel_vegetation_fraction'];
 let MERGED=null;fetch('/assets/atlas/mergers.json').then(r=>r.json()).then(o=>{MERGED=o;if(selected!=null)renderDetail()}).catch(()=>{});
 let OVERLAP=null;fetch('/assets/atlas/overlaps.json').then(r=>r.json()).then(o=>{OVERLAP=o;if(selected!=null)renderDetail()}).catch(()=>{});
+// What a district- or region-level value is: a total, a median across its mahallas, etc.
+function aggPhrase(lay,i){const place=groupName(i),T=level==='tuman';
+ if(lay.agg==='sum')return T?t('Tuman jami','Итог по району','District total'):t('Hudud jami','Итог по региону','Region total');
+ if(lay.agg==='ratio')return T?t('Tuman bo‘yicha','По району','District as a whole'):t('Hudud bo‘yicha','По региону','Region as a whole');
+ if(lay.agg==='first')return t('Tuman darajasidagi ko‘rsatkich','Показатель уровня района','District-level indicator');
+ if(lay.agg==='mean'&&lay.flag!=null)return t(`${place}dagi mahallalar ulushi`,`Доля махаллей: ${place}`,`Share of mahallas in ${place}`);
+ if(lay.agg==='mean')return t(`${place}dagi mahallalar o‘rtachasi`,`Среднее по махаллям: ${place}`,`Mean across mahallas in ${place}`);
+ return t(`${place}dagi mahallalar medianasi`,`Медиана по махаллям: ${place}`,`Median across mahallas in ${place}`);}
+function mahallaValue(lay,i){const keep=level;level='mahalla';const v=displayed(lay,year??0)[i];level=keep;return v}
+function densityOf(i){const l=layers.find(x=>x.id==='wp_density');if(!l)return null;if(!l.ready){ensure(l).then(()=>renderDetail()).catch(()=>{});return undefined}if(!l.series)return null;const k=l.years.indexOf(2026);return k<0?null:l.series[k][i]}
 function renderDetail(){
  const d=els.detail;
  if(selected==null){d.replaceChildren(h('div',{class:'om-detail-empty'},h('h2',null,t('Mahallani tanlang','Выберите махаллю','Select a mahalla')),
@@ -387,14 +405,19 @@ function renderDetail(){
  const kp=(lab,val)=>h('div',{class:'om-mini'},h('span',null,lab),h('strong',null,val));
  d.replaceChildren(
   h('button',{type:'button',class:'om-close','aria-label':t('Yopish','Закрыть','Close'),onclick:()=>select(null)},'×'),
-  h('p',{class:'om-detail-sub'},h('a',{href:'/tuman/'+V.dist[i]+'?lang='+lang},M.districts[V.dist[i]][0]),' · '+M.regions[regionOf(i)]+' · ID '+id),
-  h('h2',null,V.name[i]),
+  level==='mahalla'?h('p',{class:'om-detail-sub'},h('a',{href:'/tuman/'+V.dist[i]+'?lang='+lang},M.districts[V.dist[i]][0]),' · '+M.regions[regionOf(i)]+' · ID '+id)
+   :h('p',{class:'om-detail-sub'},level==='tuman'?t('Tuman yoki shahar','Район или город','District or city')+' · '+M.regions[regionOf(i)]:t('Hudud','Регион','Region')),
+  h('h2',null,level==='mahalla'?V.name[i]:groupName(i)),
   lay.svc&&lay.st&&level==='mahalla'&&(lay.st[i]!==2||v===0)?h('p',{class:'om-overlap'},lay.st[i]===1?t('Natija ko‘rsatilmaydi: marshrut aholining 80% idan kami uchun hisoblandi.','Результат не показан: маршруты рассчитаны менее чем для 80% жителей.','Result not shown: routes could be calculated for less than 80% of residents.'):lay.st[i]===0?t('Baho yo‘q: marshrutni hisoblab bo‘lmadi.','Оценки нет: маршруты рассчитать не удалось.','No estimate: routes could not be calculated.'):t('0% — model natijasi; muassasa yo‘qligini anglatmaydi (xarita to‘liq emas).','0% — модельный результат; не означает отсутствия учреждения (карта неполная).','0% is a modelled result; it does not mean there is no facility (the map is incomplete).')):'',
-  h('div',{class:'om-detail-value'},h('span',null,pick(lay.label)+' · '+yearLabel()+(level!=='mahalla'?' · '+groupName(i):''),info(lay.glossary||lay.id,pick(lay.label))),h('strong',null,valueText(v,lay)),
-   p!=null?h('small',null,t(`${level==='mahalla'?'mahallalar':'birliklar'} orasida ${p}-persentil`,`${p}-й процентиль среди ${level==='mahalla'?'махаллей':'единиц'}`,`${ordEn(p)} percentile among ${level==='mahalla'?'mahallas':'units'}`)):null),
+  h('div',{class:'om-detail-value'},h('span',null,(level!=='mahalla'?aggPhrase(lay,i)+' · ':'')+pick(lay.label)+' · '+yearLabel(),info(lay.glossary||lay.id,pick(lay.label))),h('strong',null,valueText(v,lay)),
+   p!=null?h('small',null,t(`${level==='mahalla'?'mahallalar':level==='tuman'?'tumanlar':'hududlar'} orasida ${p}-persentil`,`${p}-й процентиль среди ${level==='mahalla'?'махаллей':level==='tuman'?'районов':'регионов'}`,`${ordEn(p)} percentile among ${level==='mahalla'?'mahallas':level==='tuman'?'districts':'regions'}`)):null),
   (level!=='mahalla'&&lay.years?null:spark(lay,i))||'',
-  h('div',{class:'om-minis'},kp(t('Aholi, 1-yanvar 2026','Население, 1.01.2026','Population, 1 Jan 2026'),fmt(ind('population_2026_conditional'),'people')),
-   kp(t('O‘zgarish 2020–25 (GHSL)','Изменение 2020–25 (GHSL)','Change 2020–25 (GHSL)'),fmt(ind('ghsl_population_change'),'%')),
+  level!=='mahalla'?h('div',{class:'om-picked'},h('span',null,t('Tanlangan mahalla','Выбранная махалля','Selected mahalla')),h('strong',null,V.name[i]),
+   mode==='value'?h('small',null,pick(lay.label)+': '+valueText(mahallaValue(lay,i),lay)):null,
+   h('button',{type:'button',class:'om-linkbtn',onclick:()=>{level='mahalla';groupCache.clear();outline(i);renderPanel();refresh()}},t('Mahalla darajasida ko‘rish','Показать на уровне махалли','View at mahalla level'))):'',
+  h('div',{class:'om-minis'},level!=='mahalla'?h('p',{class:'om-minis-head'},t(`${V.name[i]} mahallasi bo‘yicha`,`По махалле ${V.name[i]}`,`For ${V.name[i]} mahalla`)):null,
+   kp(t('Taxminiy aholi, 2026','Оценка населения, 2026','Estimated population, 2026'),fmt(ind('population_2026_conditional'),'people')),
+   kp(t('Aholi zichligi, 2026','Плотность, 2026','Density, 2026'),fmt(densityOf(i),'km2')),
    kp(t('O‘simlik qoplami','Растительность','Vegetation cover'),fmt(ind('sentinel_vegetation_fraction'),'fraction')),
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5'),
    lay.group==='kids'?[kp(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),
@@ -438,6 +461,7 @@ function guide(step){
  document.querySelector('.om-atlas-map').append(guideEl);guideEl.querySelector('.om-btn-primary').focus();
 }
 function chrome(){
+ document.getElementById('atlasPanel')?.setAttribute('aria-label',t('Qatlamlar','Слои','Layers'));document.querySelector('.om-atlas-map')?.setAttribute('aria-label',t('Xarita','Карта','Map'));
  document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;document.title=t('Xarita','Карта','Map')+' · Ochiq Mahalla';
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  window.OMNav&&OMNav.render({lang,t,page:'atlas',mahalla:selected!=null?V.ids[selected]:null,district:selected!=null?V.dist[selected]:null});

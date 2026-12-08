@@ -230,3 +230,15 @@
 .om-home-scope{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
 @media (max-width:1000px){.om-find{grid-template-columns:1fr}.om-home-explore .om-home-cards{grid-template-columns:1fr 1fr}.om-home-passport{grid-template-columns:1fr}.om-home-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:640px){.om-find{padding:14px}.om-find-cascade{grid-template-columns:1fr}.om-home-explore .om-home-cards,.om-home-sections{grid-template-columns:1fr}.om-home-stats{grid-template-columns:1fr 1fr}.om-home-hero .om-home-map{order:3}}
+/* Home finder: three alternative routes, not steps. */
+.om-find{display:block!important}
+.om-find-h{margin:0 0 10px;font-size:18px;color:var(--ink)}
+.om-find-ways{display:grid;grid-template-columns:minmax(0,1.15fr) auto minmax(0,1.6fr) auto auto;gap:14px;align-items:start}
+.om-find-way{display:block!important}
+.om-find-way strong{margin:0 0 8px!important}
+.om-find-or{align-self:center;margin-top:22px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.om-results-more{padding:8px 12px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.om-linkbtn{padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.om-home-card h3:not(:has(a))::after{content:none}
+@media (max-width:1000px){.om-find-ways{grid-template-columns:1fr}.om-find-or{margin:0;justify-self:center}}
+.om-scope-h{margin:8px 0 -4px;font-size:16px;color:var(--muted)}
