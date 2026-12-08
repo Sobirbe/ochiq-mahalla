@@ -356,3 +356,4 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:15px}
 .om-purpose-more{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .om-purpose-more>span{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 @media(max-width:900px){.om-dtop{grid-template-columns:1fr}.om-dfacts{grid-template-columns:1fr 1fr!important}}
+.om-read-dot{width:7px!important;height:7px!important;top:3.5px!important;left:12px!important}.om-read-med{z-index:2}

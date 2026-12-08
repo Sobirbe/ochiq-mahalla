@@ -46,3 +46,45 @@ window.OMGrowth=function(o){
  return box;
 };
 })();
+// Growth on the map: a column stands on each district (or region) and rises with its population year by year;
+// its width also grows with the square root of population, so larger places look heavier as well as taller.
+// The highlighted place is drawn in orange. Clicking a column opens that place.
+// opts: {title, t, num, years, official, points:[{name, lat, lon, values, href, hi}]}
+(function(){
+const E=(tag,a,...kids)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(a||{})){if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}n.append(...kids.filter(x=>x!=null));return n};
+const leaflet=()=>window.L?Promise.resolve():new Promise((ok,err)=>{document.head.append(E('link',{rel:'stylesheet',href:'/assets/leaflet/leaflet.css'}));document.head.append(E('script',{src:'/assets/leaflet/leaflet.js',onload:ok,onerror:err}))});
+window.OMGrowthMap=function(o){
+ const t=o.t,num=o.num,ys=o.years,n=ys.length,pts=o.points.filter(p=>p.lat!=null&&p.values.some(v=>v!=null));
+ if(pts.length<2)return null;
+ const max=Math.max(...pts.flatMap(p=>p.values.filter(v=>v!=null))),HMAX=o.hmax||110;
+ const mapEl=E('div',{class:'omgm-map',role:'img','aria-label':o.title});
+ const year=E('strong',{class:'omgm-year'}),tag=E('span',{class:'omg-tag'}),hiVal=E('span',{class:'omgm-hi'});
+ const slider=E('input',{type:'range',min:'0',max:String(n-1),value:String(n-1),'aria-label':t('Yil','Год','Year'),class:'omg-slider'});
+ const play=E('button',{type:'button',class:'om-btn om-btn-sm omg-play'},'▶ '+t('Ijro etish','Воспроизвести','Play'));
+ const box=E('section',{class:'omg omgm'},E('div',{class:'omg-head'},E('h2',null,o.title),play),
+  E('div',{class:'omgm-bar-top'},year,tag,hiVal),mapEl,slider,
+  E('p',{class:'omg-note'},t('Ustun balandligi — aholi soni, kengligi ham u bilan birga o‘sadi. Ustunni bosib, joy sahifasini oching.','Высота столбца — численность населения, ширина растёт вместе с ней. Нажмите на столбец, чтобы открыть страницу места.','Column height shows population, and its width grows with it. Click a column to open that place.')+' '+(o.note||'')));
+ const cols=[];let k=n-1,timer=null;
+ function show(i){k=i;const y=ys[i],proj=y>o.official;year.textContent=String(y);tag.textContent=proj?t('prognoz','прогноз','projection'):t('rasmiy','официально','official');tag.className='omg-tag'+(proj?' is-proj':'');
+  for(const c of cols){const v=c.p.values[i];const r=v==null?0:v/max;c.bar.style.height=(r*HMAX).toFixed(1)+'px';c.bar.style.width=(6+11*Math.sqrt(r)).toFixed(1)+'px';c.bar.classList.toggle('is-proj',proj);c.val.textContent=v==null?'':num(v,0)}
+  const hi=pts.find(p=>p.hi);hiVal.textContent=hi&&hi.values[i]!=null?hi.name+': '+num(hi.values[i],0):'';slider.value=String(i)}
+ function stop(){clearInterval(timer);timer=null;play.textContent='▶ '+t('Ijro etish','Воспроизвести','Play')}
+ function run(){stop();let i=0;show(0);play.textContent='❚❚ '+t('To‘xtatish','Пауза','Pause');timer=setInterval(()=>{i++;if(i>=n){stop();return}show(i)},Math.max(140,4500/n))}
+ play.addEventListener('click',()=>timer?stop():run());slider.addEventListener('input',()=>{stop();show(+slider.value)});
+ leaflet().then(()=>{
+  const map=L.map(mapEl,{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:14,attribution:'© OpenStreetMap',opacity:.55}).addTo(map);
+  for(const p of pts.slice().sort((a,b)=>b.lat-a.lat)){
+   const bar=E('i',{class:'omgm-col'+(p.hi?' is-hi':'')}),val=E('b',{class:'omgm-val'});
+   const html=E('div',{class:'omgm-pin'+(p.hi?' is-hi':'')},val,bar,E('span',{class:'omgm-name'},p.name));
+   const m=L.marker([p.lat,p.lon],{icon:L.divIcon({className:'omgm-icon',html,iconSize:[0,0],iconAnchor:[0,0]}),title:p.name,zIndexOffset:p.hi?1000:0,keyboard:true}).addTo(map);
+   if(p.href)m.on('click',()=>{location.href=p.href});
+   cols.push({p,bar,val})}
+  map.fitBounds(pts.map(p=>[p.lat,p.lon]),{padding:[40,40],maxZoom:o.maxZoom||9});
+  show(n-1);
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();run()}},{threshold:.4});io.observe(box)}
+ }).catch(()=>{mapEl.textContent=t('Xaritani yuklab bo‘lmadi.','Не удалось загрузить карту.','The map could not be loaded.')});
+ return box;
+};
+})();

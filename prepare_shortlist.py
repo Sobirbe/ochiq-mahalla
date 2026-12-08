@@ -7,6 +7,7 @@ Inputs (built earlier in the Dockerfile)
   research/education_accessibility/mahalla_school_access.csv, schools_inside.csv   Stage 13.6 walking routes
 
 Output
+  web/atlas/centres.json   population-weighted centre of each district and region (growth map)
   web/atlas/shortlist.json
     release, boundary, sources   what the figures come from (shown and exported with every shortlist)
     cols                          column names of rows
@@ -68,6 +69,20 @@ def main():
         'cols': ['id', 'name', 'district', 'lat', 'lon', 'children_7_13', 'within_1km_pct', 'within_2km_pct',
                  'mean_route_m', 'status', 'schools_inside'],
         'rows': rows}, ensure_ascii=False, separators=(',', ':')))
+    # Population-weighted centre of each district and region (from mahalla centres): where the bars stand
+    # on the growth map of district, region and national pages.
+    acc_d, acc_r = {}, {}
+    for i, code in enumerate(v['dist']):
+        lat, lon, w = kids[i][2], kids[i][3], pop[i] or 0
+        if lat is None or lon is None or not w:
+            continue
+        for acc, key in ((acc_d, code), (acc_r, meta['districts'][code][1])):
+            a = acc.setdefault(key, [0.0, 0.0, 0.0])
+            a[0] += lat * w; a[1] += lon * w; a[2] += w
+    centre = lambda acc: {k: [round(a[0] / a[2], 4), round(a[1] / a[2], 4)] for k, a in acc.items() if a[2]}
+    centres = {'d': centre(acc_d), 'r': centre(acc_r)}
+    assert len(centres['r']) == 14 and len(centres['d']) >= 200, (len(centres['r']), len(centres['d']))
+    Path('web/atlas/centres.json').write_text(json.dumps(centres, separators=(',', ':')))
     print(f'shortlist: {len(rows)} mahallas, {sum(r[9] == 2 for r in rows)} assessable, '
           f'{total:,.0f} children 7-13 (official {national:,.0f}), {OUT.stat().st_size / 1e6:.2f} MB')
 

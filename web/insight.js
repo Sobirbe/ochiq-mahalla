@@ -518,6 +518,21 @@ function mahallaList(code){const body=h('div',{class:'om-mlist'},h('p',{class:'o
    catch{body.replaceChildren(h('p',{class:'om-fine'},t('Yuklab bo‘lmadi.','Не удалось загрузить.','Could not load.')))}}},
   h('summary',null,t('Barcha mahallalar ro‘yxati: aholi, maydon, zichlik','Список всех махаллей: население, площадь, плотность','List of all mahallas: population, area, density')),body);
  return box}
+// Growth on the map: districts of a region (with one highlighted) or the 14 regions, as columns that rise
+// with population 2010-2035. Filled in once the small centres file has loaded.
+let CENTRES=null;
+function growthMapSlot(kind,key,hi){const slot=h('div',{class:'om-gmap-slot'});
+ if(!window.OMGrowthMap||!D.proj)return slot;
+ (CENTRES?Promise.resolve(CENTRES):get('/assets/atlas/centres.json').then(c=>CENTRES=c)).then(C=>{
+  const P=dIdx('population'),py=lastYear(P),years=[...D.years.slice(0,py+1),...D.proj.years];
+  const series=(s,pr)=>[...s.slice(0,py+1),...(pr||D.proj.years.map(()=>null))];
+  const pts=kind==='region'?rDistricts(key).map(c=>({name:dName(c),lat:(C.d[c]||[])[0],lon:(C.d[c]||[])[1],values:series(D.districts[c].s[P],D.proj.districts[c]),href:'/tuman/'+c+'?lang='+lang,hi:c===hi}))
+   :rKeys().map(k=>({name:M.regions[k],lat:(C.r[k]||[])[0],lon:(C.r[k]||[])[1],values:series(D.regions[k][P],D.proj.regions[k]),href:'/hudud/'+k+'?lang='+lang,hi:k===hi}));
+  const title=kind==='region'?t(`${M.regions[key]}: tumanlar aholisi xaritada, ${years[0]}–${years.at(-1)}`,`${M.regions[key]}: население районов на карте, ${years[0]}–${years.at(-1)}`,`${M.regions[key]}: district populations on the map, ${years[0]}–${years.at(-1)}`)
+   :t(`Hududlar aholisi xaritada, ${years[0]}–${years.at(-1)}`,`Население регионов на карте, ${years[0]}–${years.at(-1)}`,`Regional populations on the map, ${years[0]}–${years.at(-1)}`);
+  const w=OMGrowthMap({title,t,num,years,official:D.years[py],points:pts,maxZoom:kind==='region'?10:6,hmax:kind==='region'?100:130});
+  if(w)slot.replaceWith(w)}).catch(()=>{});
+ return slot}
 function renderDistrict(){
  const code=DCODE,app=document.getElementById('app');chrome();
  if(!D.districts[code]){app.replaceChildren(h('p',{class:'om-note'},t('Tuman topilmadi.','Район не найден.','District not found.')));return}
@@ -554,7 +569,7 @@ function renderDistrict(){
    h('p',{class:'om-lead'},t('Rasmiy tuman statistikasi (SIAT), 2010–2026: asosiy ko‘rsatkichlar dinamikasi, hudud va respublika bilan qiyosiy holat hamda mahallalar kesimidagi skrining natijalari.','Официальная статистика района (SIAT), 2010–2026: динамика основных показателей, положение относительно региона и страны, результаты скрининга по махаллям.','Official district statistics (SIAT), 2010–2026: trends in key indicators, the district’s position relative to its region and the country, and screening results for its mahallas.')),
    h('div',{class:'om-actions'},h('a',{class:'om-btn om-btn-primary',href:'/xarita?'+new URLSearchParams({lang,layer:'wp',m:m.first||''})},t('Xaritada ochish','Открыть на карте','Open on map')),
     h('a',{class:'om-btn',href:'/download/pdf?'+new URLSearchParams({district:code,lang})},'PDF'),h('button',{type:'button',class:'om-btn',onclick:()=>dCsv(code)},'CSV'),shareBtn)),
-  stats,toc,legend,...sections,mah,peerTable,
+  stats,growthMapSlot('region',reg,code),toc,legend,...sections,mah,peerTable,
   h('p',{class:'om-fine'},t(`Manba: ${D.source}. Hisob-kitob: “a+b” tumanlarda yig‘indi yoki og‘irlikli o‘rtacha. Uy-joy va maktab o‘rinlari oxirgi yangilanishda o‘zgargan — tekshiruvda.`,`Источник: ${D.source}. Для районов «a+b» — суммы или взвешенные средние. Ввод жилья и мест в школах изменились в последнем обновлении — на проверке.`,`Source: ${D.source}. For “a+b” districts, sums or weighted means. Housing and school places changed in the latest refresh and are under review.`),' ',h('a',{href:'/metodologiya?lang='+lang+'#g-tuman'},t('Metodologiya','Методология','Methodology'))));
  openHash();
 }
@@ -635,6 +650,7 @@ function renderRegions(){
    h('p',{class:'om-lead'},t('Qoraqalpog‘iston Respublikasi, 12 viloyat va Toshkent shahri: rasmiy statistika (SIAT), 2035-yilgacha aholi prognozi, tumanlar va mahallalar.','Республика Каракалпакстан, 12 областей и город Ташкент: официальная статистика (SIAT), прогноз населения до 2035 г., районы и махалли.','The Republic of Karakalpakstan, 12 regions and Tashkent city: official statistics (SIAT), population projection to 2035, districts and mahallas.'))),
   placeFinder(),
   popGrowth(t('O‘zbekiston','Узбекистан','Uzbekistan'),D.national[dIdx('population')],D.proj&&D.proj.national)||'',
+  growthMapSlot('national',null,null),
   h('section',{class:'om-panel om-why-level'},h('h2',null,t('Bu bo‘limda nima bor','Что в этом разделе','What this section offers')),
    h('p',null,t('Hudud va tuman sahifalarida Statistika agentligining faqat shu darajada e’lon qilinadigan rasmiy ma’lumotlari bor: aholi, tug‘ilish, migratsiya, ishsizlik, ish haqi, korxonalar va boshqalar — 2010-yildan buyon yillik qator, reyting va PDF profil. Mahalla pasportlari esa tuman ichidagi farqlarni ko‘rsatadi. Ikkalasi bir-birini to‘ldiradi: tuman sahifasidan uning mahallalariga, mahalladan esa tumaniga o‘tish mumkin.','На страницах регионов и районов — официальные данные Агентства статистики, которые публикуются только на этом уровне: население, рождаемость, миграция, безработица, зарплаты, предприятия и др. — годовые ряды с 2010 г., рейтинги и PDF-профили. Паспорта махаллей показывают различия внутри района. Одно дополняет другое: со страницы района можно перейти к его махаллям, а из махалли — к району.','Region and district pages hold official Statistics Agency data that is published only at that level: population, births, migration, unemployment, wages, firms and more, as annual series since 2010, with rankings and PDF profiles. Mahalla profiles show the differences inside a district. The two complement each other: from a district page you can go to its mahallas, and from a mahalla to its district.')),
    h('p',{class:'om-fine'},t('Shaharchalar rasmiy statistikada alohida birlik sifatida berilmaydi: ular tuman tarkibidagi mahallalar orqali topiladi.','Посёлки городского типа не выделяются в официальной статистике отдельно: их можно найти через махалли в составе района.','Towns are not separate units in the official statistics; find them through the mahallas of their district.'))),
@@ -668,7 +684,7 @@ function renderRegion(){
   h('section',{class:'om-hero'},h('p',{class:'om-crumbs'},h('a',{href:'/hudud?lang='+lang},t('Hududlar','Регионы','Regions')),' / ',name),h('h1',null,name),
    h('p',{class:'om-lead'},t('Rasmiy hudud statistikasi (SIAT), 2010–2026, 2035-yilgacha aholi prognozi, hududdagi barcha tuman va shaharlar.','Официальная статистика региона (SIAT), 2010–2026, прогноз населения до 2035 г., все районы и города региона.','Official regional statistics (SIAT), 2010–2026, a population projection to 2035, and every district and city in the region.')),
    h('div',{class:'om-actions'},h('a',{class:'om-btn om-btn-primary',href:'/xarita?'+new URLSearchParams({lang,layer:'wp',m:dists.length?D.districts[dists[0]].m.first||'':''})},t('Xaritada ochish','Открыть на карте','Open on map')),h('a',{class:'om-btn',href:'/tuman?'+new URLSearchParams({lang,region:key})},t('Tumanlarni solishtirish','Сравнить районы','Compare districts')),h('a',{class:'om-btn',href:'/download/pdf?'+new URLSearchParams({region:key,lang})},'PDF'),h('button',{type:'button',class:'om-btn',onclick:()=>rCsv(key)},'CSV'),shareBtn)),
-  stats,h('nav',{class:'om-toc','aria-label':t('Mundarija','Содержание','Contents')},DGROUPS().map(([g,lab])=>h('a',{href:'#g-'+g},lab)),h('a',{href:'#districts'},t('Tumanlar','Районы','Districts'))),
+  stats,growthMapSlot('region',key,null),h('nav',{class:'om-toc','aria-label':t('Mundarija','Содержание','Contents')},DGROUPS().map(([g,lab])=>h('a',{href:'#g-'+g},lab)),h('a',{href:'#districts'},t('Tumanlar','Районы','Districts'))),
   ...sections,table,
   h('p',{class:'om-fine'},t(`Manba: ${D.source}. Prognoz: ${D.proj?D.proj.source:''}.`,`Источник: ${D.source}. Прогноз: ${D.proj?D.proj.source:''}.`,`Source: ${D.source}. Projection: ${D.proj?D.proj.source:''}.`),' ',h('a',{href:'/metodologiya?lang='+lang+'#population'},t('Usul →','Метод →','Method →'))));
  openHash();

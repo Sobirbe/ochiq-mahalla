@@ -158,3 +158,21 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Space Grotesk',Inter,
 @media(max-width:700px){.omg-body{grid-template-columns:1fr}.omg-side{flex-direction:row;justify-content:center}.omg-ballbox,.omg-ball{width:96px;height:96px}.omg-val{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.omg-bar,.omg-ball{transition:none}}
 .om-side-guide{padding:0 4px}
+/* Comparison strip: a smaller dot, with the median line drawn above it so it stays visible. */
+.om-strip-dot{top:6px;width:8px;height:8px;margin-left:-4px;box-shadow:0 0 0 1.5px #fff;z-index:1;opacity:.95}
+.om-strip-median{top:0;height:20px;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.85)}
+/* Growth on the map (growth.js OMGrowthMap). */
+.omgm-map{height:440px;border-radius:12px;border:1px solid var(--line);background:#E8EEE6;margin:6px 0}
+.omgm-bar-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.omgm-year{font-family:'Space Grotesk',Inter,sans-serif;font-size:26px}
+.omgm-hi{font-size:14px;font-weight:600;color:#B45309}
+.omgm-icon{background:none;border:0}
+.omgm-pin{position:absolute;left:0;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:auto;cursor:pointer}
+.omgm-col{display:block;width:10px;height:0;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#155746,#2F8A6C 55%,#1F6B57);box-shadow:0 2px 4px rgba(0,0,0,.25);transition:height .25s ease-out,width .25s ease-out}
+.omgm-col.is-proj{background:repeating-linear-gradient(45deg,#7FB08F 0 3px,#D8EAD7 3px 6px);box-shadow:inset 0 0 0 1px #5E9F78}
+.omgm-col.is-hi{background:linear-gradient(90deg,#B45309,#F59E0B 55%,#D97706)}.omgm-col.is-hi.is-proj{background:repeating-linear-gradient(45deg,#F59E0B 0 3px,#FDE8C8 3px 6px);box-shadow:inset 0 0 0 1px #D97706}
+.omgm-pin::after{content:'';width:14px;height:4px;border-radius:50%;background:rgba(0,0,0,.25);margin-top:-1px}
+.omgm-val{font-size:10.5px;font-weight:700;color:#0F3B33;background:rgba(255,255,255,.85);padding:0 3px;border-radius:3px;margin-bottom:2px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.omgm-pin:hover .omgm-val,.omgm-pin.is-hi .omgm-val{opacity:1}.omgm-pin.is-hi .omgm-val{color:#7A3E00}
+.omgm-name{position:absolute;top:100%;margin-top:3px;font-size:10.5px;font-weight:600;color:#183B31;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff;opacity:0;transition:opacity .15s}
+.omgm-pin:hover .omgm-name,.omgm-pin.is-hi .omgm-name{opacity:1}.omgm-pin:hover{z-index:5}
+@media(max-width:700px){.omgm-map{height:340px}}
