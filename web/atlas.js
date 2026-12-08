@@ -259,7 +259,7 @@ async function syncHealth(){
   if(!healthData)healthData=get('/assets/health-points.json');
   const data=await healthData;
   if(ticket!==healthRequest)return;
-  const rows=data.filter(row=>healthFilter==='all'||row[2]===healthFilter);
+  const rows=data.filter(row=>healthFilter==='all'||row[2]===healthFilter||row[6]===healthFilter);
   healthMarkers=L.layerGroup().addTo(map);healthShown=[];
   for(const [lat,lon,type,name,speciality,key] of rows){
    const osmType={n:'node',w:'way',r:'relation'}[key[0]];
