@@ -176,3 +176,10 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Space Grotesk',Inter,
 .omgm-name{position:absolute;top:100%;margin-top:3px;font-size:10.5px;font-weight:600;color:#183B31;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff;opacity:0;transition:opacity .15s}
 .omgm-pin:hover .omgm-name,.omgm-pin.is-hi .omgm-name{opacity:1}.omgm-pin:hover{z-index:5}
 @media(max-width:700px){.omgm-map{height:340px}}
+/* Towers (growth.js): the shape grows in height and width; fills come from shared SVG gradients/patterns. */
+.omg-ballbox{height:170px;width:150px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.omg-ballbox::after{content:'';position:absolute;bottom:-3px;left:50%;width:70px;height:8px;margin-left:-35px;border-radius:50%;background:rgba(15,59,51,.18)}
+.omg-tower{display:block;height:28px;width:14px;overflow:visible;transition:height .25s ease-out,width .25s ease-out;filter:drop-shadow(0 3px 4px rgba(15,59,51,.2))}
+.omgm-col{display:block;background:none!important;box-shadow:none!important;border-radius:0;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.omgm-col.is-hi{filter:drop-shadow(0 2px 4px rgba(180,83,9,.45))}
+@media(max-width:700px){.omg-ballbox{height:120px;width:96px}}
