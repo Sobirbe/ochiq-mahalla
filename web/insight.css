@@ -185,3 +185,7 @@
 .om-about p{max-width:860px;line-height:1.6}.om-about-list{margin:8px 0;padding-left:20px;line-height:1.6;max-width:880px}.om-about-list li{margin:4px 0}
 .om-cite{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}.om-cite p,.om-cite pre{margin:0;flex:1;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.om-cite pre{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
 .om-btn-sm{min-height:34px;padding:0 10px;font-size:13px;flex:none}
+.om-form{max-width:760px;display:flex;flex-direction:column;gap:10px;margin:10px 0}.om-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.om-field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#3F534C}.om-field input,.om-field select,.om-field textarea{font:inherit;font-weight:400;font-size:14.5px;color:var(--ink);border:1px solid #C9D6CE;border-radius:8px;padding:10px 12px;min-height:44px;background:#fff}
+.om-field textarea{resize:vertical}.om-hp{position:absolute;left:-5000px;width:1px;height:1px;opacity:0}.om-form-status{margin:0;font-size:13.5px}.om-form-status.ok{color:#0F5A4A;font-weight:600}.om-form-status.err{color:var(--warn)}
+@media(max-width:640px){.om-form-grid{grid-template-columns:1fr}}

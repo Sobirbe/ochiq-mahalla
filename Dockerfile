@@ -8,7 +8,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY web web
 COPY --from=assets /build/node_modules/leaflet/dist/ web/leaflet/
-COPY app.py pdf_passport.py pdf_district.py prepare_boundaries.py ./
+COPY app.py stats.py pdf_passport.py pdf_district.py prepare_boundaries.py ./
 RUN python prepare_boundaries.py
 # Digital passports and early-warning signals from the Stage 12.2 research database export.
 COPY research/stage12 research/stage12

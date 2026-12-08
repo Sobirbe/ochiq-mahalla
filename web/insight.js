@@ -510,6 +510,25 @@ function renderDistricts(){
 // ================= about and citation (/haqida) =================
 const SITE='https://observatory-production-619cf493.up.railway.app';
 function copyBtn(text){return h('button',{type:'button',class:'om-btn om-btn-sm',onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);const o=b.textContent;b.textContent=t('Nusxalandi','Скопировано','Copied');setTimeout(()=>b.textContent=o,1800)}catch{prompt('',text)}}},t('Nusxalash','Копировать','Copy'))}
+function contactForm(){
+ const topics=[['analysis',t('Maxsus tahlil','Специализированный анализ','Tailored analysis')],['data',t('Ma’lumotlar to‘plami','Выборка данных','Data extract')],['report',t('Hududiy hisobot','Территориальный отчёт','Territorial report')],['partnership',t('Hamkorlik','Сотрудничество','Partnership')],['error',t('Ma’lumotdagi xato','Ошибка в данных','Data error')],['other',t('Boshqa','Другое','Other')]];
+ const f=(name,label,attrs,tag='input')=>h('label',{class:'om-field'},h('span',null,label),h(tag,{name,...attrs}));
+ const status=h('p',{class:'om-form-status',role:'status'});
+ const form=h('form',{class:'om-form',onsubmit:async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(form));fd.lang=lang;fd.page=location.pathname;
+   const btn=form.querySelector('button');btn.disabled=true;status.textContent='…';
+   try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fd)});const j=await r.json();
+    if(j.ok){form.reset();status.textContent=t('Rahmat. Xabaringiz qabul qilindi; tez orada javob beramiz.','Спасибо. Ваше сообщение получено; мы ответим в ближайшее время.','Thank you. Your message has been received and we will reply shortly.');status.className='om-form-status ok'}
+    else{status.textContent=j.error==='rate'?t('Juda ko‘p xabar yuborildi. Birozdan so‘ng qayta urinib ko‘ring.','Слишком много сообщений. Повторите попытку позже.','Too many messages. Please try again later.'):t('Iltimos, ism, to‘g‘ri e-pochta va xabarni kiriting.','Пожалуйста, укажите имя, корректный e-mail и текст сообщения.','Please provide your name, a valid e-mail address and a message.');status.className='om-form-status err'}}
+   catch{status.textContent=t('Xabarni yuborib bo‘lmadi. Iltimos, e-pochta orqali yozing.','Не удалось отправить сообщение. Пожалуйста, напишите по e-mail.','The message could not be sent. Please write by e-mail.');status.className='om-form-status err'}
+   btn.disabled=false}},
+  h('div',{class:'om-form-grid'},f('name',t('Ism, familiya','Имя и фамилия','Name'),{required:true,maxlength:120,autocomplete:'name'}),f('org',t('Tashkilot','Организация','Organisation'),{maxlength:160,autocomplete:'organization'}),
+   f('email',t('E-pochta','E-mail','E-mail'),{type:'email',required:true,maxlength:160,autocomplete:'email'}),
+   h('label',{class:'om-field'},h('span',null,t('Mavzu','Тема','Topic')),h('select',{name:'topic'},topics.map(([v,l])=>h('option',{value:v},l))))),
+  f('message',t('Xabar','Сообщение','Message'),{required:true,maxlength:5000,rows:5},'textarea'),
+  h('input',{name:'website',tabindex:'-1',autocomplete:'off',class:'om-hp','aria-hidden':'true'}),
+  h('div',{class:'om-actions'},h('button',{type:'submit',class:'om-btn om-btn-primary'},t('Yuborish','Отправить','Send')),status),
+  h('p',{class:'om-fine'},t('Ma’lumotlaringiz faqat murojaatingizga javob berish uchun ishlatiladi va uchinchi shaxslarga berilmaydi.','Ваши данные используются только для ответа на обращение и не передаются третьим лицам.','Your details are used only to respond to your enquiry and are not shared with third parties.')));
+ return form}
 function renderAbout(){
  chrome();document.title=t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation')+' · Ochiq Mahalla';setUrl({});
  const rel=M.version.split('·').pop().trim(),year=rel.slice(0,4);
@@ -523,7 +542,7 @@ function renderAbout(){
  app.replaceChildren(
   h('section',{class:'om-hero'},h('h1',null,t('Loyiha haqida va iqtibos','О проекте и цитирование','About the project and citation')),
    h('p',{class:'om-lead'},t('Ochiq Mahalla — O‘zbekiston mahallalari bo‘yicha ochiq ma’lumotlar observatoriyasi. Bu sahifada loyihaning maqsadi, muallifi, iqtibos keltirish tartibi, ma’lumotlar nashri, litsenziyalar va hamkorlik uchun aloqa ma’lumotlari keltirilgan.','Ochiq Mahalla — открытая обсерватория данных по махаллям Узбекистана. На этой странице изложены цели проекта, сведения об авторе, порядок цитирования, выпуски данных, лицензии и контакты для сотрудничества.','Ochiq Mahalla is an open data observatory for Uzbekistan’s mahallas. This page sets out the project’s purpose and authorship, how to cite it, the data release policy, licences and contact details for collaboration.'))),
-  h('nav',{class:'om-toc'},[['purpose',t('Maqsad','Цель','Purpose')],['author',t('Muallif','Автор','Author')],['cite',t('Iqtibos','Цитирование','How to cite')],['releases',t('Nashrlar','Выпуски','Releases')],['licence',t('Litsenziya','Лицензия','Licence')],['contact',t('Aloqa','Контакты','Contact')]].map(([id,l])=>h('a',{href:'#'+id},l))),
+  h('nav',{class:'om-toc'},[['purpose',t('Maqsad','Цель','Purpose')],['author',t('Muallif va hamkor','Автор и партнёр','Author and partner')],['cite',t('Iqtibos','Цитирование','How to cite')],['releases',t('Nashrlar','Выпуски','Releases')],['licence',t('Litsenziya','Лицензия','Licence')],['contact',t('Aloqa','Контакты','Contact')]].map(([id,l])=>h('a',{href:'#'+id},l))),
   sec('purpose',t('Maqsad va qamrov','Цель и охват','Purpose and scope'),
    p('Mahalla O‘zbekistonda davlat siyosati va ijtimoiy xizmatlarning asosiy hududiy bo‘g‘ini hisoblanadi, biroq mahalla darajasidagi statistik ma’lumotlar cheklangan. Loyiha ochiq manbalardagi ma’lumotlarni yagona, takrorlanuvchan tizimga keltirib, mahalla darajasida dalillarga asoslangan tahlil va rejalashtirish uchun asos yaratishni maqsad qiladi.',
      'Махалля является базовым территориальным звеном государственной политики и социальных услуг в Узбекистане, однако статистика на уровне махалли ограничена. Проект сводит данные открытых источников в единую воспроизводимую систему, чтобы обеспечить основу для доказательного анализа и планирования на уровне махалли.',
@@ -533,9 +552,9 @@ function renderAbout(){
     li('Davr: rasmiy tuman statistikasi 2010–2026; sun’iy yo‘ldosh va iqlim ma’lumotlari 2015–2025; ssenariylar 2030–2040.','Период: официальная районная статистика 2010–2026; спутниковые и климатические данные 2015–2025; сценарии 2030–2040.','Period: official district statistics for 2010–2026; satellite and climate data for 2015–2025; scenarios for 2030–2040.'),
     li('Usul: har bir ko‘rsatkich manbasi, davri va ma’lumot turi (rasmiy, sun’iy yo‘ldosh, model, ssenariy, eksperimental) bilan belgilanadi; qayta ishlash kodi ochiq.','Метод: каждый показатель сопровождается источником, периодом и типом данных (официальные, спутниковые, модельные, сценарные, экспериментальные); код обработки открыт.','Method: each indicator is reported with its source, reference period and evidence type (official, satellite, model, scenario or experimental); the processing code is open.'),
     li('Foydalanuvchilar: davlat organlari, xalqaro tashkilotlar, tadqiqotchilar, investorlar va fuqarolik jamiyati.','Пользователи: государственные органы, международные организации, исследователи, инвесторы и гражданское общество.','Intended users: government bodies, international organisations, researchers, investors and civil society.'))),
-  sec('author',t('Muallif','Автор','Author'),
-   p('Shukurov Sobir — Makroiqtisodiy va hududiy tadqiqotlar instituti (IMRS) bosh mutaxassisi, Toshkent.','Шукуров Собир — главный специалист Института макроэкономических и региональных исследований (IMRS), Ташкент.','Sobir Shukurov, Senior Specialist, Institute for Macroeconomic and Regional Studies (IMRS), Tashkent, Uzbekistan.'),
-   h('p',{class:'om-fine'},t('Ochiq Mahalla mustaqil tadqiqot loyihasi. Keltirilgan baholar va xulosalar muallifga tegishli bo‘lib, IMRSning rasmiy pozitsiyasini aks ettirmasligi mumkin.','Ochiq Mahalla — независимый исследовательский проект. Представленные оценки и выводы принадлежат автору и не обязательно отражают официальную позицию IMRS.','Ochiq Mahalla is an independent research project. The estimates and conclusions presented are the author’s own and do not necessarily reflect the official position of IMRS.'))),
+  sec('author',t('Muallif va hamkor','Автор и партнёр','Author and partner'),
+   p('Loyiha muallifi — Shukurov Sobir, Makroiqtisodiy va hududiy tadqiqotlar instituti (IMRS) bosh mutaxassisi, Toshkent.','Автор проекта — Шукуров Собир, главный специалист Института макроэкономических и региональных исследований (IMRS), Ташкент.','Author: Sobir Shukurov, Senior Specialist, Institute for Macroeconomic and Regional Studies (IMRS), Tashkent, Uzbekistan.'),
+   p('Loyiha Makroiqtisodiy va hududiy tadqiqotlar instituti (IMRS) bilan hamkorlikda ishlab chiqilmoqda.','Проект реализуется в партнёрстве с Институтом макроэкономических и региональных исследований (IMRS).','The project is developed in partnership with the Institute for Macroeconomic and Regional Studies (IMRS).')),
   sec('cite',t('Iqtibos keltirish tartibi','Как цитировать','How to cite'),
    p('Ma’lumotlar yoki xaritalardan foydalanilganda quyidagi iqtibosni keltiring va foydalanilgan ma’lumotlar nashri sanasini ko‘rsating.','При использовании данных или карт просим приводить следующую ссылку с указанием даты выпуска данных.','When using the data or maps, please cite the observatory as follows and state the data release used.'),
    h('div',{class:'om-cite'},h('p',null,apa),copyBtn(apa)),
@@ -555,7 +574,8 @@ function renderAbout(){
     li('Boshqa manbalar (SIAT, GHSL, WorldPop, Copernicus, NASA, USGS va boshqalar) o‘z foydalanish shartlariga ega; ular metodologiya sahifasida keltirilgan.','Прочие источники (SIAT, GHSL, WorldPop, Copernicus, NASA, USGS и др.) имеют собственные условия использования; они указаны на странице методологии.','Other sources (SIAT, GHSL, WorldPop, Copernicus, NASA, USGS and others) retain their own terms of use, listed on the methodology page.'))),
   sec('contact',t('Aloqa va hamkorlik','Контакты и сотрудничество','Contact and collaboration'),
    p('Maxsus tahlillar, ma’lumotlar to‘plamlari, hududiy hisobotlar va metodologik hamkorlik bo‘yicha murojaat qilishingiz mumkin.','По вопросам специализированного анализа, выборок данных, территориальных отчётов и методологического сотрудничества просим обращаться:','For tailored analyses, data extracts, territorial reports and methodological collaboration, please contact:'),
-   h('p',null,h('a',{href:'mailto:s.shukurov@imrs.uz'},'s.shukurov@imrs.uz')),
+   contactForm(),
+   h('p',{class:'om-fine'},t('Yoki elektron pochta orqali: ','Или по электронной почте: ','Or by e-mail: '),h('a',{href:'mailto:s.shukurov@imrs.uz'},'s.shukurov@imrs.uz')),
    h('p',{class:'om-fine'},t('Ma’lumotlardagi xatolar yoki mahalla chegaralari bo‘yicha takliflarni ham shu manzilga yuborishingiz mumkin.','Сообщения об ошибках в данных и предложения по границам махаллей также можно направлять по этому адресу.','Reports of data errors and suggestions on mahalla boundaries are also welcome at this address.'))));
  if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),0)}
 }
