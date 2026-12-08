@@ -22,8 +22,10 @@ const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'||lang==='uzc'?'ru-RU':loc()
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m']};
 function fmt(v,unit){if(v==null)return '—';const x=unit==='fraction'?v*100:v;const d=['people','UZS','m2','m'].includes(unit)?0:unit==='index'?3:Math.abs(x)>=100?0:1;const u=pick(UNITS[unit]||[unit,unit,unit]);return num(x,d)+(u?' '+u:'')}
 // Five evidence badges used across the site.
-const BADGE={official:['Rasmiy','Официальные','Official'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
-function badgeKind(ind){if(ind.group==='future'||ind.evidence==='climate model ensemble')return 'scenario';if(ind.evidence==='official-source district context')return 'official';if(ind.evidence==='satellite-derived')return 'satellite';return 'model'}
+const BADGE={official:['Rasmiy','Официальные','Official'],allocated:['Rasmiy, taqsimlangan','Офиц., распределено','Official, allocated'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
+// Official district totals (SIAT) split among mahallas: official at district level, an allocation below it.
+const ALLOCATED=new Set(['population_2026_conditional']);
+function badgeKind(ind){if(ALLOCATED.has(ind.key))return 'allocated';if(ind.group==='future'||ind.evidence==='climate model ensemble')return 'scenario';if(ind.evidence==='official-source district context')return 'official';if(ind.evidence==='satellite-derived')return 'satellite';return 'model'}
 const info=(key,label)=>window.OMG?OMG.button(key,label,lang):null;
 const badge=k=>h('span',{class:'om-badge om-badge-'+k},pick(BADGE[k]));
 const EVIDENCE={'official-source district context':['Tuman statistikasi (rasmiy manba)','Районная статистика (официальный источник)','Official-source district statistics'],'gridded climate estimate':['Iqlim katakli bahosi','Климатическая оценка по сетке','Gridded climate estimate'],'satellite-derived':['Sun’iy yo‘ldosh ma’lumoti','Спутниковые данные','Satellite-derived'],'modelled estimate':['Model bahosi','Модельная оценка','Modelled estimate'],'climate model ensemble':['Iqlim modellari ansambli','Ансамбль климатических моделей','Climate model ensemble'],'modelled water balance':['Suv balansi modeli','Модель водного баланса','Modelled water balance'],'reanalysis estimate':['Reanaliz bahosi','Оценка реанализа','Reanalysis estimate'],'soil model':['Tuproq modeli','Модель почв','Soil model'],'hazard and population model':['Xavf va aholi modeli','Модель опасности и населения','Hazard and population model']};
@@ -86,7 +88,7 @@ function strip(i){
  if(!rows.length)return null;
  let lo=Math.min(...rows.map(r=>r[1][0])),hi=Math.max(...rows.map(r=>r[1][4]));if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}
  const pad=(hi-lo)*.06||Math.abs(hi)*.1||1;lo-=pad;hi+=pad;const X=x=>(100*(x-lo)/(hi-lo)).toFixed(2)+'%';
- return h('div',{class:'om-strip'},rows.map(([lab,q])=>[h('span',{class:'om-strip-label'},lab+' · n='+num(q[5],0)),
+ return h('div',{class:'om-strip'},rows.map(([lab,q])=>[h('span',{class:'om-strip-label',title:t('n — ma’lumoti bor mahallalar soni','n — число махаллей с данными','n — number of mahallas with data')},lab+' · n='+num(q[5],0)),
   h('div',{class:'om-strip-track',role:'img','aria-label':lab+': '+t('mediana','медиана','median')+' '+fmt(q[2],ind.unit)},
    h('span',{class:'om-strip-whisker',style:`left:${X(q[0])};width:calc(${X(q[4])} - ${X(q[0])})`}),
    h('span',{class:'om-strip-box',style:`left:${X(q[1])};width:calc(${X(q[3])} - ${X(q[1])})`}),
@@ -100,9 +102,9 @@ function card(i,big){
  return h('article',{class:'om-card'+(big?' om-card-big':''),id:'ind-'+ind.key},
   h('div',{class:'om-card-head'},h('h3',null,pick(ind.label),info(ind.key,pick(ind.label))),badge(kind)),
   h('p',{class:'om-value'+(v==null?' om-na':'')},v==null?pick(STATUS[r.st[i]]):fmt(v,ind.unit)),
-  h('p',{class:'om-meta'},ind.period+' · '+pick(EVIDENCE[ind.evidence]||[ind.evidence,ind.evidence,ind.evidence])+(pct!=null&&ind.group!=='district'?' · '+t(`respublikada ${pct}-persentil`,`${pct}-й процентиль по стране`,`${ordEn(pct)} percentile nationally`):'')),
+  h('p',{class:'om-meta'},ind.period+' · '+(kind==='allocated'?t('Rasmiy tuman jami, mahallalarga taqsimlangan','Официальный итог района, распределён по махаллям','Official district total, allocated to mahallas'):pick(EVIDENCE[ind.evidence]||[ind.evidence,ind.evidence,ind.evidence]))+(pct!=null&&ind.group!=='district'?' · '+t(`respublikada ${pct}-persentil`,`${pct}-й процентиль по стране`,`${ordEn(pct)} percentile nationally`):'')),
   strip(i),
-  h('p',{class:'om-legend'},t('● bu mahalla · ▮ mediana · quti: o‘rtadagi 50% · chiziq: 10–90-persentil','● эта махалля · ▮ медиана · блок: средние 50% · линия: 10–90-й процентиль','● this mahalla · ▮ median · box: middle 50% · line: 10th–90th percentile')),
+  h('p',{class:'om-legend'},t('● bu mahalla · ▮ mediana · quti: o‘rtadagi 50% · chiziq: 10–90-persentil · n: ma’lumoti bor mahallalar','● эта махалля · ▮ медиана · блок: средние 50% · линия: 10–90-й процентиль · n: махалли с данными','● this mahalla · ▮ median · box: middle 50% · line: 10th–90th percentile · n: mahallas with data')),
   h('details',{class:'om-source'},h('summary',null,t('Manba va cheklovlar','Источник и ограничения','Source & limitations')),
    h('p',null,pick(ind.caveat)),h('p',null,ind.limitations),h('p',null,ind.archive+' / '+ind.member+' · '+ind.scope+' · '+ind.rule),h('p',{class:'om-hash'},'SHA-256 '+ind.sha256)));
 }
@@ -199,8 +201,13 @@ function projCard(y){const v=POPY(y),b=POPY(2026);return h('article',{class:'om-
 function tabContent(){
  const r=R(),list=g=>M.indicators.map((ind,i)=>[ind,i]).filter(([ind])=>ind.group===g&&!ind.hidden).map(([,i])=>i);
  const grid=(...cards)=>h('div',{class:'om-grid'},cards);
- if(tab==='demo')return [card(ki('ghsl_population_change'),true),grid(...list('demo').filter(i=>i!==ki('ghsl_population_change')).map(i=>card(i)),
-  r.wp&&seriesCard(t('Aholi soni, 2015–2035','Население, 2015–2035','Population, 2015–2035'),r.wp,yrs(2015,2035),'people',POPNOTE(),2026,'model'))];
+ if(tab==='demo'){const sat=['ghsl_population_2025','ghsl_population_change'].map(ki);
+  return [card(ki('population_2026_conditional'),true),
+   grid(r.wp&&seriesCard(t('Aholi soni, 2015–2035','Население, 2015–2035','Population, 2015–2035'),r.wp,yrs(2015,2035),'people',POPNOTE(),2026,'allocated'),
+    ...list('demo').filter(i=>i!==ki('population_2026_conditional')&&!sat.includes(i)).map(i=>card(i))),
+   h('details',{class:'om-alt'},h('summary',null,t('Muqobil baho: sun’iy yo‘ldosh modeli (GHSL)','Альтернативная оценка: спутниковая модель (GHSL)','Alternative estimate: satellite model (GHSL)')),
+    h('p',{class:'om-note'},t('GHSL aholini binolar joylashuvidan modellashtiradi va rasmiy statistikaga bog‘lanmagan, shuning uchun uning soni va o‘zgarishi yuqoridagi rasmiy taqsimlangan raqamdan farq qilishi mumkin. Asosiy ko‘rsatkich sifatida yuqoridagi raqamdan foydalaning.','GHSL моделирует население по застройке и не привязан к официальной статистике, поэтому его численность и динамика могут отличаться от официального распределённого значения выше. В качестве основного показателя используйте значение выше.','GHSL models population from built-up area and is not tied to official statistics, so its count and change can differ from the official allocated figure above. Use the figure above as the main indicator.')),
+    grid(...sat.map(i=>card(i))))];}
  if(tab==='services')return [
   h('p',{class:'om-note'},t('Maktablarga piyoda yo‘l va yaqin maktablar — “Maktablar” bo‘limida.','Пеший путь до школ и ближайшие школы — во вкладке «Школы».','Walking routes to school and the nearest schools are in the Schools tab.'),' ',h('a',{href:'#tab=schools',onclick:e=>{e.preventDefault();tab='schools';history.replaceState(null,'','#tab=schools');render()}},t('Ochish →','Открыть →','Open →'))),
   healthCard(),
@@ -218,7 +225,7 @@ function tabContent(){
   h('div',{class:'om-table-wrap'},h('table',{class:'om-table'},h('thead',null,h('tr',null,[t('Ko‘rsatkich','Показатель','Indicator'),t('Qiymat','Значение','Value'),t('Davr','Период','Period'),t('Ma’lumot turi','Тип данных','Evidence'),t('Manba','Источник','Source')].map(x=>h('th',null,x)))),
   h('tbody',null,M.indicators.map((ind,i)=>h('tr',null,h('td',null,pick(ind.label)),h('td',null,r.v[i]==null?pick(STATUS[r.st[i]]):fmt(r.v[i],ind.unit)),h('td',null,ind.period),h('td',null,badge(badgeKind(ind))),h('td',{class:'om-small'},ind.archive+' / '+ind.member))))))];
 }
-function mapLink(){const q=new URLSearchParams({view:'1',lang,region:String(district()[2]),district:CODE,mahalla:ID});return '/?'+q}
+function mapLink(){return '/xarita?'+new URLSearchParams({lang,m:ID})}
 
 function kpis(){
  const r=R(),veg=ki('sentinel_vegetation_fraction'),hot=ki('annual_hot_days_2025'),fut=ki('hot_days_delta_2035_ssp245');
@@ -230,7 +237,7 @@ function kpis(){
   k(t('Aholi o‘zgarishi, 2021–26','Изменение населения, 2021–26','Population change, 2021–26'),POPY(2021)?(POPY(2026)>=POPY(2021)?'+':'')+num(100*(POPY(2026)/POPY(2021)-1))+'%':'—',t('2035-yil prognozi: ','прогноз на 2035 г.: ','2035 projection: ')+fmt(POPY(2035),'people'),'demo'),
   k(t('O‘simlik qoplami, 2025','Растительный покров, 2025','Vegetation cover, 2025'),fmt(r.v[veg],'fraction'),t('tuman medianasi ','медиана района ','district median ')+med(veg,'D'),'env'),
   k(t('Issiq kunlar, 2025','Жаркие дни, 2025','Hot days, 2025'),fmt(r.v[hot],'days'),r.v[fut]==null?'—':t('2031–40: +','2031–40: +','2031–40: +')+num(r.v[fut])+' '+t('kun','дн.','days'),'climate'),
-  h('a',{class:'om-kpi'+(signals?' om-kpi-warn':''),href:'/ogohlantirish?lang='+lang},h('span',null,t('Erta ogohlantirish','Раннее предупреждение','Early warning')),h('strong',null,signals+' / '+M.signals.length),h('small',null,t('skrining signali','сигналов скрининга','screening signals'))));
+  h('a',{class:'om-kpi'+(signals?' om-kpi-warn':''),href:'/ogohlantirish?lang='+lang},h('span',null,t('Erta ogohlantirish','Раннее предупреждение','Early warning')),h('strong',null,signals?signals+' / '+M.signals.length:t('Signal yo‘q','Нет сигналов','No signals')),h('small',null,signals?t('skrining signali','сигналов скрининга','screening signals'):t(`${M.signals.length} ta skrining signalidan`,`из ${M.signals.length} сигналов скрининга`,`of ${M.signals.length} screening signals`))));
 }
 function side(){
  const r=R(),available=r.st.filter(x=>x===0).length;

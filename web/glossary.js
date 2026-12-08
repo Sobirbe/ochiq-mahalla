@@ -266,6 +266,7 @@ const G={
 for(const k of ['school','kindergarten','healthcare','hospital','bus_stop']){G['svc_'+k]=G.svc;G[k+'_network_access']=G.svc}
 for(const k of ['compound','compound_robust','combined','heat_green','veg_loss'])G['sig_'+k]=G.signals;
 const EVIDENCE={official:['Rasmiy statistika (SIAT, vazirliklar).','Официальная статистика (SIAT, ведомства).','Official statistics (SIAT, ministries).'],
+ allocated:['Rasmiy tuman jami (SIAT) mahallalarga aholi ulushi bo‘yicha taqsimlangan: tuman darajasida rasmiy, mahalla darajasida esa taqsimot natijasi.','Официальный итог района (SIAT), распределённый по махаллям пропорционально доле населения: официален на уровне района, на уровне махалли — результат распределения.','An official district total (SIAT) allocated to mahallas by population share: official at district level, an allocation at mahalla level.'],
  satellite:['Sun’iy yo‘ldosh o‘lchovidan hisoblangan.','Рассчитано по спутниковым измерениям.','Derived from satellite measurements.'],
  model:['Model yoki reanaliz bahosi — o‘lchov emas.','Модельная оценка или реанализ — не измерение.','A model or reanalysis estimate — not a measurement.'],
  scenario:['Kelajak ssenariysi — bashorat emas.','Сценарий будущего — не прогноз.','A future scenario — not a forecast.'],
