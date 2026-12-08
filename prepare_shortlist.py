@@ -1,0 +1,76 @@
+"""Shortlist page (/saralash): one row per mahalla for choosing school-access field visits.
+
+Inputs (built earlier in the Dockerfile)
+  web/atlas/values.json, web/atlas/kids.json      ids, names, districts, conditional 2026 population, centre points
+  web/passport/meta.json                           indicator keys, districts, regions
+  research/siat/20261208/raw/sdmx_data_2837.csv    official children aged 7-13 per district (SIAT 2837, 2026)
+  research/education_accessibility/mahalla_school_access.csv, schools_inside.csv   Stage 13.6 walking routes
+
+Output
+  web/atlas/shortlist.json
+    release, boundary, sources   what the figures come from (shown and exported with every shortlist)
+    cols                          column names of rows
+    rows  [id, name, district, lat, lon, children 7-13, within 1 km %, within 2 km %, mean route m, status, schools inside]
+          children 7-13 = the district's official count x the mahalla's share of the district's conditional
+          2026 population (the rule used for the population and children 3-5 figures);
+          status 2 = passes the 80% routing check, 1 = below it, 0 = no estimate.
+"""
+import csv
+import json
+from pathlib import Path
+
+OUT = Path('web/atlas/shortlist.json')
+EDU = Path('research/education_accessibility')
+AGE = Path('research/siat/20261208/raw/sdmx_data_2837.csv')
+
+
+def main():
+    v = json.loads(Path('web/atlas/values.json').read_text())
+    meta = json.loads(Path('web/passport/meta.json').read_text())
+    kids = json.loads(Path('web/atlas/kids.json').read_text())['rows']
+    assert len(kids) == len(v['ids']) == 9471
+    pop = v['ind'][[x['key'] for x in meta['indicators']].index('population_2026_conditional')]
+
+    with open(AGE, encoding='utf-8-sig') as f:
+        age = {r['Code']: r for r in csv.DictReader(f)}
+    district_age = {code: sum(float(age[c]['2026']) for c in code.split('+')) for code in meta['districts']}
+    district_pop = {}
+    for code, p in zip(v['dist'], pop):
+        district_pop[code] = district_pop.get(code, 0) + (p or 0)
+
+    with open(EDU / 'mahalla_school_access.csv', encoding='utf-8') as f:
+        access = {r['mahalla_id']: r for r in csv.DictReader(f)}
+    with open(EDU / 'schools_inside.csv', encoding='utf-8') as f:
+        inside = {r['mahalla_id']: int(r['schools_inside']) for r in csv.DictReader(f)}
+
+    def num(x, digits=1):
+        return None if x in (None, '') else round(float(x), digits)
+
+    rows = []
+    for i, mid in enumerate(v['ids']):
+        code = v['dist'][i]
+        children = None if pop[i] is None or not district_pop[code] else round(district_age[code] * pop[i] / district_pop[code])
+        a = access.get(str(mid))
+        status = 0 if a is None or a['network_within_1000_routed_pct'] == '' else 2 if a['screen_status'] == 'eligible_research' else 1
+        rows.append([mid, v['name'][i], code, kids[i][2], kids[i][3], children,
+                     num(a and a['network_within_1000_routed_pct']), num(a and a['network_within_2000_routed_pct']),
+                     num(a and a['mean_network_m_routed'], 0), status, inside.get(str(mid))])
+
+    national = float(age['1700']['2026'])
+    total = sum(r[5] for r in rows if r[5] is not None)
+    assert abs(total - national) < 0.002 * national, (total, national)
+    assert sum(r[9] == 2 for r in rows) == 8492, sum(r[9] == 2 for r in rows)
+    report = json.loads((EDU / 'report.json').read_text())
+    OUT.write_text(json.dumps({
+        'release': v.get('version'), 'boundary': report['boundary_revision'][:12],
+        'sources': {'children': 'SIAT 2837 (2026), allocated by conditional 2026 population',
+                    'access': 'Stage 13.6 walking routes (Giga schools, OpenStreetMap network, WorldPop 2026 child proxy)'},
+        'cols': ['id', 'name', 'district', 'lat', 'lon', 'children_7_13', 'within_1km_pct', 'within_2km_pct',
+                 'mean_route_m', 'status', 'schools_inside'],
+        'rows': rows}, ensure_ascii=False, separators=(',', ':')))
+    print(f'shortlist: {len(rows)} mahallas, {sum(r[9] == 2 for r in rows)} assessable, '
+          f'{total:,.0f} children 7-13 (official {national:,.0f}), {OUT.stat().st_size / 1e6:.2f} MB')
+
+
+if __name__ == '__main__':
+    main()

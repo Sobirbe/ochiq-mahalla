@@ -208,3 +208,10 @@ sch = json.loads(Path('web/atlas/schools.json').read_text())
 assert len(sch['pts']) == 10438 and len(sch['regions']) == 14 and sch['national']['mahallas'] == 9471
 assert client.get('/maktablar').status_code == 200
 print('Schools page passed.')
+
+# Shortlist for field visits: page shell, data and a district-level sanity check.
+assert client.get('/saralash').status_code == 200 and b'data-page="shortlist"' in client.get('/saralash').data
+_sl = json.loads(Path('web/atlas/shortlist.json').read_text())
+assert len(_sl['rows']) == 9471 and sum(r[9] == 2 for r in _sl['rows']) == 8492
+assert all(r[6] is None or 0 <= r[6] <= 100 for r in _sl['rows'])
+print('shortlist ok')
