@@ -116,6 +116,15 @@ function lineChart(values,years,unit,split){
 function seriesCard(title,values,years,unit,note,split,kind){
  return h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,title),badge(kind)),lineChart(values,years,unit,split),h('p',{class:'om-legend'},note));
 }
+// Routing-data check (Stage 13 audit): show an access result only when routes could be computed for at
+// least 80% of the mahalla's modelled population. Missing, below-check and modelled-zero are labelled apart.
+const ROUTE_OK=80;
+function svcState(sv){return !sv||sv[1]==null||sv[2]==null?0:sv[2]>=ROUTE_OK?2:1}
+function svcNote(sv){const st=svcState(sv);
+ if(st===0)return t('Baho yo‘q: marshrutni hisoblab bo‘lmadi.','Оценки нет: маршруты рассчитать не удалось.','No estimate: routes could not be calculated.');
+ if(st===1)return t(`Ko‘rsatilmaydi: marshrut aholining faqat ${num(sv[2])}% i uchun hisoblandi (tekshiruv 80% talab qiladi).`,`Не показано: маршруты рассчитаны лишь для ${num(sv[2])}% жителей (проверка требует 80%).`,`Not shown: routes could be calculated for only ${num(sv[2])}% of residents (the check requires 80%).`);
+ if(sv[1]===0)return t('0% — model natijasi: xaritada belgilangan masofada muassasa topilmadi. Bu muassasa yo‘qligini anglatmaydi — xarita to‘liq emas.','0% — модельный результат: в пределах порога на карте учреждений не найдено. Это не означает, что учреждения нет — карта неполная.','0% is a modelled result: no mapped facility within the threshold. It does not mean there is no facility; the map is incomplete.');
+ return t(`Marshrut qamrovi ${num(sv[2])}% — tekshiruvdan o‘tgan.`,`Охват маршрутами ${num(sv[2])}% — проверка пройдена.`,`Routing coverage ${num(sv[2])}%: check passed.`)}
 const yrs=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 // Population series r.wp, 2015-2035: official SIAT district totals to 1 January 2026, UN WPP 2024-based
 // projection after; allocated to mahallas (SIAT publishes no mahalla population).
@@ -131,7 +140,10 @@ function tabContent(){
  if(tab==='demo')return [card(ki('ghsl_population_change'),true),grid(...list('demo').filter(i=>i!==ki('ghsl_population_change')).map(i=>card(i)),
   r.wp&&seriesCard(t('Aholi soni, 2015–2035','Население, 2015–2035','Population, 2015–2035'),r.wp,yrs(2015,2035),'people',POPNOTE(),2026,'model'))];
  if(tab==='services')return [h('p',{class:'om-note om-note-exp'},badge('experimental'),' ',t('Yo‘l tarmog‘i modeli (aholi — 2025, tarmoq — OpenStreetMap 2026). Obyektlar ro‘yxati to‘liq bo‘lmagani sababli eksperimental ko‘rsatkich sifatida keltirilgan.','Сетевая модель (население — 2025, дорожная сеть — OpenStreetMap 2026). Приводится как экспериментальный показатель, поскольку перечень объектов может быть неполным.','Road-network model (2025 population, 2026 OpenStreetMap network). Presented as an experimental indicator because facility inventories may be incomplete.')),
-  grid(...r.svc.map((sv,j)=>h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,pick(SERVICE[j])),badge('experimental')),h('p',{class:'om-value'+(sv[0]==null?' om-na':'')},sv[0]==null?pick(STATUS[1]):fmt(sv[0],'m')),h('p',{class:'om-meta'},t('O‘rtacha yo‘l masofasi · marshrut qamrovi ','Средний путь · охват маршрутами ','Mean route distance · routing coverage ')+(sv[2]==null?'—':num(sv[2])+'%'))))),
+  grid(...r.svc.map((sv,j)=>{const st=svcState(sv);return h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,pick(SERVICE[j])),badge('experimental')),
+   h('p',{class:'om-value'+(st!==2?' om-na':'')},st===2?num(sv[1],0)+'%':st===1?t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data'):pick(STATUS[1])),
+   h('p',{class:'om-meta'},st===2?t('belgilangan masofadagi uylar ulushi · o‘rtacha yo‘l ','доля домов в пределах порога · средний путь ','share of homes within the threshold · mean route ')+(sv[0]==null?'—':fmt(sv[0],'m')):''),
+   h('p',{class:'om-legend'+(st!==2||sv[1]===0?' om-svc-flag':'')},svcNote(sv)))})),
   h('p',null,h('a',{href:mapLink()},t('Maktablar, tibbiyot muassasalari, bog‘chalar va jamoat transporti bekatlari xaritada →','Школы, медицинские учреждения, детские сады и остановки общественного транспорта на карте →','Schools, health facilities, kindergartens and public transport stops on the map →')))];
  if(tab==='env')return [grid(...list('env').map(i=>card(i)),seriesCard(pick(M.history[1].label)+' · 2021–2025',r.hist[1],M.history[1].years,'index',M.history[1].source,null,'satellite'))];
  if(tab==='climate')return [grid(...list('climate').map(i=>card(i)),seriesCard(pick(M.history[0].label)+' · 2021–2025',r.hist[0],M.history[0].years,'days',M.history[0].source,null,'model'),seriesCard(pick(M.history[2].label)+' · 2021–2025',r.hist[2],M.history[2].years,'mm',M.history[2].source,null,'model'))];
@@ -277,7 +289,7 @@ function kidsTab(){
   h('div',{class:'om-grid'},
    box(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),'kg_children','model',children==null?'—':fmt(children,'people'),t('Tuman bo‘yicha rasmiy son (SIAT, 2026), aholi ulushi bo‘yicha taqsimlangan','Официальное число по району (SIAT, 2026), распределено по доле населения','Official district count (SIAT, 2026), allocated by population share')+(lo!=null?' · '+t(`${nm} usul bo‘yicha oraliq: ${num(lo,0)}–${num(hi,0)}`,`разброс по ${nm} методам: ${num(lo,0)}–${num(hi,0)}`,`range across ${nm} allocation methods: ${num(lo,0)}–${num(hi,0)}`):'')),
    box(t('Hudud bo‘yicha qamrov, 2025','Охват по региону, 2025','Regional coverage, 2025'),'kg_coverage','official',cov==null?'—':num(cov)+'%',M.regions[region()]+' · '+t(`respublika ${num(nat)}%, maqsad 78%`,`по стране ${num(nat)}%, цель 78%`,`national ${num(nat)}%, target 78%`)),
-   box(t('Bog‘chagacha piyoda yetish','Пешая доступность сада','Walking access to a kindergarten'),'svc_kindergarten','experimental',access==null?'—':num(access,0)+'%',t('Belgilangan masofadagi uylar ulushi; o‘rtacha yo‘l ','Доля домов в пределах порога; средний путь ','Share of homes within the threshold; mean route ')+(sv[0]==null?'—':fmt(sv[0],'m')))),
+   box(t('Bog‘chagacha piyoda yetish','Пешая доступность сада','Walking access to a kindergarten'),'svc_kindergarten','experimental',svcState(sv)===2?num(sv[1],0)+'%':svcState(sv)===1?t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data'):'—',svcNote(sv))),
   h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,t('Eng yaqin xaritalangan bog‘chalar','Ближайшие сады на карте','Nearest mapped kindergartens'),info('kg_points',t('Xaritadagi bog‘chalar','Сады на карте','Mapped kindergartens'))),badge('experimental')),
    h('ul',{class:'om-near'},near.map(([d,p])=>h('li',null,h('span',null,p[3]||p[5]||t('Nomsiz','Без названия','Unnamed')),h('b',null,num(d,1)+' km')))),
    h('p',{class:'om-meta'},t('OpenStreetMap: 2 223 ta bog‘cha, mamlakatda ~37 ming — ro‘yxat to‘liq emas.','OpenStreetMap: 2 223 сада из ~37 тыс. — список неполный.','OpenStreetMap: 2,223 of ~37,000 kindergartens — the list is incomplete.'))),

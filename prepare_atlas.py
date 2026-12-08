@@ -6,6 +6,7 @@ Outputs (web/atlas/):
 Run after prepare_boundaries.py and prepare_passports.py. Standard library only.
 """
 import csv
+ROUTE_OK = 80  # % of modelled population with computable routes (Stage 13 routing-data audit)
 import json
 from pathlib import Path
 
@@ -132,7 +133,7 @@ def values(ids):
     assert set(rows) == set(ids)
     n_ind = len(meta["indicators"])
     out = {"version": meta["version"], "ids": ids, "name": [], "dist": [], "area": [], "flags": [],
-           "ind": [[] for _ in range(n_ind)], "svc": [[] for _ in meta["services"]],
+           "ind": [[] for _ in range(n_ind)], "svc": [[] for _ in meta["services"]], "svc_st": [[] for _ in meta["services"]],
            "hist": {h["key"]: [[] for _ in h["years"]] for h in meta["history"]},
            "wp": [[] for _ in range(21)]}
     hist_keys = [h["key"] for h in meta["history"]]
@@ -146,7 +147,12 @@ def values(ids):
         for i, v in enumerate(vals):
             out["ind"][i].append(sig(v) if states[i] == 0 else None)
         for j, s in enumerate(svc):
-            out["svc"][j].append(s[1] if s else None)  # share of routable homes within the access threshold
+            # Routing-data check (Stage 13 audit): a result is shown only when routes could be computed for
+            # at least ROUTE_OK % of the mahalla's modelled population. State: 0 no estimate, 1 estimate
+            # below the coverage check (hidden), 2 passed. A passed 0 is a modelled zero, not proof of absence.
+            st = 0 if not s or s[1] is None or s[2] is None else (2 if s[2] >= ROUTE_OK else 1)
+            out["svc_st"][j].append(st)
+            out["svc"][j].append(s[1] if st == 2 else None)  # share of routable homes within the access threshold
         for k, series in zip(hist_keys, hist):
             for y, v in enumerate(series or [None] * len(out["hist"][k])):
                 out["hist"][k][y].append(sig(v))
@@ -196,8 +202,9 @@ def split(v, meta):
     dump("core.json", {k: v[k] for k in ("version", "ids", "name", "dist", "area", "flags", "kids", "kids_flag")})
     for key, col in zip((x["key"] for x in meta["indicators"]), v["ind"]):
         dump(f"l/ind_{key}.json", col)
-    for key, col in zip(meta["services"], v["svc"]):
+    for key, col, st in zip(meta["services"], v["svc"], v["svc_st"]):
         dump(f"l/svc_{key}.json", col)
+        dump(f"l/svcst_{key}.json", st)
     def delta(series):
         """Each value relative to the column's last known value (stored in full when there is none)."""
         last, out = [None] * len(series[0]), []
@@ -322,6 +329,7 @@ def kids(v, geoms):
         m = models.get(int(v["ids"][i]), [])
         assert not m or row[0] is None or abs(m[0] - row[0]) <= 1, v["ids"][i]
         row += [min(m), max(m), len(m)] if len(m) > 1 else [None, None, len(m)]
+        row.append(v["svc_st"][j][i])  # [8] kindergarten routing check: 0 none, 1 below, 2 passed
     national = float(age["1700"]["2026"])
     assert abs(sum(r[0] for r in rows if r[0] is not None) - national) < 0.002 * national
     assert sum(r[4] for r in rows) < 100
