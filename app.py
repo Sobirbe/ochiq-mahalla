@@ -6,7 +6,8 @@ import json
 import mimetypes
 from functools import lru_cache
 from pathlib import Path
-from flask import Flask, abort, jsonify, request, send_file, send_from_directory
+from urllib.parse import urlencode
+from flask import Flask, abort, jsonify, redirect, request, send_file, send_from_directory
 import stats
 from werkzeug.security import safe_join
 from openpyxl import Workbook
@@ -64,43 +65,21 @@ def home():
 
 @app.get('/malumotlar')
 def directory():
-    if request.args.get('view') == '1':
-        region = request.args.get('region', '')
-        names = json.loads(Path('web/directory/regions.json').read_text())
-        parts = ['Ochiq Mahalla']
-        if region in map(str, range(len(names))):
-            parts.insert(0, names[int(region)])
-            groups = json.loads(Path(f'web/directory/{region}.json').read_text())
-            district = groups.get(request.args.get('district'))
-            if district:
-                parts.insert(0, district[0])
-                mahalla = dict(district[1]).get(request.args.get('mahalla'))
-                if mahalla:
-                    parts.insert(0, mahalla)
-        pin = request.args.get('pin', '')
-        if pin and len(parts) >= 3:
-            if pin.startswith('school|'):
-                from base64 import b64decode
-                from gzip import decompress
-                schools = json.loads(decompress(b64decode(Path('web/giga-profiles.b64').read_bytes())))
-                fields = pin.split('|', 3)
-                if len(fields) == 4:
-                    name = next((row[2] for row in schools if row[2] == fields[3]
-                                 and str(row[0]) == fields[2] and str(row[1]) == fields[1]), None)
-                    if name:
-                        parts.insert(0, name)
-            else:
-                health = json.loads(Path('web/national-health.json').read_text())
-                row = next((item for item in health if item[2] == pin), None)
-                if row:
-                    lang_index = {'uz': 6, 'ru': 7, 'en': 8}.get(request.args.get('lang'), 6)
-                    name = row[lang_index] or row[5]
-                    if name:
-                        parts.insert(0, name)
-        title = escape(' · '.join(parts))
-        html = Path('web/index.html').read_text()
-        return html.replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title>' + preview_tags(title, 'Ochiq Mahalla: mahalla ma’lumotlari katalogi.'))
-    return send_from_directory('web','index.html')
+    """Retired directory page (earlier version). Old shared links go to the matching passport, district or region."""
+    lang = request.args.get('lang')
+    suffix = '?' + urlencode({'lang': lang}) if lang in ('uz', 'uzc', 'ru', 'en') else ''
+    mahalla, district = request.args.get('mahalla', ''), request.args.get('district', '')
+    if mahalla in passport_ids():
+        return redirect('/mahalla/' + mahalla + suffix, 301)
+    if district in passport_meta()['districts']:
+        return redirect('/tuman/' + district + suffix, 301)
+    region = request.args.get('region', '')
+    names = json.loads(Path('web/directory/regions.json').read_text()) if Path('web/directory/regions.json').is_file() else []
+    if region.isdigit() and int(region) < len(names):
+        key = next((k for k, v in passport_meta()['regions'].items() if v == names[int(region)]), None)
+        if key:
+            return redirect('/hudud/' + key + suffix, 301)
+    return redirect('/mahalla' + suffix, 301)
 
 @app.get('/assets/<path:name>')
 def assets(name):
@@ -336,7 +315,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/yuklash', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]

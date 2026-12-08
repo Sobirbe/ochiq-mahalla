@@ -201,3 +201,32 @@
 .om-news{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.om-news-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}.om-news-item h2{margin:4px 0 6px;font-size:19px}.om-news-item p{margin:0 0 6px}.om-news-meta{font-size:13px;color:#55665F}.om-news-kind{font-weight:600}.om-hm{display:inline-flex;align-items:center;gap:6px;min-width:150px}.om-hm .om-bar-track{flex:1;min-width:80px}
 @media(min-width:761px) and (max-width:1440px){.om-top{gap:10px 14px}.om-nav a{padding:8px 8px;font-size:13.5px}.om-lang button{padding:8px 9px}}
 @media(min-width:761px) and (max-width:1360px){.om-nav a{padding:7px 6px;font-size:13px}.om-brand span{font-size:18px}}
+/* Home: three ways to find a mahalla, passport preview, explore cards. */
+.om-find{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr) auto;gap:14px;background:#fff;color:var(--ink);border-radius:16px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.om-find-way{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.om-find-way strong{display:block;font-size:14px;margin:3px 0 8px}
+.om-find-n{width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--lime);font-weight:700;font-size:14px;display:grid;place-items:center}
+.om-find .om-home-search input{min-height:46px;font-size:15px;border:1px solid #C9D6CE;border-radius:10px;box-shadow:none}
+.om-find-cascade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.om-find-cascade select{min-height:46px;border:1px solid #C9D6CE;border-radius:10px;padding:0 10px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink);min-width:0}
+.om-find-cascade select:disabled{background:#F2F5F1;color:#8A9A93}
+.om-find .om-btn-lime{min-height:46px;display:inline-flex;align-items:center;white-space:nowrap}
+.om-home-notice>summary{cursor:pointer;font-size:14.5px;list-style:none}
+.om-home-notice>summary::-webkit-details-marker{display:none}
+.om-home-notice>summary span{color:var(--accent);font-weight:600;text-decoration:underline;white-space:nowrap}
+.om-home-notice[open]>summary{margin-bottom:8px;font-weight:600}
+.om-home-notice[open]>summary span{display:none}
+.om-home-passport{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:18px 0}
+.om-home-passport h2{margin:0 0 6px;font-size:22px}.om-home-passport p{margin:0;font-size:14.5px;color:#3F534C}
+.om-home-sections{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.om-home-sections li{background:#EEF5EC;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:500}
+.om-home-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.om-home-explore{margin:26px 0 8px}.om-home-explore>h2{font-size:20px;margin:0 0 12px}
+.om-home-explore .om-home-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.om-home-card h3{margin:4px 0 0;font-size:18px}.om-home-card h3 a{color:var(--ink);text-decoration:none}.om-home-card h3 a::after{content:' →';color:var(--accent)}
+.om-home-card:hover{transform:none}
+.om-home-links{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.om-home-links a{display:inline-block;font-size:13px;padding:4px 10px;border-radius:999px;background:#EEF5EC;color:#0F5A4A;text-decoration:none;font-weight:600}.om-home-links a:hover{background:#DDEFD3}
+.om-home-scope{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+@media (max-width:1000px){.om-find{grid-template-columns:1fr}.om-home-explore .om-home-cards{grid-template-columns:1fr 1fr}.om-home-passport{grid-template-columns:1fr}.om-home-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.om-find{padding:14px}.om-find-cascade{grid-template-columns:1fr}.om-home-explore .om-home-cards,.om-home-sections{grid-template-columns:1fr}.om-home-stats{grid-template-columns:1fr 1fr}.om-home-hero .om-home-map{order:3}}

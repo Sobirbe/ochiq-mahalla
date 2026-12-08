@@ -89,8 +89,15 @@ for path, page in (('/taqqoslash?lang=en&ids=52', b'data-page="compare"'), ('/og
     response = client.get(path)
     assert response.status_code == 200 and page in response.data and b'insight.js' in response.data
 assert b'/taqqoslash' in client.get('/assets/compare.html').data
-assert b'data-page="home"' in client.get('/').data and b'/taqqoslash' in client.get('/malumotlar').data
-assert client.get('/?view=1&region=0').status_code == 200 and b'directory.js' in client.get('/?view=1&region=0').data
+assert b'data-page="home"' in client.get('/').data
+# The retired directory page forwards old shared links to the passport, district or region they pointed at.
+old_link = client.get('/malumotlar?view=1&region=0&district=1703202&mahalla=306001&lang=en')
+assert old_link.status_code == 301 and old_link.headers['Location'].endswith('/mahalla/306001?lang=en'), old_link.headers.get('Location')
+assert client.get('/?view=1&region=0&district=1703202').headers['Location'].endswith('/tuman/1703202')
+assert client.get('/malumotlar').headers['Location'].endswith('/mahalla')
+# One shared menu (nav.js) on every page shell.
+for path in ('/', '/xarita', '/mahalla', '/mahalla/306001', '/tuman'):
+    assert b'/assets/nav.js' in client.get(path).data, path
 assert b'/taqqoslash' in client.get('/assets/mahalla.js').data
 ids = client.get('/assets/passport/ids.json').json
 assert len(ids) == 9471 and ids['52'] == '1718236'

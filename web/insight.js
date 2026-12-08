@@ -36,17 +36,7 @@ const distName=c=>M.districts[c][0], regName=c=>M.regions[M.districts[c][1]];
 function chrome(){
  document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
- const link=(href,label,active)=>h('a',{href,'aria-current':active?'page':null},label);
- document.getElementById('omNav').replaceChildren(
-  link('/xarita?lang='+lang,t('Xarita','Карта','Map')),
-  link(tray[0]?'/mahalla/'+tray[0]+'?lang='+lang:'/mahalla?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
-  link('/tuman'+(DCODE&&PAGE==='district'?'/'+DCODE:'')+'?lang='+lang,t('Tumanlar','Районы','Districts'),PAGE==='district'||PAGE==='districts'||PAGE==='region'||PAGE==='regions'),
-  link('/maktablar?lang='+lang,t('Maktablar','Школы','Schools'),PAGE==='schools'),
-  link('/bogchalar?lang='+lang,t('Bog‘chalar','Детские сады','Kindergartens'),PAGE==='kids'),
-  link('/ogohlantirish?lang='+lang,t('Erta ogohlantirish','Раннее предупреждение','Early warning'),PAGE==='warning'),
-  link('/taqqoslash?'+new URLSearchParams(tray.length?{lang,ids:tray.join(',')}:{lang}),t('Taqqoslash','Сравнение','Compare'),PAGE==='compare'),
-  link('/metodologiya?lang='+lang,t('Metodologiya','Методология','Methodology'),PAGE==='method'),
-  link('/yuklash?lang='+lang,t('Ma’lumotlar','Данные','Data'),PAGE==='data'));
+ window.OMNav&&OMNav.render({lang,t,page:PAGE,mahalla:tray[0]||null,district:DCODE&&PAGE==='district'?DCODE:null});
  document.getElementById('omFoot').replaceChildren(h('p',null,t('Tadqiqot loyihasi. Model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi.','Исследовательский проект. Модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project. Modelled and satellite-derived estimates do not substitute for official mahalla statistics.'),' ',h('span',null,t('Ma’lumotlar nashri','Выпуск данных','Data release')+' '+M.version.split('·').pop().trim()),' · ',h('a',{href:'/yangiliklar?lang='+lang},t('Yangiliklar','Что нового','What’s new')),' · ',h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'))));
 }
 function setUrl(params){const u=new URL(location.href);u.searchParams.set('lang',lang);for(const [k,v] of Object.entries(params))v==null||v===''?u.searchParams.delete(k):u.searchParams.set(k,v);history.replaceState(null,'',u.toString().replace(/%2C/g,','))}
@@ -309,7 +299,7 @@ const ICON={tuman:'<path d="M4 20V10l5-4 5 4v10M14 20V6l6-2v16M3 20h18M7 13h4M7 
 const icon=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[k];return s};
 // Home-page notice on the vintage of mahalla boundaries (numbers from mahalla_count.json when loaded).
 function boundaryNotice(){const y=MC?MC.year:2026,py=MC?MC.prev_year:2025,a=MC?num(MC.series[String(py)],0):'9 452',b=MC?num(MC.national,0):'8 994',n=num(M.mahallas,0);
- return h('section',{class:'om-home-notice',role:'note'},h('h2',null,t('Mahalla chegaralari va joylashuvi haqida','О границах и расположении махаллей','About mahalla boundaries and locations')),
+ return h('details',{class:'om-home-notice',role:'note'},h('summary',null,t(`Xaritada ${n} ta mahalla ${py}-yilgi birlashtirishdan oldingi chegaralarda ko‘rsatilgan; rasmiy soni ${y}-yilda ${b} ta (SIAT).`,`На карте ${n} махаллей в границах до укрупнения ${py} г.; официальное число в ${y} г. — ${b} (SIAT).`,`The map shows ${n} mahallas within their pre-${py} consolidation boundaries; the official count for ${y} is ${b} (SIAT).`),' ',h('span',null,t('Batafsil','Подробнее','Details'))),
   h('p',null,t(`Xaritadagi ${n} ta mahalla chegarasi ${py}-yilda o‘tkazilgan mahallalarni birlashtirishdan oldingi holatni aks ettiradi. Rasmiy ma’lumotlarga ko‘ra, mahallalar soni ${py}-yilda ${a} ta, ${y}-yilda ${b} ta (SIAT). Viloyat Kengashlarining e’lon qilingan qarorlari bo‘yicha birlashtirilgan mahallalar xaritada va pasportlarda qo‘shilgan mahalla nomi bilan belgilangan. Qarori hali kiritilmagan hududlarda mahalla avvalgi nomi va chegarasi bilan ko‘rsatilishi mumkin. Rasmiy son har hafta yangilanadi.`,
    `Границы ${n} махаллей на карте отражают состояние до укрупнения махаллей в ${py} г. По официальным данным, число махаллей составило ${a} в ${py} г. и ${b} в ${y} г. (SIAT). Махалли, объединённые по опубликованным решениям областных Кенгашей, отмечены на карте и в паспортах с указанием махалли-правопреемника. В регионах, решения по которым ещё не внесены, махалля может отображаться под прежним названием и в прежних границах. Официальное число обновляется еженедельно.`,
    `The ${n} mahalla boundaries on the map reflect the situation before the ${py} consolidation of mahallas. According to official statistics, the number of mahallas was ${a} in ${py} and ${b} in ${y} (SIAT). Mahallas merged under published regional council decisions are labelled on the map and in the passports with the mahalla they joined. In regions whose decisions have not yet been incorporated, a mahalla may still appear under its former name and boundary. The official count is refreshed weekly.`)),
@@ -330,49 +320,66 @@ function principles(compact){return h('section',{class:'om-principles'+(compact?
  h('ul',null,PRINCIPLES.map(([k,title,text])=>h('li',null,(()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=PICON[k];return s})(),h('strong',null,pick(title)),h('span',null,pick(text))))))}
 function renderHome(){
  document.title='Ochiq Mahalla — '+t('O‘zbekiston mahallalari ochiq ma’lumotlari','открытые данные махаллей Узбекистана','open data on Uzbekistan’s mahallas');chrome();setUrl({});
- const app=document.getElementById('app');const W=window.OMG;
+ const app=document.getElementById('app');
+ const go=id=>{location.href='/mahalla/'+id+'?lang='+lang};
+ // 1) Search by name
  const results=h('div',{class:'om-results',role:'listbox'});
- const go=r=>{location.href='/mahalla/'+r[0]+'?lang='+lang};
- const input=h('input',{type:'search',id:'homeSearch',autocomplete:'off',placeholder:t('Mahalla yoki tuman nomi…','Название махалли или района…','Search by mahalla or district…'),'aria-label':t('Mahalla qidirish','Поиск махалли','Search mahalla'),
+ const input=h('input',{type:'search',id:'homeSearch',autocomplete:'off',placeholder:t('Masalan: Navbahor','Например: Навбахор','e.g. Navbahor'),'aria-label':t('Mahalla qidirish','Поиск махалли','Search mahalla'),
   onfocus:()=>ensureNames(),oninput:async e=>{const q=norm(e.target.value.trim());results.replaceChildren();if(q.length<2)return;await ensureNames();if(norm(e.target.value.trim())!==q)return;const hits=[];
    for(const r of NAMES){if(hits.length>=8)break;if(norm(r[1]).includes(q))hits.push(r)}
    if(hits.length<8)for(const r of NAMES){if(hits.length>=8)break;if(!hits.includes(r)&&norm(distName(r[2])).includes(q))hits.push(r)}
-   results.replaceChildren(...hits.map(r=>h('button',{type:'button',role:'option',onclick:()=>go(r)},h('strong',null,r[1]),h('span',null,distName(r[2])+' · '+regName(r[2])))));
+   results.replaceChildren(...hits.map(r=>h('button',{type:'button',role:'option',onclick:()=>go(r[0])},h('strong',null,r[1]),h('span',null,distName(r[2])+' · '+regName(r[2])))));
    if(!hits.length)results.append(h('p',{class:'om-fine'},t('Topilmadi','Не найдено','No matches')))},
   onkeydown:e=>{if(e.key==='Enter'){const b=results.querySelector('button');b&&b.click()}}});
+ // 2) Region → district → mahalla
+ const byName=(a,b)=>a[1].localeCompare(b[1],loc());
+ const opt=(v,l)=>h('option',{value:v},l);
+ const mSel=h('select',{'aria-label':t('Mahalla','Махалля','Mahalla'),disabled:true,onchange:e=>{if(e.target.value)go(e.target.value)}},opt('',t('Mahalla…','Махалля…','Mahalla…')));
+ const dSel=h('select',{'aria-label':t('Tuman yoki shahar','Район или город','District or city'),disabled:true,onchange:async e=>{const c=e.target.value;mSel.replaceChildren(opt('',t('Mahalla…','Махалля…','Mahalla…')));mSel.disabled=!c;if(!c)return;await ensureNames();
+   mSel.append(...NAMES.filter(r=>r[2]===c).map(r=>[r[0],r[1]]).sort(byName).map(([id,n])=>opt(id,n)));mSel.focus()}},opt('',t('Tuman…','Район…','District…')));
+ const rSel=h('select',{'aria-label':t('Hudud','Регион','Region'),onfocus:()=>ensureNames(),onchange:e=>{const k=e.target.value;dSel.replaceChildren(opt('',t('Tuman…','Район…','District…')));mSel.replaceChildren(opt('',t('Mahalla…','Махалля…','Mahalla…')));mSel.disabled=true;dSel.disabled=!k;if(!k)return;
+   dSel.append(...Object.entries(M.districts).filter(([,d])=>d[1]===k).map(([c,d])=>[c,d[0]]).sort(byName).map(([c,n])=>opt(c,n)));dSel.focus()}},
+  opt('',t('Hudud…','Регион…','Region…')),Object.entries(M.regions).sort(byName).map(([k,n])=>opt(k,n)));
+ const way=(n,label,...kids)=>h('div',{class:'om-find-way'},h('span',{class:'om-find-n'},n),h('div',null,h('strong',null,label),...kids));
+ const finder=h('div',{class:'om-find'},
+  way('1',t('Nomi bo‘yicha qidiring','Найдите по названию','Search by name'),h('div',{class:'om-search om-home-search'},input,results)),
+  way('2',t('Ro‘yxatdan tanlang','Выберите из списка','Pick from the list'),h('div',{class:'om-find-cascade'},rSel,dSel,mSel)),
+  way('3',t('Xaritada bosing','Нажмите на карте','Click on the map'),h('a',{class:'om-btn om-btn-lime',href:'/xarita?lang='+lang},t('Xaritani ochish →','Открыть карту →','Open the map →'))));
  const br=HERO.breaks,cls=['#1f4d42','#2f6a55','#4c9468','#8fca78','#dff58e'];
  const legend=h('div',{class:'om-hero-legend'},h('span',null,t('Aholi zichligi, kishi/km²','Плотность, чел./км²','People per km²')),
   h('ul',null,cls.map((c,i)=>h('li',null,h('i',{style:'background:'+c}),i===0?'<'+num(br[0],0):i===4?'≥'+num(br[3],0):num(br[i-1],0)+'–'+num(br[i],0)))));
  const hero=h('section',{class:'om-home-hero'},
-  h('div',{class:'om-home-copy'},h('p',{class:'om-kicker'},t('9 471 mahalla · 14 hudud · ochiq ma’lumot','9 471 махалля · 14 регионов · открытые данные','9,471 mahallas · 14 regions · open data')),
-   h('h1',null,t('O‘zbekiston mahallalari bo‘yicha ochiq ma’lumotlar observatoriyasi','Открытая обсерватория данных по махаллям Узбекистана','An open data observatory for Uzbekistan’s mahallas')),
-   h('p',{class:'om-lead'},t('Demografiya, iqlim, atrof-muhit, tabiiy xavflar va ijtimoiy xizmatlarga yetib borish ko‘rsatkichlari mahalla darajasida — har biri manbasi, metodologiyasi va ma’lumot turi bilan.','Показатели демографии, климата, окружающей среды, природных рисков и доступности социальных услуг на уровне махалли — каждый с источником, методологией и типом данных.','Indicators of demography, climate, environment, natural hazards and access to social services at mahalla level, each documented with its source, method and evidence type.')),
-   h('div',{class:'om-search om-home-search'},input,results),
-   h('div',{class:'om-home-actions'},h('a',{class:'om-btn om-btn-lime',href:'/xarita?lang='+lang},t('Xaritani ochish','Открыть карту','Open the map')),
-    h('a',{class:'om-btn om-btn-ghost',href:'/metodologiya?lang='+lang},t('Metodologiya va manbalar','Методология и источники','Methodology and sources')))),
+  h('div',{class:'om-home-copy'},h('p',{class:'om-kicker'},t('Ochiq ma’lumotlar observatoriyasi','Открытая обсерватория данных','Open data observatory')),
+   h('h1',null,t('O‘zbekistonning har bir mahallasi haqida ochiq ma’lumot','Открытые данные о каждой махалле Узбекистана','Open data on every mahalla in Uzbekistan')),
+   h('p',{class:'om-lead'},t('Mahallani tanlang va uning raqamli pasportini oching: aholi va 2035-yilgacha prognoz, maktab va bog‘chalarga yetib borish, iqlim, atrof-muhit va xavf omillari — tuman, hudud va respublika bilan solishtirilgan holda.','Выберите махаллю и откройте её цифровой паспорт: население и прогноз до 2035 г., доступность школ и детских садов, климат, окружающая среда и риски — в сравнении с районом, регионом и страной.','Choose a mahalla to open its digital passport: population and a projection to 2035, access to schools and kindergartens, climate, environment and hazards, each benchmarked against its district, region and the country.'))),
   h('a',{class:'om-home-map',href:'/xarita?lang='+lang+'&layer=wp_density',title:t('Xaritada ochish','Открыть на карте','Open on the map')},
-   h('img',{src:'/assets/atlas/hero.svg',alt:t('O‘zbekiston mahallalari aholi zichligi bo‘yicha','Махалли Узбекистана по плотности населения','Uzbekistan’s mahallas by population density'),width:'1000',height:'651'}),legend));
- const sig=M.signals;
+   h('img',{src:'/assets/atlas/hero.svg',alt:t('O‘zbekiston mahallalari aholi zichligi bo‘yicha','Махалли Узбекистана по плотности населения','Uzbekistan’s mahallas by population density'),width:'1000',height:'651'}),legend),
+  finder);
+ // What a passport contains, with a worked example.
+ const SECTIONS=[['Aholi va 2035-yilgacha prognoz','Население и прогноз до 2035 г.','Population and 2035 projection'],['Maktablar: piyoda yetib borish','Школы: пешая доступность','Schools: walking access'],['Bog‘chalar va xizmatlar','Детские сады и услуги','Kindergartens and services'],['Harorat va o‘simlik qoplami','Температура и растительность','Heat and vegetation'],['Iqlim va suv','Климат и вода','Climate and water'],['Xavf omillari','Факторы риска','Hazards'],['Tuman iqtisodiyoti (SIAT)','Экономика района (SIAT)','District economy (SIAT)'],['2035 ssenariylari','Сценарии 2035','2035 scenarios']];
+ const passport=h('section',{class:'om-home-passport'},
+  h('div',null,h('h2',null,t('Mahalla pasportida nimalar bor','Что содержит паспорт махалли','What a mahalla passport contains')),
+   h('p',null,t('Har bir ko‘rsatkich manbasi, davri va ma’lumot turi (rasmiy, sun’iy yo‘ldosh, model yoki ssenariy) bilan beriladi. Pasportni PDF, Excel yoki CSV ko‘rinishida yuklab olish, havola yoki QR-kod orqali ulashish mumkin.','Каждый показатель приводится с источником, периодом и типом данных (официальные, спутниковые, модель или сценарий). Паспорт можно скачать в PDF, Excel или CSV и поделиться им по ссылке или QR-коду.','Every indicator shows its source, period and evidence type (official, satellite, model or scenario). Passports can be downloaded as PDF, Excel or CSV and shared by link or QR code.')),
+   h('div',{class:'om-home-actions'},h('a',{class:'om-btn om-btn-primary',href:'/mahalla/52?lang='+lang},t('Namunani ko‘rish: Yangi Vag‘ashti (Urgut) →','Посмотреть пример: Янги Вагашти (Ургут) →','See an example: Yangi Vag‘ashti (Urgut) →')))),
+  h('ul',{class:'om-home-sections'},SECTIONS.map(s=>h('li',null,pick(s)))));
  const stats=h('section',{class:'om-home-stats'},[
   [num(M.mahallas,0),t('mahalla xaritada','махаллей на карте','mahallas mapped')],
-  ['42',t('xarita qatlami','слоя карты','map layers')],
-  [String(SRC_ORDER.length-1),t('ma’lumot manbasi','источников данных','data sources')],
-  [num(sig[1].count,0),t('mahallada barqaror signal','махаллей с устойчивым сигналом','mahallas with a robust signal')],
-  [num(1.7,1)+' '+t('mln','млн','mn'),t('bola bog‘cha navbatida','детей в очереди в сады','children waiting for kindergarten')]].map(([n,l])=>h('div',null,h('strong',null,n),h('span',null,l))));
- const card=(k,href,title,desc,fact)=>h('a',{class:'om-home-card',href},h('span',{class:'om-home-icon'},icon(k)),h('h2',null,title),h('p',null,desc),fact?h('small',null,fact):null);
- const cards=h('section',{class:'om-home-cards'},
-  card('map','/xarita?lang='+lang,t('Milliy xarita','Национальная карта','National map'),t('Mavzuli qatlamlar mahalla, tuman va hudud darajasida; aholi dinamikasi 2015–2035.','Тематические слои на уровне махалли, района и региона; динамика населения 2015–2035 гг.','Thematic layers at mahalla, district and region level; population 2015–2035.')),
-  card('passport',tray[0]?'/mahalla/'+tray[0]+'?lang='+lang:'/mahalla?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport'),t('Mahallaning to‘liq profili: tuman, hudud va respublika ko‘rsatkichlari bilan qiyoslash, o‘xshash mahallalar, PDF hisobot.','Полный профиль махалли: сопоставление с районом, регионом и страной, сходные махалли, отчёт в PDF.','A complete mahalla profile, benchmarked against its district, region and the country, with comparable mahallas and a PDF report.')),
-  card('tuman','/tuman?lang='+lang,t('Tuman profillari','Профили районов','District profiles'),t('205 tuman va shahar: demografiya, mehnat bozori, sog‘liqni saqlash va infratuzilma; 2010-yildan buyon dinamika va reyting.','205 районов и городов: демография, рынок труда, здравоохранение и инфраструктура; динамика с 2010 г. и рейтинги.','205 districts and cities: demography, labour market, health and infrastructure, with trends since 2010 and rankings.'),t('Rasmiy SIAT ma’lumotlari','Официальные данные SIAT','Official SIAT data')),
-  card('kids','/bogchalar?lang='+lang,t('Maktabgacha ta’lim','Дошкольное образование','Pre-school education'),t('Navbat, qamrov darajasi va mahalla darajasidagi talab.','Очередь, уровень охвата и спрос на уровне махалли.','Waiting lists, enrolment coverage and demand at mahalla level.'),t('Qamrov 73,5% — maqsad 78%','Охват 73,5% — цель 78%','Coverage 73.5% vs 78% target')),
-  card('warn','/ogohlantirish?lang='+lang,t('Erta ogohlantirish','Раннее предупреждение','Early warning'),t('Bir vaqtda bir nechta ekologik bosim kuzatilayotgan mahallalar — joyida tekshirish uchun ustuvorlik ro‘yxati.','Махалли с одновременным действием нескольких экологических нагрузок — приоритеты для проверки на месте.','Mahallas exposed to several environmental pressures at once, prioritised for field verification.'),t(`${num(sig[0].count,0)} mahallada kamida ikki bosim`,`${num(sig[0].count,0)} махаллей с двумя и более нагрузками`,`${num(sig[0].count,0)} mahallas with 2+ pressures`)),
-  card('compare','/taqqoslash?lang='+lang,t('Taqqoslash','Сравнение','Compare'),t('To‘rttagacha mahallani barcha ko‘rsatkichlar va respublika medianasi bo‘yicha qiyoslash.','Сопоставление до четырёх махаллей по всем показателям и медиане по стране.','Side-by-side comparison of up to four mahallas across all indicators and the national median.')),
-  card('method','/metodologiya?lang='+lang,t('Metodologiya','Методология','Methodology'),t('Ko‘rsatkichlar ta’rifi, hisoblash usuli, xalqaro standartlar va manbalar.','Определения показателей, методы расчёта, международные стандарты и источники.','Indicator definitions, computation methods, international standards and sources.')));
- const about=h('section',{class:'om-home-about'},
-  h('div',null,h('h2',null,t('Ochiqlik','Открытость','Openness')),h('p',null,t('Barcha ma’lumotlar ochiq manbalarga asoslangan, qayta ishlash kodi GitHub’da e’lon qilingan. Natijalar CSV, Excel, GeoJSON va PDF formatlarida taqdim etiladi.','Все данные основаны на открытых источниках, код обработки опубликован на GitHub. Результаты доступны в форматах CSV, Excel, GeoJSON и PDF.','All data derive from open sources and the processing code is published on GitHub. Results are available as CSV, Excel, GeoJSON and PDF.')),h('a',{href:'/haqida?lang='+lang+'#cite'},t('Iqtibos keltirish →','Как цитировать →','How to cite →'))),
-  h('div',null,h('h2',null,t('Takrorlanuvchanlik','Воспроизводимость','Reproducibility')),h('p',null,t('Har bir ko‘rsatkich izoh (ⓘ), manba va ma’lumot turi bilan belgilangan: rasmiy statistika, sun’iy yo‘ldosh, model, ssenariy yoki eksperimental baho.','Каждый показатель сопровождается пояснением (ⓘ), источником и типом данных: официальная статистика, спутниковые данные, модель, сценарий или экспериментальная оценка.','Each indicator carries an explanatory note (ⓘ), its source and an evidence type: official statistics, satellite data, model, scenario or experimental estimate.')),h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya →','Методология →','Methodology →'))),
-  h('div',null,h('h2',null,t('Qo‘llanish chegaralari','Ограничения применения','Scope and limitations')),h('p',null,t('Model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi. Mahalla chegaralari ochiq manbalardan tuzilgan va rasmiy kadastr chegarasi hisoblanmaydi.','Модельные и спутниковые оценки не заменяют официальную статистику махаллей. Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами.','Modelled and satellite estimates do not substitute for official mahalla statistics. Mahalla boundaries are compiled from open sources and are not an official cadastral delineation.')),h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Cheklovlar →','Ограничения →','Limitations →'))));
- app.replaceChildren(hero,boundaryNotice(),stats,cards,principles(true),about);
+  [num(Object.keys(M.districts).length,0),t('tuman va shahar','районов и городов','districts and cities')],
+  [num(Object.keys(M.regions).length,0),t('hudud','регионов','regions')],
+  [String(SRC_ORDER.length-1),t('ochiq ma’lumot manbasi','открытых источников данных','open data sources')]].map(([n,l])=>h('div',null,h('strong',null,n),h('span',null,l))));
+ const card=(k,href,title,desc,links)=>h('div',{class:'om-home-card'},h('span',{class:'om-home-icon'},icon(k)),h('h3',null,h('a',{href},title)),h('p',null,desc),links?h('ul',{class:'om-home-links'},links.map(([u,l])=>h('li',null,h('a',{href:u},l)))):null);
+ const L=p=>p+(p.includes('?')?'&':'?')+'lang='+lang;
+ const explore=h('section',{class:'om-home-explore'},h('h2',null,t('Boshqa yo‘llar bilan o‘rganing','Другие способы изучения','Other ways to explore')),
+  h('div',{class:'om-home-cards'},
+   card('map',L('/xarita'),t('Milliy xarita','Национальная карта','National map'),t('Barcha mahallalarni bitta ko‘rsatkich bo‘yicha ranglab ko‘ring va 2015–2035-yillardagi o‘zgarishni kuzating.','Раскрасьте все махалли по одному показателю и проследите изменения за 2015–2035 гг.','Colour every mahalla by one indicator and follow change from 2015 to 2035.')),
+   card('tuman',L('/hudud'),t('Hududlar va tumanlar','Регионы и районы','Regions and districts'),t('14 hudud va 205 tuman bo‘yicha rasmiy SIAT statistikasi: 2010-yildan buyon dinamika va reyting.','Официальная статистика SIAT по 14 регионам и 205 районам: динамика с 2010 г. и рейтинги.','Official SIAT statistics for 14 regions and 205 districts, with trends since 2010 and rankings.')),
+   card('kids',L('/maktablar'),t('Mavzular','Темы','Topics'),t('Mamlakat miqyosidagi tahliliy sahifalar.','Аналитические страницы по всей стране.','Nationwide analytical pages.'),
+    [[L('/maktablar'),t('Maktablar','Школы','Schools')],[L('/bogchalar'),t('Bog‘chalar','Детские сады','Kindergartens')],[L('/tibbiyot-xaritasi'),t('Tibbiyot muassasalari','Медицинские учреждения','Health facilities')],[L('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning')],[L('/taqqoslash'),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas')]]),
+   card('method',L('/yuklash'),t('Ochiq ma’lumotlar','Открытые данные','Open data'),t('Jadvallarni CSV, Excel va GeoJSON formatida yuklab oling (CC BY 4.0); usul va cheklovlar metodologiyada.','Скачайте таблицы в CSV, Excel и GeoJSON (CC BY 4.0); методы и ограничения — в методологии.','Download tables as CSV, Excel and GeoJSON (CC BY 4.0); methods and limitations are in the methodology.'),
+    [[L('/yuklash'),t('Yuklab olish','Скачать','Downloads')],[L('/metodologiya'),t('Metodologiya','Методология','Methodology')],[L('/haqida#cite'),t('Iqtibos keltirish','Как цитировать','How to cite')]])));
+ app.replaceChildren(hero,boundaryNotice(),passport,stats,explore,
+  h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalardan tuzilgan va rasmiy kadastr chegarasi hisoblanmaydi. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
+   h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Cheklovlar →','Ограничения →','Limitations →'))));
 }
 let HERO={breaks:[0,0,0,0]};
 
@@ -606,7 +613,6 @@ function renderData(){
    h('li',null,h('a',{href:'/download/xlsx?district=all'},t('Barcha mahalla pasportlari (Excel)','Все паспорта махаллей (Excel)','All mahalla passports (Excel)')),' · ',h('a',{href:'/download/csv?district=all'},'CSV'),' — ',t('28 ko‘rsatkich, holat, signallar, aholi 2015–2035, ko‘rsatkichlar lug‘ati bilan.','28 показателей, статусы, сигналы, население 2015–2035, со словарём.','28 indicators with status, signals and population 2015–2035, with an indicator sheet.')),
    h('li',null,h('a',{href:'/download/pdf?'+new URLSearchParams({region:'uz',lang})},t('O‘zbekiston profili (PDF)','Профиль Узбекистана (PDF)','Uzbekistan profile (PDF)')),' · ',h('a',{href:'/hudud?lang='+lang},t('hududlar profillari','профили регионов','region profiles')),' · ',h('a',{href:'/tuman?lang='+lang},t('tuman profillari','профили районов','district profiles'))),
    h('li',null,t('Mahalla chegaralari (GeoJSON): har bir tuman profilida va xaritada yuklab olinadi; manba — ','Границы махаллей (GeoJSON): скачиваются в профиле района и на карте; источник — ','Mahalla boundaries (GeoJSON): download from any district page or the map; source: '),h('a',{href:'https://github.com/pdlpad/SOATO',target:'_blank',rel:'noopener'},'pdlpad/SOATO'),'.'),
-   h('li',null,h('a',{href:'/malumotlar?lang='+lang},t('Interaktiv katalog (avvalgi versiya)','Интерактивный каталог (прежняя версия)','Interactive directory (earlier version)'))),
    h('li',null,t('Mashina o‘qiydigan katalog: ','Каталог для программ: ','Machine-readable catalogue: '),h('a',{href:'/api/datasets'},h('code',null,'/api/datasets')),t(' (JSON: nom, hajm, SHA-256, havola).',' (JSON: название, размер, SHA-256, ссылка).',' (JSON: name, size, SHA-256, link).'))));
  const lic=h('section',{class:'om-panel'},h('h2',null,t('Litsenziya va iqtibos','Лицензия и цитирование','Licence and citation')),
   h('p',null,t('Ma’lumotlar ','Данные распространяются по лицензии ','Data are released under '),h('a',{href:'https://creativecommons.org/licenses/by/4.0/',target:'_blank',rel:'noopener'},'CC BY 4.0'),t(' litsenziyasi ostida: manbani ko‘rsatgan holda erkin foydalaning. Kod — MIT.','. Используйте свободно с указанием источника. Код — MIT.',': use freely with attribution. Code: MIT.')),
