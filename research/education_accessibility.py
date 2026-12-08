@@ -120,7 +120,7 @@ for kind,name in [("school","giga-profiles"),("preschool","preschools")]:
     coords,info=facility_points(name);fxyz=xyz(coords[:,0],coords[:,1]);ftrees[kind]=cKDTree(fxyz)
     source={}
     if SNAP=="segment":
-        # Connect each facility to the nearest point on a road segment (Stage 13.6b): look at the segments
+        # Connect each facility to the nearest point on a road segment as well as the nearest node (Stage 13.6b): look at the segments
         # around the 12 nearest nodes; both segment ends become sources, costed by the perpendicular connector
         # plus the distance along the segment. Facilities without a segment within LIMIT fall back to nodes.
         dk,nk=tree.query(fxyz,k=12,workers=2);ip,ix_=graph.indptr,graph.indices
@@ -138,6 +138,12 @@ for kind,name in [("school","giga-profiles"),("preschool","preschools")]:
             d,a_,b_,t,L=best;off[f]=d
             if d<=LIMIT:
                 source[a_]=min(d+t*L,source.get(a_,math.inf));source[b_]=min(d+(1-t)*L,source.get(b_,math.inf))
+        # Keep the nearest-node connector as well: walking straight from that node is also valid, so a school
+        # is never farther than under the node method.
+        on,sn=tree.query(fxyz,workers=2);on=arc(on)
+        for d,i in zip(on,sn):
+            if d<=LIMIT:source[int(i)]=min(float(d),source.get(int(i),math.inf))
+        off=np.minimum(off,on)
         ok=off<=LIMIT
     else:
         off,sn=tree.query(fxyz,workers=2);off=arc(off)
