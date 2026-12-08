@@ -196,3 +196,4 @@
 .om-principles svg{grid-row:1/3;width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
 .om-principles strong{font-size:14.5px}.om-principles span{font-size:13.5px;line-height:1.5;color:#3F534C}
 .om-principles.is-compact{background:var(--brand);border-color:var(--brand);color:#fff}.om-principles.is-compact h2{color:#fff}.om-principles.is-compact span{color:#C9DDD5}.om-principles.is-compact svg{stroke:var(--lime)}
+.om-rline{display:block;width:100%;height:auto;margin:6px 0 2px}.om-rline .om-axis{font-size:10px;fill:#55665F}.om-range{color:#55665F}

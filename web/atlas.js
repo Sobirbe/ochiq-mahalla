@@ -47,11 +47,11 @@ const seriesFile=name=>{const key='~'+name;if(!FILES.has(key))FILES.set(key,file
 async function ensure(lay){if(lay.ready||!lay.load)return;if(!lay.loading)lay.loading=lay.load().then(()=>{lay.ready=true});await lay.loading}
 function buildLayers(){
  const L=[],n=V.ids.length,area=V.area;
- const years16=Array.from({length:16},(_,i)=>2015+i);
- L.push({id:'wp_pop',group:'demo',label:['Aholi soni, yillik baho','Население, годовая оценка','Population, annual estimate'],unit:'people',ramp:'blue',kind:'model',years:years16,proj:2025,
-  load:async function(){this.series=await seriesFile('wp')},period:'2015–2030',source:['2026 darajasi rasmiy tuman jamiga bog‘langan (SIAT); yillik o‘zgarish — WorldPop (2026–2030: prognoz)','Уровень 2026 г. привязан к итогам районов (SIAT); годовая динамика — WorldPop (2026–2030: прогноз)','2026 level anchored to official district totals (SIAT); annual change from WorldPop (2026–2030 projected)'],agg:'sum',changePct:true});
- L.push({id:'wp_density',group:'demo',label:['Aholi zichligi, yillik baho','Плотность населения, годовая оценка','Population density, annual estimate'],unit:'km2',ramp:'blue',kind:'model',years:years16,proj:2025,
-  load:async function(){const wp=await seriesFile('wp');this.series=wp.map(col=>col.map((v,i)=>v==null||!area[i]?null:v/area[i]));this.num=wp},den:area,period:'2015–2030',source:['Yillik aholi bahosi ÷ mahalla maydoni','Годовая оценка населения ÷ площадь махалли','Annual population estimate ÷ mahalla area'],agg:'ratio',changePct:true});
+ const years16=Array.from({length:21},(_,i)=>2015+i);
+ L.push({id:'wp_pop',group:'demo',label:['Aholi soni, 1-yanvar','Население на 1 января','Population, 1 January'],unit:'people',ramp:'blue',kind:'model',years:years16,proj:2026,
+  load:async function(){this.series=await seriesFile('wp')},period:'2015–2035',source:['2015–2026: Statistika agentligining rasmiy tuman jami mahallalarga taqsimlangan; 2027–2035: BMT WPP 2024 asosidagi prognoz','2015–2026: официальные итоги районов (Агентство статистики), распределённые по махаллям; 2027–2035: прогноз на основе WPP 2024 ООН','2015–2026: official district totals (Statistics Agency) allocated to mahallas; 2027–2035: projection based on UN WPP 2024'],agg:'sum',changePct:true});
+ L.push({id:'wp_density',group:'demo',label:['Aholi zichligi','Плотность населения','Population density'],unit:'km2',ramp:'blue',kind:'model',years:years16,proj:2026,
+  load:async function(){const wp=await seriesFile('wp');this.series=wp.map(col=>col.map((v,i)=>v==null||!area[i]?null:v/area[i]));this.num=wp},den:area,period:'2015–2035',source:['Yillik aholi bahosi ÷ mahalla maydoni','Годовая оценка населения ÷ площадь махалли','Annual population estimate ÷ mahalla area'],agg:'ratio',changePct:true});
  M.indicators.forEach((ind,i)=>{
   if(ind.group==='alt'||ind.hidden)return;
   const st=STYLE[ind.key]||['blue'];
@@ -235,7 +235,7 @@ function select(i,fly){selected=i;chrome();outline(level==='mahalla'?i:null);if(
 
 let pending=0;
 async function chooseLayer(l){const ticket=++pending;if(!l.ready&&l.load){els.legend.classList.add('is-loading');try{await ensure(l)}catch(err){console.error(err);els.legend.classList.remove('is-loading');return}els.legend.classList.remove('is-loading');if(ticket!==pending)return}
- layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(2025);if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh()}
+ layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(l.proj===2026?2026:2025);if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh()}
 
 function renderLegend(){
  const lay=layer,cols=lay.colors,u=unitFor(lay),isChange=mode==='change'&&lay.years;
@@ -251,7 +251,7 @@ function renderLegend(){
    h('div',{class:'om-slider'},h('input',{type:'range',min:String(mode==='change'?1:0),max:String(yrs.length-1),value:String(year),'aria-label':t('Yil','Год','Year'),'aria-valuetext':String(yrs[year]),oninput:e=>{year=+e.target.value;refresh()}}),
     h('div',{class:'om-ticks'},yrs.map((y,j)=>(yrs.length<8||j%5===0||j===yrs.length-1)?h('span',{style:`left:${100*j/(yrs.length-1)}%`,class:lay.proj&&y>lay.proj?'is-proj':''},String(y)):null))),
    h('div',{class:'om-mode',role:'group'},['value','change'].map(m=>h('button',{type:'button','aria-pressed':String(mode===m),onclick:()=>{mode=m;if(m==='change'&&year===0)year=yrs.length-1;refresh()}},m==='value'?t('Qiymat','Значение','Value'):t('O‘zgarish','Изменение','Change'))))));
-  if(proj)parts.push(h('p',{class:'om-proj'},t('2026–2030: prognoz, kuzatuv emas','2026–2030: прогноз, не наблюдение','2026–2030: projection, not observation')));
+  if(proj)parts.push(h('p',{class:'om-proj'},t('2027–2035: prognoz, kuzatuv emas','2027–2035: прогноз, не наблюдение','2027–2035: projection, not observation')));
  }
  if(lay.points)parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg'}),t('Bog‘chalar (OpenStreetMap: 2 223 ta, mamlakatda ~37 ming — xarita to‘liq emas)','Детские сады (OpenStreetMap: 2 223, в стране ~37 тыс. — карта неполная)','Kindergartens (OpenStreetMap: 2,223 of ~37,000 nationwide — map incomplete)'),info('kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'))));
  parts.push(h('p',{class:'om-legend-src'},badge(lay.kind),' ',Array.isArray(lay.source)?pick(lay.source):lay.source||''));
@@ -300,8 +300,8 @@ function renderDetail(){
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5'),
    lay.group==='kids'?[kp(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),
     kp(t('Bog‘chaga piyoda yetib borish (eksp.)','Пешая доступность детсада (эксп.)','Walking access to kindergarten (exp.)'),fmt((()=>{const l=layers.find(x=>x.id==='svc_kindergarten');if(!l.ready){ensure(l).then(renderDetail).catch(()=>{});return undefined}return l.values[i]})(),'%'))]:null),
-  MERGED&&MERGED.ids[id]?h('p',{class:'om-overlap om-merged'},t('Birlashtirilgan: ','Объединена с: ','Merged into: '),MERGED.ids[id][0].join(', '),' ('+MERGED.sources[MERGED.ids[id][1]].date.slice(0,4)+')'):null,
-  OVERLAP&&OVERLAP[id]?h('p',{class:'om-overlap'},t('Chegara boshqa mahalla bilan ustma-ust: ','Граница перекрывается с: ','Boundary overlaps: '),OVERLAP[id].slice(0,3).map(o=>o[1]+' ('+o[3]+'%)').join(', ')):null,
+  MERGED&&MERGED.ids[id]?h('p',{class:'om-overlap om-merged'},t('Birlashtirilgan: ','Объединена с: ','Merged into: '),MERGED.ids[id][0].join(', '),' ('+MERGED.sources[MERGED.ids[id][1]].date.slice(0,4)+')'):'',
+  OVERLAP&&OVERLAP[id]?h('p',{class:'om-overlap'},t('Chegara boshqa mahalla bilan ustma-ust: ','Граница перекрывается с: ','Boundary overlaps: '),OVERLAP[id].slice(0,3).map(o=>o[1]+' ('+o[3]+'%)').join(', ')):'',
   h('div',{class:'om-detail-actions'},h('a',{class:'om-btn om-btn-primary',href:'/mahalla/'+encodeURIComponent(id)+'?lang='+lang},t('To‘liq pasport','Полный паспорт','Full passport')),
    h('a',{class:'om-btn',href:compareHref(id)},t('Taqqoslash','Сравнить','Compare')),
    h('button',{type:'button',class:'om-btn',onclick:()=>zoomTo([i],15)},t('Yaqinlashtirish','Приблизить','Zoom in'))));
@@ -366,7 +366,7 @@ async function main(){
  buildLayers();prepareGeometry();
  layer=layers.find(l=>l.id===Q.get('layer'))||layers[0];
  await ensure(layer);
- if(layer.years){const y=layer.years.indexOf(+Q.get('year'));year=y>=0?y:Math.max(0,layer.years.indexOf(2025))}
+ if(layer.years){const y=layer.years.indexOf(+Q.get('year'));year=y>=0?y:Math.max(0,layer.years.indexOf(layer.proj===2026?2026:2025))}
  if(!['mahalla','tuman','hudud'].includes(level))level='mahalla';
  const mid=Q.get('m');if(mid){const i=V.ids.indexOf(mid);if(i>=0)selected=i}
  map=L.map('atlasMap',{zoomControl:true,preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);

@@ -5,6 +5,7 @@ Outputs (web/atlas/):
   values.json  every map layer as one array aligned with shapes.json ids
 Run after prepare_boundaries.py and prepare_passports.py. Standard library only.
 """
+import csv
 import json
 from pathlib import Path
 
@@ -133,7 +134,7 @@ def values(ids):
     out = {"version": meta["version"], "ids": ids, "name": [], "dist": [], "area": [], "flags": [],
            "ind": [[] for _ in range(n_ind)], "svc": [[] for _ in meta["services"]],
            "hist": {h["key"]: [[] for _ in h["years"]] for h in meta["history"]},
-           "wp": [[] for _ in range(16)]}
+           "wp": [[] for _ in range(21)]}
     hist_keys = [h["key"] for h in meta["history"]]
     for mid in ids:
         code, row = rows[mid]
@@ -149,7 +150,7 @@ def values(ids):
         for k, series in zip(hist_keys, hist):
             for y, v in enumerate(series or [None] * len(out["hist"][k])):
                 out["hist"][k][y].append(sig(v))
-        for y in range(16):
+        for y in range(21):  # 2015-2035: official to 2026, projection after (population.py)
             out["wp"][y].append(round(wp[y]) if wp and wp[y] is not None else None)
     return out
 
@@ -313,6 +314,14 @@ def kids(v, geoms):
         code = v["dist"][i]
         children = None if pop[i] is None or not district_pop[code] else round(district_kids[code] * pop[i] / district_pop[code])
         rows.append([children, v["svc"][j][i], round(lat, 4), round(lon, 4), int(pop[i] is not None and pop[i] > SUSPECT)])
+    # Stage 13.4: the same official counts allocated by three weights (research/kids_models). Rows get
+    # [min, max, number of methods] across the available methods; the shown figure is the SOATO method.
+    with open("research/kids_models/mahalla_age_3_5_models.csv", encoding="utf-8") as f:
+        models = {int(r["mahalla_id"]): [int(r[k]) for k in ("soato_2026", "worldpop_2025", "ghsl_2025") if r[k] != ""] for r in csv.DictReader(f)}
+    for i, row in enumerate(rows):
+        m = models.get(int(v["ids"][i]), [])
+        assert not m or row[0] is None or abs(m[0] - row[0]) <= 1, v["ids"][i]
+        row += [min(m), max(m), len(m)] if len(m) > 1 else [None, None, len(m)]
     national = float(age["1700"]["2026"])
     assert abs(sum(r[0] for r in rows if r[0] is not None) - national) < 0.002 * national
     assert sum(r[4] for r in rows) < 100

@@ -23,7 +23,7 @@ from urllib.parse import urlparse
 DATA_DIR = os.environ.get('DATA_DIR') or '/tmp/ochiq-mahalla-data'
 DB = os.path.join(DATA_DIR, 'site.sqlite3')
 BOTS = re.compile(r'bot|crawl|spider|slurp|preview|fetch|monitor|curl|wget|python|headless|lighthouse|facebookexternalhit|embedly|whatsapp|telegram', re.I)
-PAGES = re.compile(r'^/(|malumotlar|xarita|haqida|metodologiya|bogchalar|ogohlantirish|taqqoslash|tuman(/[0-9+]+)?|mahalla/[0-9]+)$')
+PAGES = re.compile(r'^/(|malumotlar|xarita|haqida|metodologiya|bogchalar|ogohlantirish|taqqoslash|tuman(/[0-9+]+)?|hudud(/[a-z_]+)?|mahalla(/[0-9]+)?)$')
 _lock = threading.Lock()
 _salt = {}
 

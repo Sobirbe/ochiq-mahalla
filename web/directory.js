@@ -20,7 +20,7 @@ by('researchAtlas').before(historyPanel);
 const historyTitle=document.createElement('h3'), metric=document.createElement('select'), slider=document.createElement('input'), play=document.createElement('button'), stamp=document.createElement('strong'), valueLabel=document.createElement('h2'), legend=document.createElement('p'), method=document.createElement('small');
 historyPanel.append(historyTitle,metric,slider,play,stamp,valueLabel,legend,method);
 historyPanel.hidden=true;
-slider.type='range';slider.min='2015';slider.max='2030';slider.value='2025';
+slider.type='range';slider.min='2015';slider.max='2035';slider.value='2026';
 let series={},timer=null;
 const tx=(uz,ru,en)=>({uz,ru,en})[by('lang').value];
 const bins=[[500,2000,5000,10000],[-500,-50,50,500],[-5,-1,1,5]];
@@ -88,7 +88,7 @@ function drawTrend(fmt){
 }
 function historyDraw(){queueMicrotask(()=>{if(second)compare()});
  historyPanel.hidden=!d.value;
- const k=Number(metric.value),limits=bins[k],projected=Number(slider.value)>=2026;
+ const k=Number(metric.value),limits=bins[k],projected=Number(slider.value)>=2027;
  const period=projected?tx('Prognoz','Прогноз','Projection'):tx('Tarixiy baho','Историческая оценка','Historical estimate');
  const colors=projected?(k?['#2166ac','#92c5de','#f7f7f7','#c2a5cf','#762a83']:['#f2edf8','#dadaeb','#bcbddc','#9e9ac8','#6a51a3']):palettes[k?1:0];
  const fmt=new Intl.NumberFormat(by('lang').value,{maximumFractionDigits:k===2?1:0});
@@ -114,7 +114,7 @@ function historyTranslate(){
  historyTitle.textContent=tx('Mahalla aholisi dinamikasi','Динамика населения махаллей','Mahalla population change');
  metric.replaceChildren(new Option(tx('Yillik o‘zgarish, kishi','Изменение за год, человек','Annual change, residents'),'1'),new Option(tx('Aholi soni','Численность населения','Population'),'0'),new Option(tx('Yillik o‘sish, %','Годовой прирост, %','Annual growth, %'),'2'));
  metric.value=prev;slider.min=prev==='0'?'2015':'2016';metric.setAttribute('aria-label',historyTitle.textContent);slider.setAttribute('aria-label',tx('Yil','Год','Year'));
- method.textContent=tx('Model bahosi: 2026-yil darajasi rasmiy tuman jamiga (SIAT) bog‘langan, yillik o‘zgarish — WorldPop 100 m. Barcha yillar uchun bir xil chegaralar.','Модельная оценка: уровень 2026 г. привязан к официальным итогам районов (SIAT), годовая динамика — WorldPop 100 м. Единые границы для всех лет.','Modelled: the 2026 level is anchored to official district totals (SIAT); year-to-year change comes from WorldPop 100 m. Same boundaries every year.');
+ method.textContent=tx('2015–2026: Statistika agentligining rasmiy tuman jami (1-yanvar) mahallalarga taqsimlangan; 2027–2035: BMT WPP 2024 asosidagi prognoz. Barcha yillar uchun bir xil chegaralar.','2015–2026: официальные итоги районов (Агентство статистики, на 1 января), распределённые по махаллям; 2027–2035: прогноз на основе WPP 2024 ООН. Единые границы для всех лет.','2015–2026: official district totals (Statistics Agency, 1 January) allocated to mahallas; 2027–2035: projection based on UN WPP 2024. Same boundaries every year.');
  historyDraw();
 }
 function stopHistory(){clearInterval(timer);timer=null;}
@@ -752,7 +752,7 @@ async function compare(){
  }
  const pops=[first,other].map(x=>series[x.id]?.[year-2015]);
  const rows=[
- [year>2025?tx('Aholi prognozi','Прогноз населения','Projected population'):tx('WorldPop aholi bahosi','Оценка населения WorldPop','WorldPop population estimate'),pops],
+ [year>2026?tx('Aholi prognozi','Прогноз населения','Projected population'):tx('Aholi (rasmiy tuman jami, taqsimlangan)','Население (официальный итог района, распределён)','Population (official district total, allocated)'),pops],
  [areaLabel()+' (km²)',data.map(x=>x.area)],
  [tx('Aholi zichligi','Плотность населения','Population density')+' ('+year+', '+densityUnit()+')',data.map((x,i)=>x.area>0&&pops[i]!=null?pops[i]/x.area:null)],
  [tx('Chegara ichidagi maktablar','Школы внутри границы','School pins inside'),data.map(x=>x.inside)],
