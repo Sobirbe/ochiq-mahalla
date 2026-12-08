@@ -89,3 +89,19 @@ mahalla, receiving_mahalla) and a line in `sources.csv`.
 
 The weekly mahalla-count workflow also checks pdlpad/SOATO for a commit newer than the pinned boundary
 revision and opens an issue if there is one; boundary changes are never applied automatically.
+
+## Design principles (engineering commitments)
+1. **Open access** — no login or registration for any page, map or download.
+2. **Fast on slow connections** — pre-compressed static data (gzip at build), browser caching with ETags,
+   most pages under ~350 KB transferred. `smoke.py` fails the build if key files exceed their compressed budgets.
+3. **Mobile-friendly maps** — canvas renderer, touch controls, collapsible layer panel.
+4. **Lightweight boundaries, data on demand** — coarse shapes first (`shapes_lo.json`); full-detail shapes
+   only on fast connections or after zooming in on slow/small devices; per-layer files load when chosen;
+   passports use simplified district boundaries (`web/boundaries/lo`, `prepare_lite.py`, ~6x smaller);
+   the home page loads the 9,471-name index only when the search box is used.
+5. **Shareable links** — every mahalla, district, map view and comparison has a stable URL (and QR code);
+   `/sitemap.xml` lists them for search engines.
+6. **Indicators at once** — key figures render on first view without queries or forms.
+7. **Transparent sources and methods** — evidence badges, ⓘ notes, methodology page, open code.
+8. **Accessible in Uzbekistan and abroad** — self-hosted fonts, no third-party scripts; boundaries and
+   indicators work even if basemap tiles fail to load; public pages are indexable.

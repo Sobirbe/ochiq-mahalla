@@ -1,4 +1,5 @@
 import csv
+import gzip
 from html import escape
 import io
 import json
@@ -21,11 +22,16 @@ font = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
 @app.after_request
 def headers(response):
-    response.headers.update({'X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex','Referrer-Policy':'strict-origin-when-cross-origin'})
+    response.headers.update({'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'})
+    # Public pages are open to search engines; the admin page, the API and generated downloads are not.
+    if request.path.startswith(('/admin', '/api/', '/download/', '/research/', '/qr', '/view-qr')):
+        response.headers['X-Robots-Tag'] = 'noindex'
     # Static files change only on deploy: let browsers keep them and revalidate by ETag (cheap 304s).
     # Pages and generated downloads stay uncached.
     if request.path.startswith('/assets/') and response.status_code in (200, 304):
         response.headers['Cache-Control'] = 'public, no-cache'
+    elif response.headers.pop('X-Cacheable', None):
+        response.headers['Cache-Control'] = 'public, max-age=86400'
     else:
         response.headers['Cache-Control'] = 'private, no-store'
     stats.record(request, response)
@@ -260,6 +266,22 @@ def district_page(code):
                                      f'{row[0]} ({region}): aholi, tug‘ilish, migratsiya, ish haqi, ishsizlik, korxonalar, shifokorlar va suv ta’minoti — '
                                      'rasmiy SIAT ma’lumotlari 2010–2026, hudud va respublika bilan solishtirish.'), code)
 
+@app.get('/robots.txt')
+def robots():
+    root = request.url_root.rstrip('/')
+    return app.response_class(f'User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /download/\nSitemap: {root}/sitemap.xml\n', mimetype='text/plain')
+
+
+@app.get('/sitemap.xml')
+def sitemap():
+    root = request.url_root.rstrip('/')
+    paths = ['/', '/xarita', '/tuman', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/haqida']
+    paths += ['/tuman/' + code for code in passport_meta()['districts']]
+    paths += ['/mahalla/' + mid for mid in passport_ids()]
+    body = ''.join(f'<url><loc>{escape(root + p)}</loc></url>' for p in paths)
+    return app.response_class('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + '</urlset>', mimetype='application/xml')
+
+
 @app.get('/haqida')
 def about_page():
     return insight_page('about')
@@ -311,7 +333,19 @@ def page_qr():
     if not path.startswith('/mahalla/') or len(path) > 200 or '//' in path:
         abort(400)
     qr = createBarcodeDrawing('QR', value=request.url_root.rstrip('/') + path, width=110, height=110)
-    return app.response_class(qr.asString('svg'), mimetype='image/svg+xml')
+    return small_svg(qr.asString('svg'))
+
+
+def small_svg(svg):
+    """QR codes are verbose SVG (~45 KB): send them compressed and let browsers keep them for a day."""
+    body = svg if isinstance(svg, bytes) else svg.encode()
+    response = app.response_class(body, mimetype='image/svg+xml')
+    if 'gzip' in request.headers.get('Accept-Encoding', ''):
+        response.set_data(gzip.compress(body, 6))
+        response.headers['Content-Encoding'] = 'gzip'
+        response.headers['Vary'] = 'Accept-Encoding'
+    response.headers['X-Cacheable'] = '1'
+    return response
 
 @app.get('/view-qr')
 def view_qr():

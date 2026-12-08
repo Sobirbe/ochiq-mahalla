@@ -139,4 +139,23 @@ assert b'Urgut' in client.get('/tuman/1718236').data and client.get('/tuman/9999
 assert client.post('/api/contact', json={'name': 'Test', 'email': 'a@b.c', 'message': 'hi', 'topic': 'other'}).status_code == 200
 assert client.post('/api/contact', json={'name': '', 'email': 'x', 'message': ''}).status_code == 400
 assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').status_code == 404
+# Design principles: performance budgets (compressed sizes) and open access.
+gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
+budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
+          'web/insight.js': 70_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 30_000, 'web/glossary.js': 40_000}
+for path, limit in budget.items():
+    assert gz(path) <= limit, (path, gz(path), limit)
+lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))
+assert lite <= 200_000, ('lite boundary', lite)
+assert all(Path('web/fonts').glob('*.woff2')) and len(list(Path('web/fonts').glob('*.woff2'))) >= 16
+for html in ('web/insight.html', 'web/mahalla.html', 'web/atlas.html'):
+    assert 'fonts.googleapis' not in Path(html).read_text(), html
+robots = client.get('/robots.txt').data.decode()
+assert 'Sitemap:' in robots and 'Disallow: /admin' in robots
+sm = client.get('/sitemap.xml').data.decode()
+assert sm.count('<loc>') >= 9471 + 205 and '/mahalla/52<' in sm
+assert 'noindex' not in client.get('/xarita').headers.get('X-Robots-Tag', '')
+assert client.get('/admin').headers.get('X-Robots-Tag') == 'noindex'
+q = client.get('/qr?path=/mahalla/52', headers={'Accept-Encoding': 'gzip'})
+assert q.headers.get('Content-Encoding') == 'gzip' and len(q.data) < 15_000 and 'max-age' in q.headers['Cache-Control']
 print('Comparative page and data endpoints passed.')
