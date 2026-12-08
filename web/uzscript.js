@@ -1,0 +1,74 @@
+'use strict';
+// Uzbek scripts. The site's Uzbek text is written in the 1995 Latin alphabet; this file shows it either in the
+// Latin alphabet of Law OʻRQ-1184 (21 October 2026: Oʻ→Ö, Gʻ→Ğ, Sh→Ş, Ch→Ç; 28 letters and the tutuq sign)
+// or in the Cyrillic alphabet. Both conversions are rule-based and exact for standard spelling; a short list
+// of Russian loanwords takes their established Cyrillic form. Brand names, acronyms, codes and links are kept.
+// Usage: UZS.convert(text, 'uz' | 'uzc'); UZS.watch(getLang) converts the page as it renders.
+(function(){
+const APOS='[‘ʻ\'`]';                       // marks of oʻ / gʻ in the 1995 alphabet (ʼ and ’ are the tutuq sign)
+const KEEP=/^(?:OpenStreetMap|WorldPop|GHSL|Giga|Landsat|Sentinel(?:-2)?|MODIS|ERA5(?:-Land)?|CHIRPS|TerraClimate|CMIP6|MERRA-2|SOATO|SIAT|GitHub|Railway|Leaflet|Esri|Excel|CSV|PDF|JSON|GeoJSON|SHA-256|CC|BY|MIT|UN|WPP|WHO|ISO|IMRS|SSP\d|PQ-\d+|OSM|Geofabrik|pdlpad|Copernicus|JRC|NASA|ESA|UzDaily|lex\.uz|stat\.uz)$/;
+// Uzbek abbreviations, written in the Cyrillic alphabet too (international ones such as GHSL stay Latin).
+const UZ_ACR=new Set(['BMT','BRM','JMT','XMT','JSST','MDH','AQSH','QVP','SVP','XVF','KB','MB','GB','MTT','DMTT','FHDYO','YaIM','YIM']);
+// Russian loanwords whose Uzbek Cyrillic spelling keeps ь, я, ц or э differently from the Latin.
+const CYR_WORDS={yanvar:'январь',fevral:'февраль',iyun:'июнь',iyul:'июль',sentabr:'сентябрь',oktabr:'октябрь',noyabr:'ноябрь',dekabr:'декабрь',
+ aprel:'апрель',avgust:'август',sentyabr:'сентябрь',oktyabr:'октябрь',noyabr_:'ноябрь',sement:'цемент',sex:'цех',sentr:'центр',
+ litsenziya:'лицензия',konsepsiya:'концепция',funksiya:'функция',funksiyalar:'функциялар',sivilizatsiya:'цивилизация',
+ kompyuter:'компьютер',nomzod:'номзод',iqtibos:'иқтибос',rayon:'район',aksiya:'акция',stansiya:'станция',stansiyalar:'станциялар',
+ reanaliz:'реанализ',ekspert:'эксперт',element:'элемент',kilometr:'километр',metr:'метр',santimetr:'сантиметр',
+ dollar:'доллар',internet:'интернет',onlayn:'онлайн',modul:'модуль',modullar:'модуллар',signal:'сигнал',signallar:'сигналлар'};
+const LAT={a:'а',b:'б',d:'д',e:'е',f:'ф',g:'г',h:'ҳ',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'қ',r:'р',s:'с',t:'т',u:'у',v:'в',x:'х',y:'й',z:'з',c:'с',w:'в'};
+const cap=(s,up)=>up?s.charAt(0).toUpperCase()+s.slice(1):s;
+const allUpper=w=>w.length>1&&w===w.toUpperCase()&&/[A-Z]/.test(w);
+function keep(w){return KEEP.test(w)||/:\/\/|^www\.|@|\.(?:uz|org|com|net|io|py|csv|json|md)\b/.test(w)||/^\/?(?:research|web|assets|api|download)\//.test(w)}
+// 1995 Latin -> 2026 Latin.
+function newLatin(w){
+ return w.replace(new RegExp('([OoGg])'+APOS,'g'),(m,l)=>({O:'Ö',o:'ö',G:'Ğ',g:'ğ'})[l])
+  .replace(/S[Hh]/g,'Ş').replace(/sh/g,'ş').replace(/C[Hh]/g,'Ç').replace(/ch/g,'ç');
+}
+// 1995 Latin -> Cyrillic, one word.
+function cyrWord(w){
+ const lower=w.toLowerCase(),up=w.charAt(0)!==lower.charAt(0),caps=allUpper(w);
+ if(CYR_WORDS[lower]){const c=CYR_WORDS[lower];return caps?c.toUpperCase():cap(c,up)}
+ let s=lower.replace(new RegExp('o'+APOS,'g'),'ў').replace(new RegExp('g'+APOS,'g'),'ғ').replace(/[’ʼ]/g,'ъ')
+  .replace(/sh/g,'ш').replace(/ch/g,'ч').replace(/yo/g,'ё').replace(/yu/g,'ю').replace(/ya/g,'я');
+ // ye -> е; e at the start of a word or after a vowel -> э; ts in loanwords stays тс (Uzbek spelling).
+ s=s.replace(/^ye/,'е').replace(/([аоуиеўэ])ye/g,'$1е').replace(/^e/,'э').replace(/([аоуиеўэё])e/g,'$1э');
+ s=s.replace(/[a-z]/g,c=>LAT[c]||c);
+ return caps?s.toUpperCase():cap(s,up);
+}
+const WORD=/[A-Za-zʻ‘'`’ʼ]+(?:-[A-Za-zʻ‘'`’ʼ]+)*/g;
+function convert(text,mode){
+ if(!text||mode!=='uz'&&mode!=='uzc'||!/[A-Za-z]/.test(text))return text;
+ if(text.includes('Ochiq Mahalla'))return text.split('Ochiq Mahalla').map(x=>convert(x,mode)).join('Ochiq Mahalla');  // the project's name stays as registered
+ return text.replace(/\S+/g,tok=>{
+  if(keep(tok.replace(/^[(“"«]+|[)”"».,;:!?]+$/g,'')))return tok;
+  return tok.replace(WORD,w=>{
+   if(keep(w)||allUpper(w)&&!UZ_ACR.has(w)&&!/[‘ʻ'`]/.test(w))return w;   // international acronyms (GHSL, QR) stay Latin
+   return mode==='uz'?newLatin(w):w.split('-').map(cyrWord).join('-');
+  });
+ });
+}
+const SKIP=new Set(['SCRIPT','STYLE','CODE','PRE','TEXTAREA','INPUT']);
+const ATTRS=['placeholder','aria-label','title','alt','data-label'];
+function skipEl(el){for(let e=el;e&&e!==document.body;e=e.parentElement){if(SKIP.has(e.tagName)||e.getAttribute&&(e.getAttribute('translate')==='no'||e.classList&&(e.classList.contains('leaflet-control-attribution')||e.classList.contains('om-cite'))))return true}return false}
+function walk(root,mode){
+ if(root.nodeType===3){if(!skipEl(root.parentElement)){const v=convert(root.nodeValue,mode);if(v!==root.nodeValue)root.nodeValue=v}return}
+ if(root.nodeType!==1||skipEl(root))return;
+ for(const a of ATTRS)if(root.hasAttribute(a)){const v=convert(root.getAttribute(a),mode);if(v!==root.getAttribute(a))root.setAttribute(a,v)}
+ const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;
+ while((n=it.nextNode())){
+  if(n.nodeType===3){if(!skipEl(n.parentElement)){const v=convert(n.nodeValue,mode);if(v!==n.nodeValue)n.nodeValue=v}}
+  else for(const a of ATTRS)if(n.hasAttribute(a)){const v=convert(n.getAttribute(a),mode);if(v!==n.getAttribute(a))n.setAttribute(a,v)}
+ }
+}
+let busy=false;
+function watch(getLang){
+ const mode=()=>{const l=getLang();return l==='uzc'?'uzc':l==='uz'?'uz':null};
+ const run=nodes=>{const m=mode();if(!m||busy)return;busy=true;try{for(const n of nodes)walk(n,m)}finally{busy=false}};
+ new MutationObserver(recs=>{const nodes=[];for(const r of recs){if(r.type==='characterData')nodes.push(r.target);else if(r.type==='attributes')nodes.push(r.target);else r.addedNodes.forEach(n=>nodes.push(n))}run(nodes)})
+  .observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+ run([document.body]);
+ const t=document.title;if(mode())document.title=convert(t,mode());
+}
+window.UZS={convert,watch,newLatin,cyrWord};
+})();

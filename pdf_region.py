@@ -14,6 +14,7 @@ from reportlab.lib.colors import HexColor, white
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen.canvas import Canvas
 
+import pdf_passport
 from pdf_passport import BG, BRAND, INK, LIME, LINE, MUTED, ACCENT, LANGS, H, M, W, fit, fonts, number, text, wrap
 from pdf_district import LABELS, RATE, counts, data, last, spark, value
 
@@ -106,6 +107,7 @@ def series_chart(c, x, y, w, h, official, proj, years, pyears, li):
 
 def build(meta, key, lang, url):
     fonts()
+    lang = pdf_passport.set_script(lang)
     li = LANGS.index(lang) if lang in LANGS else 0
     d = data()
     national = key == NATIONAL

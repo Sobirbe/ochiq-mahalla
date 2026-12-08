@@ -5,15 +5,16 @@
 const ordEn=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
 
 const PAGE=document.body.dataset.page;
-const LANGS=['uz','ru','en'];
+const LANGS=['uz','ru','en','uzc'];  // uz: Uzbek, 2026 Latin; uzc: Uzbek, Cyrillic (both converted by uzscript.js)
 const Q=new URLSearchParams(location.search);
 let lang=Q.get('lang');
 if(!LANGS.includes(lang)){try{lang=localStorage.getItem('om-lang')}catch{}}
 if(!LANGS.includes(lang))lang='uz';
-const LI=()=>LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
+if(window.UZS)UZS.watch(()=>lang);
+const LI=()=>lang==='uzc'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
 const loc=()=>['uz-Latn-UZ','ru-RU','en-US'][LI()];
 function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
-const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
+const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'||lang==='uzc'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m']};
 function fmt(v,unit){if(v==null)return '—';const x=unit==='fraction'?v*100:v;const d=['people','UZS','m2','m'].includes(unit)?0:unit==='index'?3:Math.abs(x)>=100?0:1;const u=pick(UNITS[unit]||[unit,unit,unit]);return num(x,d)+(u?' '+u:'')}
 const BADGE={official:['Rasmiy','Официальные','Official'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
@@ -33,7 +34,7 @@ let M,NAMES,BYID,regionTotals;
 const distName=c=>M.districts[c][0], regName=c=>M.regions[M.districts[c][1]];
 
 function chrome(){
- document.documentElement.lang=lang;
+ document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  const link=(href,label,active)=>h('a',{href,'aria-current':active?'page':null},label);
  document.getElementById('omNav').replaceChildren(
@@ -191,7 +192,7 @@ function renderMethod(){
  add('kids','kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'),'experimental');
  add('services','health_access',t('Birlamchi tibbiy yordamgacha piyoda','Пешком до первичной медпомощи','Walking to primary health care'),'model');
  add('services','health_map',t('Tibbiyot xaritasi to‘liqligi','Полнота карты медучреждений','Health facility map completeness'),'experimental');
- add('services','edu_school',t('Maktabgacha piyoda (7–13 yosh)','Пешком до школы (7–13 лет)','Walking to school (age 7–13)'),'model');
+ add('services','edu_school',t('Maktabga piyoda yo‘l (7–13 yosh)','Пешком до школы (7–13 лет)','Walking to school (age 7–13)'),'model');
  add('district','ogir_district',t('“Og‘ir” toifadagi tumanlar (2026)','Районы категории «тяжёлые» (2026)','Districts classified as “difficult” (2026)'),'official');
  Object.entries(DL).forEach(([k,v])=>{if(v[1].startsWith('d_')&&!(byGroup.tuman||[]).some(x=>x[0]===v[1]))add('tuman',v[1],pick(v[2]),'official')});
  add('warning','signals',t('Beshta skrining signali','Пять сигналов скрининга','Five screening signals'),'experimental');
@@ -292,7 +293,7 @@ function renderKids(){
    s.innerHTML=`<line x1="8" x2="${W2-8}" y1="${py(78)}" y2="${py(78)}" stroke="#c24e14" stroke-dasharray="4 3"/><polyline fill="none" stroke="#0F5A4A" stroke-width="2.5" points="${nat.map((v,j)=>v==null?'':px(j)+','+py(v)).join(' ')}"/><circle cx="${px(yrs.length-1)}" cy="${py(natNow)}" r="4" fill="#0F5A4A"/><text x="8" y="${H2-2}" font-size="10" fill="#55665F">${yrs[0]}: ${num(nat[0],1)}%</text><text x="${W2-8}" y="${H2-2}" font-size="10" fill="#55665F" text-anchor="end">${yrs.at(-1)}: ${num(natNow,1)}%</text>`;return s})(),
   h('figcaption',null,t('Respublika qamrovi, 2012–2025 (SIAT). Uzuq chiziq — 78% maqsad.','Охват по стране, 2012–2025 (SIAT). Пунктир — цель 78%.','National coverage, 2012–2025 (SIAT). Dashed line: 78% target.')));
  const regional=h('section',{class:'om-panel'},h('div',{class:'om-panel-head'},h('h2',null,t('Hududlar bo‘yicha qamrov, 2025','Охват по регионам, 2025','Coverage by region, 2025'),info('kg_coverage',t('Qamrov','Охват','Coverage'))),
-   h('p',null,h('a',{href:'https://siat.stat.uz/',target:'_blank',rel:'noopener'},t('SIAT, Statistika qo‘mitasi (ma’lumot to‘plami 767)','SIAT, Комитет по статистике (набор 767)','SIAT, Statistics Committee (dataset 767)')),' · ',t('3–7 yoshli bolalar ulushi, %','доля детей 3–7 лет, %','share of children aged 3–7, %'))),
+   h('p',null,h('a',{href:'https://siat.stat.uz/',target:'_blank',rel:'noopener'},t('SIAT, Statistika agentligi (767-to‘plam)','SIAT, Агентство статистики (набор 767)','SIAT, Statistics Committee (dataset 767)')),' · ',t('3–7 yoshli bolalar ulushi, %','доля детей 3–7 лет, %','share of children aged 3–7, %'))),
   h('div',{class:'om-kids-grid'},h('div',null,regBars,h('p',{class:'om-fine'},t('Qizil chiziq — 2026 maqsadi (78%). Hududni bosing — mahallalar ro‘yxati shu hududga filtrlanadi.','Красная черта — цель 2026 г. (78%). Нажмите на регион, чтобы отфильтровать список махаллей.','The red mark is the 2026 target (78%). Click a region to filter the mahalla list.'))),
    h('div',null,trend,h('p',{class:'om-fine'},t('SIAT 2025-yil uchun barcha hududlarda o‘rinlar sonini bolalar soniga teng ko‘rsatadi, shuning uchun rasmiy ma’lumotdan to‘lish darajasini hisoblab bo‘lmaydi.','SIAT за 2025 г. показывает число мест равным числу детей во всех регионах, поэтому загрузку по официальным данным рассчитать нельзя.','For 2025 SIAT reports places equal to enrolment in every region, so utilisation cannot be computed from official data.')))));
  app.replaceChildren(h('section',{class:'om-hero'},h('h1',null,t('Maktabgacha ta’lim: o‘rinlar yetishmovchiligi','Дошкольное образование: дефицит мест','Pre-school education: the capacity gap')),
@@ -359,7 +360,7 @@ function renderHome(){
   [num(1.7,1)+' '+t('mln','млн','mn'),t('bola bog‘cha navbatida','детей в очереди в сады','children waiting for kindergarten')]].map(([n,l])=>h('div',null,h('strong',null,n),h('span',null,l))));
  const card=(k,href,title,desc,fact)=>h('a',{class:'om-home-card',href},h('span',{class:'om-home-icon'},icon(k)),h('h2',null,title),h('p',null,desc),fact?h('small',null,fact):null);
  const cards=h('section',{class:'om-home-cards'},
-  card('map','/xarita?lang='+lang,t('Milliy xarita','Национальная карта','National map'),t('42 tematik qatlam mahalla, tuman va hudud darajasida; 2015–2030 yillar dinamikasi.','42 тематических слоя на уровне махалли, района и региона; динамика 2015–2030 гг.','42 thematic layers at mahalla, district and regional level, with change over 2015–2030.')),
+  card('map','/xarita?lang='+lang,t('Milliy xarita','Национальная карта','National map'),t('Mavzuli qatlamlar mahalla, tuman va hudud darajasida; aholi dinamikasi 2015–2035.','Тематические слои на уровне махалли, района и региона; динамика населения 2015–2035 гг.','Thematic layers at mahalla, district and region level; population 2015–2035.')),
   card('passport',tray[0]?'/mahalla/'+tray[0]+'?lang='+lang:'/mahalla?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport'),t('Mahallaning to‘liq profili: tuman, hudud va respublika ko‘rsatkichlari bilan qiyoslash, o‘xshash mahallalar, PDF hisobot.','Полный профиль махалли: сопоставление с районом, регионом и страной, сходные махалли, отчёт в PDF.','A complete mahalla profile, benchmarked against its district, region and the country, with comparable mahallas and a PDF report.')),
   card('tuman','/tuman?lang='+lang,t('Tuman profillari','Профили районов','District profiles'),t('205 tuman va shahar: demografiya, mehnat bozori, sog‘liqni saqlash va infratuzilma; 2010-yildan buyon dinamika va reyting.','205 районов и городов: демография, рынок труда, здравоохранение и инфраструктура; динамика с 2010 г. и рейтинги.','205 districts and cities: demography, labour market, health and infrastructure, with trends since 2010 and rankings.'),t('Rasmiy SIAT ma’lumotlari','Официальные данные SIAT','Official SIAT data')),
   card('kids','/bogchalar?lang='+lang,t('Maktabgacha ta’lim','Дошкольное образование','Pre-school education'),t('Navbat, qamrov darajasi va mahalla darajasidagi talab.','Очередь, уровень охвата и спрос на уровне махалли.','Waiting lists, enrolment coverage and demand at mahalla level.'),t('Qamrov 73,5% — maqsad 78%','Охват 73,5% — цель 78%','Coverage 73.5% vs 78% target')),
@@ -620,7 +621,7 @@ let NEWS=null;
 const NEWS_KIND={release:['Nashr','Выпуск','Release'],data:['Ma’lumotlar','Данные','Data'],method:['Usul','Метод','Method'],feature:['Imkoniyat','Возможность','Feature']};
 function renderNews(){
  const app=document.getElementById('app');chrome();document.title=t('Yangiliklar','Что нового','What’s new')+' · Ochiq Mahalla';setUrl({});
- const fmtDate=d=>new Date(d+'T00:00:00').toLocaleDateString(["uz-Latn-UZ","ru-RU","en-GB"][['uz','ru','en'].indexOf(lang)],{day:'numeric',month:'long',year:'numeric'});
+ const fmtDate=d=>new Date(d+'T00:00:00').toLocaleDateString(["uz-Latn-UZ","ru-RU","en-GB"][LI()],{day:'numeric',month:'long',year:'numeric'});
  const items=(NEWS||[]).map(e=>h('li',{class:'om-news-item'},h('p',{class:'om-news-meta'},h('time',{datetime:e.date},fmtDate(e.date)),' · ',h('span',{class:'om-news-kind'},pick(NEWS_KIND[e.kind]||[e.kind,e.kind,e.kind]))),
   h('h2',null,pick(e.title)),h('p',null,pick(e.text)),e.link?h('p',null,h('a',{href:e.link+(e.link.includes('?')?'&':'?')+'lang='+lang},t('Ko‘rish →','Открыть →','Open →'))):null));
  app.replaceChildren(h('section',{class:'om-hero'},h('h1',null,t('Yangiliklar','Что нового','What’s new')),

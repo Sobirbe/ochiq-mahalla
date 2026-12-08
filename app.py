@@ -351,7 +351,7 @@ def method_page():
 @app.get('/xarita')
 def atlas_page():
     title = 'Milliy xarita · Ochiq Mahalla'
-    head = f'<title>{title}</title>' + preview_tags(title, '9 471 mahalla bo‘yicha 42 qatlam: aholi, bog‘chalar, issiqlik, o‘simlik, suv va xavf omillari, 2015–2030.')
+    head = f'<title>{title}</title>' + preview_tags(title, '9 471 mahalla bo‘yicha mavzuli qatlamlar: aholi, bog‘chalar, issiqlik, o‘simlik, suv va xavf omillari, 2015–2035.')
     return app.response_class(Path('web/atlas.html').read_text().replace('<title>Ochiq Mahalla</title>', head, 1), mimetype='text/html')
 
 @app.get('/mahalla')
