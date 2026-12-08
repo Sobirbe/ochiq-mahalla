@@ -197,3 +197,4 @@
 .om-principles strong{font-size:14.5px}.om-principles span{font-size:13.5px;line-height:1.5;color:#3F534C}
 .om-principles.is-compact{background:var(--brand);border-color:var(--brand);color:#fff}.om-principles.is-compact h2{color:#fff}.om-principles.is-compact span{color:#C9DDD5}.om-principles.is-compact svg{stroke:var(--lime)}
 .om-rline{display:block;width:100%;height:auto;margin:6px 0 2px}.om-rline .om-axis{font-size:10px;fill:#55665F}.om-range{color:#55665F}
+.om-datasets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}.om-dataset h3{margin:0;font-size:17px}.om-dataset p{margin:0}.om-sha{font-size:11px;color:#55665F;align-self:center;overflow-wrap:anywhere}

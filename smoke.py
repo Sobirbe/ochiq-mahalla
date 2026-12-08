@@ -1,3 +1,4 @@
+import hashlib
 """Release checks executed in the same image that serves the application."""
 import csv
 import gzip
@@ -167,3 +168,14 @@ for q in ('region=samarqand&lang=en', 'region=uz&lang=ru', 'region=toshkent_city
 assert client.get('/download/pdf?region=xx').status_code == 400
 assert client.get('/hudud').status_code == 200 and client.get('/hudud/samarqand').status_code == 200 and client.get('/hudud/xx').status_code == 404
 print('Region and national pages and PDFs passed.')
+
+# Open-data catalogue (/yuklash, /api/datasets, /download/dataset/<name>.csv).
+cat = client.get('/api/datasets').get_json()
+assert cat['licence'] == 'CC BY 4.0' and len(cat['datasets']) == 8
+for d in cat['datasets']:
+    r = client.get(d['url'])
+    assert r.status_code == 200 and hashlib.sha256(r.data).hexdigest() == d['sha256'] and d['rows'] > 0, d['name']
+pop = {x['name']: x for x in cat['datasets']}
+assert pop['mahalla_population']['rows'] == 9471 and pop['children_3_5']['rows'] == 9471 and pop['school_access']['rows'] == 9471
+assert client.get('/download/dataset/nope.csv').status_code == 404 and client.get('/yuklash').status_code == 200
+print('Open-data catalogue passed.')

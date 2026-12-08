@@ -253,7 +253,7 @@ function render(){
   h('a',{href:'/bogchalar?lang='+lang+'&m='+ID},t('Bog‘chalar','Детские сады','Kindergartens')),
   h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
   h('a',{href:compareHref(ID)},t('Taqqoslash','Сравнить','Compare')),
-  h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')),h('a',{href:'/malumotlar?lang='+lang+'#rawDownload'},t('Ma’lumotlar','Данные','Data')));
+  h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')),h('a',{href:'/yuklash?lang='+lang},t('Ma’lumotlar','Данные','Data')));
  if(!row){document.getElementById('app').replaceChildren(h('p',null,t('Mahalla topilmadi.','Махалля не найдена.','Mahalla not found.')));return}
  const r=R(),[dname,reg]=district();
  document.title=r.name+' · '+dname+' · Ochiq Mahalla';
