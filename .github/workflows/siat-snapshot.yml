@@ -8,6 +8,10 @@ on:
         description: SIAT dataset ids (space separated)
         default: '2838 246 223 1409 1413 1420 767'
         required: true
+      extra:
+        description: Extra SIAT dataset ids outside the audited baseline (raw files, checksummed, unaudited)
+        default: ''
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -25,6 +29,15 @@ jobs:
           echo "STAMP=$stamp" >> "$GITHUB_ENV"
           python3 research/siat_update.py --out "research/siat/$stamp" --ids ${{ inputs.ids }} || true
           test -s "research/siat/$stamp/candidate_long.csv"
+          if [ -n "${{ inputs.extra }}" ]; then
+            mkdir -p "research/siat/$stamp/extra"
+            for id in ${{ inputs.extra }}; do
+              case "$id" in (*[!0-9]*) echo "bad id $id"; exit 1;; esac
+              curl -fsS --retry 3 "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_$id.csv" -o "research/siat/$stamp/extra/sdmx_data_$id.csv"
+            done
+            (cd "research/siat/$stamp/extra" && sha256sum *.csv > SHA256SUMS)
+            echo "Extra (unaudited) datasets: ${{ inputs.extra }}" >> "$GITHUB_STEP_SUMMARY"
+          fi
           cat "research/siat/$stamp/report.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Push review branch
         run: |
