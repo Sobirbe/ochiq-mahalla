@@ -37,6 +37,7 @@ function chrome(){
  document.getElementById('omNav').replaceChildren(
   link('/xarita?lang='+lang,t('Xarita','Карта','Map')),
   link('/mahalla/'+(tray[0]||'52')+'?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
+  link('/tuman'+(DCODE?'/'+DCODE:'')+'?lang='+lang,t('Tumanlar','Районы','Districts'),PAGE==='district'||PAGE==='districts'),
   link('/bogchalar?lang='+lang,t('Bog‘chalar','Детские сады','Kindergartens'),PAGE==='kids'),
   link('/ogohlantirish?lang='+lang,t('Erta ogohlantirish','Раннее предупреждение','Early warning'),PAGE==='warning'),
   link('/taqqoslash?'+new URLSearchParams(tray.length?{lang,ids:tray.join(',')}:{lang}),t('Taqqoslash','Сравнение','Compare'),PAGE==='compare'),
@@ -171,13 +172,13 @@ function csvCompare(){
 }
 
 // ================= methodology =================
-const SRC_ORDER=['siat','ghsl','worldpop','era5','chirps','modis','landsat','sentinel2','terraclimate','merra2','cmip6','aqueduct','jrcflood','osm','soato','hisob','project'];
+const SRC_ORDER=['siat','ghsl','worldpop','era5','chirps','modis','landsat','sentinel2','terraclimate','merra2','cmip6','aqueduct','jrcflood','osm','soato','hisob','who_gho','undesa','project'];
 function methodEntry(key,label,kind){const G=window.OMG;if(!G||!G.has(key))return null;
  return h('article',{class:'om-def',id:key},h('h3',null,label,' ',badge(kind)),h('dl',null,G.body(key,lang)))}
 function renderMethod(){
  document.title=t('Metodologiya','Методология','Methodology')+' · Ochiq Mahalla';chrome();setUrl({});
  const G=window.OMG,app=document.getElementById('app');
- const groups=[['demo',t('Aholi','Население','Population')],['kids',t('Bog‘chalar','Детские сады','Kindergartens')],['services',t('Xizmatlarga yetib borish','Доступность услуг','Access to services')],['env',t('Harorat va o‘simlik','Температура и растительность','Heat & vegetation')],['climate',t('Iqlim va suv','Климат и вода','Climate & water')],['hazard',t('Xavf omillari','Факторы риска','Hazards')],['district',t('Tuman iqtisodiyoti','Экономика района','District economy')],['future',t('2035 ssenariylari','Сценарии 2035','2035 scenarios')],['warning',t('Erta ogohlantirish','Раннее предупреждение','Early warning')]];
+ const groups=[['demo',t('Aholi','Население','Population')],['kids',t('Bog‘chalar','Детские сады','Kindergartens')],['services',t('Xizmatlarga yetib borish','Доступность услуг','Access to services')],['env',t('Harorat va o‘simlik','Температура и растительность','Heat & vegetation')],['climate',t('Iqlim va suv','Климат и вода','Climate & water')],['hazard',t('Xavf omillari','Факторы риска','Hazards')],['district',t('Tuman iqtisodiyoti','Экономика района','District economy')],['tuman',t('Tuman profillari (rasmiy)','Профили районов (официально)','District profiles (official)')],['future',t('2035 ssenariylari','Сценарии 2035','2035 scenarios')],['warning',t('Erta ogohlantirish','Раннее предупреждение','Early warning')]];
  const byGroup={};const add=(g,key,label,kind)=>{(byGroup[g]=byGroup[g]||[]).push([key,label,kind])};
  add('demo','wp_pop',t('Aholi soni (WorldPop), 2015–2030','Население (WorldPop), 2015–2030','Population (WorldPop), 2015–2030'),'model');
  add('demo','wp_density',t('Aholi zichligi','Плотность населения','Population density'),'model');
@@ -187,6 +188,7 @@ function renderMethod(){
  add('kids','kg_coverage',t('Maktabgacha ta’lim bilan qamrov','Охват дошкольным образованием','Preschool coverage'),'official');
  add('kids','kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'),'experimental');
  add('services','svc',t('Maktab, bog‘cha, tibbiy punkt, shifoxona, avtobus bekatigacha piyoda yetish','Пешая доступность школ, садов, медпунктов, больниц, остановок','Walking access to schools, kindergartens, clinics, hospitals and bus stops'),'experimental');
+ Object.entries(DL).forEach(([k,v])=>{if(v[1].startsWith('d_')&&!(byGroup.tuman||[]).some(x=>x[0]===v[1]))add('tuman',v[1],pick(v[2]),'official')});
  add('warning','signals',t('Beshta skrining signali','Пять сигналов скрининга','Five screening signals'),'experimental');
  const toc=h('nav',{class:'om-toc','aria-label':t('Mundarija','Содержание','Contents')},groups.filter(([g])=>byGroup[g]).map(([g,lab])=>h('a',{href:'#g-'+g},lab)),h('a',{href:'#sources'},t('Manbalar','Источники','Sources')),h('a',{href:'#limits'},t('Cheklovlar','Ограничения','Limitations')));
  const evid=h('section',{class:'om-panel',id:'evidence'},h('h2',null,t('Ma’lumot turlari (belgilar)','Типы данных (метки)','Evidence types (badges)')),
@@ -288,7 +290,7 @@ function renderKids(){
 
 
 // ================= home =================
-const ICON={map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/>',passport:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/>',kids:'<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><path d="M4 20v-4a4 4 0 0 1 8 0v4 M12 20v-4a4 4 0 0 1 8 0v4"/>',
+const ICON={tuman:'<path d="M4 20V10l5-4 5 4v10M14 20V6l6-2v16M3 20h18M7 13h4M7 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',map:'<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14"/>',passport:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/>',kids:'<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><path d="M4 20v-4a4 4 0 0 1 8 0v4 M12 20v-4a4 4 0 0 1 8 0v4"/>',
  warn:'<path d="M12 3l10 18H2z M12 10v5 M12 18v.5"/>',compare:'<path d="M4 20V10 M10 20V4 M16 20v-8 M22 20H2"/>',method:'<path d="M5 4h11l3 3v13H5z M9 10h7 M9 14h7 M9 18h4"/>'};
 const icon=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.innerHTML=ICON[k];return s};
 function renderHome(){
@@ -326,6 +328,7 @@ function renderHome(){
  const cards=h('section',{class:'om-home-cards'},
   card('map','/xarita?lang='+lang,t('Milliy xarita','Национальная карта','National map'),t('42 qatlam, mahalla/tuman/hudud darajasi, 2015–2030 yillar bo‘yicha o‘zgarish.','42 слоя, уровни махалли/района/региона, динамика 2015–2030.','42 layers by mahalla, district or region, with change over 2015–2030.')),
   card('passport','/mahalla/'+(tray[0]||'52')+'?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport'),t('Bitta mahalla haqida hammasi: tuman, hudud va respublika bilan solishtirish, o‘xshash mahallalar, PDF.','Всё об одной махалле: сравнение с районом, регионом и страной, похожие махалли, PDF.','Everything on one mahalla: compared with its district, region and country, similar mahallas, PDF.')),
+  card('tuman','/tuman?lang='+lang,t('Tuman profillari','Профили районов','District profiles'),t('205 tuman: aholi, ish haqi, ishsizlik, shifokorlar, suv — 2010-yildan trend va reyting.','205 районов: население, зарплата, безработица, врачи, вода — тренды с 2010 г. и рейтинг.','205 districts: population, wages, unemployment, doctors, water — trends since 2010 and rankings.'),t('Rasmiy SIAT ma’lumotlari','Официальные данные SIAT','Official SIAT data')),
   card('kids','/bogchalar?lang='+lang,t('Bog‘chalar','Детские сады','Kindergartens'),t('Navbat, qamrov va qaysi mahallalarda bolalar ko‘p.','Очередь, охват и где больше всего детей.','Queues, coverage and where the children are.'),t('Qamrov 73,5% — maqsad 78%','Охват 73,5% — цель 78%','Coverage 73.5% vs 78% target')),
   card('warn','/ogohlantirish?lang='+lang,t('Erta ogohlantirish','Раннее предупреждение','Early warning'),t('Bir nechta ekologik bosim to‘plangan mahallalar — joyida tekshirish uchun.','Махалли с несколькими экологическими нагрузками — для проверки на месте.','Mahallas where several environmental pressures coincide — to check on the ground.'),t(`${num(sig[0].count,0)} mahallada kamida ikki bosim`,`${num(sig[0].count,0)} махаллей с двумя и более нагрузками`,`${num(sig[0].count,0)} mahallas with 2+ pressures`)),
   card('compare','/taqqoslash?lang='+lang,t('Taqqoslash','Сравнение','Compare'),t('To‘rttagacha mahallani yonma-yon: har bir ko‘rsatkich va respublika medianasi.','До четырёх махаллей рядом: каждый показатель и медиана по стране.','Up to four mahallas side by side, against the national median.')),
@@ -338,7 +341,149 @@ function renderHome(){
 }
 let HERO={breaks:[0,0,0,0]};
 
-function render(){({home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids})[PAGE]()}
+// ================= district profiles (/tuman, /tuman/<code>) =================
+// Official SIAT district series (web/atlas/districts.json, built by prepare_districts.py).
+let D=null,dKey='population',dRegion='',dQuery='';
+const DCODE=document.body.dataset.district||'';
+const DGROUPS=()=>[['people',t('Aholi','Население','Population')],['work',t('Mehnat va biznes','Труд и бизнес','Jobs & business')],['health',t('Sog‘liqni saqlash','Здравоохранение','Health')],['living',t('Turmush va infratuzilma','Быт и инфраструктура','Living & infrastructure')]];
+// key: [group, glossary key, label, unit, comparable across areas (a rate)]
+const DL={
+ population:['people','d_population',['Aholi soni','Население','Population'],['kishi','чел.','people'],0],
+ births_rate:['people','d_births',['Tug‘ilish koeffitsiyenti','Рождаемость','Birth rate'],['1000 kishiga','на 1000 чел.','per 1,000'],1],
+ net_migration:['people','d_migration',['Sof migratsiya','Чистая миграция','Net migration'],['1000 kishiga','на 1000 чел.','per 1,000'],1],
+ age65_share:['people','d_age65',['65+ yoshlilar ulushi','Доля 65+','Share aged 65+'],['%','%','%'],1],
+ kids_3_5:['people','d_kids',['3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'],['kishi','чел.','people'],0],
+ kids_7_13:['people','d_kids',['7–13 yoshli bolalar','Дети 7–13 лет','Children aged 7–13'],['kishi','чел.','people'],0],
+ unemployment:['work','district_unemployment',['Ishsizlik darajasi','Уровень безработицы','Unemployment rate'],['%','%','%'],1],
+ employed:['work','d_employed',['Band aholi','Занятые','Employed'],['kishi','чел.','people'],0],
+ wage:['work','district_wage',['O‘rtacha oylik ish haqi','Средняя зарплата','Average monthly wage'],['so‘m','сум','UZS'],1],
+ enterprises_rate:['work','district_enterprise_density',['Faol korxonalar','Действующие предприятия','Active enterprises'],['1000 kishiga','на 1000 чел.','per 1,000'],1],
+ new_firms_rate:['work','d_new_firms',['Yangi korxonalar','Новые предприятия','New enterprises'],['1000 kishiga','на 1000 чел.','per 1,000'],1],
+ doctors_rate:['health','d_doctors',['Shifokorlar','Врачи','Physicians'],['10 000 kishiga','на 10 000 чел.','per 10,000'],1],
+ beds_rate:['health','d_beds',['Shifoxona o‘rinlari','Больничные койки','Hospital beds'],['10 000 kishiga','на 10 000 чел.','per 10,000'],1],
+ outpatient:['health','d_outpatient',['Poliklinikalar','Поликлиники','Outpatient clinics'],['ta','ед.','clinics'],0],
+ water_share:['living','district_housing_water',['Suv ta’minotiga ulangan uy-joy','Жильё с водопроводом','Housing with piped water'],['%','%','%'],1],
+ retail_pc:['living','d_retail',['Chakana savdo, jon boshiga','Розничная торговля на душу','Retail trade per resident'],['so‘m','сум','UZS'],1],
+ services_pc:['living','d_services',['Bozor xizmatlari, jon boshiga','Рыночные услуги на душу','Market services per resident'],['so‘m','сум','UZS'],1],
+ housing_rate:['living','d_housing',['Yangi uy-joy','Ввод жилья','New housing'],['m²/kishi','м²/чел.','m²/person'],1],
+ school_places:['living','d_school',['Yangi maktab o‘rinlari','Новые места в школах','New school places'],['o‘rin','мест','places'],0],
+};
+const dIdx=k=>D.ind.findIndex(x=>x.key===k);
+const lastYear=i=>{const s=D.national[i];for(let y=s.length-1;y>=0;y--)if(s[y]!=null)return y;return -1};
+function dFmt(v,i,short){if(v==null)return '—';const ind=D.ind[i],u=pick(DL[ind.key][3]);
+ if(u==='so‘m'||u==='сум'||u==='UZS'){const m=v>=1e6;return (m?num(v/1e6,2):num(v,0))+(short?(m?' '+t('mln','млн','mn'):''):' '+(m?t('mln so‘m','млн сум','mn UZS'):u))}
+ const s=num(v,ind.dec);return short||u==='%'?s+(u==='%'?'%':''):s+' '+u}
+const dName=c=>M.districts[c][0], dReg=c=>M.districts[c][1];
+// Rank among the 205 districts in the latest year (1 = best when the direction is known, else 1 = highest).
+function dRank(i,code,pool){const y=lastYear(i),ind=D.ind[i];const vals=(pool||Object.keys(D.districts)).map(c=>[c,D.districts[c].s[i][y]]).filter(x=>x[1]!=null);
+ vals.sort((a,b)=>ind.dir<0?a[1]-b[1]:b[1]-a[1]);const r=vals.findIndex(x=>x[0]===code);return r<0?null:[r+1,vals.length]}
+function strip(i,code){const y=lastYear(i),all=Object.entries(D.districts).map(([c,d])=>[c,d.s[i][y]]).filter(x=>x[1]!=null);
+ const sorted=all.map(x=>x[1]).sort((a,b)=>a-b),q=p=>sorted[Math.min(sorted.length-1,Math.max(0,Math.round(p*(sorted.length-1))))];
+ const lo=q(.02),hi=q(.98),W=300,x=v=>8+(W-16)*Math.min(1,Math.max(0,hi>lo?(v-lo)/(hi-lo):.5));const reg=dReg(code),med=q(.5);
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${W} 26`);svg.setAttribute('class','om-dstrip');svg.setAttribute('role','img');
+ const me=all.find(x=>x[0]===code);svg.setAttribute('aria-label',t('Barcha tumanlar orasidagi o‘rni','Положение среди всех районов','Position among all districts'));
+ let s=`<line x1="8" x2="${W-8}" y1="13" y2="13" stroke="#DCE4DD" stroke-width="2"/><line x1="${x(med)}" x2="${x(med)}" y1="4" y2="22" stroke="#13302A" stroke-width="1.5"/>`;
+ for(const [c,v] of all)if(c!==code)s+=`<circle cx="${x(v).toFixed(1)}" cy="13" r="${dReg(c)===reg?3.4:2.6}" fill="${dReg(c)===reg?'#3B7EA1':'#9AABA4'}" fill-opacity="${dReg(c)===reg?.85:.4}"><title>${dName(c).replace(/</g,'')}: ${dFmt(v,i)}</title></circle>`;
+ if(me&&me[1]!=null)s+=`<circle cx="${x(me[1]).toFixed(1)}" cy="13" r="6" fill="#D97706" stroke="#fff" stroke-width="2"/>`;
+ svg.innerHTML=s;return svg}
+// Small trend chart: district (solid), region and Uzbekistan (dashed) for rates; district only for counts.
+function trend(i,code,readout){const ind=D.ind[i],years=D.years,rate=DL[ind.key][4];
+ const lines=[[D.districts[code].s[i],'#0F5A4A',2.4,'',t('Tuman','Район','District')]];
+ if(rate){lines.push([D.regions[dReg(code)][i],'#C2410C',1.6,'5 3',t('Hudud','Регион','Region')],[D.national[i],'#6B7C75',1.6,'2 3',t('O‘zbekiston','Узбекистан','Uzbekistan')])}
+ const idx=years.map((_,y)=>y).filter(y=>lines.some(l=>l[0][y]!=null));if(!idx.length)return null;
+ const a=idx[0],b=idx[idx.length-1],vals=lines.flatMap(l=>l[0].slice(a,b+1)).filter(v=>v!=null);let lo=Math.min(...vals),hi=Math.max(...vals);
+ if(hi===lo){hi+=1;lo-=1}const pad=(hi-lo)*.08;
+ const W=300,H=110,L=4,R=4,T=8,B=18,X=y=>L+(W-L-R)*(b>a?(y-a)/(b-a):.5),Y=v=>T+(H-T-B)*(1-(v-lo+pad)/(hi-lo+2*pad));
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('class','om-dtrend');svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',pick(DL[ind.key][2])+', '+years[a]+'–'+years[b]);
+ let s='';if(lo<0&&hi>0)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#C9D6CE" stroke-width="1"/>`;
+ for(const [ser,col,w,dash] of lines.slice().reverse()){let d='',pen=false;for(let y=a;y<=b;y++){if(ser[y]==null){pen=false;continue}d+=(pen?'L':'M')+X(y).toFixed(1)+' '+Y(ser[y]).toFixed(1);pen=true}
+  s+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${dash?` stroke-dasharray="${dash}"`:''}/>`}
+ s+=`<text x="${L}" y="${H-3}" font-size="10" fill="#55665F">${years[a]}</text><text x="${W-R}" y="${H-3}" font-size="10" fill="#55665F" text-anchor="end">${years[b]}</text>`;
+ s+=`<line class="om-dcross" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#13302A" stroke-width="1" visibility="hidden"/>`;
+ for(let k=0;k<lines.length;k++)s+=`<circle class="om-ddot" r="3.5" fill="${lines[k][1]}" stroke="#fff" stroke-width="1.5" visibility="hidden"/>`;
+ s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>`;svg.innerHTML=s;
+ const cross=svg.querySelector('.om-dcross'),dots=[...svg.querySelectorAll('.om-ddot')];
+ const show=y=>{if(y==null){cross.setAttribute('visibility','hidden');dots.forEach(d=>d.setAttribute('visibility','hidden'));readout.textContent=readout.dataset.def;return}
+  cross.setAttribute('x1',X(y));cross.setAttribute('x2',X(y));cross.setAttribute('visibility','visible');
+  lines.forEach((l,k)=>{const v=l[0][y];if(v==null){dots[k].setAttribute('visibility','hidden');return}dots[k].setAttribute('cx',X(y));dots[k].setAttribute('cy',Y(v));dots[k].setAttribute('visibility','visible')});
+  readout.textContent=years[y]+': '+lines.map(l=>l[4]+' '+dFmt(l[0][y],i)).join(' · ')};
+ svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width*W;let y=Math.round(a+(fx-L)/(W-L-R)*(b-a));y=Math.max(a,Math.min(b,y));show(y)});
+ svg.addEventListener('pointerleave',()=>show(null));return svg}
+function dCard(i,code){const ind=D.ind[i],[g,gk,label,unit,rate]=DL[ind.key],y=lastYear(i),s=D.districts[code].s[i],v=s[y];
+ const first=s.findIndex(x=>x!=null),start=first>=0?s[first]:null;
+ const soum=DL[ind.key][3][2]==='UZS',diff=rate&&!soum,ch=v!=null&&start!=null&&first<y?(diff?v-start:start?100*(v-start)/start:null):null;
+ const rk=ind.review?null:dRank(i,code),rr=ind.review?null:dRank(i,code,Object.keys(D.districts).filter(c=>dReg(c)===dReg(code)));
+ const readout=h('p',{class:'om-dread'});readout.dataset.def=rate?t(`Hudud: ${dFmt(D.regions[dReg(code)][i][y],i)} · O‘zbekiston: ${dFmt(D.national[i][y],i)}`,`Регион: ${dFmt(D.regions[dReg(code)][i][y],i)} · Узбекистан: ${dFmt(D.national[i][y],i)}`,`Region: ${dFmt(D.regions[dReg(code)][i][y],i)} · Uzbekistan: ${dFmt(D.national[i][y],i)}`):t('Grafik ustiga olib boring — yil bo‘yicha qiymat.','Наведите на график — значение по годам.','Hover the chart for yearly values.');readout.textContent=readout.dataset.def;
+ const chTxt=ch==null?null:(ch>0?'+':'')+(diff?num(ch,ind.dec)+(unit[0]==='%'?' '+t('f.b.','п.п.','pp'):''):num(ch,1)+'%')+' '+t(`${D.years[first]}-yildan`,`с ${D.years[first]} г.`,`since ${D.years[first]}`);
+ return h('article',{class:'om-dcard'+(ind.review?' is-review':''),id:'i-'+ind.key},
+  h('header',null,h('h3',null,pick(label),info(gk,pick(label))),ind.review?h('span',{class:'om-badge om-badge-experimental'},t('Tekshiruvda','На проверке','Under review')):h('span',{class:'om-badge om-badge-official'},pick(BADGE.official))),
+  h('p',{class:'om-dval'},h('strong',null,dFmt(v,i,true)),' ',h('span',null,unit[0]==='%'?'':pick(unit)),h('small',null,y>=0?String(D.years[y]):'')),
+  chTxt?h('p',{class:'om-dchange'},chTxt):null,
+  trend(i,code,readout),readout,
+  rk?h('div',{class:'om-drank'},h('p',null,t(`Respublikada ${rk[0]}-o‘rin / ${rk[1]}`,`${rk[0]}-е место из ${rk[1]} по стране`,`Rank ${rk[0]} of ${rk[1]} nationally`),rr?h('span',null,' · '+t(`hududda ${rr[0]} / ${rr[1]}`,`в регионе ${rr[0]} из ${rr[1]}`,`${rr[0]} of ${rr[1]} in region`)):null,
+   h('small',null,ind.dir?t(' (1 — eng yaxshi)',' (1 — лучший)',' (1 = best)'):t(' (1 — eng yuqori)',' (1 — наибольший)',' (1 = highest)'))),strip(i,code)):h('p',{class:'om-fine'},t('Tekshiruvdagi ma’lumot reytingga kiritilmaydi.','Данные на проверке не ранжируются.','Data under review are not ranked.')))}
+function dCsv(code){const rows=[['indicator','unit','area',...D.years]];const reg=M.regions[dReg(code)];
+ D.ind.forEach((ind,i)=>{const u=DL[ind.key][3][2];rows.push([ind.key,u,dName(code),...D.districts[code].s[i]],[ind.key,u,reg,...D.regions[dReg(code)][i]],[ind.key,u,'Uzbekistan',...D.national[i]])});
+ download(`ochiq-mahalla_tuman_${code}.csv`,rows)}
+function renderDistrict(){
+ const code=DCODE,app=document.getElementById('app');chrome();
+ if(!D.districts[code]){app.replaceChildren(h('p',{class:'om-note'},t('Tuman topilmadi.','Район не найден.','District not found.')));return}
+ const name=dName(code),reg=dReg(code),d=D.districts[code],m=d.m,P=dIdx('population'),py=lastYear(P),p15=D.years.indexOf(2015);
+ document.title=name+' · '+t('Tuman profili','Профиль района','District profile')+' · Ochiq Mahalla';setUrl({});
+ const pop=d.s[P][py],growth=d.s[P][p15]?100*(pop-d.s[P][p15])/d.s[P][p15]:null,K=dIdx('kids_3_5');
+ const stats=h('div',{class:'om-stats'},
+  h('div',{class:'om-stat'},h('strong',null,num(pop,0)),h('span',null,t(`Aholi, ${D.years[py]}`,`Население, ${D.years[py]}`,`Population, ${D.years[py]}`)),h('small',null,growth==null?'':(growth>0?'+':'')+num(growth,1)+'% '+t('2015-yildan','с 2015 г.','since 2015'))),
+  h('div',{class:'om-stat'},h('strong',null,num(m.n,0)),h('span',null,t('Mahalla (xaritada)','Махалли (на карте)','Mahallas (mapped)')),h('small',null,m.ovl?t(`${m.ovl} tasining chegarasi ustma-ust`,`у ${m.ovl} границы перекрываются`,`${m.ovl} with overlapping boundaries`):t('Chegaralar ustma-ust tushmaydi','Границы без перекрытий','No boundary overlaps'))),
+  h('div',{class:'om-stat'},h('strong',null,num(d.s[K][lastYear(K)],0)),h('span',null,t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5')),h('small',null,t('bog‘cha yoshidagi, rasmiy','дошкольный возраст, официально','preschool age, official'))),
+  h('div',{class:'om-stat'},h('strong',null,num(m.any,0)),h('span',null,t('Signalli mahallalar','Махалли с сигналами','Mahallas with signals')),h('small',null,t(`${m.multi} tasida 2+ signal`,`в ${m.multi} — 2+ сигнала`,`${m.multi} with 2+ signals`))));
+ const sections=DGROUPS().map(([g,lab])=>h('section',{class:'om-panel',id:'g-'+g},h('h2',null,lab),h('div',{class:'om-dgrid'},D.ind.map((ind,i)=>DL[ind.key]&&DL[ind.key][0]===g?dCard(i,code):null))));
+ const li=(c,l)=>h('span',null,h('i',{class:c}),l);
+ const legend=h('p',{class:'om-dlegend'},li('l-d',t('Tuman','Район','District')),li('l-r',M.regions[reg]),li('l-n',t('O‘zbekiston','Узбекистан','Uzbekistan')),
+  li('l-dot',t('Shu tuman','Этот район','This district')),li('l-rdot',t('Hududdagi boshqa tumanlar','Другие районы региона','Other districts in region')),li('l-ndot',t('Qolgan tumanlar','Остальные районы','All other districts')));
+ const maxSig=Math.max(1,...m.sig);
+ const mah=h('section',{class:'om-panel',id:'mahallas'},h('div',{class:'om-panel-head'},h('h2',null,t('Tumandagi mahallalar','Махалли района','Mahallas in the district')),h('p',null,t(`${m.n} ta mahalla · skrining signallari`,`${m.n} махаллей · сигналы скрининга`,`${m.n} mahallas · screening signals`),info('signals',t('Skrining signallari','Сигналы скрининга','Screening signals')))),
+  h('ol',{class:'om-bars om-bars-static om-dsig'},M.signals.map((s,b)=>h('li',null,h('div',{class:'om-barrow'},h('span',{class:'om-bar-label'},pick(s.label)),h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill',style:`width:${(100*m.sig[b]/maxSig).toFixed(1)}%`})),h('span',{class:'om-bar-value'},num(m.sig[b],0),h('small',null,m.n?num(100*m.sig[b]/m.n,0)+'%':'')))))),
+  m.top.length?h('div',null,h('h3',{class:'om-h3'},t('Eng ko‘p signal to‘plangan mahallalar','Махалли с наибольшим числом сигналов','Mahallas with the most signals')),
+   h('ul',{class:'om-dmah'},m.top.map(([id,nm,f])=>h('li',null,h('a',{href:'/mahalla/'+id+'?lang='+lang},nm),dots(f))))):h('p',{class:'om-fine'},t('Bu tumanda signal yo‘q.','В этом районе сигналов нет.','No signals in this district.')),
+  m.suspect?h('p',{class:'om-fine'},t(`${m.suspect} ta mahalla poligoni haddan tashqari katta aholini qamraydi — chegara xatosi bo‘lishi mumkin.`,`${m.suspect} полигонов махаллей охватывают неправдоподобно большое население — возможна ошибка границ.`,`${m.suspect} mahalla polygons hold an implausibly large population — likely a boundary error.`)):null);
+ const peers=Object.keys(D.districts).filter(c=>dReg(c)===reg),W2=dIdx('wage'),U=dIdx('unemployment'),DR=dIdx('doctors_rate');
+ peers.sort((a,b)=>(D.districts[b].s[P][py]||0)-(D.districts[a].s[P][py]||0));
+ const peerTable=h('section',{class:'om-panel',id:'peers'},h('div',{class:'om-panel-head'},h('h2',null,t(`${M.regions[reg]}: barcha tumanlar`,`${M.regions[reg]}: все районы`,`${M.regions[reg]}: all districts`)),h('p',null,t('Ustunlar — oxirgi rasmiy yil.','Столбцы — последний официальный год.','Columns show the latest official year.'))),
+  h('div',{class:'om-scroll'},h('table',{class:'om-table'},h('thead',null,h('tr',null,h('th',{scope:'col'},t('Tuman','Район','District')),h('th',{scope:'col'},t('Aholi','Население','Population')),h('th',{scope:'col'},pick(DL.wage[2])),h('th',{scope:'col'},pick(DL.unemployment[2])),h('th',{scope:'col'},pick(DL.doctors_rate[2])+', '+pick(DL.doctors_rate[3])))),
+   h('tbody',null,peers.map(c=>h('tr',{class:c===code?'is-current':null},h('td',null,c===code?h('strong',null,dName(c)):h('a',{href:'/tuman/'+c+'?lang='+lang},dName(c))),
+    h('td',null,num(D.districts[c].s[P][py],0)),h('td',null,dFmt(D.districts[c].s[W2][lastYear(W2)],W2)),h('td',null,dFmt(D.districts[c].s[U][lastYear(U)],U)),h('td',null,dFmt(D.districts[c].s[DR][lastYear(DR)],DR,true))))))));
+ const shareBtn=h('button',{type:'button',class:'om-btn',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share'));
+ const toc=h('nav',{class:'om-toc','aria-label':t('Mundarija','Содержание','Contents')},DGROUPS().map(([g,lab])=>h('a',{href:'#g-'+g},lab)),h('a',{href:'#mahallas'},t('Mahallalar','Махалли','Mahallas')),h('a',{href:'#peers'},t('Hududdagi tumanlar','Районы региона','Districts in region')));
+ app.replaceChildren(
+  h('section',{class:'om-hero'},h('p',{class:'om-crumbs'},h('a',{href:'/tuman?lang='+lang+'&region='+reg},t('Tumanlar','Районы','Districts')),' / ',M.regions[reg]),
+   h('h1',null,name),h('p',{class:'om-lead'},t('Rasmiy tuman statistikasi (SIAT), 2010–2026: qanday o‘zgargan, hudud va respublika bilan solishtirganda qayerda turadi, mahallalarida nima kuzatilmoqda.','Официальная статистика района (SIAT), 2010–2026: как менялся район, где он находится по сравнению с регионом и страной, что видно по его махаллям.','Official district statistics (SIAT), 2010–2026: how the district has changed, where it stands against its region and the country, and what its mahallas show.')),
+   h('div',{class:'om-actions'},h('a',{class:'om-btn om-btn-primary',href:'/xarita?'+new URLSearchParams({lang,layer:'wp',m:m.first||''})},t('Xaritada ochish','Открыть на карте','Open on map')),
+    h('button',{type:'button',class:'om-btn',onclick:()=>dCsv(code)},'CSV'),shareBtn)),
+  stats,toc,legend,...sections,mah,peerTable,
+  h('p',{class:'om-fine'},t(`Manba: ${D.source}. Hisob-kitob: “a+b” tumanlarda yig‘indi yoki og‘irlikli o‘rtacha. Uy-joy va maktab o‘rinlari oxirgi yangilanishda o‘zgargan — tekshiruvda.`,`Источник: ${D.source}. Для районов «a+b» — суммы или взвешенные средние. Ввод жилья и мест в школах изменились в последнем обновлении — на проверке.`,`Source: ${D.source}. For “a+b” districts, sums or weighted means. Housing and school places changed in the latest refresh and are under review.`),' ',h('a',{href:'/metodologiya?lang='+lang+'#g-tuman'},t('Metodologiya','Методология','Methodology'))));
+ if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),0)}
+}
+function renderDistricts(){
+ const app=document.getElementById('app');chrome();document.title=t('Tumanlar','Районы','Districts')+' · Ochiq Mahalla';
+ const i=Math.max(0,dIdx(dKey)),ind=D.ind[i],y=lastYear(i);setUrl({k:dKey==='population'?null:dKey,region:dRegion||null,q:dQuery||null});
+ let rows=Object.keys(D.districts).map(c=>[c,D.districts[c].s[i][y]]).filter(r=>r[1]!=null);
+ rows.sort((a,b)=>ind.dir<0?a[1]-b[1]:b[1]-a[1]);rows=rows.map((r,k)=>[...r,k+1]);
+ const max=Math.max(...rows.map(r=>Math.abs(r[1])))||1,nq=norm(dQuery);
+ const shown=rows.filter(([c])=>(!dRegion||dReg(c)===dRegion)&&(!nq||norm(dName(c)).includes(nq)));
+ const sel=h('select',{'aria-label':t('Ko‘rsatkich','Показатель','Indicator'),onchange:e=>{dKey=e.target.value;renderDistricts()}},DGROUPS().map(([g,lab])=>h('optgroup',{label:lab},D.ind.map(x=>DL[x.key][0]===g&&!x.review?h('option',{value:x.key,selected:x.key===dKey},pick(DL[x.key][2])):null))));
+ const regSel=h('select',{'aria-label':t('Hudud','Регион','Region'),onchange:e=>{dRegion=e.target.value;renderDistricts()}},h('option',{value:''},t('Barcha hududlar','Все регионы','All regions')),Object.entries(M.regions).sort((a,b)=>a[1].localeCompare(b[1],loc())).map(([k,n])=>h('option',{value:k,selected:dRegion===k},n)));
+ const search=h('input',{type:'search',value:dQuery,placeholder:t('Tuman nomi…','Название района…','District name…'),'aria-label':t('Tumanni qidirish','Поиск района','Search district'),oninput:e=>{dQuery=e.target.value;const pos=e.target.selectionStart;renderDistricts();const s=document.getElementById('dSearch');s.focus();s.setSelectionRange(pos,pos)}});search.id='dSearch';
+ const list=h('ol',{class:'om-bars om-bars-static om-drank-list'},shown.map(([c,v,r])=>h('li',null,h('a',{class:'om-barrow',href:'/tuman/'+c+'?lang='+lang},h('span',{class:'om-bar-label'},h('b',null,r+'. '),dName(c),h('small',null,M.regions[dReg(c)])),h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill',style:`width:${Math.max(0,100*v/max).toFixed(1)}%`})),h('span',{class:'om-bar-value'},dFmt(v,i,true))))));
+ app.replaceChildren(
+  h('section',{class:'om-hero'},h('h1',null,t('Tuman profillari','Профили районов','District profiles')),
+   h('p',{class:'om-lead'},t(`${Object.keys(D.districts).length} ta tuman va shahar: aholi, mehnat, sog‘liqni saqlash va turmush ko‘rsatkichlari — rasmiy SIAT ma’lumotlari, 2010-yildan. Ko‘rsatkichni tanlang va tumanni oching.`,`${Object.keys(D.districts).length} районов и городов: население, труд, здравоохранение и быт — официальные данные SIAT с 2010 г. Выберите показатель и откройте район.`,`${Object.keys(D.districts).length} districts and cities: population, jobs, health and living conditions — official SIAT data since 2010. Pick an indicator and open a district.`))),
+  h('section',{class:'om-panel'},h('div',{class:'om-filters'},sel,regSel,search,h('button',{type:'button',class:'om-btn',onclick:()=>download(`ochiq-mahalla_tumanlar_${ind.key}_${D.years[y]}.csv`,[['rank','soato','district','region',ind.key],...shown.map(([c,v,r])=>[r,c,dName(c),M.regions[dReg(c)],v])])},'CSV')),
+   h('div',{class:'om-panel-head'},h('h2',null,pick(DL[ind.key][2]),info(DL[ind.key][1],pick(DL[ind.key][2]))),h('p',null,`${D.years[y]} · ${pick(DL[ind.key][3])} · `+(ind.dir?t('1 — eng yaxshi','1 — лучший','1 = best'):t('1 — eng yuqori','1 — наибольший','1 = highest')))),
+   shown.length?list:h('p',{class:'om-fine'},t('Hech narsa topilmadi.','Ничего не найдено.','Nothing found.'))),
+  h('p',{class:'om-fine'},t('Manba: ','Источник: ','Source: ')+D.source+'.'));
+}
+function render(){({home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts})[PAGE]()}
 async function main(){
  for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}chrome();render()});
  const g=Q.get('group');if(g&&GROUPS.some(x=>x[0]===g))group=g;
@@ -349,6 +494,7 @@ async function main(){
  chrome();
  if(PAGE==='kids'){await loadKids();kSel=Q.get('m');kRegion=M.regions[Q.get('region')]?Q.get('region'):''}
  if(PAGE==='compare')await loadSelection();
+ if(PAGE==='district'||PAGE==='districts'){D=await get('/assets/atlas/districts.json');if(PAGE==='districts'){dKey=DL[Q.get('k')]?Q.get('k'):'population';dRegion=M.regions[Q.get('region')]?Q.get('region'):'';dQuery=Q.get('q')||''}}
  if(PAGE==='home')HERO=await get('/assets/atlas/hero.json').catch(()=>HERO);
  render();
  window.OMG&&addEventListener('hashchange',()=>{if(PAGE==='method')renderMethod()})

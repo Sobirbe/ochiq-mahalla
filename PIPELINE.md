@@ -57,3 +57,12 @@ Neither gridded model matches official district totals everywhere. Against the c
 ## Map loading
 
 The map loads `web/atlas/core.json` (names, districts, areas, signals, children), coarse shapes `shapes_lo.json` (~200 m) and only the layer on screen (`web/atlas/l/*.json`; annual series stored relative to each column's last known value). Detailed shapes (`shapes.json`, ~30 m) replace the coarse ones in the background. On a simulated 1.6 Mbps link the first coloured map appears after about 5 s (previously 13 s); `values.json` is still built as a full download of every layer.
+
+## District profiles (`/tuman`, `/tuman/<code>`)
+`prepare_districts.py` builds `web/atlas/districts.json` from the reviewed SIAT snapshot in
+`research/siat/20261208` (22 district datasets, 2010–2026). Every indicator is recomputed from its
+components (sums, ratios of sums, weighted means), so merged "a+b" districts are handled correctly, and
+the build checks that district populations add up to the national total. Datasets 1905 (housing) and
+1907 (school places) were flagged `review_required` by the snapshot audit: they are shown with an
+"under review" badge and are never ranked. The file also carries a per-district mahalla summary
+(screening signals, boundary overlaps, implausible polygons).

@@ -196,14 +196,17 @@ PAGE_META = {
              '1,7 mln bola navbatda, qamrov 73,5%: hududlar va mahallalar bo‘yicha bog‘chaga ehtiyoj.'),
     'warning': ('Erta ogohlantirish · Ochiq Mahalla', 'Bir nechta ekologik bosim to‘plangan mahallalar — joyida tekshirish uchun.'),
     'compare': ('Mahallalarni taqqoslash · Ochiq Mahalla', 'To‘rttagacha mahallani yonma-yon solishtiring.'),
+    'districts': ('Tuman profillari · Ochiq Mahalla',
+                  '205 tuman va shahar: aholi, mehnat, sog‘liqni saqlash va turmush — rasmiy SIAT ma’lumotlari, 2010–2026, reyting va trendlar.'),
     'method': ('Metodologiya · Ochiq Mahalla', 'Har bir ko‘rsatkich: nima, qanday hisoblangan, xalqaro ta’rif va manba.'),
 }
 
 
-def insight_page(page):
-    title, description = (escape(x) for x in PAGE_META.get(page, ('Ochiq Mahalla', '')))
+def insight_page(page, meta=None, district=''):
+    title, description = (escape(x) for x in (meta or PAGE_META.get(page, ('Ochiq Mahalla', ''))))
     head = f'<title>{title}</title>' + preview_tags(title, description)
-    html = (Path('web/insight.html').read_text().replace('data-page=""', f'data-page="{page}"')
+    html = (Path('web/insight.html').read_text()
+            .replace('data-page=""', f'data-page="{page}" data-district="{escape(district)}"')
             .replace('<title>Ochiq Mahalla</title>', head))
     return app.response_class(html, mimetype='text/html')
 
@@ -218,6 +221,21 @@ def compare_page():
 @app.get('/bogchalar')
 def kids_page():
     return insight_page('kids')
+
+@app.get('/tuman')
+def districts_page():
+    return insight_page('districts')
+
+@app.get('/tuman/<code>')
+def district_page(code):
+    """District profile: official SIAT series, ranks and a mahalla summary (data: /assets/atlas/districts.json)."""
+    row = passport_meta()['districts'].get(code)
+    if not row:
+        abort(404)
+    region = passport_meta()['regions'][row[1]]
+    return insight_page('district', (f'{row[0]} · {region} · Ochiq Mahalla',
+                                     f'{row[0]} ({region}): aholi, tug‘ilish, migratsiya, ish haqi, ishsizlik, korxonalar, shifokorlar va suv ta’minoti — '
+                                     'rasmiy SIAT ma’lumotlari 2010–2026, hudud va respublika bilan solishtirish.'), code)
 
 @app.get('/metodologiya')
 def method_page():

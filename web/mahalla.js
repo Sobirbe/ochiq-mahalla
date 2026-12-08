@@ -147,6 +147,7 @@ function render(){
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  const nav=document.getElementById('omNav');nav.replaceChildren(
   h('a',{href:'/xarita?lang='+lang+'&m='+ID},t('Xarita','Карта','Map')),h('a',{href:location.pathname,'aria-current':'page'},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
+  h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tumanlar','Районы','Districts')),
   h('a',{href:'/bogchalar?lang='+lang+'&m='+ID},t('Bog‘chalar','Детские сады','Kindergartens')),
   h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
   h('a',{href:compareHref(ID)},t('Taqqoslash','Сравнить','Compare')),
@@ -161,7 +162,7 @@ function render(){
  const facts=[t('maydon','площадь','area')+' '+(r.area==null?'—':num(r.area,2)+' km²'),r.scale?t('o‘simlik tanlamasi','выборка растительности','vegetation sampling')+' '+r.scale+' m':null,r.repaired?t('chegara tuzatilgan','граница исправлена','boundary repaired'):null,CODE.includes('+')?t('birlashtirilgan tuman guruhi','объединённая группа районов','combined district group'):null].filter(Boolean);
  app.replaceChildren(
   h('section',{class:'om-hero'},h('div',null,
-    h('nav',{class:'om-crumbs','aria-label':t('Joylashuv','Расположение','Location')},h('a',{href:'/?lang='+lang},'O‘zbekiston'),' › ',h('a',{href:'/?'+new URLSearchParams({view:'1',lang,region:String(district()[2])})},M.regions[reg]),' › ',h('a',{href:'/?'+new URLSearchParams({view:'1',lang,region:String(district()[2]),district:CODE})},dname)),
+    h('nav',{class:'om-crumbs','aria-label':t('Joylashuv','Расположение','Location')},h('a',{href:'/?lang='+lang},'O‘zbekiston'),' › ',h('a',{href:'/?'+new URLSearchParams({view:'1',lang,region:String(district()[2])})},M.regions[reg]),' › ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},dname)),
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
    h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),qr)),
   h('p',{class:'om-notice'},t('Tadqiqot prototipi: model va sun’iy yo‘ldosh baholari, rasmiy mahalla statistikasi emas. Har bir raqam yonida manba, davr va dalil turi bor.','Исследовательский прототип: модельные и спутниковые оценки, не официальная статистика махалли. У каждой цифры указаны источник, период и тип данных.','Research prototype: modelled and satellite-derived estimates, not official mahalla statistics. Every figure shows its source, period and evidence type.')),
