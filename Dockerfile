@@ -14,6 +14,7 @@ RUN python prepare_boundaries.py
 COPY research/stage12 research/stage12
 COPY research/stage12_4 research/stage12_4
 COPY research/siat/20261207 research/siat/20261207
+COPY research/boundary_audit/overlaps.json research/boundary_audit/overlaps.json
 COPY prepare_passports.py .
 RUN python prepare_passports.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.

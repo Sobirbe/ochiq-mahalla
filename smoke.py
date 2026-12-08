@@ -103,4 +103,11 @@ for path in ('/', '/xarita', '/mahalla/52', '/bogchalar'):
 pdf = client.get('/download/pdf?district=1718236&mahalla=52&lang=ru')
 assert pdf.status_code == 200 and pdf.data[:4] == b'%PDF' and len(pdf.data) < 400_000
 assert client.get('/assets/og.png').status_code == 200
+overlaps = json.loads(Path('web/atlas/overlaps.json').read_text())
+assert len(overlaps) == 993 and any(o[0] == '802004' for o in overlaps['1809029'])
+core = json.loads(Path('web/atlas/core.json').read_text())
+lo = json.loads(Path('web/atlas/shapes_lo.json').read_text())
+assert core['ids'] == lo['ids'] == atlas_values['ids']
+assert json.loads(Path('web/atlas/l/ind_ghsl_population_2025.json').read_text()) == atlas_values['ind'][0]
+assert len(list(Path('web/atlas/l').glob('*.json'))) == 37
 print('Comparative page and data endpoints passed.')
