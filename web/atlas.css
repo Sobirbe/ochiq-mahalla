@@ -103,3 +103,5 @@
 .om-group-extra{padding:4px 10px 8px}.om-group-extra select{max-width:100%}
 @media(min-width:761px) and (max-width:1440px){.om-top{gap:10px 14px}.om-nav a{padding:8px 8px;font-size:13.5px}.om-lang button{padding:8px 9px}}
 @media(min-width:761px) and (max-width:1360px){.om-nav a{padding:7px 6px;font-size:13px}.om-brand span{font-size:18px}}
+.om-ptlabel{background:none;border:0}.om-ptlabel span{position:absolute;left:0;bottom:7px;transform:translateX(-50%);white-space:nowrap;background:#fff;border:1.5px solid #0F5A4A;border-radius:6px;padding:1px 5px;font:600 11.5px/1.3 Inter,system-ui,sans-serif;color:#13302A;box-shadow:0 1px 3px rgba(0,0,0,.18);pointer-events:none}
+.om-pttip{display:flex;flex-direction:column;gap:1px;max-width:260px;white-space:normal}.om-pttip small{color:#55665F;font-size:11.5px}
