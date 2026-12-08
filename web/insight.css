@@ -295,3 +295,11 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:15px}
 .om-pj-none{font-size:12px;font-weight:600;color:#9A5200}
 @media(max-width:900px){.om-pj-map{grid-template-columns:1fr 1fr}}
 .om-pj-more{margin-top:10px}
+.om-pj-prev{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.om-pj-prev label{cursor:pointer}.om-pj-prev small{color:var(--muted);font-size:12.5px}
+.om-pj-chgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.om-pj-ch{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.om-pj-ch>summary{cursor:pointer;font-size:13.5px;color:#3F534C;list-style:none}.om-pj-ch>summary::-webkit-details-marker{display:none}
+.om-pj-ch>summary strong{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;color:var(--ink)}
+.om-pj-ch ul{margin:8px 0 0;padding-left:16px;font-size:12.5px;max-height:220px;overflow:auto}
+@media(max-width:900px){.om-pj-chgrid{grid-template-columns:1fr 1fr}}
