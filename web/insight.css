@@ -181,3 +181,4 @@
 .om-dsig .om-barrow{grid-template-columns:minmax(160px,320px) 1fr 70px}
 @media (max-width:640px){.om-dsig .om-barrow{grid-template-columns:130px 1fr 52px}}
 .om-drank-list .om-bar-label{display:block}.om-drank-list .om-bar-label b{margin-right:4px}
+.om-home-notice{margin:18px 0;padding:16px 20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px}.om-home-notice h2{margin:0 0 6px;font-size:17px}.om-home-notice p{margin:0 0 8px;font-size:14.5px;line-height:1.55;color:#2c423b;max-width:980px}.om-home-notice a{font-size:14px;font-weight:600;color:var(--accent)}

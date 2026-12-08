@@ -195,10 +195,10 @@ def preview_tags(title, description):
 
 
 PAGE_META = {
-    'home': ('Ochiq Mahalla — O‘zbekiston mahallalari ochiq ma’lumotlari',
-             '9 471 mahalla: aholi, issiqlik, o‘simlik, suv, xavf omillari va xizmatlar — xaritada, manbasi va izohi bilan.'),
-    'kids': ('Bog‘chalar: joy yetishmasligi · Ochiq Mahalla',
-             '1,7 mln bola navbatda, qamrov 73,5%: hududlar va mahallalar bo‘yicha bog‘chaga ehtiyoj.'),
+    'home': ('Ochiq Mahalla — O‘zbekiston mahallalari bo‘yicha ochiq ma’lumotlar observatoriyasi',
+             'Mahalla darajasida demografiya, iqlim, atrof-muhit, tabiiy xavflar va ijtimoiy xizmatlar ko‘rsatkichlari — manbasi va metodologiyasi bilan.'),
+    'kids': ('Maktabgacha ta’lim: o‘rinlar yetishmovchiligi · Ochiq Mahalla',
+             'Navbatdagi 1,7 mln bola, qamrov 73,5% (maqsad 78%): hududlar va mahallalar kesimida maktabgacha ta’limga talab.'),
     'warning': ('Erta ogohlantirish · Ochiq Mahalla', 'Bir nechta ekologik bosim to‘plangan mahallalar — joyida tekshirish uchun.'),
     'compare': ('Mahallalarni taqqoslash · Ochiq Mahalla', 'To‘rttagacha mahallani yonma-yon solishtiring.'),
     'districts': ('Tuman profillari · Ochiq Mahalla',
