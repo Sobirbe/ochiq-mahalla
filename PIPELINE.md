@@ -110,3 +110,10 @@ revision and opens an issue if there is one; boundary changes are never applied 
 ## Evidence labels
 
 Six badges are used on the map, passports, PDFs and the methodology page: Rasmiy (official), **Rasmiy, taqsimlangan** (official district total allocated to mahallas by population share; `ALLOCATED` in `atlas.js`, `insight.js`, `mahalla.js` and `pdf_passport.py`), Sun’iy yo‘ldosh, Model, Ssenariy and Eksperimental. In the passport's population tab the official allocated figure leads; the GHSL satellite estimates sit in a collapsed “alternative estimate” block, because their count and change differ from the official series.
+
+## Mahalla passport layout (`/mahalla/<id>`)
+
+1. Overview: a large map of the mahalla with every other mahalla in its district (click to open theirs), and plain headline figures: population on 1 January 2026, area, density (with the rank in the district), change 2021–2026 and the 2035 projection. One line names the source.
+2. Weak and strong points: each indicator with a known unfavourable direction (`DIRECTION` in `web/mahalla.js`) is placed by its national percentile; up to five in the least favourable 20% and four in the most favourable 20% are listed with the district median (national median for district-level indicators). Early-warning signals follow. Screening only, not causes.
+3. Detailed indicators, unchanged in content, grouped by the themes development programmes use to select mahallas (e.g. the World Bank's second Rural Infrastructure Development Program selects mahallas on infrastructure gaps, poverty and vulnerability, and economic potential): People and settlement · Basic services · Climate risk and resilience · Environmental hazards · Economic conditions · Sources.
+4. Choose another mahalla (search, region → district → mahalla, previous/next in the district).
