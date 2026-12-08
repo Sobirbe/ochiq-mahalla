@@ -16,6 +16,7 @@ from reportlab.lib.colors import HexColor, white
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfgen.canvas import Canvas
 
+import pdf_passport
 from pdf_passport import BG, BRAND, INK, LIME, LINE, MUTED, ACCENT, LANGS, H, M, W, fit, fonts, number, text, wrap
 
 ORANGE, REGION = HexColor('#D97706'), HexColor('#C2410C')
@@ -141,6 +142,7 @@ def spark(c, x, y, w, h, series, color):
 
 def build(meta, code, lang, url):
     fonts()
+    lang = pdf_passport.set_script(lang)
     li = LANGS.index(lang) if lang in LANGS else 0
     d = data()
     dist = d['districts'][code]

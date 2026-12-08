@@ -4,19 +4,20 @@
 (function(){
 const ordEn=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
 
-const LANGS=['uz','ru','en'];
+const LANGS=['uz','ru','en','uzc'];  // uz: Uzbek, 2026 Latin; uzc: Uzbek, Cyrillic (both converted by uzscript.js)
 const Q=new URLSearchParams(location.search);
 let lang=Q.get('lang');
 if(!LANGS.includes(lang)){try{lang=localStorage.getItem('om-lang')}catch{}}
 if(!LANGS.includes(lang))lang='uz';
-const LI=()=>LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
+if(window.UZS)UZS.watch(()=>lang);
+const LI=()=>lang==='uzc'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
 const loc=()=>['uz-Latn-UZ','ru-RU','en-US'][LI()];
 function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 const SVG='http://www.w3.org/2000/svg';
 function s(tag,attrs,...kids){const n=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);for(const c of kids)n.append(c.nodeType?c:document.createTextNode(c));return n}
 // Comparison link: the shared tray (kept by /ogohlantirish and /taqqoslash) plus this mahalla, at most four.
 function compareHref(id){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(id&&!ids.includes(String(id)))ids=[...ids.slice(-3),String(id)];return '/taqqoslash?lang='+lang+(ids.length?'&ids='+ids.join(','):'')}
-const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
+const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'||lang==='uzc'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m'],km2:['kishi/km²','чел./км²','people/km²'],n:['','','']};
 function fmt(v,unit,short){if(v===undefined)return '…';if(v==null||!isFinite(v))return '—';const x=unit==='fraction'?v*100:v;const a=Math.abs(x);const d=unit==='index'?2:a>=100?0:a>=10?1:2;const u=pick(UNITS[unit]||[unit,unit,unit]);return (short&&a>=1e6?num(x/1e6,1)+'M':short&&a>=1e4?num(x/1e3,0)+'k':num(x,d))+(u?' '+u:'')}
 const BADGE={official:['Rasmiy','Официальные','Official'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
@@ -74,8 +75,8 @@ function buildLayers(){
  // Stage 8 walking-access layers are no longer shown: the facility maps behind them are too incomplete (see Methodology).
  // Stage 13.6: walking route to the nearest mapped school for children aged 7-13 (shown where >=80% routed).
  for(const [km,lab] of [[1,['1 km','1 км','1 km']],[2,['2 km','2 км','2 km']]])L.push({id:'edu_school_'+km+'km',glossary:'edu_school',group:'services',load:async function(){this.values=await file('edu_school_'+km+'km')},
-  label:['Maktabgacha '+lab[0]+' piyoda (7–13 yosh)','Школа в '+lab[1]+' пешком (7–13 лет)','School within '+lab[2]+' walk (age 7–13)'],unit:'%',ramp:'blue',kind:'model',period:'2026',
-  source:['7–13 yoshli bolalarning eng yaqin xaritalangan maktabgacha piyoda yo‘li '+lab[0]+' dan oshmaydigan ulushi (Giga maktablari, WorldPop 2026, OpenStreetMap; 13.6-bosqich)','Доля детей 7–13 лет, у которых пеший путь до ближайшей школы на карте не длиннее '+lab[1]+' (школы Giga, WorldPop 2026, OpenStreetMap; этап 13.6)','Share of children aged 7–13 whose walking route to the nearest mapped school is within '+lab[2]+' (Giga schools, WorldPop 2026, OpenStreetMap; Stage 13.6)'],agg:'median'});
+  label:['Maktabgacha '+lab[0]+' ichida piyoda (7–13 yosh)','Школа в '+lab[1]+' пешком (7–13 лет)','School within '+lab[2]+' walk (age 7–13)'],unit:'%',ramp:'blue',kind:'model',period:'2026',
+  source:['Eng yaqin xaritalangan maktabga piyoda yo‘li '+lab[0]+' dan oshmaydigan 7–13 yoshli bolalar ulushi (Giga maktablari, WorldPop 2026, OpenStreetMap; 13.6-bosqich)','Доля детей 7–13 лет, у которых пеший путь до ближайшей школы на карте не длиннее '+lab[1]+' (школы Giga, WorldPop 2026, OpenStreetMap; этап 13.6)','Share of children aged 7–13 whose walking route to the nearest mapped school is within '+lab[2]+' (Giga schools, WorldPop 2026, OpenStreetMap; Stage 13.6)'],agg:'median'});
  L.push({id:'health_map',glossary:'health_map',group:'services',load:async function(){this.values=await file('health_map')},label:['Tibbiyot xaritasi to‘liqligi (tuman)','Полнота карты медучреждений (район)','Health facility map completeness (district)'],unit:'%',ramp:'blue',kind:'experimental',period:'2025–2026',
   source:['OpenStreetMap’dagi birlamchi tibbiy yordam nuqtalari ÷ rasmiy ambulator muassasalar soni (SIAT 1362)','Точки первичной медпомощи в OpenStreetMap ÷ официальное число амбулаторных учреждений (SIAT 1362)','OpenStreetMap primary-care points ÷ official outpatient facilities (SIAT 1362)'],agg:'median'});
  if(OF){const og=new Set(OF.ogir_districts);L.push({id:'ogir_district',group:'district',label:['“Og‘ir” toifadagi tumanlar (2026)','Районы категории «тяжёлые» (2026)','Districts classified as “difficult” (2026)'],unit:'%',ramp:'orange',kind:'official',values:V.dist.map(c=>og.has(c)?100:0),period:'2026',source:['Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori, 5-ilova (37 ta tuman)','Постановление Президента ПП-49 от 5 февраля 2026 г., приложение 5 (37 районов)','Presidential Resolution PQ-49 of 5 February 2026, Appendix 5 (37 districts)'],agg:'mean',fixedBreaks:[1,25,50,75],binary:[['Boshqa tumanlar','Прочие районы','Other districts'],['“Og‘ir” toifadagi tuman','Район категории «тяжёлые»','“Difficult” district']]})}
@@ -348,7 +349,7 @@ function guide(step){
  document.querySelector('.om-atlas-map').append(guideEl);guideEl.querySelector('.om-btn-primary').focus();
 }
 function chrome(){
- document.documentElement.lang=lang;document.title=t('Xarita','Карта','Map')+' · Ochiq Mahalla';
+ document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;document.title=t('Xarita','Карта','Map')+' · Ochiq Mahalla';
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  document.getElementById('omNav').replaceChildren(
   h('a',{href:'/xarita?lang='+lang,'aria-current':'page'},t('Xarita','Карта','Map')),

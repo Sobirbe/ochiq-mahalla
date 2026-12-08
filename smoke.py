@@ -185,3 +185,13 @@ news = json.loads(Path('web/changelog.json').read_text())
 assert news and all(len(e['title']) == 3 and len(e['text']) == 3 and e['date'] for e in news)
 assert client.get('/yangiliklar').status_code == 200 and client.get('/tibbiyot-xaritasi').status_code == 200
 print('News and health-map pages passed.')
+
+# Uzbek scripts (uzscript.py mirrors web/uzscript.js): 2026 Latin (Law OʻRQ-1184) and Cyrillic.
+import uzscript
+assert uzscript.convert('Oʻzbekiston boʻyicha Toshkent shahri, choyxona', 'uz') == 'Özbekiston böyiça Toşkent şahri, çoyxona'
+assert uzscript.convert('Ma’lumotlar, yo‘l, 8-dekabr, Yevropa, BMT, GHSL', 'uzc') == 'Маълумотлар, йўл, 8-декабрь, Европа, БМТ, GHSL'
+assert uzscript.convert('Ochiq Mahalla · Mahalla pasporti', 'uzc') == 'Ochiq Mahalla · Маҳалла паспорти'
+for lang in ('uz', 'uzc'):
+    r = client.get(f'/download/pdf?district=1718236&mahalla=52&lang={lang}')
+    assert r.status_code == 200 and r.data[:4] == b'%PDF', lang
+print('Uzbek scripts passed.')

@@ -23,7 +23,7 @@ M = 36
 INK, MUTED, LINE, BRAND, LIME, ACCENT, BG = (HexColor(c) for c in
     ('#13302A', '#55665F', '#DCE4DD', '#123E36', '#B9E07E', '#0F5A4A', '#F3F6F1'))
 BADGE = {'official': '#1b64be', 'satellite': '#0F7A6B', 'model': '#6a4ce2', 'scenario': '#b4572a', 'experimental': '#9a6b00'}
-LANGS = ('uz', 'ru', 'en')
+LANGS = ('uz', 'ru', 'en')  # 'uzc' (Uzbek Cyrillic) is served through set_script()
 
 T = {
     'kicker': ('Mahalla pasporti', 'Паспорт махалли', 'Mahalla passport'),
@@ -105,7 +105,19 @@ def kids_index():
     return {n[0]: r for n, r in zip(names, rows)}
 
 
+import threading
+import uzscript
+_SCRIPT = threading.local()  # per request: None, 'uz' (2026 Latin) or 'uzc' (Cyrillic)
+
+
+def set_script(lang):
+    """Uzbek PDFs are written in the 1995 Latin strings; text() converts them to the requested script."""
+    _SCRIPT.mode = lang if lang in ('uz', 'uzc') else None
+    return 'uz' if lang == 'uzc' else lang
+
+
 def text(c, x, y, s, size=9, font='OM', color=INK, anchor='l'):
+    s = uzscript.convert(s, getattr(_SCRIPT, 'mode', None))
     c.setFont(font, size)
     c.setFillColor(color)
     (c.drawRightString if anchor == 'r' else c.drawCentredString if anchor == 'c' else c.drawString)(x, y, s)
@@ -163,6 +175,7 @@ def mini_map(c, x, y, w, h, boundary_path, mid):
 
 def build(meta, district_data, code, mid, lang, url):
     fonts()
+    lang = set_script(lang)
     li = LANGS.index(lang) if lang in LANGS else 0
     row = district_data['mahallas'][mid]
     name, values, states, _hist, scale, area, _rep, flags, pct, peers = row[:10]

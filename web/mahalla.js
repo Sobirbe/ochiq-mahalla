@@ -5,18 +5,19 @@
 const ordEn=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
 
 const body=document.body, ID=body.dataset.mahalla, CODE=body.dataset.district;
-const LANGS=['uz','ru','en'];
+const LANGS=['uz','ru','en','uzc'];  // uz: Uzbek, 2026 Latin; uzc: Uzbek, Cyrillic (both converted by uzscript.js)
 let lang=new URLSearchParams(location.search).get('lang');
 if(!LANGS.includes(lang)){try{lang=localStorage.getItem('om-lang')}catch{}}
 if(!LANGS.includes(lang))lang='uz';
-const LI=()=>LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
+if(window.UZS)UZS.watch(()=>lang);
+const LI=()=>lang==='uzc'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
 const loc=()=>["uz-Latn-UZ","ru-RU","en-US"][LI()];
 function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 const SVG='http://www.w3.org/2000/svg';
 function s(tag,attrs,...kids){const n=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs||{}))n.setAttribute(k,v);for(const c of kids)n.append(c.nodeType?c:document.createTextNode(c));return n}
 // Comparison link: the shared tray (kept by /ogohlantirish and /taqqoslash) plus this mahalla, at most four.
 function compareHref(id){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(id&&!ids.includes(String(id)))ids=[...ids.slice(-3),String(id)];return '/taqqoslash?lang='+lang+(ids.length?'&ids='+ids.join(','):'')}
-const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
+const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'||lang==='uzc'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
 
 const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m']};
 function fmt(v,unit){if(v==null)return '—';const x=unit==='fraction'?v*100:v;const d=['people','UZS','m2','m'].includes(unit)?0:unit==='index'?3:Math.abs(x)>=100?0:1;const u=pick(UNITS[unit]||[unit,unit,unit]);return num(x,d)+(u?' '+u:'')}
@@ -51,7 +52,7 @@ function overlapNote(){if(!OVERLAP.length)return null;const top=OVERLAP.slice().
   t('. Foiz — kichikroq poligonning ulushi. Aholi va boshqa yig‘indilar ikki marta hisoblangan bo‘lishi mumkin.','. Процент — доля меньшего полигона. Население и другие суммы могут учитываться дважды.','. The percentage is the share of the smaller polygon. Population and other totals may be counted twice.'),' ',
   h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Batafsil →','Подробнее →','Details →')))}
 function renderChooser(){
- document.documentElement.lang=lang;document.title=t('Mahalla pasportlari','Паспорта махаллей','Mahalla passports')+' · Ochiq Mahalla';
+ document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;document.title=t('Mahalla pasportlari','Паспорта махаллей','Mahalla passports')+' · Ochiq Mahalla';
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  document.getElementById('omNav').replaceChildren(h('a',{href:'/xarita?lang='+lang},t('Xarita','Карта','Map')),h('a',{href:'/mahalla?lang='+lang,'aria-current':'page'},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),h('a',{href:'/tuman?lang='+lang},t('Tumanlar','Районы','Districts')),h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')));
  const n=Object.values(M.districts).length;navEl=null;
@@ -129,7 +130,7 @@ function svcNote(sv){const st=svcState(sv);
  return t(`Marshrut qamrovi ${num(sv[2])}% — tekshiruvdan o‘tgan.`,`Охват маршрутами ${num(sv[2])}% — проверка пройдена.`,`Routing coverage ${num(sv[2])}%: check passed.`)}
 // Stage 13.6: walking route to a school for children aged 7-13 (row[12]: within 1 km, within 2 km, mean route, routed %, status).
 function eduCard(){const e=row[12];if(!e)return null;const st=e[4];
- return h('article',{class:'om-card om-card-wide'},h('div',{class:'om-card-head'},h('h3',null,t('Maktabgacha piyoda (7–13 yoshli bolalar)','Пешком до школы (дети 7–13 лет)','Walking to school (children aged 7–13)'),info('edu_school',t('Maktabgacha piyoda','Пешком до школы','Walking to school'))),badge('model')),
+ return h('article',{class:'om-card om-card-wide'},h('div',{class:'om-card-head'},h('h3',null,t('Maktabga piyoda yo‘l (7–13 yoshli bolalar)','Пешком до школы (дети 7–13 лет)','Walking to school (children aged 7–13)'),info('edu_school',t('Maktabga piyoda yo‘l','Пешком до школы','Walking to school'))),badge('model')),
   st===2?[h('p',{class:'om-value'},num(e[0],0)+'% · '+num(e[1],0)+'%'),h('p',{class:'om-meta'},t('1 km va 2 km ichida · o‘rtacha yo‘l ','в пределах 1 км и 2 км · средний путь ','within 1 km and 2 km · mean route ')+fmt(e[2],'m')+' · '+t('marshrut qamrovi ','охват маршрутами ','routed ')+num(e[3])+'%'),
    e[0]===0?h('p',{class:'om-legend om-svc-flag'},t('0% — model natijasi; maktab yo‘qligini anglatmaydi.','0% — модельный результат; не означает отсутствия школы.','0% is a modelled result; it does not mean there is no school.')):null]
   :[h('p',{class:'om-value om-na'},st===1?t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data'):pick(STATUS[1])),h('p',{class:'om-legend om-svc-flag'},st===1?t(`Ko‘rsatilmaydi: marshrut bolalarning faqat ${num(e[3])}% i uchun topildi (tekshiruv 80% talab qiladi).`,`Не показано: маршрут найден лишь для ${num(e[3])}% детей (проверка требует 80%).`,`Not shown: routes were found for only ${num(e[3])}% of children (the check requires 80%).`):t('Baho yo‘q.','Оценки нет.','No estimate.'))],
@@ -170,7 +171,7 @@ function tabContent(){
  if(tab==='future')return [h('p',{class:'om-note'},t('Aholi prognozi: tumanning rasmiy aholisi (1-yanvar 2026) BMTning “World Population Prospects 2024” (o‘rta variant) bo‘yicha respublika o‘sishi va tumanning 2023–2026-yillardagi rasmiy tendensiyasi asosida davom ettirilgan, so‘ng mahallalarga taqsimlangan. Iqlim ko‘rsatkichlari — ssenariy, aniq prognoz emas.','Прогноз населения: официальная численность района (1 января 2026 г.) продлена по темпам роста страны из «World Population Prospects 2024» ООН (средний вариант) и официальной тенденции района за 2023–2026 гг., затем распределена по махаллям. Климатические показатели — сценарии, а не точный прогноз.','Population projection: the district’s official population (1 January 2026) is carried forward along the national growth path of the UN World Population Prospects 2024 (medium variant) and the district’s official 2023–2026 trend, then allocated to mahallas. Climate indicators are scenarios, not forecasts.')),
   grid(r.wp&&projCard(2030),r.wp&&projCard(2035),...list('future').map(i=>card(i)))];
  return [h('p',{class:'om-note'},t('E’lon qilingan 28 ta ko‘rsatkich manbalari. Yana 7 ta eksperimental ko‘rsatkich validatsiya yakunlangunga qadar nashr etilmaydi.','Источники 28 опубликованных показателей. Ещё 7 экспериментальных показателей не публикуются до завершения валидации.','Sources for the 28 published indicators. A further seven experimental indicators are withheld pending validation.')),
-  h('div',{class:'om-table-wrap'},h('table',{class:'om-table'},h('thead',null,h('tr',null,[t('Ko‘rsatkich','Показатель','Indicator'),t('Qiymat','Значение','Value'),t('Davr','Период','Period'),t('Dalil','Тип','Evidence'),t('Manba','Источник','Source')].map(x=>h('th',null,x)))),
+  h('div',{class:'om-table-wrap'},h('table',{class:'om-table'},h('thead',null,h('tr',null,[t('Ko‘rsatkich','Показатель','Indicator'),t('Qiymat','Значение','Value'),t('Davr','Период','Period'),t('Ma’lumot turi','Тип данных','Evidence'),t('Manba','Источник','Source')].map(x=>h('th',null,x)))),
   h('tbody',null,M.indicators.map((ind,i)=>h('tr',null,h('td',null,pick(ind.label)),h('td',null,r.v[i]==null?pick(STATUS[r.st[i]]):fmt(r.v[i],ind.unit)),h('td',null,ind.period),h('td',null,badge(badgeKind(ind))),h('td',{class:'om-small'},ind.archive+' / '+ind.member))))))];
 }
 function mapLink(){const q=new URLSearchParams({view:'1',lang,region:String(district()[2]),district:CODE,mahalla:ID});return '/?'+q}
@@ -197,7 +198,7 @@ function side(){
   h('section',{class:'om-panel'},h('h2',null,t('O‘xshash mahallalar','Похожие махалли','Similar mahallas')),
    h('p',{class:'om-small'},t('Aholi zichligi, qurilgan hudud ulushi va maydon bo‘yicha eng o‘xshash beshta mahalla. O‘xshashlik tavsifiy bo‘lib, sabab-oqibat bog‘liqligini anglatmaydi.','Пять махаллей, наиболее сходных по плотности населения, доле застройки и площади. Сходство носит описательный характер и не предполагает причинно-следственной связи.','The five mahallas most similar in population density, built-up share and area. The similarity is descriptive and does not imply a causal relationship.')),
    r.peers.length?h('ol',{class:'om-peers'},r.peers.map(([pid,dist,name,code,chg])=>h('li',null,h('a',{href:'/mahalla/'+pid+'?lang='+lang},h('strong',null,name),' ',h('span',null,M.districts[code][0]+' · '+M.regions[M.districts[code][1]])),h('span',{class:'om-peer-val',title:t('Aholi o‘zgarishi 2020–25','Изменение населения 2020–25','Population change 2020–25')},chg==null?'—':(chg>0?'+':'')+num(chg)+'%')))):h('p',null,pick(STATUS[1]))),
-  h('section',{class:'om-panel'},h('h2',null,t('Dalil turlari','Типы данных','Evidence types')),h('p',{class:'om-badges'},Object.keys(BADGE).map(badge)),
+  h('section',{class:'om-panel'},h('h2',null,t('Ma’lumot turlari','Типы данных','Evidence types')),h('p',{class:'om-badges'},Object.keys(BADGE).map(badge)),
    h('p',{class:'om-small'},t(`Ma’lumot mavjud: ${available} / ${r.v.length} ko‘rsatkich.`,`Доступно: ${available} из ${r.v.length} показателей.`,`Available: ${available} of ${r.v.length} indicators.`))));
 }
 async function share(btn){
@@ -254,7 +255,7 @@ function navigator(){
   n>1?h('div',{class:'om-nsteps'},step(prev,'prev'),h('span',{class:'om-npos'},t(`${dname()}: ${i+1} / ${n}`,`${dname()}: ${i+1} из ${n}`,`${dname()}: ${i+1} of ${n}`)),step(next,'next')):null);
  return navEl}
 function render(){
- document.documentElement.lang=lang;
+ document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  const nav=document.getElementById('omNav');nav.replaceChildren(
   h('a',{href:'/xarita?lang='+lang+'&m='+ID},t('Xarita','Карта','Map')),h('a',{href:location.pathname,'aria-current':'page'},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
