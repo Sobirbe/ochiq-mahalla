@@ -106,3 +106,11 @@
 .om-ptlabel{background:none;border:0}.om-ptlabel span{position:absolute;left:0;bottom:7px;transform:translateX(-50%);white-space:nowrap;background:#fff;border:1.5px solid #0F5A4A;border-radius:6px;padding:1px 5px;font:600 11.5px/1.3 Inter,system-ui,sans-serif;color:#13302A;box-shadow:0 1px 3px rgba(0,0,0,.18);pointer-events:none}
 .om-pttip{display:flex;flex-direction:column;gap:1px;max-width:260px;white-space:normal}.om-pttip small{color:#55665F;font-size:11.5px}
 .om-layers-toggle{width:100%;margin:10px 0 4px;justify-content:center}.om-core{border-top:1px solid var(--line);padding-top:4px}
+/* Map panel: place controls and the selected mahalla when viewing district/region values. */
+.om-panel-h{display:block;margin:12px 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.om-places select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;background:#fff}
+.om-places small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.om-picked{display:grid;gap:2px;margin:10px 0;padding:10px 12px;border:1px dashed #C9D6CE;border-radius:12px;background:#F7FAF6}
+.om-picked span{font-size:12px;color:var(--muted)}.om-picked strong{font-size:15px}.om-picked small{font-size:13px;color:#3F534C}
+.om-linkbtn{justify-self:start;margin-top:4px;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer}
+.om-minis-head{grid-column:1/-1;margin:0;font-size:12px;color:var(--muted)}

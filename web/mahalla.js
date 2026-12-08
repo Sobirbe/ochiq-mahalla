@@ -247,7 +247,7 @@ function overview(){
   h('div',{class:'om-bigmap-wrap'},h('div',{id:'omBigMap',class:'om-bigmap',role:'img','aria-label':t('Mahalla va tumandagi qo‘shni mahallalar xaritasi','Карта махалли и соседних махаллей района','Map of the mahalla and neighbouring mahallas in the district')}),
    h('p',{class:'om-bigmap-hint'},t('To‘q sariq — shu mahalla. Qo‘shni mahallani bosib, uning pasportini oching.','Оранжевым — эта махалля. Нажмите на соседнюю махаллю, чтобы открыть её паспорт.','Orange: this mahalla. Click a neighbouring mahalla to open its passport.'))),
   h('div',{class:'om-facts-col'},
-   fact(t('Aholi, 1-yanvar 2026','Население на 1 января 2026','Population, 1 January 2026'),p26==null?'—':num(p26,0),t('kishi','человек','people')+(rk.pop?' · '+rankNote(rk.pop):''),true),
+   fact(t('Mahallaning taxminiy aholisi, 2026','Оценка населения махалли, 2026','Estimated mahalla population, 2026'),p26==null?'—':num(p26,0),t('kishi · rasmiy tuman jamidan','человек · из официального итога района','people · from the official district total')+(rk.pop?' · '+rankNote(rk.pop):''),true),
    h('div',{class:'om-facts-row'},
     fact(t('Hudud maydoni','Площадь','Area'),r.area==null?'—':num(r.area,2)+' km²'),
     fact(t('Aholi zichligi','Плотность населения','Population density'),dens==null?'—':num(dens,0),t('kishi / km²','чел. / км²','people / km²')+(rk.dens?' · '+rankNote(rk.dens):''))),

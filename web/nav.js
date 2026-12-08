@@ -29,7 +29,8 @@ function render(opts){
  const topics=dd('topics',t('Mavzular','Темы','Topics'),[
   item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools',t('Piyoda yetib borish, 7–13 yosh','Пешая доступность, 7–13 лет','Walking access, ages 7–13')),
   item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids',t('Navbat, qamrov va talab','Очередь, охват и спрос','Waiting lists, coverage, demand')),
-  item(q('/tibbiyot-xaritasi'),t('Tibbiyot muassasalari','Медицинские учреждения','Health facilities'),page==='healthmap',t('Xaritadagi bo‘shliqlar tuman bo‘yicha','Пробелы на карте по районам','Mapping gaps by district')),
+  item(q('/xarita',{health:'all'}),t('Tibbiyot muassasalari xaritada','Медучреждения на карте','Health facilities on the map'),false,t('Turi bo‘yicha saralang: oilaviy tibbiyot, shifoxona…','Фильтр по типу: семейная медицина, больницы…','Filter by type: family medicine, hospitals…')),
+  item(q('/tibbiyot-xaritasi'),t('Tibbiyot xaritasining qamrovi','Полнота карты медучреждений','Health mapping coverage'),page==='healthmap',t('Xaritadagi va rasmiy sonlar farqi, tuman bo‘yicha','Разница между картой и официальными данными по районам','Mapped vs official counts by district')),
   item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Atrof-muhit bosimi signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
   el('hr'),
   item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare',t('To‘rttagacha mahalla yonma-yon','До четырёх махаллей рядом','Up to four side by side'))]);
@@ -39,6 +40,7 @@ function render(opts){
   item(q('/yangiliklar'),t('Yangiliklar','Что нового','What’s new'),page==='news'),
   item(q('/haqida'),t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'),page==='about')]);
  const nav=document.getElementById('omNav');if(!nav)return;
+ nav.setAttribute('aria-label',t('Asosiy bo‘limlar','Основные разделы','Main sections'));document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  nav.replaceChildren(
   link(mid?q('/mahalla/'+mid):q('/mahalla'),t('Mahalla','Махалля','Mahalla'),sec==='mahalla'),
   link(q('/xarita',mid?{m:mid}:null),t('Xarita','Карта','Map'),sec==='map'),
