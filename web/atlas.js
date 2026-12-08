@@ -70,9 +70,9 @@ function buildLayers(){
  L.push({id:'kg_density',group:'kids',label:['3–5 yoshli bolalar, km² ga','Дети 3–5 лет на км²','Children aged 3–5 per km²'],unit:'km2',ramp:'orange',kind:'model',
   values:V.kids.map((x,i)=>x==null||!V.area[i]?null:x/V.area[i]),num:[V.kids],den:V.area,period:'2026',source:['SIAT (3–5 yosh, 2026) ÷ mahalla maydoni','SIAT (3–5 лет, 2026) ÷ площадь махалли','SIAT (ages 3–5, 2026) ÷ mahalla area'],agg:'ratio',points:true,glossary:'kg_children'});
  M.services.forEach((svcKey,j)=>L.push({id:'svc_'+svcKey,load:async function(){this.values=await file('svc_'+svcKey)},group:M.services[j]==='kindergarten'?'kids':'services',points:M.services[j]==='kindergarten',label:[SERVICE[j][0]+': yetib borish',SERVICE[j][1]+': доступность',SERVICE[j][2]+': access'],unit:'%',ramp:'blue',kind:'experimental',
-  period:'Stage 8',source:['Uylardan yo‘l tarmog‘i bo‘yicha belgilangan masofada joylashgan ulush (eksperimental model)','Доля домов в пределах порога по дорожной сети (экспериментальная модель)','Share of homes within the threshold along the road network (experimental model)'],agg:'median'}));
+  period:'2025–2026',source:['Uylardan yo‘l tarmog‘i bo‘yicha belgilangan masofada joylashgan ulush (eksperimental model)','Доля домов в пределах порога по дорожной сети (экспериментальная модель)','Share of homes within the threshold along the road network (experimental model)'],agg:'median'}));
  const cnt=V.flags.map(f=>{let c=0;for(let b=0;b<5;b++)if(f&(1<<b))c++;return c});
- L.push({id:'signals',group:'warning',label:['Skrining signallari soni','Число сигналов скрининга','Screening signals'],unit:'n',ramp:'orange',kind:'experimental',values:cnt,period:'2021–2025',source:'Stage 7 / 12.2',agg:'mean',fixedBreaks:[1,2,3,4]});
+ L.push({id:'signals',group:'warning',label:['Skrining signallari soni','Число сигналов скрининга','Screening signals'],unit:'n',ramp:'orange',kind:'experimental',values:cnt,period:'2021–2025',source:'ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2',agg:'mean',fixedBreaks:[1,2,3,4]});
  M.signals.forEach((sg,b)=>L.push({id:'sig_'+sg.key,group:'warning',label:sg.label,unit:'%',ramp:'orange',kind:'experimental',values:V.flags.map(f=>f&(1<<b)?100:0),period:'2021–2025',source:sg.note||'',agg:'mean',fixedBreaks:[1,25,50,75],flag:b}));
  layers=L;
 }
@@ -280,8 +280,8 @@ let OVERLAP=null;fetch('/assets/atlas/overlaps.json').then(r=>r.json()).then(o=>
 function renderDetail(){
  const d=els.detail;
  if(selected==null){d.replaceChildren(h('div',{class:'om-detail-empty'},h('h2',null,t('Mahallani tanlang','Выберите махаллю','Pick a mahalla')),
-   h('p',null,t('Xaritada mahalla ustiga bosing yoki chapdan qidiring. Har bir rang chap paneldagi tanlangan ko‘rsatkichni bildiradi.','Нажмите на махаллю на карте или найдите её слева. Цвет показывает выбранный слева показатель.','Click a mahalla on the map or search on the left. Colour shows the indicator chosen on the left.')),
-   h('p',{class:'om-note'},t('Tadqiqot prototipi: model va sun’iy yo‘ldosh baholari, rasmiy mahalla statistikasi emas.','Исследовательский прототип: модельные и спутниковые оценки, не официальная статистика махаллей.','Research prototype: modelled and satellite estimates, not official mahalla statistics.'))));d.hidden=false;return}
+   h('p',null,t('Xaritada mahallani tanlang yoki qidiruv panelidan foydalaning. Rang chap panelda tanlangan ko‘rsatkich qiymatini ifodalaydi.','Выберите махаллю на карте или воспользуйтесь поиском. Цветом обозначено значение показателя, выбранного на левой панели.','Select a mahalla on the map or use the search panel. Shading represents the indicator selected in the left panel.')),
+   h('p',{class:'om-note'},t('Tadqiqot loyihasi: model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi.','Исследовательский проект: модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project: modelled and satellite-derived estimates do not substitute for official mahalla statistics.'))));d.hidden=false;return}
  const i=selected,lay=layer,v=shown[i],p=percentile(i),id=V.ids[i];
  const ind=k=>{const col=DETAIL[k];if(!col){file('ind_'+k).then(c=>{DETAIL[k]=c;renderDetail()}).catch(()=>{});return undefined}return col[i]};
  const sig=[0,1,2,3,4].filter(b=>V.flags[i]&(1<<b)).length;
@@ -298,7 +298,7 @@ function renderDetail(){
    kp(t('O‘simlik qoplami','Растительность','Vegetation cover'),fmt(ind('sentinel_vegetation_fraction'),'fraction')),
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5'),
    lay.group==='kids'?[kp(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),
-    kp(t('Bog‘chagacha piyoda (eksp.)','Пешком до сада (эксп.)','Walk to kindergarten (exp.)'),fmt((()=>{const l=layers.find(x=>x.id==='svc_kindergarten');if(!l.ready){ensure(l).then(renderDetail).catch(()=>{});return undefined}return l.values[i]})(),'%'))]:null),
+    kp(t('Bog‘chaga piyoda yetib borish (eksp.)','Пешая доступность детсада (эксп.)','Walking access to kindergarten (exp.)'),fmt((()=>{const l=layers.find(x=>x.id==='svc_kindergarten');if(!l.ready){ensure(l).then(renderDetail).catch(()=>{});return undefined}return l.values[i]})(),'%'))]:null),
   MERGED&&MERGED.ids[id]?h('p',{class:'om-overlap om-merged'},t('Birlashtirilgan: ','Объединена с: ','Merged into: '),MERGED.ids[id][0].join(', '),' ('+MERGED.sources[MERGED.ids[id][1]].date.slice(0,4)+')'):null,
   OVERLAP&&OVERLAP[id]?h('p',{class:'om-overlap'},t('Chegara boshqa mahalla bilan ustma-ust: ','Граница перекрывается с: ','Boundary overlaps: '),OVERLAP[id].slice(0,3).map(o=>o[1]+' ('+o[3]+'%)').join(', ')):null,
   h('div',{class:'om-detail-actions'},h('a',{class:'om-btn om-btn-primary',href:'/mahalla/'+encodeURIComponent(id)+'?lang='+lang},t('To‘liq pasport','Полный паспорт','Full passport')),
@@ -390,5 +390,5 @@ async function main(){
  let seen=null;try{seen=localStorage.getItem('om-guide')}catch{}
  if(!seen&&!Q.get('m'))setTimeout(()=>guide(0),600);
 }
-main().catch(err=>{console.error(err);document.getElementById('atlasMap').append(h('p',{class:'om-error'},t('Xarita yuklanmadi. Sahifani yangilang.','Карта не загрузилась. Обновите страницу.','The map did not load. Please refresh.')))});
+main().catch(err=>{console.error(err);document.getElementById('atlasMap').append(h('p',{class:'om-error'},t('Xaritani yuklab bo‘lmadi. Iltimos, sahifani qayta yuklang.','Не удалось загрузить карту. Пожалуйста, перезагрузите страницу.','The map could not be loaded. Please reload the page.')))});
 })();
