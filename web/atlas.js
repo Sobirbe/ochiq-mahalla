@@ -428,16 +428,7 @@ function guide(step){
 function chrome(){
  document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;document.title=t('Xarita','Карта','Map')+' · Ochiq Mahalla';
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
- document.getElementById('omNav').replaceChildren(
-  h('a',{href:'/xarita?lang='+lang,'aria-current':'page'},t('Xarita','Карта','Map')),
-  h('a',{href:selected!=null?'/mahalla/'+V.ids[selected]+'?lang='+lang:'/mahalla?lang='+lang},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
-  h('a',{href:'/tuman'+(selected!=null?'/'+V.dist[selected]:'')+'?lang='+lang},t('Tumanlar','Районы','Districts')),
-  h('a',{href:'/maktablar?lang='+lang},t('Maktablar','Школы','Schools')),
-  h('a',{href:'/bogchalar?lang='+lang},t('Bog‘chalar','Детские сады','Kindergartens')),
-  h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
-  h('a',{href:compareHref(selected!=null?V.ids[selected]:null)},t('Taqqoslash','Сравнить','Compare')),
-  h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')),
-  h('a',{href:'/yuklash?lang='+lang},t('Ma’lumotlar','Данные','Data')));
+ window.OMNav&&OMNav.render({lang,t,page:'atlas',mahalla:selected!=null?V.ids[selected]:null,district:selected!=null?V.dist[selected]:null});
  els.tools.replaceChildren(h('button',{type:'button',class:'om-btn',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share')),
   h('button',{type:'button',class:'om-btn',onclick:csv},'CSV'),
   h('button',{type:'button',class:'om-btn om-help','aria-label':t('Qo‘llanma','Подсказки','Guide'),title:t('Qo‘llanma','Подсказки','Guide'),onclick:()=>guide(0)},'?'),

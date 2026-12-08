@@ -1,0 +1,50 @@
+'use strict';
+// One site menu for every page (insight.js, atlas.js, mahalla.js call OMNav.render).
+// Five entries: Mahalla · Xarita · Hududlar · Mavzular ▾ · Ma'lumotlar ▾.
+(function(){
+const SECTION={
+ mahalla:'mahalla',passport:'mahalla',
+ atlas:'map',
+ regions:'areas',region:'areas',districts:'areas',district:'areas',
+ schools:'topics',kids:'topics',healthmap:'topics',warning:'topics',compare:'topics',
+ data:'data',method:'data',news:'data',about:'data'};
+function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
+function trayIds(extra){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(extra&&!ids.includes(String(extra)))ids=[...ids.slice(-3),String(extra)];return ids}
+function closeAll(except){for(const d of document.querySelectorAll('.om-dd[open]'))if(d!==except)d.open=false}
+let wired=false;
+function wire(){if(wired)return;wired=true;
+ document.addEventListener('click',e=>{if(!e.target.closest('.om-dd'))closeAll()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.om-dd[open]');if(o){o.open=false;o.querySelector('summary').focus()}}});
+}
+// opts: {lang, t(uz,ru,en), page, mahalla (id), district (code)}
+function render(opts){
+ const {lang,t,page}=opts,mid=opts.mahalla||null,dcode=opts.district||null,sec=SECTION[page]||'';
+ const q=(path,extra)=>path+'?'+new URLSearchParams({lang,...(extra||{})});
+ const link=(href,label,active,cls)=>el('a',{href,class:cls||null,'aria-current':active?'page':null},label);
+ const item=(href,label,active,note)=>el('a',{href,'aria-current':active?'page':null},el('span',null,label),note?el('small',null,note):null);
+ const dd=(key,label,items)=>{const d=el('details',{class:'om-dd'+(sec===key?' is-active':'')},
+   el('summary',null,label),el('div',{class:'om-dd-menu'},items));
+  d.addEventListener('toggle',()=>{if(d.open)closeAll(d)});return d};
+ const ids=trayIds(mid);
+ const topics=dd('topics',t('Mavzular','Темы','Topics'),[
+  item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools',t('Piyoda yetib borish, 7–13 yosh','Пешая доступность, 7–13 лет','Walking access, ages 7–13')),
+  item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids',t('Navbat, qamrov va talab','Очередь, охват и спрос','Waiting lists, coverage, demand')),
+  item(q('/tibbiyot-xaritasi'),t('Tibbiyot muassasalari','Медицинские учреждения','Health facilities'),page==='healthmap',t('Xaritadagi bo‘shliqlar tuman bo‘yicha','Пробелы на карте по районам','Mapping gaps by district')),
+  item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Atrof-muhit bosimi signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
+  el('hr'),
+  item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare',t('To‘rttagacha mahalla yonma-yon','До четырёх махаллей рядом','Up to four side by side'))]);
+ const data=dd('data',t('Ma’lumotlar','Данные','Data'),[
+  item(q('/yuklash'),t('Yuklab olish','Скачать','Downloads'),page==='data',t('CSV, Excel, GeoJSON · CC BY 4.0','CSV, Excel, GeoJSON · CC BY 4.0','CSV, Excel, GeoJSON · CC BY 4.0')),
+  item(q('/metodologiya'),t('Metodologiya','Методология','Methodology'),page==='method',t('Ko‘rsatkichlar, manbalar, cheklovlar','Показатели, источники, ограничения','Indicators, sources, limitations')),
+  item(q('/yangiliklar'),t('Yangiliklar','Что нового','What’s new'),page==='news'),
+  item(q('/haqida'),t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'),page==='about')]);
+ const nav=document.getElementById('omNav');if(!nav)return;
+ nav.replaceChildren(
+  link(mid?q('/mahalla/'+mid):q('/mahalla'),t('Mahalla','Махалля','Mahalla'),sec==='mahalla'),
+  link(q('/xarita',mid?{m:mid}:null),t('Xarita','Карта','Map'),sec==='map'),
+  link(dcode?q('/tuman/'+dcode):q('/hudud'),t('Hududlar','Регионы','Regions'),sec==='areas'),
+  topics,data);
+ wire();
+}
+window.OMNav={render};
+})();

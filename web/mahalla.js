@@ -54,7 +54,7 @@ function overlapNote(){if(!OVERLAP.length)return null;const top=OVERLAP.slice().
 function renderChooser(){
  document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;document.title=t('Mahalla pasportlari','Паспорта махаллей','Mahalla passports')+' · Ochiq Mahalla';
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
- document.getElementById('omNav').replaceChildren(h('a',{href:'/xarita?lang='+lang},t('Xarita','Карта','Map')),h('a',{href:'/mahalla?lang='+lang,'aria-current':'page'},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),h('a',{href:'/tuman?lang='+lang},t('Tumanlar','Районы','Districts')),h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')));
+ window.OMNav&&OMNav.render({lang,t,page:'mahalla'});
  const n=Object.values(M.districts).length;navEl=null;
  document.getElementById('app').replaceChildren(
   h('section',{class:'om-hero'},h('div',null,h('h1',null,t('Mahalla pasportlari','Паспорта махаллей','Mahalla passports')),
@@ -301,14 +301,7 @@ function navigator(){
 function render(){
  document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
- const nav=document.getElementById('omNav');nav.replaceChildren(
-  h('a',{href:'/xarita?lang='+lang+'&m='+ID},t('Xarita','Карта','Map')),h('a',{href:location.pathname,'aria-current':'page'},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
-  h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tumanlar','Районы','Districts')),
-  h('a',{href:'/maktablar?lang='+lang},t('Maktablar','Школы','Schools')),
-  h('a',{href:'/bogchalar?lang='+lang+'&m='+ID},t('Bog‘chalar','Детские сады','Kindergartens')),
-  h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
-  h('a',{href:compareHref(ID)},t('Taqqoslash','Сравнить','Compare')),
-  h('a',{href:'/metodologiya?lang='+lang},t('Metodologiya','Методология','Methodology')),h('a',{href:'/yuklash?lang='+lang},t('Ma’lumotlar','Данные','Data')));
+ window.OMNav&&OMNav.render({lang,t,page:'passport',mahalla:ID,district:CODE});
  if(!row){document.getElementById('app').replaceChildren(h('p',null,t('Mahalla topilmadi.','Махалля не найдена.','Mahalla not found.')));return}
  const r=R(),[dname,reg]=district();
  document.title=r.name+' · '+dname+' · Ochiq Mahalla';
