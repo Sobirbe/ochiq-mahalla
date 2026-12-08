@@ -53,3 +53,6 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Space Grotesk',Inter,
 @media(max-width:860px){.om-navigator{grid-template-columns:1fr}.om-ncascade{grid-template-columns:1fr}.om-nstep{max-width:44%;font-size:14px;padding:0 10px}}
 .om-nmap{grid-column:1/-1;margin:0;font-size:14.5px}
 .om-svc-flag{color:#8A4B00}
+.om-schoolmap{height:340px;border-radius:10px;margin:6px 0}.om-near li span{display:flex;flex-direction:column}.om-near li small{color:var(--muted);font-size:12.5px}.om-in{font-style:normal;color:#0F5A4A;font-size:12.5px;font-weight:600}
+.om-dot-in,.om-dot-near{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;border:2px solid #fff;box-shadow:0 0 0 1px #9AA}.om-dot-in{background:#0F3B33}.om-dot-near{background:#1B64BE}
+.om-grid-top{align-items:start}.om-near li b{white-space:nowrap}

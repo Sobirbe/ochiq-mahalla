@@ -35,6 +35,8 @@ COPY research/official research/official
 RUN python research/mergers/match.py > research/mergers/match_report.txt
 COPY prepare_districts.py .
 RUN python prepare_districts.py
+COPY prepare_schools.py .
+RUN python prepare_schools.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
 RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' -o -name '*.svg' \) -size +2k -exec gzip -9 -k -n {} +
 COPY smoke.py .

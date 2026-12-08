@@ -176,6 +176,10 @@ def dataset_catalogue():
     import datasets
     return jsonify(dict(licence=datasets.LICENCE, citation=datasets.CITATION, datasets=datasets.catalogue()))
 
+@app.get('/maktablar')
+def schools_page():
+    return insight_page('schools', ('Maktablar: piyoda yetib borish · Ochiq Mahalla', '7–13 yoshli bolalarning maktabgacha piyoda yo‘li, mahalla hududidagi va yaqin maktablar, hududlar bo‘yicha.'))
+
 @app.get('/yangiliklar')
 def news_page():
     return insight_page('news', ('Yangiliklar · Ochiq Mahalla', 'Ochiq Mahalla ma’lumotlar nashrlari, usuldagi o‘zgarishlar va yangi imkoniyatlar.'))
@@ -332,7 +336,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/yuklash', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/yuklash', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]

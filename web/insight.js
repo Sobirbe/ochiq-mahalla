@@ -41,6 +41,7 @@ function chrome(){
   link('/xarita?lang='+lang,t('Xarita','Карта','Map')),
   link(tray[0]?'/mahalla/'+tray[0]+'?lang='+lang:'/mahalla?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
   link('/tuman'+(DCODE&&PAGE==='district'?'/'+DCODE:'')+'?lang='+lang,t('Tumanlar','Районы','Districts'),PAGE==='district'||PAGE==='districts'||PAGE==='region'||PAGE==='regions'),
+  link('/maktablar?lang='+lang,t('Maktablar','Школы','Schools'),PAGE==='schools'),
   link('/bogchalar?lang='+lang,t('Bog‘chalar','Детские сады','Kindergartens'),PAGE==='kids'),
   link('/ogohlantirish?lang='+lang,t('Erta ogohlantirish','Раннее предупреждение','Early warning'),PAGE==='warning'),
   link('/taqqoslash?'+new URLSearchParams(tray.length?{lang,ids:tray.join(',')}:{lang}),t('Taqqoslash','Сравнение','Compare'),PAGE==='compare'),
@@ -652,6 +653,37 @@ function renderHealthMap(){
     h('li',null,t('Rasmiy manzillar ro‘yxati (Sog‘liqni saqlash vazirligi) eng ishonchli yo‘l bo‘lardi; ochiq ma’lumot sifatida e’lon qilinsa, sayt uni avtomatik ishlatadi.','Самый надёжный путь — официальный реестр адресов (Минздрав); если он будет опубликован как открытые данные, сайт будет использовать его автоматически.','The most reliable route is an official address register from the Ministry of Health; if it is published as open data, the site will use it.')),
     h('li',null,t('Xarita yangilanganda hisob-kitob qayta ishga tushiriladi va natija shu sahifada aks etadi.','После обновления карты расчёт перезапускается, и результат отражается на этой странице.','When the map is updated the calculation is re-run and this page updates.')))));
 }
+// ================= schools (/maktablar) =================
+let SP=null;
+function renderSchools(){
+ const app=document.getElementById('app');chrome();document.title=t('Maktablar','Школы','Schools')+' · Ochiq Mahalla';setUrl({});
+ if(!SP){app.replaceChildren(h('p',{class:'om-note'},t('Ma’lumotlarni yuklab bo‘lmadi.','Не удалось загрузить данные.','The data could not be loaded.')));return}
+ const N=SP.national,keys=Object.keys(SP.regions).sort((a,b)=>SP.regions[a].w1-SP.regions[b].w1);
+ const bar=p=>h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill',style:`width:${Math.min(100,p).toFixed(1)}%`}));
+ const name=id=>BYID&&BYID.get(id)?BYID.get(id):null;
+ const results=h('ul',{class:'om-results'});
+ const search=h('input',{type:'search',class:'om-search',placeholder:t('Mahalla nomi…','Название махалли…','Mahalla name…'),'aria-label':t('Mahalla qidirish','Поиск махалли','Search mahallas'),
+  oninput:e=>{const q=norm(e.target.value.trim());results.replaceChildren();if(q.length<2)return;
+   const hits=NAMES.filter(r=>norm(r[1]).includes(q)).slice(0,8);results.append(...hits.map(r=>h('li',null,h('a',{href:'/mahalla/'+r[0]+'?lang='+lang+'#tab=schools'},r[1],h('small',null,' '+distName(r[2])+' · '+regName(r[2]))))))}});
+ app.replaceChildren(
+  h('section',{class:'om-hero'},h('h1',null,t('Maktablar: piyoda yetib borish','Школы: пешая доступность','Schools: walking access')),
+   h('p',{class:'om-lead'},t('7–13 yoshli bolalarning qancha qismi eng yaqin maktabdan 1 km va 2 km piyoda yo‘l ichida yashaydi; mahalla hududidagi va unga yaqin maktablar. Har bir mahalla pasportida “Maktablar” bo‘limi bor.','Какая доля детей 7–13 лет живёт в пределах 1 км и 2 км пешего пути от ближайшей школы; школы на территории махалли и рядом с ней. В паспорте каждой махалли есть вкладка «Школы».','The share of children aged 7–13 living within a 1 km and 2 km walk of the nearest school, and the schools in and near each mahalla. Every mahalla passport has a Schools tab.'))),
+  h('div',{class:'om-stats'},
+   h('div',{class:'om-stat'},h('strong',null,num(N.w1,1)+'%'),h('span',null,t('bolalar maktabdan 1 km ichida','детей в пределах 1 км от школы','of children within 1 km of a school')),h('small',null,t(`2 km ichida: ${num(N.w2,1)}%`,`в пределах 2 км: ${num(N.w2,1)}%`,`within 2 km: ${num(N.w2,1)}%`))),
+   h('div',{class:'om-stat'},h('strong',null,num(N.mean,0)+' m'),h('span',null,t('maktabgacha o‘rtacha piyoda yo‘l','средний пеший путь до школы','mean walking route to school'))),
+   h('div',{class:'om-stat'},h('strong',null,num(N.schools,0)),h('span',null,t('davlat maktabi xaritada','государственных школ на карте','public schools mapped')),h('small',null,'Giga (UNICEF–ITU)')),
+   h('div',{class:'om-stat'},h('strong',null,num(N.mahallas-N.mahallas_with,0)),h('span',null,t('mahallada o‘z maktabi yo‘q','махаллей без своей школы','mahallas with no school inside')),h('small',null,t(`${num(N.mahallas,0)} tadan`,`из ${num(N.mahallas,0)}`,`of ${num(N.mahallas,0)}`)))),
+  h('section',{class:'om-panel'},h('h2',null,t('Mahallangizni toping','Найдите свою махаллю','Find your mahalla')),search,results,
+   h('p',{class:'om-fine'},t('Yoki ','Или ','Or '),h('a',{href:'/xarita?lang='+lang+'&layer=edu_school_1km'},t('xaritada ko‘ring →','посмотрите на карте →','see the map →')))),
+  h('section',{class:'om-panel'},h('h2',null,t('Hududlar bo‘yicha','По регионам','By region')),
+   h('div',{class:'om-scroll'},h('table',{class:'om-table'},h('thead',null,h('tr',null,h('th',{scope:'col'},t('Hudud','Регион','Region')),h('th',{scope:'col'},t('1 km ichida','В пределах 1 км','Within 1 km')),h('th',{scope:'col'},t('2 km ichida','В пределах 2 км','Within 2 km')),h('th',{scope:'col'},t('O‘rtacha yo‘l','Средний путь','Mean route')),h('th',{scope:'col'},t('Maktablar','Школы','Schools')),h('th',{scope:'col'},t('Maktabsiz mahallalar','Махалли без школы','Mahallas without a school')))),
+    h('tbody',null,keys.map(k=>{const r=SP.regions[k];return h('tr',null,h('td',null,h('a',{href:'/hudud/'+k+'?lang='+lang},M.regions[k])),h('td',null,h('span',{class:'om-hm'},bar(r.w1),' '+num(r.w1,1)+'%')),h('td',null,num(r.w2,1)+'%'),h('td',null,num(r.mean,0)+' m'),h('td',null,num(r.schools,0)),h('td',null,num(r.mahallas_without,0)))}))))),
+  h('section',{class:'om-panel'},h('h2',null,t('Maktab eng uzoq bo‘lgan mahallalar','Махалли, наиболее удалённые от школ','Mahallas farthest from a school')),
+   h('p',{class:'om-fine'},t('2 km ichida yashaydigan bolalar ulushi eng past bo‘lgan 30 ta mahalla (marshrut tekshiruvidan o‘tganlar).','30 махаллей с наименьшей долей детей в пределах 2 км (прошедшие проверку маршрутов).','The 30 mahallas with the lowest share of children within 2 km (among those passing the routing check).')),
+   h('div',{class:'om-scroll'},h('table',{class:'om-table'},h('thead',null,h('tr',null,h('th',{scope:'col'},t('Mahalla','Махалля','Mahalla')),h('th',{scope:'col'},t('2 km ichida','В пределах 2 км','Within 2 km')),h('th',{scope:'col'},t('O‘rtacha yo‘l','Средний путь','Mean route')),h('th',{scope:'col'},t('Ichidagi maktablar','Школ внутри','Schools inside')))),
+    h('tbody',null,SP.low.slice(0,30).map(([id,w1,w2,mean,ins])=>{const r=name(id);return h('tr',null,h('td',null,h('a',{href:'/mahalla/'+id+'?lang='+lang+'#tab=schools'},r?r[1]:id),r?h('small',null,' '+distName(r[2])+' · '+regName(r[2])):null),h('td',null,num(w2,1)+'%'),h('td',null,num(mean/1000,1)+' km'),h('td',null,String(ins)))}))))),
+  h('p',{class:'om-fine'},t('Usul: WorldPop 2026 bolalar soni (100 m), OpenStreetMap piyoda tarmog‘i va Giga maktablari; natija faqat marshrut bolalarning kamida 80% i uchun topilgan 8 492 mahallada ko‘rsatiladi. Xususiy maktablar ro‘yxatda yo‘q. ','Метод: число детей WorldPop 2026 (100 м), пешеходная сеть OpenStreetMap и школы Giga; результат показан для 8 492 махаллей, где маршрут найден не менее чем для 80% детей. Частные школы не включены. ','Method: WorldPop 2026 child counts (100 m), the OpenStreetMap walking network and Giga schools; results are shown for the 8,492 mahallas where at least 80% of children could be routed. Private schools are not included. '),h('a',{href:'/metodologiya?lang='+lang+'#g-services'},t('Metodologiya →','Методология →','Methodology →'))));
+}
 function renderDistricts(){
  const app=document.getElementById('app');chrome();document.title=t('Tumanlar','Районы','Districts')+' · Ochiq Mahalla';
  const i=Math.max(0,dIdx(dKey)),ind=D.ind[i],y=lastYear(i);setUrl({k:dKey==='population'?null:dKey,region:dRegion||null,q:dQuery||null,ogir:dOgir?'1':null});
@@ -748,7 +780,7 @@ function renderAbout(){
 
 function indexNames(){if(!NAMES)return;BYID=new Map(NAMES.map(r=>[r[0],r]));regionTotals={};for(const r of NAMES){const k=M.districts[r[2]][1];regionTotals[k]=(regionTotals[k]||0)+1}}
 let namesLoading=null;function ensureNames(){if(NAMES)return Promise.resolve();namesLoading=namesLoading||get('/assets/atlas/names.json').then(n=>{NAMES=n;indexNames()});return namesLoading}
-function render(){({about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions,data:renderData,news:renderNews,healthmap:renderHealthMap})[PAGE]()}
+function render(){({about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions,data:renderData,news:renderNews,healthmap:renderHealthMap,schools:renderSchools})[PAGE]()}
 async function main(){
  for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}chrome();render()});
  const g=Q.get('group');if(g&&GROUPS.some(x=>x[0]===g))group=g;
@@ -761,6 +793,7 @@ async function main(){
  if(PAGE==='compare')await loadSelection();
  if(['home','method','district','districts','region','regions'].includes(PAGE))MC=await get('/assets/atlas/mahalla_count.json').catch(()=>null);
  if(['district','districts','region','regions','healthmap'].includes(PAGE)){D=await get('/assets/atlas/districts.json');if(PAGE==='healthmap')hmRegion=M.regions[Q.get('region')]?Q.get('region'):'';if(PAGE==='districts'){dKey=DL[Q.get('k')]?Q.get('k'):'population';dRegion=M.regions[Q.get('region')]?Q.get('region'):'';dQuery=Q.get('q')||'';dOgir=Q.get('ogir')==='1'}}
+ if(PAGE==='schools')SP=await get('/assets/atlas/schools.json').catch(()=>null);
  if(PAGE==='news')NEWS=await get('/assets/changelog.json').catch(()=>null);
  if(PAGE==='data')CAT=await get('/api/datasets').catch(()=>null);
  if(PAGE==='home')HERO=await get('/assets/atlas/hero.json').catch(()=>HERO);

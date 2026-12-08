@@ -401,6 +401,7 @@ function chrome(){
   h('a',{href:'/xarita?lang='+lang,'aria-current':'page'},t('Xarita','Карта','Map')),
   h('a',{href:selected!=null?'/mahalla/'+V.ids[selected]+'?lang='+lang:'/mahalla?lang='+lang},t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
   h('a',{href:'/tuman'+(selected!=null?'/'+V.dist[selected]:'')+'?lang='+lang},t('Tumanlar','Районы','Districts')),
+  h('a',{href:'/maktablar?lang='+lang},t('Maktablar','Школы','Schools')),
   h('a',{href:'/bogchalar?lang='+lang},t('Bog‘chalar','Детские сады','Kindergartens')),
   h('a',{href:'/ogohlantirish?lang='+lang},t('Erta ogohlantirish','Раннее предупреждение','Early warning')),
   h('a',{href:compareHref(selected!=null?V.ids[selected]:null)},t('Taqqoslash','Сравнить','Compare')),
