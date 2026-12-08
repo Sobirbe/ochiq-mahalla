@@ -1,0 +1,123 @@
+{
+  "checked_at": "2026-12-08T09:17:34.552449+00:00",
+  "boundary_revision": "57b7cf0b79360e37fc6e34567146b7955b1263f9",
+  "mahallas": 9471,
+  "district_groups": 205,
+  "boundary_repairs": 0,
+  "network": {
+    "nodes": 4350897,
+    "edges": 4668838,
+    "walkable_ways": 622541,
+    "blocked_or_invalid_way_nodes": 867,
+    "explicit_blocked_nodes": 1192
+  },
+  "facilities": {
+    "primary": {
+      "records": 1469,
+      "unique_coordinates": 1469,
+      "sha256": "16018d9b0dafaf1dc4fa0d7cdbab9eacfc0ceae581e1532738cc5613365f60c5",
+      "source": "OpenStreetMap (Geofabrik extract), amenity/healthcare tags",
+      "snapped_coordinate_locations": 1465,
+      "source_nodes": 1418,
+      "reachable_network_nodes": 4238737,
+      "snap_limit_m": 250.0
+    },
+    "hospital": {
+      "records": 1156,
+      "unique_coordinates": 1156,
+      "sha256": "b7bf61163462c198bca55d3aa09f391492c8123b6ed3f08b190130c1856f3a49",
+      "source": "OpenStreetMap (Geofabrik extract), amenity/healthcare tags",
+      "snapped_coordinate_locations": 1152,
+      "source_nodes": 1106,
+      "reachable_network_nodes": 4240986,
+      "snap_limit_m": 250.0
+    }
+  },
+  "summary": {
+    "primary": {
+      "national": {
+        "assigned_proxy": 35819593.46171,
+        "routed_proxy": 33260708.33598,
+        "unrouted_proxy": 2558885.12573,
+        "routed_share_pct": 92.856,
+        "mean_straight_m": 10026.0,
+        "mean_network_m_routed": 12369.5,
+        "straight_within_1000_pct": 15.448,
+        "network_within_1000_routed_pct": 9.938,
+        "network_within_1000_assigned_pct": 9.228,
+        "straight_within_2000_pct": 26.953,
+        "network_within_2000_routed_pct": 21.515,
+        "network_within_2000_assigned_pct": 19.978,
+        "straight_within_5000_pct": 46.109,
+        "network_within_5000_routed_pct": 40.722,
+        "network_within_5000_assigned_pct": 37.813,
+        "screen_status": "eligible_research"
+      },
+      "raw_grid_proxy": 37393591.784666814,
+      "overlap_excluded_proxy": 960519.9618929055,
+      "outside_mapped_polygons_proxy": 613478.3610650398,
+      "status_counts": {
+        "eligible_research": 8493,
+        "hold_no_assigned_proxy": 93,
+        "hold_low_routing_coverage": 885
+      }
+    },
+    "hospital": {
+      "national": {
+        "assigned_proxy": 35819593.46171,
+        "routed_proxy": 33262267.60682,
+        "unrouted_proxy": 2557325.85489,
+        "routed_share_pct": 92.861,
+        "mean_straight_m": 6838.03,
+        "mean_network_m_routed": 8593.89,
+        "straight_within_1000_pct": 15.58,
+        "network_within_1000_routed_pct": 8.443,
+        "network_within_1000_assigned_pct": 7.841,
+        "straight_within_2000_pct": 29.87,
+        "network_within_2000_routed_pct": 22.42,
+        "network_within_2000_assigned_pct": 20.819,
+        "straight_within_5000_pct": 54.093,
+        "network_within_5000_routed_pct": 46.156,
+        "network_within_5000_assigned_pct": 42.861,
+        "screen_status": "eligible_research"
+      },
+      "raw_grid_proxy": 37393591.784666814,
+      "overlap_excluded_proxy": 960519.9618929055,
+      "outside_mapped_polygons_proxy": 613478.3610650398,
+      "status_counts": {
+        "eligible_research": 8493,
+        "hold_no_assigned_proxy": 93,
+        "hold_low_routing_coverage": 885
+      }
+    }
+  },
+  "manifest": {
+    "boundaries.zip": {
+      "url": "https://codeload.github.com/pdlpad/SOATO/zip/57b7cf0b79360e37fc6e34567146b7955b1263f9",
+      "bytes": 32992446,
+      "sha256": "df67fce42264165e7339af11495b108eb077938d5d82267b3f6dbec832db54dd",
+      "last_modified": null
+    },
+    "population.tif": {
+      "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_pop_2026_CN_100m_R2025A_v1.tif",
+      "bytes": 36219169,
+      "sha256": "bfc656b81253a253228d1e40984059a5825a0d16f14b8cb0ac28f51d876bd68c",
+      "last_modified": "Fri, 01 Aug 2025 22:51:57 GMT"
+    },
+    "uzbekistan.osm.pbf": {
+      "url": "https://download.geofabrik.de/asia/uzbekistan/uzbekistan-261207.osm.pbf",
+      "bytes": 126351406,
+      "sha256": "50bae786533de1e78de33684161e243808ff3c0431aca8b26c4fa8b9cdfd7c5b",
+      "last_modified": "Mon, 07 Dec 2026 23:58:29 GMT"
+    }
+  },
+  "limitations": [
+    "Geofabrik OSM network and existing mapped facility points; not verified entrance positions or current operation.",
+    "Total population is the WorldPop 2026 constrained 100 m grid (raw counts), not official population.",
+    "Overlapping pixel centres and unmapped areas are excluded and quantified; no allocation to arbitrary polygons.",
+    "250m nearest node connector approximation; no crossing or sidewalk safety verification, turn restrictions, slope or actual gates; no time estimates.",
+    "Unrouted population remains explicit; assigned-share indicator counts only routed points within threshold, not a claim that others lack access.",
+    "OpenStreetMap health facility inventory is incomplete and mixes public and private providers; ownership, opening hours and services are not verified.",
+    "80% routing coverage screen is a research threshold, not a validated standard."
+  ]
+}

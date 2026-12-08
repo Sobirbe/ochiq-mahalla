@@ -269,6 +269,20 @@ for mid, p in profiles.items():
     val = lambda k: None if r[k] == '' else round(float(r[k]), 1)
     p['edu'] = [val('network_within_1000_routed_pct'), val('network_within_2000_routed_pct'), val('mean_network_m_routed'),
                 val('routed_share_pct'), EDU_ST[r['screen_status']]]
+# Stage 13.7 (research/health_accessibility): primary-care walking access and the district's facility-map
+# completeness. health = [within 2 km, within 5 km, mean route, routed %, status, map completeness %, mapped, official].
+with open('research/health_accessibility/mahalla_health_access.csv', encoding='utf-8') as f:
+    hacc = {int(r['mahalla_id']): r for r in csv.DictReader(f) if r['facility_type'] == 'primary'}
+with open('research/health_accessibility/district_completeness.csv', encoding='utf-8') as f:
+    hmap = {r['district_code']: r for r in csv.DictReader(f)}
+assert len(hacc) == 9471 and len(hmap) == 205
+for mid, p in profiles.items():
+    r, c = hacc[mid], hmap[p['dist']]
+    val = lambda k: None if r[k] == '' else round(float(r[k]), 1)
+    p['health'] = [val('network_within_2000_routed_pct'), val('network_within_5000_routed_pct'), val('mean_network_m_routed'),
+                   val('routed_share_pct'), EDU_ST[r['screen_status']],
+                   None if c['primary_care_mapped_pct'] == '' else float(c['primary_care_mapped_pct']),
+                   int(c['osm_primary_care_points']), None if c['official_outpatient_facilities'] == '' else int(float(c['official_outpatient_facilities']))]
 cond_i = ki['population_2026_conditional']
 members = defaultdict(list)
 for mid, p in profiles.items():
@@ -315,7 +329,7 @@ dump = lambda obj: json.dumps(obj, ensure_ascii=False, separators=(',', ':'), al
 by_district = defaultdict(dict)
 for mid, p in profiles.items():
     v = [None if x is None else round(x, 6) for x in p['v']]
-    by_district[p['dist']][mid] = [p['name'], v, p['s'], p['h'], p['scale'], p['area'], int(p['repaired']), p['w'], p['pct'], p['peers'], p['svc'], p['wp'], p['edu']]
+    by_district[p['dist']][mid] = [p['name'], v, p['s'], p['h'], p['scale'], p['area'], int(p['repaired']), p['w'], p['pct'], p['peers'], p['svc'], p['wp'], p['edu'], p['health']]
 for code, rows in by_district.items():
     dbench = {k.rsplit('|', 1)[0]: v for k, v in bench.items() if k.endswith('|D:' + code)}
     ddist = {k.rsplit('|', 1)[0]: v for k, v in DIST.items() if k.endswith('|D:' + code)}

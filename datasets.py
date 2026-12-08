@@ -80,6 +80,15 @@ def _with_names(path, keep):
     return header, sorted(rows, key=lambda x: x[0])
 
 
+def _district_table(path):
+    meta = _json('web/passport/meta.json')
+    with open(path, encoding='utf-8') as f:
+        src = list(csv.DictReader(f))
+    keep = [k for k in src[0] if k != 'district_code']
+    return (['district_code', 'district', 'region'] + keep,
+            [[r['district_code'], meta['districts'][r['district_code']][0], meta['regions'][meta['districts'][r['district_code']][1]], *[r[k] for k in keep]] for r in src])
+
+
 def _counts():
     mc = _json('web/atlas/mahalla_count.json')
     rows = [['1700', 'Uzbekistan', int(y), n] for y, n in sorted(mc['series'].items())]
@@ -121,6 +130,9 @@ DATASETS = {
                       lambda: _with_names('research/education_accessibility/mahalla_school_access.csv',
                                           ['routed_share_pct', 'mean_network_m_routed', 'network_within_1000_routed_pct', 'network_within_2000_routed_pct', 'screen_status']),
                       'WorldPop 2026; OpenStreetMap (Geofabrik); Stage 13.6'),
+    'health_map_completeness': (('Tibbiyot xaritasi to‘liqligi (tumanlar)', 'Полнота карты медучреждений (районы)', 'Health facility map completeness (districts)'),
+                                ('OpenStreetMap’dagi birlamchi tibbiy yordam va shifoxona nuqtalari hamda rasmiy ambulator muassasalar soni, tumanlar bo‘yicha.', 'Точки первичной помощи и больниц в OpenStreetMap и официальное число амбулаторных учреждений по районам.', 'OpenStreetMap primary-care and hospital points against the official number of outpatient facilities, by district.'),
+                                lambda: _district_table('research/health_accessibility/district_completeness.csv'), 'OpenStreetMap (Geofabrik); SIAT dataset 1362; Stage 13.7'),
     'mahalla_counts': (('Mahallalar soni (rasmiy)', 'Число махаллей (офиц.)', 'Number of mahallas (official)'),
                        ('O‘zbekistondagi mahallalarning rasmiy soni yillar va hududlar bo‘yicha (oxirgi yil); har hafta tekshiriladi.', 'Официальное число махаллей в Узбекистане по годам и по регионам (последний год); проверяется еженедельно.', 'Official number of mahallas in Uzbekistan by year and by region (latest year); checked weekly.'),
                        _counts, 'SIAT dataset 4620'),

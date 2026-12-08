@@ -133,13 +133,14 @@ def values(ids):
     assert set(rows) == set(ids)
     n_ind = len(meta["indicators"])
     out = {"version": meta["version"], "ids": ids, "name": [], "dist": [], "area": [], "flags": [],
-           "ind": [[] for _ in range(n_ind)], "svc": [[] for _ in meta["services"]], "svc_st": [[] for _ in meta["services"]], "edu": [[], []],
+           "ind": [[] for _ in range(n_ind)], "svc": [[] for _ in meta["services"]], "svc_st": [[] for _ in meta["services"]], "edu": [[], []], "hmap": [],
            "hist": {h["key"]: [[] for _ in h["years"]] for h in meta["history"]},
            "wp": [[] for _ in range(21)]}
     hist_keys = [h["key"] for h in meta["history"]]
     for mid in ids:
         code, row = rows[mid]
-        name, vals, states, hist, scale, area, repaired, flags, pct, peers, svc, wp, edu = row
+        name, vals, states, hist, scale, area, repaired, flags, pct, peers, svc, wp, edu, health = row
+        out["hmap"].append(health[5])  # Stage 13.7: district health-facility map completeness, %
         for k in (0, 1):  # Stage 13.6: % of children 7-13 within 1 km / 2 km of a school, only where the routing check passed
             out["edu"][k].append(edu[k] if edu[4] == 2 else None)
         out["name"].append(name)
@@ -209,6 +210,7 @@ def split(v, meta):
         dump(f"l/svcst_{key}.json", st)
     dump("l/edu_school_1km.json", v["edu"][0])
     dump("l/edu_school_2km.json", v["edu"][1])
+    dump("l/health_map.json", v["hmap"])
     def delta(series):
         """Each value relative to the column's last known value (stored in full when there is none)."""
         last, out = [None] * len(series[0]), []
