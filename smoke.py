@@ -195,3 +195,9 @@ for lang in ('uz', 'uzc'):
     r = client.get(f'/download/pdf?district=1718236&mahalla=52&lang={lang}')
     assert r.status_code == 200 and r.data[:4] == b'%PDF', lang
 print('Uzbek scripts passed.')
+
+# Schools page and passport tab data.
+sch = json.loads(Path('web/atlas/schools.json').read_text())
+assert len(sch['pts']) == 10438 and len(sch['regions']) == 14 and sch['national']['mahallas'] == 9471
+assert client.get('/maktablar').status_code == 200
+print('Schools page passed.')
