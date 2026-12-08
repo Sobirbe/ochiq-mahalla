@@ -1,0 +1,50 @@
+{
+  "uzb_m_10_2026_CN_100m_R2025A_v1.tif": {
+    "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_m_10_2026_CN_100m_R2025A_v1.tif",
+    "bytes": 36177606,
+    "sha256": "56fe705b479372750aad7da8bd66dc048b97ceb6be595fbdf4bca4a285a91ac5",
+    "last_modified": "Fri, 01 Aug 2025 22:52:29 GMT"
+  },
+  "uzb_m_01_2026_CN_100m_R2025A_v1.tif": {
+    "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_m_01_2026_CN_100m_R2025A_v1.tif",
+    "bytes": 36174280,
+    "sha256": "8a87c0079f9d18fa950501ad009796cf3db1b3fa298a440257ecba930981e462",
+    "last_modified": "Fri, 01 Aug 2025 22:52:28 GMT"
+  },
+  "uzb_m_05_2026_CN_100m_R2025A_v1.tif": {
+    "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_m_05_2026_CN_100m_R2025A_v1.tif",
+    "bytes": 36175080,
+    "sha256": "1914a1e32cbe4946b632bddf1adb549c216c9c33e438114b555d6754050cac2f",
+    "last_modified": "Fri, 01 Aug 2025 22:52:28 GMT"
+  },
+  "uzb_f_05_2026_CN_100m_R2025A_v1.tif": {
+    "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_f_05_2026_CN_100m_R2025A_v1.tif",
+    "bytes": 36176026,
+    "sha256": "103d3989e6478e9176d4303a1fff14cfbf6ad03157130fb210d333b3b19a0bcd",
+    "last_modified": "Fri, 01 Aug 2025 22:52:04 GMT"
+  },
+  "uzb_f_01_2026_CN_100m_R2025A_v1.tif": {
+    "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_f_01_2026_CN_100m_R2025A_v1.tif",
+    "bytes": 36178288,
+    "sha256": "501dc45a36897894519ef0ab7ec295396c31f9a01ba7394cc293121e0922d3db",
+    "last_modified": "Fri, 01 Aug 2025 22:52:04 GMT"
+  },
+  "boundaries.zip": {
+    "url": "https://codeload.github.com/pdlpad/SOATO/zip/57b7cf0b79360e37fc6e34567146b7955b1263f9",
+    "bytes": 32992446,
+    "sha256": "df67fce42264165e7339af11495b108eb077938d5d82267b3f6dbec832db54dd",
+    "last_modified": null
+  },
+  "uzbekistan.osm.pbf": {
+    "url": "http://download.geofabrik.de/asia/uzbekistan/uzbekistan-261207.osm.pbf",
+    "bytes": 126351406,
+    "sha256": "50bae786533de1e78de33684161e243808ff3c0431aca8b26c4fa8b9cdfd7c5b",
+    "last_modified": "Mon, 07 Dec 2026 23:58:29 GMT"
+  },
+  "uzb_f_10_2026_CN_100m_R2025A_v1.tif": {
+    "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_f_10_2026_CN_100m_R2025A_v1.tif",
+    "bytes": 36174298,
+    "sha256": "3e500d392506ac934d2a465e044b6afe4d421f10dc5d4b511aaa08be7b1756e1",
+    "last_modified": "Fri, 01 Aug 2025 22:52:04 GMT"
+  }
+}
