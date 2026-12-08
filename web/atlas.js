@@ -75,7 +75,7 @@ function buildLayers(){
  // Stage 8 walking-access layers are no longer shown: the facility maps behind them are too incomplete (see Methodology).
  // Stage 13.6: walking route to the nearest mapped school for children aged 7-13 (shown where >=80% routed).
  for(const [km,lab] of [[1,['1 km','1 км','1 km']],[2,['2 km','2 км','2 km']]])L.push({id:'edu_school_'+km+'km',glossary:'edu_school',group:'schools',points:'school',load:async function(){this.values=await file('edu_school_'+km+'km')},
-  label:['Maktabgacha '+lab[0]+' ichida piyoda (7–13 yosh)','Школа в '+lab[1]+' пешком (7–13 лет)','School within '+lab[2]+' walk (age 7–13)'],unit:'%',ramp:'blue',kind:'model',period:'2026',
+  label:['Maktab '+lab[0]+' piyoda masofada (7–13 yosh)','Школа в '+lab[1]+' пешком (7–13 лет)','School within '+lab[2]+' walk (age 7–13)'],unit:'%',ramp:'blue',kind:'model',period:'2026',
   source:['Eng yaqin xaritalangan maktabga piyoda yo‘li '+lab[0]+' dan oshmaydigan 7–13 yoshli bolalar ulushi (Giga maktablari, WorldPop 2026, OpenStreetMap; 13.6-bosqich)','Доля детей 7–13 лет, у которых пеший путь до ближайшей школы на карте не длиннее '+lab[1]+' (школы Giga, WorldPop 2026, OpenStreetMap; этап 13.6)','Share of children aged 7–13 whose walking route to the nearest mapped school is within '+lab[2]+' (Giga schools, WorldPop 2026, OpenStreetMap; Stage 13.6)'],agg:'median'});
  L.push({id:'health_map',glossary:'health_map',group:'health',load:async function(){this.values=await file('health_map')},label:['Tibbiyot xaritasi to‘liqligi (tuman)','Полнота карты медучреждений (район)','Health facility map completeness (district)'],unit:'%',ramp:'blue',kind:'experimental',period:'2025–2026',
   source:['OpenStreetMap’dagi birlamchi tibbiy yordam nuqtalari ÷ rasmiy ambulator muassasalar soni (SIAT 1362)','Точки первичной медпомощи в OpenStreetMap ÷ официальное число амбулаторных учреждений (SIAT 1362)','OpenStreetMap primary-care points ÷ official outpatient facilities (SIAT 1362)'],agg:'median'});
@@ -202,16 +202,33 @@ let ptLayer=null,ptKind=null;const PTS={};
 async function points(kind){if(PTS[kind])return PTS[kind];
  if(kind==='kg'){const b64=await fetch('/assets/preschools.b64').then(r=>r.text());const bytes=Uint8Array.from(atob(b64.trim()),c=>c.charCodeAt(0));
   const raw=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
-  return PTS.kg=raw.map(p=>[p[0],p[1],(p[3]||p[5]||t('Nomsiz bog‘cha','Детский сад без названия','Unnamed kindergarten'))+' · OSM','#6a4ce2'])}
+  return PTS.kg=raw.map(p=>{const n=p[3]||p[5]||'';return [p[0],p[1],(n||t('Nomsiz bog‘cha','Детский сад без названия','Unnamed kindergarten'))+' · '+t('bog‘cha','детский сад','kindergarten')+' · OSM','#6a4ce2',shortName(n)]})}
  if(kind==='school'){const s=await get('/assets/atlas/schools.json');const T=[['umumiy o‘rta','общеобразовательная','general secondary'],['ixtisoslashtirilgan','специализированная','specialised'],['maktab-internat','школа-интернат','boarding']];
-  return PTS.school=s.pts.map(p=>[p[1],p[0],(p[2]!=null?t(`${p[2]}-son maktab`,`Школа № ${p[2]}`,`School No. ${p[2]}`):t('Maktab','Школа','School'))+' · '+pick(T[p[3]]),p[3]?'#C2410C':'#0F5A4A'])}
+  const generic=n=>/^\s*\d*[-\s]*(?:sonli|сонли)?\s*(?:umumiy\s*o.rta\s*ta.lim\s*maktabi|умумий\s*ўрта\s*таълим\s*мактаби|o.rta\s*umumiy\s*ta.lim\s*maktabi)?\s*$|^\d+(?:-[A-Z]+)?,[^,]+,[^,]+$/i.test(n);
+  return PTS.school=s.pts.map(p=>{const head=(p[2]!=null?t(`${p[2]}-son maktab`,`Школа № ${p[2]}`,`School No. ${p[2]}`):t('Maktab','Школа','School'))+' · '+pick(T[p[3]]);
+   return [p[1],p[0],head+(generic(p[5])?'':'\n'+p[5])+'\nGiga',p[3]?'#C2410C':'#0F5A4A',p[2]!=null?'№'+p[2]:shortName(p[5])]})}
  return []}
+function shortName(n){n=String(n||'').replace(/\s+/g,' ').trim();return n.length>26?n.slice(0,25)+'…':n}
+// Labels above facility points (school numbers, facility names) once zoomed in far enough to read them.
+let labelLayer=null,healthShown=[];const LABEL_ZOOM=14,LABEL_MAX=300;
+function syncLabels(){
+ if(labelLayer){labelLayer.remove();labelLayer=null}
+ if(!map||map.getZoom()<LABEL_ZOOM)return;
+ const b=map.getBounds().pad(.05),rows=[];
+ if(ptLayer&&PTS[ptKind])for(const p of PTS[ptKind])if(p[4]&&b.contains([p[0],p[1]]))rows.push([p[0],p[1],p[4],p[3]]);
+ for(const r of healthShown)if(r[2]&&b.contains([r[0],r[1]]))rows.push(r);
+ const placed=[],keep=[];for(const r of rows){if(keep.length>=LABEL_MAX)break;const pt=map.latLngToContainerPoint([r[0],r[1]]),w=7*r[2].length+12;
+  if(placed.some(q=>Math.abs(q.x-pt.x)<(q.w+w)/2&&Math.abs(q.y-pt.y)<20))continue;placed.push({x:pt.x,y:pt.y,w});keep.push(r)}
+ labelLayer=L.layerGroup(keep.map(([la,lo,txt,col])=>{const el=document.createElement('span');el.textContent=txt;el.style.borderColor=col;
+  return L.marker([la,lo],{icon:L.divIcon({className:'om-ptlabel',html:el,iconSize:null,iconAnchor:[0,0]}),interactive:false,keyboard:false})})).addTo(map);
+}
+const ptTip=txt=>{const el=document.createElement('div');el.className='om-pttip';for(const [i,line] of String(txt).split('\n').entries()){const d=document.createElement(i?'small':'strong');d.textContent=line;el.append(d)}return el};
 async function syncPoints(){
  const kind=layer.points||null;
- if(kind!==ptKind&&ptLayer){ptLayer.remove();ptLayer=null}
+ if(kind!==ptKind&&ptLayer){ptLayer.remove();ptLayer=null;syncLabels()}
  ptKind=kind;if(!kind||ptLayer)return;
  try{const pts=await points(kind);if(layer.points!==kind||ptLayer)return;
-  const r=L.canvas({padding:.3});ptLayer=L.layerGroup(pts.map(p=>L.circleMarker([p[0],p[1]],{renderer:r,radius:kind==='school'?3.5:4,weight:1.2,color:'#fff',fillColor:p[3],fillOpacity:1}).bindTooltip(p[2]))).addTo(map)}catch(err){console.warn(err)}}
+  const r=L.canvas({padding:.3});ptLayer=L.layerGroup(pts.map(p=>L.circleMarker([p[0],p[1]],{renderer:r,radius:kind==='school'?4:4,weight:1.2,color:'#fff',fillColor:p[3],fillOpacity:1}).bindTooltip(ptTip(p[2]),{direction:'top',offset:[0,-4]}))).addTo(map);syncLabels()}catch(err){console.warn(err)}}
 function refresh(){classify();choro.draw();renderLegend();renderDetail();setState();syncPoints()}
 
 const healthTypes={
@@ -233,7 +250,7 @@ function healthControl(){
 }
 async function syncHealth(){
  const ticket=++healthRequest;
- if(healthMarkers){healthMarkers.remove();healthMarkers=null}
+ if(healthMarkers){healthMarkers.remove();healthMarkers=null;healthShown=[]}
  const status=document.getElementById('healthStatus');
  if(!status)return;
  status.textContent='';
@@ -242,16 +259,20 @@ async function syncHealth(){
   if(!healthData)healthData=get('/assets/health-points.json');
   const data=await healthData;
   if(ticket!==healthRequest)return;
-  const rows=data.filter(row=>healthFilter==='all'||row[2]===healthFilter);
-  healthMarkers=L.layerGroup().addTo(map);
+  const rows=data.filter(row=>healthFilter==='all'||row[2]===healthFilter||row[6]===healthFilter);
+  healthMarkers=L.layerGroup().addTo(map);healthShown=[];
   for(const [lat,lon,type,name,speciality,key] of rows){
    const osmType={n:'node',w:'way',r:'relation'}[key[0]];
    const popup=h('div',null,h('strong',null,name||pick(healthTypes[type])),h('div',null,pick(healthTypes[type])),
     speciality?h('div',null,speciality.replace(/_/g,' ')):null,
     h('a',{href:'https://www.openstreetmap.org/'+osmType+'/'+key.slice(1),target:'_blank',rel:'noopener'},'OpenStreetMap'));
-   L.circleMarker([lat,lon],{radius:5,color:'#fff',weight:1,fillColor:'#8b1747',fillOpacity:.9,bubblingMouseEvents:false}).bindPopup(popup).addTo(healthMarkers);
+   const col=type==='hospital'?'#B42318':'#1B64BE';
+   L.circleMarker([lat,lon],{radius:5,color:'#fff',weight:1,fillColor:col,fillOpacity:.95,bubblingMouseEvents:false}).bindPopup(popup)
+    .bindTooltip(ptTip((name||pick(healthTypes[type]))+'\n'+pick(healthTypes[type])+(speciality?' · '+speciality.replace(/_/g,' '):'')),{direction:'top',offset:[0,-4]}).addTo(healthMarkers);
+   healthShown.push([lat,lon,shortName(name||pick(healthTypes[type])),col]);
   }
   status.textContent=' · '+num(rows.length,0)+' · © OpenStreetMap contributors';
+  syncLabels();
  }catch(err){
   healthData=null;
   if(ticket===healthRequest)status.textContent=t('Yuklashda xato','Ошибка загрузки','Could not load facilities');
@@ -427,7 +448,7 @@ async function main(){
  if(layer.years){const y=layer.years.indexOf(+Q.get('year'));year=y>=0?y:Math.max(0,layer.years.indexOf(layer.proj===2026?2026:2025))}
  if(!['mahalla','tuman','hudud'].includes(level))level='mahalla';
  const mid=Q.get('m');if(mid){const i=V.ids.indexOf(mid);if(i>=0)selected=i}
- map=L.map('atlasMap',{zoomControl:true,preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);
+ map=L.map('atlasMap',{zoomControl:true,preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);map.on('zoomend moveend',syncLabels);window.__omMap=map;
  map.createPane('choro').style.zIndex=350;map.createPane('labels').style.zIndex=450;map.getPane('labels').style.pointerEvents='none';
  const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_';
  L.tileLayer(ESRI+'Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,maxNativeZoom:16,attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);

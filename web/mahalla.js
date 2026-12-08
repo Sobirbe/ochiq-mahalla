@@ -185,7 +185,7 @@ function drawSchoolMap(){
  schoolMap=L.map(el,{scrollWheelZoom:false});schoolMap.fitBounds(b,{padding:[18,18],maxZoom:16});  // a view first, then the layers
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap · Giga'}).addTo(schoolMap);
  poly.addTo(schoolMap);
- if(ns)for(const x of [...ns.inside,...ns.near])L.circleMarker([x.p[1],x.p[0]],{radius:x.inside?8:6,color:'#fff',weight:2,fillColor:x.inside?'#0F3B33':'#1B64BE',fillOpacity:1}).addTo(schoolMap).bindTooltip(schoolLabel(x.p)+' · '+num(x.d,1)+' km');
+ if(ns)for(const x of [...ns.inside,...ns.near])L.circleMarker([x.p[1],x.p[0]],{radius:x.inside?8:6,color:'#fff',weight:2,fillColor:x.inside?'#0F3B33':'#1B64BE',fillOpacity:1}).addTo(schoolMap).bindTooltip(x.p[2]!=null?'№'+x.p[2]:schoolLabel(x.p),{permanent:true,direction:'top',offset:[0,-6],className:'om-schtag'}).on('mouseover',function(){this.setTooltipContent(schoolLabel(x.p)+' · '+num(x.d,1)+' km')}).on('mouseout',function(){this.setTooltipContent(x.p[2]!=null?'№'+x.p[2]:schoolLabel(x.p))});
 }
 const yrs=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 // Population series r.wp, 2015-2035: official SIAT district totals to 1 January 2026, UN WPP 2024-based
