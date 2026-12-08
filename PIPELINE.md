@@ -66,3 +66,12 @@ the build checks that district populations add up to the national total. Dataset
 1907 (school places) were flagged `review_required` by the snapshot audit: they are shown with an
 "under review" badge and are never ranked. The file also carries a per-district mahalla summary
 (screening signals, boundary overlaps, implausible polygons).
+
+## Official mahalla count (weekly)
+`.github/workflows/mahalla-count.yml` downloads SIAT dataset 4620 every Monday and runs
+`research/mahalla_count.py`. No change: nothing happens. A plausible change (national total within 8%,
+no district moving by more than 35%, every district still present) is committed to `main` with a report
+in the commit message and logged in `research/siat/mahallas/history.csv`; Railway rebuilds and the
+district profiles, the district index and the methodology page pick up the new count from
+`web/atlas/mahalla_count.json`. Anything else goes to a `mahalla-count-review-*` branch and an issue.
+The workflow can also be started by hand (Actions → "Official mahalla count" → Run workflow).
