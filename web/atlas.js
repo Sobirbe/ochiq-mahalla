@@ -67,12 +67,11 @@ function buildLayers(){
    L.push({id:'rain_mm',group:'climate',label:hm.label,unit:'mm',ramp:'blue',kind:'model',years:hm.years,load:async function(){this.series=await seriesFile('hist_rain_mm')},period:hm.years[0]+'–'+hm.years.at(-1),source:hm.source,agg:'median'})}
  });
  // Kindergartens: children aged 3-5 = official SIAT district count (2026) x mahalla share of the district (built in prepare_atlas.py).
- L.push({id:'kg_children',group:'kids',label:['3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'],unit:'people',ramp:'orange',kind:'model',
+ L.push({id:'kg_children',group:'kids',points:true,label:['3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'],unit:'people',ramp:'orange',kind:'model',
   values:V.kids,period:'2026',source:['SIAT: tuman bo‘yicha 3–5 yoshli bolalar (2026), mahallalarga aholi ulushi bo‘yicha taqsimlangan','SIAT: дети 3–5 лет по районам (2026), распределены по махаллям пропорционально населению','SIAT: children aged 3–5 by district (2026), allocated to mahallas by population share'],agg:'sum',points:true});
  L.push({id:'kg_density',group:'kids',label:['3–5 yoshli bolalar, km² ga','Дети 3–5 лет на км²','Children aged 3–5 per km²'],unit:'km2',ramp:'orange',kind:'model',
   values:V.kids.map((x,i)=>x==null||!V.area[i]?null:x/V.area[i]),num:[V.kids],den:V.area,period:'2026',source:['SIAT (3–5 yosh, 2026) ÷ mahalla maydoni','SIAT (3–5 лет, 2026) ÷ площадь махалли','SIAT (ages 3–5, 2026) ÷ mahalla area'],agg:'ratio',points:true,glossary:'kg_children'});
- M.services.forEach((svcKey,j)=>!['school','healthcare','hospital'].includes(svcKey)&&L.push({id:'svc_'+svcKey,svc:true,load:async function(){[this.values,this.st]=await Promise.all([file('svc_'+svcKey),file('svcst_'+svcKey).catch(()=>null)])},group:M.services[j]==='kindergarten'?'kids':'services',points:M.services[j]==='kindergarten',label:[SERVICE[j][0]+': yetib borish',SERVICE[j][1]+': доступность',SERVICE[j][2]+': access'],unit:'%',ramp:'blue',kind:'experimental',
-  period:'2025–2026',source:['Uylardan yo‘l tarmog‘i bo‘yicha belgilangan masofada joylashgan ulush (eksperimental model)','Доля домов в пределах порога по дорожной сети (экспериментальная модель)','Share of homes within the threshold along the road network (experimental model)'],agg:'median'}));
+ // Stage 8 walking-access layers are no longer shown: the facility maps behind them are too incomplete (see Methodology).
  // Stage 13.6: walking route to the nearest mapped school for children aged 7-13 (shown where >=80% routed).
  for(const [km,lab] of [[1,['1 km','1 км','1 km']],[2,['2 km','2 км','2 km']]])L.push({id:'edu_school_'+km+'km',glossary:'edu_school',group:'services',load:async function(){this.values=await file('edu_school_'+km+'km')},
   label:['Maktabgacha '+lab[0]+' piyoda (7–13 yosh)','Школа в '+lab[1]+' пешком (7–13 лет)','School within '+lab[2]+' walk (age 7–13)'],unit:'%',ramp:'blue',kind:'model',period:'2026',
@@ -309,7 +308,7 @@ function renderDetail(){
    kp(t('O‘simlik qoplami','Растительность','Vegetation cover'),fmt(ind('sentinel_vegetation_fraction'),'fraction')),
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5'),
    lay.group==='kids'?[kp(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),
-    kp(t('Bog‘chaga piyoda yetib borish (eksp.)','Пешая доступность детсада (эксп.)','Walking access to kindergarten (exp.)'),fmt((()=>{const l=layers.find(x=>x.id==='svc_kindergarten');if(!l.ready){ensure(l).then(renderDetail).catch(()=>{});return undefined}return l.values[i]})(),'%'))]:null),
+    ]:null),
   MERGED&&MERGED.ids[id]?h('p',{class:'om-overlap om-merged'},t('Birlashtirilgan: ','Объединена с: ','Merged into: '),MERGED.ids[id][0].join(', '),' ('+MERGED.sources[MERGED.ids[id][1]].date.slice(0,4)+')'):'',
   OVERLAP&&OVERLAP[id]?h('p',{class:'om-overlap'},t('Chegara boshqa mahalla bilan ustma-ust: ','Граница перекрывается с: ','Boundary overlaps: '),OVERLAP[id].slice(0,3).map(o=>o[1]+' ('+o[3]+'%)').join(', ')):'',
   h('div',{class:'om-detail-actions'},h('a',{class:'om-btn om-btn-primary',href:'/mahalla/'+encodeURIComponent(id)+'?lang='+lang},t('To‘liq pasport','Полный паспорт','Full passport')),
