@@ -23,6 +23,7 @@ RUN python prepare_passports.py
 COPY prepare_atlas.py .
 RUN python prepare_atlas.py
 COPY research/mergers research/mergers
+COPY research/official research/official
 RUN python research/mergers/match.py > research/mergers/match_report.txt
 COPY prepare_districts.py .
 RUN python prepare_districts.py

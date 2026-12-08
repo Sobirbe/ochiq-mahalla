@@ -160,6 +160,23 @@ def main():
         "series": {str(y): round(v) for y, v in sorted(official["1700"].items())},
         "regions": regions_count}, separators=(",", ":")))
 
+    # Official "og'ir" (difficult) districts, PQ-49 of 5 February 2026 (research/official).
+    import sys
+    sys.path.insert(0, "research/mergers")
+    from match import norm
+    ogir = set()
+    for r in csv.DictReader(open("research/official/ogir_tumanlar_2026.csv", encoding="utf-8")):
+        hits = [c for c, d in meta["districts"].items() if d[1] == r["region"] and norm(d[0]) == norm(r["district"]) and "shah" not in d[0].lower()]
+        assert len(hits) == 1, r
+        ogir.add(hits[0])
+    assert len(ogir) == 37
+    for code, s in summary.items():
+        s["ogir"] = int(code in ogir)
+    (OUT / "official_flags.json").write_text(json.dumps({
+        "ogir_districts": sorted(ogir),
+        "ogir_source": {"number": "PQ-49", "date": "2026-02-05", "url": "https://lex.uz/uz/docs/-8038302",
+                        "mahallas": 903, "districts": 37}}, separators=(",", ":")))
+
     region_code = {}
     for code, d in meta["districts"].items():
         region_code.setdefault(d[1], code[:4])

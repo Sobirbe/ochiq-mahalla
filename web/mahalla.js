@@ -31,7 +31,7 @@ const SERVICE=[['Maktab','Школа','School'],['Bog‘cha','Детский с�
 let M,D,row,geometry,tab=(location.hash.match(/tab=(\w+)/)||[])[1]||'demo';
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 // Boundary overlaps from research/boundary_audit: same land mapped to two mahallas.
-let OVERLAP=[],MERGED=null;
+let OVERLAP=[],MERGED=null,OGIR=false;
 // Mahallas that a regional council decision abolished or merged into another (research/mergers).
 function mergedNote(){if(!MERGED)return null;const [to,key,entry,fuzzy]=MERGED.row,src=MERGED.sources[key];
  const norm=x=>String(x).toLocaleLowerCase().replace(/[ʻʼ‘’'`\s.-]/g,'');
@@ -53,6 +53,7 @@ async function load(){
  row=D.mahallas[ID];
  get('/assets/boundaries/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{geometry=fc.features.find(f=>String(f.properties.id)===ID);drawMap()}).catch(()=>{});
  get('/assets/atlas/overlaps.json').then(o=>{OVERLAP=o[ID]||[];if(OVERLAP.length)render()}).catch(()=>{});
+ get('/assets/atlas/official_flags.json').then(o=>{if(o.ogir_districts.includes(CODE)){OGIR=true;render()}}).catch(()=>{});
  get('/assets/atlas/mergers.json').then(o=>{if(o.ids[ID]){MERGED={row:o.ids[ID],sources:o.sources};render()}}).catch(()=>{});
  render();
 }
@@ -177,6 +178,7 @@ function render(){
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
    h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),qr)),
   h('p',{class:'om-notice'},t('Tadqiqot loyihasi: model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi. Har bir ko‘rsatkich manbasi, davri va ma’lumot turi bilan keltirilgan.','Исследовательский проект: модельные и спутниковые оценки не заменяют официальную статистику махаллей. Для каждого показателя указаны источник, период и тип данных.','Research project: modelled and satellite-derived estimates do not substitute for official mahalla statistics. Each figure is reported with its source, reference period and evidence type.')),
+  OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tumanlar qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):null,
   mergedNote(),overlapNote(),kpis(),
   h('nav',{class:'om-tabs','aria-label':t('Pasport bo‘limlari','Разделы паспорта','Passport sections')},TABS.map(([k,lab])=>h('a',{href:'#tab='+k,'aria-current':tab===k?'page':null,onclick:e=>{e.preventDefault();tab=k;history.replaceState(null,'','#tab='+k);render()}},pick(lab)))),
   h('div',{class:'om-body'},h('div',{class:'om-content'},tabContent()),side()));
