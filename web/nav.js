@@ -6,7 +6,7 @@ const SECTION={
  mahalla:'mahalla',passport:'mahalla',
  atlas:'map',
  regions:'areas',region:'areas',districts:'areas',district:'areas',
- schools:'topics',kids:'topics',shortlist:'topics',healthmap:'topics',warning:'topics',compare:'topics',
+ schools:'topics',kids:'topics',shortlist:'topics',project:'topics',healthmap:'topics',warning:'topics',compare:'topics',
  data:'data',method:'data',news:'data',about:'data'};
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 function trayIds(extra){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(extra&&!ids.includes(String(extra)))ids=[...ids.slice(-3),String(extra)];return ids}
@@ -33,6 +33,7 @@ function render(opts){
   item(q('/tibbiyot-xaritasi'),t('Tibbiyot xaritasining qamrovi','Полнота карты медучреждений','Health mapping coverage'),page==='healthmap',t('Xaritadagi va rasmiy sonlar farqi, tuman bo‘yicha','Разница между картой и официальными данными по районам','Mapped vs official counts by district')),
   item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Atrof-muhit bosimi signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
   el('hr'),
+  item(q('/loyiham'),t('Loyihamni xaritaga tushirish','Мой проект на карте','Map my project'),page==='project',t('Ro‘yxatingizni yuklang: qamrov va bo‘shliqlar','Загрузите список: охват и пробелы','Upload your sites: coverage and gaps')),
   item(q('/saralash'),t('Dala tekshiruvi uchun saralash','Отбор махаллей для выезда','Shortlist for field visits'),page==='shortlist',t('Maktabga yetib borish bo‘yicha nomzodlar','Кандидаты по доступности школ','Candidates by school access')),
   item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare',t('To‘rttagacha mahalla yonma-yon','До четырёх махаллей рядом','Up to four side by side'))]);
  const data=dd('data',t('Ma’lumotlar','Данные','Data'),[
