@@ -202,9 +202,9 @@ function tabContent(){
  const r=R(),list=g=>M.indicators.map((ind,i)=>[ind,i]).filter(([ind])=>ind.group===g&&!ind.hidden).map(([,i])=>i);
  const grid=(...cards)=>h('div',{class:'om-grid'},cards);
  if(tab==='demo'){const sat=['ghsl_population_2025','ghsl_population_change'].map(ki);
-  return [card(ki('population_2026_conditional'),true),
-   grid(r.wp&&seriesCard(t('Aholi soni, 2015–2035','Население, 2015–2035','Population, 2015–2035'),r.wp,yrs(2015,2035),'people',POPNOTE(),2026,'allocated'),
-    ...list('demo').filter(i=>i!==ki('population_2026_conditional')&&!sat.includes(i)).map(i=>card(i))),
+  const g=r.wp&&window.OMGrowth?OMGrowth({years:yrs(2015,2035),values:r.wp,official:2026,title:t(`${r.name}: aholi soni, 2015–2035`,`${r.name}: население, 2015–2035`,`${r.name}: population, 2015–2035`),t,num,note:t('Mahalla raqamlari tumanning rasmiy jamidan taqsimlangan baho.','Цифры махалли — оценка, распределённая из официального итога района.','Mahalla figures are estimates allocated from the official district total.')}):null;
+  return [g||'',
+   grid(card(ki('population_2026_conditional')),...list('demo').filter(i=>i!==ki('population_2026_conditional')&&!sat.includes(i)).map(i=>card(i))),
    h('details',{class:'om-alt'},h('summary',null,t('Muqobil baho: sun’iy yo‘ldosh modeli (GHSL)','Альтернативная оценка: спутниковая модель (GHSL)','Alternative estimate: satellite model (GHSL)')),
     h('p',{class:'om-note'},t('GHSL aholini binolar joylashuvidan modellashtiradi va rasmiy statistikaga bog‘lanmagan, shuning uchun uning soni va o‘zgarishi yuqoridagi rasmiy taqsimlangan raqamdan farq qilishi mumkin. Asosiy ko‘rsatkich sifatida yuqoridagi raqamdan foydalaning.','GHSL моделирует население по застройке и не привязан к официальной статистике, поэтому его численность и динамика могут отличаться от официального распределённого значения выше. В качестве основного показателя используйте значение выше.','GHSL models population from built-up area and is not tied to official statistics, so its count and change can differ from the official allocated figure above. Use the figure above as the main indicator.')),
     grid(...sat.map(i=>card(i))))];}
@@ -329,8 +329,7 @@ function side(){
   h('section',{class:'om-panel'},h('h2',null,t('O‘xshash mahallalar','Похожие махалли','Similar mahallas')),
    h('p',{class:'om-small'},t('Aholi zichligi, qurilgan hudud ulushi va maydon bo‘yicha eng o‘xshash beshta mahalla. O‘xshashlik tavsifiy bo‘lib, sabab-oqibat bog‘liqligini anglatmaydi.','Пять махаллей, наиболее сходных по плотности населения, доле застройки и площади. Сходство носит описательный характер и не предполагает причинно-следственной связи.','The five mahallas most similar in population density, built-up share and area. The similarity is descriptive and does not imply a causal relationship.')),
    r.peers.length?h('ol',{class:'om-peers'},r.peers.map(([pid,dist,name,code,chg])=>h('li',null,h('a',{href:'/mahalla/'+pid+'?lang='+lang},h('strong',null,name),' ',h('span',null,M.districts[code][0]+' · '+M.regions[M.districts[code][1]])),h('span',{class:'om-peer-val',title:t('Aholi o‘zgarishi 2020–25','Изменение населения 2020–25','Population change 2020–25')},chg==null?'—':(chg>0?'+':'')+num(chg)+'%')))):h('p',null,pick(STATUS[1]))),
-  h('section',{class:'om-panel'},h('h2',null,t('Ma’lumot turlari','Типы данных','Evidence types')),h('p',{class:'om-badges'},Object.keys(BADGE).map(badge)),
-   h('p',{class:'om-small'},t(`Ma’lumot mavjud: ${available} / ${r.v.length} ko‘rsatkich.`,`Доступно: ${available} из ${r.v.length} показателей.`,`Available: ${available} of ${r.v.length} indicators.`))));
+  h('p',{class:'om-small om-side-guide'},t(`Ma’lumot mavjud: ${available} / ${r.v.length} ko‘rsatkich. `,`Доступно: ${available} из ${r.v.length} показателей. `,`Available: ${available} of ${r.v.length} indicators. `),h('a',{href:'/qollanma?lang='+lang+'#terms'},t('Belgilar nimani anglatadi?','Что означают метки?','What do the labels mean?'))));
 }
 async function share(btn){
  const url=location.origin+'/mahalla/'+ID+'?lang='+lang;
@@ -407,7 +406,6 @@ function render(){
   mergedNote()||'',overlapNote()||'',signalsPanel(),
   h('h2',{class:'om-detail-head'},t('Batafsil ko‘rsatkichlar','Подробные показатели','Detailed indicators')),
   h('p',{class:'om-detail-lead'},t('Barcha ko‘rsatkichlar xalqaro taraqqiyot dasturlari mahallalarni tanlashda qo‘llaydigan yo‘nalishlar bo‘yicha guruhlangan: infratuzilma bo‘shliqlari, iqlim va atrof-muhit zaifligi, iqtisodiy sharoit.','Все показатели сгруппированы по направлениям, по которым международные программы развития отбирают махалли: пробелы инфраструктуры, климатическая и экологическая уязвимость, экономические условия.','All indicators are grouped by the themes international development programmes use to select mahallas: infrastructure gaps, climate and environmental vulnerability, and economic conditions.')),
-  h('p',{class:'om-notice om-notice-sm'},t('Tadqiqot loyihasi: model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi. Har bir ko‘rsatkich manbasi, davri va ma’lumot turi bilan keltirilgan.','Исследовательский проект: модельные и спутниковые оценки не заменяют официальную статистику махаллей. Для каждого показателя указаны источник, период и тип данных.','Research project: modelled and satellite-derived estimates do not substitute for official mahalla statistics. Each figure is reported with its source, reference period and evidence type.')),
   themeNav(),
   h('div',{class:'om-body'},h('div',{class:'om-content'},tabContent()),side()),
   h('h2',{class:'om-detail-head'},t('Boshqa mahallani tanlang','Выбрать другую махаллю','Choose another mahalla')),navigator());

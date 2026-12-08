@@ -98,6 +98,8 @@ assert client.get('/malumotlar').headers['Location'].endswith('/mahalla')
 # One shared menu (nav.js) on every page shell.
 for path in ('/', '/xarita', '/mahalla', '/mahalla/306001', '/tuman'):
     assert b'/assets/nav.js' in client.get(path).data, path
+for path in ('/', '/mahalla/306001', '/tuman/1718236', '/hudud/samarqand'):
+    assert b'/assets/growth.js' in client.get(path).data, path
 assert b'/taqqoslash' in client.get('/assets/mahalla.js').data
 ids = client.get('/assets/passport/ids.json').json
 assert len(ids) == 9471 and ids['52'] == '1718236'
@@ -150,7 +152,7 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/guide.js': 20_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 30_000, 'web/glossary.js': 40_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/guide.js': 20_000, 'web/growth.js': 6_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 30_000, 'web/glossary.js': 40_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))
