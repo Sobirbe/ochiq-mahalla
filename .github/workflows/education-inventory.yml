@@ -1,0 +1,19 @@
+name: Stage 13.5 public education inventory audit
+on:
+  push:
+    branches: [stage13-inventory-audit]
+    paths: ['research/education_inventory_audit.py', '.github/workflows/education-inventory.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/education_inventory_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage13-education-inventory
+          path: inventory_audit/
+          retention-days: 90
