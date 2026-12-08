@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 
 RAW = Path("research/siat/20261208/raw")
+MAHALLAS = Path("research/siat/mahallas")
 OUT = Path("web/atlas")
 YEARS = list(range(2010, 2027))
 
@@ -51,12 +52,13 @@ def load(ds):
     return load_path(RAW / f"sdmx_data_{ds}.csv")
 
 
-def load_path(path):
+def load_path(path, years=YEARS):
     with open(path, encoding="utf-8-sig") as f:
         rows = {r["Code"]: r for r in csv.DictReader(f)}
     out = {}
     for code, r in rows.items():
-        out[code] = {y: float(r[str(y)]) for y in YEARS if r.get(str(y)) not in (None, "", "-")}
+        cols = years or [int(c) for c in r if c.strip().isdigit()]
+        out[code] = {y: float(r[str(y)]) for y in cols if r.get(str(y)) not in (None, "", "-")}
     return out
 
 
@@ -121,13 +123,29 @@ def main():
     for s in summary.values():
         s["top"] = [r[:3] for r in sorted(s["top"], key=lambda r: (-r[3], r[1]))[:8]]
 
-    # Official number of mahallas per district (SIAT 4620, 2026), fetched as an "extra" raw dataset.
-    official = load_path(RAW.parent / "extra" / "sdmx_data_4620.csv")
+    # Official number of mahallas per district (SIAT 4620), latest year. Kept up to date by
+    # .github/workflows/mahalla-count.yml (research/mahalla_count.py); history in research/siat/mahallas.
+    official = load_path(MAHALLAS / "sdmx_data_4620.csv", years=None)
+    m_year = max(official["1700"])
     for code, s in summary.items():
-        s["official"] = round(sum(official[c][2026] for c in code.split("+")))
-    # SIAT's own district rows add up to 8,941, not 8,994: Namangan region reports 754 mahallas but its
-    # districts only 701 (a SIAT inconsistency, kept as published).
-    assert sum(s["official"] for s in summary.values()) == 8941 and round(official["1700"][2026]) == 8994
+        s["official"] = round(sum(official[c][m_year] for c in code.split("+")))
+    national_count = round(official["1700"][m_year])
+    district_sum = sum(round(v[m_year]) for c, v in official.items() if len(c) == 7 and m_year in v)
+    assert 0 < sum(s["official"] for s in summary.values()) <= district_sum <= national_count * 1.02
+    history = list(csv.DictReader(open(MAHALLAS / "history.csv", encoding="utf-8")))
+    region_codes = {}
+    for code, d in meta["districts"].items():
+        region_codes.setdefault(d[1], code[:4])
+    regions_count = {}
+    for key, rc in region_codes.items():
+        own = round(official[rc][m_year])
+        parts = sum(round(v[m_year]) for c, v in official.items() if len(c) == 7 and c[:4] == rc and m_year in v)
+        regions_count[key] = [own, parts]
+    (OUT / "mahalla_count.json").write_text(json.dumps({
+        "source": "SIAT 4620", "year": m_year, "national": national_count, "district_sum": district_sum,
+        "updated": history[-1]["updated_utc"] if history else None,
+        "series": {str(y): round(v) for y, v in sorted(official["1700"].items())},
+        "regions": regions_count}, separators=(",", ":")))
 
     region_code = {}
     for code, d in meta["districts"].items():

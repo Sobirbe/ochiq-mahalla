@@ -115,7 +115,10 @@ districts = json.loads(Path('web/atlas/districts.json').read_text())
 assert set(districts['districts']) == set(meta['districts']) and len(districts['regions']) == 14
 assert districts['national'][0][districts['years'].index(2026)] == 39_023_600
 assert sum(d['m']['n'] for d in districts['districts'].values()) == 9471
-assert sum(d['m']['official'] for d in districts['districts'].values()) == 8941
+count = json.loads(Path('web/atlas/mahalla_count.json').read_text())
+assert count['national'] > 8000 and count['district_sum'] <= count['national'] * 1.02 and len(count['regions']) == 14
+assert sum(d['m']['official'] for d in districts['districts'].values()) <= count['district_sum']
+assert client.get('/assets/atlas/mahalla_count.json').status_code == 200
 for path in ('/tuman', '/tuman/1718236', '/tuman/1714401+1714212'):
     response = client.get(path)
     assert response.status_code == 200 and b'og:image' in response.data and b'insight.js' in response.data, path

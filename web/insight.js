@@ -199,7 +199,7 @@ function renderMethod(){
   h('p',{class:'om-fine'},t('Har bir ko‘rsatkich kartasida arxiv fayli va SHA-256 nazorat yig‘indisi ko‘rsatiladi (“Manba va cheklovlar”).','В карточке каждого показателя указаны архив и контрольная сумма SHA-256 («Источник и ограничения»).','Each indicator card lists the source archive and its SHA-256 checksum (“Source & limitations”).')));
  const limits=h('section',{class:'om-panel',id:'limits'},h('h2',null,t('Asosiy cheklovlar','Главные ограничения','Key limitations')),
   h('ul',{class:'om-limits'},[
-   t('Xaritada 9 471 ta mahalla poligoni bor; SIAT 2026-yil uchun 8 994 ta mahallani qayd etadi. Chegaralar rasmiy emas.','На карте 9 471 полигон махаллей; SIAT за 2026 г. указывает 8 994 махалли. Границы не официальные.','The map has 9,471 mahalla polygons; SIAT reports 8,994 mahallas for 2026. Boundaries are not official.'),
+   mcText(),
    t('Chegara tekshiruvi: 660 juft poligon kamida 5% ga ustma-ust tushadi (993 mahalla, ~10%); 172 juftda bir poligon ikkinchisining deyarli to‘liq ichida. Bunday joylarda aholi va boshqa yig‘indilar ikki marta hisoblanadi. Tegishli pasportlarda ogohlantirish bor; tuzatish tadqiqot bosqichida qilinadi.','Проверка границ: 660 пар полигонов перекрываются не менее чем на 5% (993 махалли, ~10%); в 172 парах один полигон почти целиком внутри другого. Там население и другие суммы учитываются дважды. В паспортах есть предупреждение; исправление — на этапе исследования.','Boundary check: 660 pairs of polygons overlap by 5% or more (993 mahallas, ~10%); in 172 pairs one polygon lies almost entirely inside the other. There, population and other totals are counted twice. Affected passports carry a warning; the fix belongs in the research pipeline.'),
    t('Mahalla aholisi — model bahosi (GHSL, WorldPop), rasmiy hisob emas.','Население махалли — модельная оценка (GHSL, WorldPop), не официальный учёт.','Mahalla population is modelled (GHSL, WorldPop), not an official count.'),
    t('Ikki aholi modeli tumanlar bo‘yicha rasmiy jamidan farq qiladi: GHSL tumanlarning 70% ida ±25% ichida (Toshkentning yangi ko‘p qavatli janubiy tumanlarida 3–5 baravar ko‘p), WorldPop esa atigi 30% ida. Shuning uchun yillik qator va bog‘cha bahosi rasmiy tuman jamiga bog‘langan.','Обе модели населения расходятся с официальными итогами районов: GHSL в пределах ±25% в 70% районов (в новых многоэтажных южных районах Ташкента завышение в 3–5 раз), WorldPop — лишь в 30%. Поэтому годовой ряд и оценка по детсадам привязаны к официальным итогам районов.','Both population models diverge from official district totals: GHSL is within ±25% in 70% of districts (3–5 times too high in Tashkent’s new high-rise southern districts), WorldPop in only 30%. The annual series and the kindergarten estimate are therefore anchored to official district totals.'),
@@ -341,6 +341,13 @@ function renderHome(){
 }
 let HERO={breaks:[0,0,0,0]};
 
+// Official mahalla count (SIAT 4620), refreshed weekly by .github/workflows/mahalla-count.yml.
+let MC=null;
+function mcText(){if(!MC)return t('Xaritada 9 471 ta mahalla poligoni bor; rasmiy soni SIAT 4620 ko‘rsatkichida. Chegaralar rasmiy emas.','На карте 9 471 полигон махаллей; официальное число — показатель SIAT 4620. Границы не официальные.','The map has 9,471 mahalla polygons; the official count is SIAT indicator 4620. Boundaries are not official.');
+ const n=num(MC.national,0),y=MC.year,s=num(MC.district_sum,0),gap=MC.national-MC.district_sum,u=MC.updated||'';
+ return t(`Xaritada 9 471 ta mahalla poligoni bor; SIAT ${y}-yil uchun ${n} ta mahallani qayd etadi (tumanlar yig‘indisi — ${s}${gap?', farq SIAT ichida':''}). Rasmiy son har hafta tekshiriladi; oxirgi yangilanish: ${u}. Chegaralar rasmiy emas.`,
+  `На карте 9 471 полигон махаллей; SIAT за ${y} г. указывает ${n} махаллей (сумма по районам — ${s}${gap?', расхождение внутри SIAT':''}). Официальное число проверяется еженедельно; последнее обновление: ${u}. Границы не официальные.`,
+  `The map has 9,471 mahalla polygons; SIAT reports ${n} mahallas for ${y} (districts add up to ${s}${gap?', a gap inside SIAT':''}). The official count is checked weekly; last updated ${u}. Boundaries are not official.`)}
 // ================= district profiles (/tuman, /tuman/<code>) =================
 // Official SIAT district series (web/atlas/districts.json, built by prepare_districts.py).
 let D=null,dKey='population',dRegion='',dQuery='';
@@ -434,7 +441,7 @@ function renderDistrict(){
  const pop=d.s[P][py],growth=d.s[P][p15]?100*(pop-d.s[P][p15])/d.s[P][p15]:null,K=dIdx('kids_3_5');
  const stats=h('div',{class:'om-stats'},
   h('div',{class:'om-stat'},h('strong',null,num(pop,0)),h('span',null,t(`Aholi, ${D.years[py]}`,`Население, ${D.years[py]}`,`Population, ${D.years[py]}`)),h('small',null,growth==null?'':(growth>0?'+':'')+num(growth,1)+'% '+t('2015-yildan','с 2015 г.','since 2015'))),
-  h('div',{class:'om-stat'},h('strong',null,num(m.n,0)),h('span',null,t('Mahalla (xaritada)','Махалли (на карте)','Mahallas (mapped)')),h('small',null,t(`Rasmiy (SIAT, 2026): ${m.official}`,`Официально (SIAT, 2026): ${m.official}`,`Official (SIAT, 2026): ${m.official}`)),h('small',null,m.ovl?t(`${m.ovl} tasining chegarasi ustma-ust`,`у ${m.ovl} границы перекрываются`,`${m.ovl} with overlapping boundaries`):t('Chegaralar ustma-ust tushmaydi','Границы без перекрытий','No boundary overlaps'))),
+  h('div',{class:'om-stat'},h('strong',null,num(m.n,0)),h('span',null,t('Mahalla (xaritada)','Махалли (на карте)','Mahallas (mapped)')),h('small',null,t(`Rasmiy (SIAT, ${MC?MC.year:''}): ${m.official}`,`Официально (SIAT, ${MC?MC.year:''}): ${m.official}`,`Official (SIAT, ${MC?MC.year:''}): ${m.official}`)),h('small',null,m.ovl?t(`${m.ovl} tasining chegarasi ustma-ust`,`у ${m.ovl} границы перекрываются`,`${m.ovl} with overlapping boundaries`):t('Chegaralar ustma-ust tushmaydi','Границы без перекрытий','No boundary overlaps'))),
   h('div',{class:'om-stat'},h('strong',null,num(d.s[K][lastYear(K)],0)),h('span',null,t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5')),h('small',null,t('bog‘cha yoshidagi, rasmiy','дошкольный возраст, официально','preschool age, official'))),
   h('div',{class:'om-stat'},h('strong',null,num(m.any,0)),h('span',null,t('Signalli mahallalar','Махалли с сигналами','Mahallas with signals')),h('small',null,t(`${m.multi} tasida 2+ signal`,`в ${m.multi} — 2+ сигнала`,`${m.multi} with 2+ signals`))));
  const sections=DGROUPS().map(([g,lab])=>h('section',{class:'om-panel',id:'g-'+g},h('h2',null,lab),h('div',{class:'om-dgrid'},D.ind.map((ind,i)=>DL[ind.key]&&DL[ind.key][0]===g?dCard(i,code):null))));
@@ -478,6 +485,7 @@ function renderDistricts(){
  app.replaceChildren(
   h('section',{class:'om-hero'},h('h1',null,t('Tuman profillari','Профили районов','District profiles')),
    h('p',{class:'om-lead'},t(`${Object.keys(D.districts).length} ta tuman va shahar: aholi, mehnat, sog‘liqni saqlash va turmush ko‘rsatkichlari — rasmiy SIAT ma’lumotlari, 2010-yildan. Ko‘rsatkichni tanlang va tumanni oching.`,`${Object.keys(D.districts).length} районов и городов: население, труд, здравоохранение и быт — официальные данные SIAT с 2010 г. Выберите показатель и откройте район.`,`${Object.keys(D.districts).length} districts and cities: population, jobs, health and living conditions — official SIAT data since 2010. Pick an indicator and open a district.`))),
+  MC?h('p',{class:'om-fine'},t(`Rasmiy mahallalar soni: ${num(MC.national,0)} (SIAT, ${MC.year}; har hafta tekshiriladi, oxirgi yangilanish ${MC.updated}).`,`Официальное число махаллей: ${num(MC.national,0)} (SIAT, ${MC.year}; проверяется еженедельно, обновлено ${MC.updated}).`,`Official number of mahallas: ${num(MC.national,0)} (SIAT, ${MC.year}; checked weekly, last updated ${MC.updated}).`)):null,
   h('section',{class:'om-panel'},h('div',{class:'om-filters'},sel,regSel,search,h('button',{type:'button',class:'om-btn',onclick:()=>download(`ochiq-mahalla_tumanlar_${ind.key}_${D.years[y]}.csv`,[['rank','soato','district','region',ind.key],...shown.map(([c,v,r])=>[r,c,dName(c),M.regions[dReg(c)],v])])},'CSV')),
    h('div',{class:'om-panel-head'},h('h2',null,pick(DL[ind.key][2]),info(DL[ind.key][1],pick(DL[ind.key][2]))),h('p',null,`${D.years[y]} · ${pick(DL[ind.key][3])} · `+(ind.dir?t('1 — eng yaxshi','1 — лучший','1 = best'):t('1 — eng yuqori','1 — наибольший','1 = highest')))),
    shown.length?list:h('p',{class:'om-fine'},t('Hech narsa topilmadi.','Ничего не найдено.','Nothing found.'))),
@@ -494,6 +502,7 @@ async function main(){
  chrome();
  if(PAGE==='kids'){await loadKids();kSel=Q.get('m');kRegion=M.regions[Q.get('region')]?Q.get('region'):''}
  if(PAGE==='compare')await loadSelection();
+ if(['method','district','districts'].includes(PAGE))MC=await get('/assets/atlas/mahalla_count.json').catch(()=>null);
  if(PAGE==='district'||PAGE==='districts'){D=await get('/assets/atlas/districts.json');if(PAGE==='districts'){dKey=DL[Q.get('k')]?Q.get('k'):'population';dRegion=M.regions[Q.get('region')]?Q.get('region'):'';dQuery=Q.get('q')||''}}
  if(PAGE==='home')HERO=await get('/assets/atlas/hero.json').catch(()=>HERO);
  render();
