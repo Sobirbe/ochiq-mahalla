@@ -340,3 +340,19 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:15px}
 .om-term dt{font-weight:700;margin-bottom:4px}.om-term dd{margin:0;font-size:14px;color:#3F534C;line-height:1.5}
 .om-faq{border-top:1px solid var(--line);padding:10px 0}.om-faq summary{cursor:pointer;font-weight:600}.om-faq p{margin:8px 0 0;line-height:1.55;max-width:920px}
 @media(max-width:800px){.om-terms{grid-template-columns:1fr}}
+/* District and region pages: growth first, facts beside it, folded indicator groups, mahalla list. */
+.om-dtop{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;align-items:stretch;margin:6px 0 12px}
+.om-dtop .omg{margin:0}
+.om-dfacts{grid-template-columns:1fr!important;align-content:start}
+.om-dgroup>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.om-dgroup>summary::-webkit-details-marker{display:none}
+.om-dgroup>summary h2{margin:0;font-size:19px}.om-dgroup>summary h2::before{content:'▸ ';color:var(--accent)}
+.om-dgroup[open]>summary h2::before{content:'▾ '}
+.om-dgroup>summary span{font-size:13px;color:var(--muted)}.om-dgroup[open]>summary{margin-bottom:12px}
+.om-mlist-box{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.om-mlist-box>summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.om-mlist{margin-top:10px}.om-mlist input{width:100%;max-width:320px;min-height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:inherit;margin-bottom:8px}
+.om-mlist .om-scroll{max-height:420px;overflow:auto}
+.om-purpose-more{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.om-purpose-more>span{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+@media(max-width:900px){.om-dtop{grid-template-columns:1fr}.om-dfacts{grid-template-columns:1fr 1fr!important}}
