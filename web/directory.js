@@ -507,7 +507,7 @@ function focusArea(){queueMicrotask(planningUpdate);updateInvestmentEntry();refr
  }
  historyDraw();
 }
-async function loadArea(code){const token=geoVersion;const collection=await get('/assets/boundaries/'+encodeURIComponent(code.replaceAll('+','_'))+'.json');if(token!==geoVersion)return;
+async function loadArea(code){const token=geoVersion;const collection=await get('/assets/boundaries/lo/'+encodeURIComponent(code.replaceAll('+','_'))+'.json');if(token!==geoVersion)return;
  by('researchAtlas').hidden=false;
  
  map.invalidateSize();polygons=L.geoJSON(collection,{bubblingMouseEvents:false,style:()=>({color:'#226749',weight:2,fillOpacity:.24}),onEachFeature:(feature,layer)=>{layers.set(feature.properties.id,layer);const label=document.createElement('span');label.textContent=feature.properties.name;layer.bindTooltip(label);layer.on('click',()=>{m.value=feature.properties.id;m.onchange()})}}).addTo(map);focusArea();if(activeRow)showStats(activeRow);document.dispatchEvent(new CustomEvent('om:area',{detail:{code}}))
@@ -594,7 +594,7 @@ map.on('click',async event=>{
   extentRequest??=get('/assets/boundaries/extents.json').catch(e=>{extentRequest=null;throw e});
   const candidates=(await extentRequest).filter(([,code,w,s,e,n])=>lng>=w&&lng<=e&&lat>=s&&lat<=n);
   const hits=(await Promise.all(candidates.map(async([regionId,code])=>{
-   const data=await get('/assets/boundaries/'+encodeURIComponent(code.replaceAll('+','_'))+'.json');
+   const data=await get('/assets/boundaries/lo/'+encodeURIComponent(code.replaceAll('+','_'))+'.json');
    return data.features.filter(f=>{
     const g=f.geometry,polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;
     return polys.some(rings=>insideSchoolRing(lng,lat,rings[0])&&!rings.slice(1).some(ring=>insideSchoolRing(lng,lat,ring)));
@@ -718,7 +718,7 @@ async function facts(hit){
  if(comparisons.has(key))return comparisons.get(key);
  let layer=hit.code===d.value&&layers.get(String(hit.id));
  if(!layer){
-  const collection=await get('/assets/boundaries/'+encodeURIComponent(hit.code.replaceAll('+','_'))+'.json');
+  const collection=await get('/assets/boundaries/lo/'+encodeURIComponent(hit.code.replaceAll('+','_'))+'.json');
   const f=collection.features.find(x=>String(x.properties.id)===String(hit.id));
   layer=L.geoJSON(f).getLayers()[0];
  }

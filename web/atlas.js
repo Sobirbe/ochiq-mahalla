@@ -229,7 +229,7 @@ function boundsOf(ids){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const i of ids){x0=
 function zoomTo(ids,maxZoom){map.flyToBounds(boundsOf(ids),{padding:[40,40],maxZoom:maxZoom||14,duration:.6})}
 let exact=null;
 function outline(i){if(exact){exact.remove();exact=null}if(i==null)return;const code=V.dist[i],id=V.ids[i];
- get('/assets/boundaries/'+encodeURIComponent(code.replaceAll('+','_'))+'.json').then(fc=>{if(selected!==i)return;const f=fc.features.find(x=>String(x.properties.id)===id);if(!f)return;
+ get('/assets/boundaries/lo/'+encodeURIComponent(code.replaceAll('+','_'))+'.json').then(fc=>{if(selected!==i)return;const f=fc.features.find(x=>String(x.properties.id)===id);if(!f)return;
   exact=L.geoJSON(f,{interactive:false,style:{color:'#0b1f19',weight:3,fill:false}}).addTo(map);choro.draw()}).catch(()=>{})}
 function select(i,fly){selected=i;chrome();outline(level==='mahalla'?i:null);if(fly&&i!=null)zoomTo([i],14);choro.draw();renderDetail();setState(true)}
 
@@ -385,7 +385,11 @@ async function main(){
  map.on('click',e=>{const i=hit(e.latlng);if(i==null)return;select(i);document.body.classList.remove('om-show-panel')});
  chrome();renderPanel();refresh();
  if(selected!=null){zoomTo([selected],13);outline(level==='mahalla'?selected:null)}
- get('/assets/atlas/shapes.json').then(full=>{if(full.ids.join()!==V.ids.join())return;S=full;prepareGeometry();choro.draw()}).catch(err=>console.warn(err));
+ // Full-detail shapes (~0.9 MB) only where they add something: on fast connections at once, on slow,
+ // data-saving or small-screen devices only once the user zooms in to street level.
+ const conn=navigator.connection||{},lean=conn.saveData||/(^|-)(2g|3g)$/.test(conn.effectiveType||'')||innerWidth<700;
+ let fullRequested=false;const loadFull=()=>{if(fullRequested)return;fullRequested=true;get('/assets/atlas/shapes.json').then(full=>{if(full.ids.join()!==V.ids.join())return;S=full;prepareGeometry();choro.draw()}).catch(err=>{fullRequested=false;console.warn(err)})};
+ if(!lean)loadFull();else{const z=()=>{if(map.getZoom()>=11){loadFull();map.off('zoomend',z)}};map.on('zoomend',z);z()}
  for(const k of DETAIL_KEYS)file('ind_'+k).catch(()=>{});
  addEventListener('keydown',e=>{if(e.key==='Escape'){if(guideStep>=0){guide(-1);return}select(null);document.body.classList.remove('om-show-panel')}});
  let seen=null;try{seen=localStorage.getItem('om-guide')}catch{}
