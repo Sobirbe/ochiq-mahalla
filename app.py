@@ -6,7 +6,7 @@ import json
 import mimetypes
 from functools import lru_cache
 from pathlib import Path
-from flask import Flask, abort, jsonify, request, send_file, send_from_directory
+from flask import Flask, abort, jsonify, redirect, request, send_file, send_from_directory
 import stats
 from werkzeug.security import safe_join
 from openpyxl import Workbook
@@ -295,6 +295,13 @@ def atlas_page():
     title = 'Milliy xarita · Ochiq Mahalla'
     head = f'<title>{title}</title>' + preview_tags(title, '9 471 mahalla bo‘yicha 42 qatlam: aholi, bog‘chalar, issiqlik, o‘simlik, suv va xavf omillari, 2015–2030.')
     return app.response_class(Path('web/atlas.html').read_text().replace('<title>Ochiq Mahalla</title>', head, 1), mimetype='text/html')
+
+@app.get('/mahalla')
+@app.get('/mahalla/')
+def mahalla_index():
+    """Bare /mahalla opens the sample passport, whose navigator reaches every other mahalla."""
+    lang = request.args.get('lang')
+    return redirect('/mahalla/52' + ('?lang=' + lang if lang in ('uz', 'ru', 'en') else ''), 302)
 
 @app.get('/mahalla/<identifier>')
 def mahalla_page(identifier):

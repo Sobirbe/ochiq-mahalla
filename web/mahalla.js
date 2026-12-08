@@ -154,6 +154,54 @@ async function share(btn){
  const url=location.origin+'/mahalla/'+ID+'?lang='+lang;
  try{if(navigator.share){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);btn.textContent=t('Havola nusxalandi','Ссылка скопирована','Link copied')}catch{prompt(t('Havola','Ссылка','Link'),url)}
 }
+// Navigation between mahallas: search across the whole country, region > district > mahalla selectors,
+// and previous/next within the district. The national names index (~90 KB) loads only when it is used.
+let NAMES=null,namesP=null,navEl=null,navLang=null;
+const nnorm=x=>String(x).toLocaleLowerCase().replace(/[ʻʼ‘’'`\s.,-]/g,'');
+const ensureNames=()=>namesP=namesP||get('/assets/atlas/names.json').then(n=>NAMES=n);
+const mhref=id=>'/mahalla/'+encodeURIComponent(id)+'?lang='+lang;
+const byName=(a,b)=>a[1].localeCompare(b[1],loc());
+const dname=()=>district()[0];
+function opts(sel,list,cur,ph){sel.replaceChildren(h('option',{value:''},ph),...list.map(([v,l])=>h('option',{value:v,selected:v===cur},l)))}
+function navigator(){
+ if(navEl&&navLang===lang)return navEl;navLang=lang;
+ const sib=Object.entries(D.mahallas).map(([id,r])=>[id,r[0]]).sort(byName),i=sib.findIndex(x=>x[0]===ID),n=sib.length;
+ const prev=sib[(i-1+n)%n],next=sib[(i+1)%n];
+ const res=h('ul',{class:'om-nsearch-res',id:'omNavRes'});
+ const dn=c=>(M.districts[c]||[''])[0];
+ const search=async e=>{const raw=e.target.value.trim(),q=nnorm(raw);res.replaceChildren();if(q.length<2)return;
+  try{await ensureNames()}catch{res.append(h('li',{class:'om-nsearch-empty'},t('Qidiruv ro‘yxati yuklanmadi.','Не удалось загрузить список.','The search index could not be loaded.')));return}
+  if(nnorm(e.target.value.trim())!==q)return;
+  const hits=[],add=f=>{for(const r of NAMES){if(hits.length>=10)break;if(!hits.includes(r)&&f(r))hits.push(r)}};
+  add(r=>String(r[0])===raw);add(r=>nnorm(r[1]).startsWith(q));add(r=>nnorm(r[1]).includes(q));add(r=>nnorm(dn(r[2])).includes(q));
+  res.append(...(hits.length?hits.map(r=>h('li',null,h('a',{href:mhref(r[0])},h('strong',null,r[1]),h('small',null,dn(r[2])+' · '+(M.regions[(M.districts[r[2]]||[])[1]]||''))))):[h('li',{class:'om-nsearch-empty'},t('Hech narsa topilmadi.','Ничего не найдено.','No matches.'))]))};
+ const input=h('input',{type:'search',class:'om-nsearch-input',autocomplete:'off',spellcheck:'false','aria-controls':'omNavRes',
+  placeholder:t('Istalgan mahallani qidiring: nomi yoki tumani','Найти любую махаллю по названию или району','Find any mahalla by name or district'),
+  'aria-label':t('Mahallani qidirish','Поиск махалли','Search mahallas'),onfocus:()=>{ensureNames().catch(()=>{})},oninput:search,
+  onkeydown:e=>{const a=res.querySelector('a');if(!a)return;if(e.key==='Enter'){e.preventDefault();location.href=a.href}else if(e.key==='ArrowDown'){e.preventDefault();a.focus()}}});
+ res.addEventListener('keydown',e=>{const items=[...res.querySelectorAll('a')],k=items.indexOf(document.activeElement);if(k<0)return;
+  if(e.key==='ArrowDown'&&k<items.length-1){e.preventDefault();items[k+1].focus()}else if(e.key==='ArrowUp'){e.preventDefault();(k?items[k-1]:input).focus()}else if(e.key==='Escape')input.focus()});
+ const curReg=district()[1];
+ const regSel=h('select',{'aria-label':t('Hudud','Регион','Region')}),disSel=h('select',{'aria-label':t('Tuman yoki shahar','Район или город','District or city')}),mahSel=h('select',{'aria-label':t('Mahalla','Махалля','Mahalla')});
+ const districtsOf=rk=>Object.entries(M.districts).filter(([,d])=>d[1]===rk).map(([c,d])=>[c,d[0]]).sort(byName);
+ const fillMah=async code=>{if(!code){opts(mahSel,[],'',t('Mahalla…','Махалля…','Mahalla…'));return}
+  if(code===CODE){opts(mahSel,sib,ID,'');return}
+  opts(mahSel,[],'',t('Yuklanmoqda…','Загрузка…','Loading…'));
+  try{await ensureNames()}catch{opts(mahSel,[],'',t('Yuklanmadi','Не загружено','Could not load'));return}
+  if(disSel.value!==code)return;
+  opts(mahSel,NAMES.filter(r=>r[2]===code).map(r=>[String(r[0]),r[1]]).sort(byName),'',t('Mahallani tanlang…','Выберите махаллю…','Choose a mahalla…'))};
+ opts(regSel,Object.entries(M.regions).sort(byName),curReg,t('Hudud…','Регион…','Region…'));
+ opts(disSel,districtsOf(curReg),CODE,t('Tuman…','Район…','District…'));
+ fillMah(CODE);
+ regSel.addEventListener('change',()=>{opts(disSel,districtsOf(regSel.value),'',t('Tumanni tanlang…','Выберите район…','Choose a district…'));fillMah('')});
+ disSel.addEventListener('change',()=>fillMah(disSel.value));
+ mahSel.addEventListener('change',()=>{if(mahSel.value&&mahSel.value!==ID)location.href=mhref(mahSel.value)});
+ const step=(x,dir)=>h('a',{class:'om-btn om-nstep',href:mhref(x[0]),rel:dir,'aria-label':(dir==='prev'?t('Oldingi','Предыдущая','Previous'):t('Keyingi','Следующая','Next'))+': '+x[1]},dir==='prev'?'‹ ':'',h('span',null,x[1]),dir==='next'?' ›':'');
+ navEl=h('section',{class:'om-navigator','aria-label':t('Mahallalar bo‘ylab harakatlanish','Навигация по махаллям','Browse mahallas')},
+  h('div',{class:'om-nsearch'},input,res),
+  h('div',{class:'om-ncascade'},regSel,disSel,mahSel),
+  n>1?h('div',{class:'om-nsteps'},step(prev,'prev'),h('span',{class:'om-npos'},t(`${dname()}: ${i+1} / ${n}`,`${dname()}: ${i+1} из ${n}`,`${dname()}: ${i+1} of ${n}`)),step(next,'next')):null);
+ return navEl}
 function render(){
  document.documentElement.lang=lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
@@ -173,6 +221,7 @@ function render(){
  const dl=(fmt,label)=>h('a',{class:'om-btn',href:'/download/'+fmt+'?'+new URLSearchParams({district:CODE,mahalla:ID,lang})},label);
  const facts=[t('maydon','площадь','area')+' '+(r.area==null?'—':num(r.area,2)+' km²'),r.scale?t('o‘simlik tanlamasi','выборка растительности','vegetation sampling')+' '+r.scale+' m':null,r.repaired?t('chegara tuzatilgan','граница исправлена','boundary repaired'):null,CODE.includes('+')?t('birlashtirilgan tuman guruhi','объединённая группа районов','combined district group'):null].filter(Boolean);
  app.replaceChildren(
+  navigator(),
   h('section',{class:'om-hero'},h('div',null,
     h('nav',{class:'om-crumbs','aria-label':t('Joylashuv','Расположение','Location')},h('a',{href:'/?lang='+lang},'O‘zbekiston'),' › ',h('a',{href:'/?'+new URLSearchParams({view:'1',lang,region:String(district()[2])})},M.regions[reg]),' › ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},dname)),
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
