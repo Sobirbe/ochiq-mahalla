@@ -12,4 +12,10 @@ district when any of its mahallas has no weight (81 district-method pairs, mostl
 repair queue). The site shows the minimum–maximum across the available methods as a measure of uncertainty;
 it is not a confidence interval.
 
+**Stage 13.5 repair.** `repair.py` completes the held districts (55 WorldPop, 26 GHSL) and writes
+`mahalla_age_3_5_models_repaired.csv`, which the site uses: in a held district the method is recomputed
+from the GHSL 2025 or WorldPop 2025 weights; the 37 mahallas without a weight keep their SOATO-method
+count, and the rest of the official district total is shared by weight. Every mahalla now has all three
+methods (3,169 values completed; column `repaired`). Districts the audit computed are unchanged.
+
 Source: Stage 13.4 audit (`stage13_4/mahalla_review.csv`), project lead, 8 December 2026.
