@@ -21,7 +21,8 @@ COPY research/siat/20261207 research/siat/20261207
 COPY research/siat/20261208 research/siat/20261208
 COPY research/siat/mahallas research/siat/mahallas
 COPY research/boundary_audit/overlaps.json research/boundary_audit/overlaps.json
-COPY prepare_passports.py .
+COPY research/projections research/projections
+COPY population.py prepare_passports.py ./
 RUN python prepare_passports.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.
 COPY prepare_atlas.py .

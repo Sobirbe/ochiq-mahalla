@@ -6,7 +6,7 @@ import json
 import mimetypes
 from functools import lru_cache
 from pathlib import Path
-from flask import Flask, abort, jsonify, redirect, request, send_file, send_from_directory
+from flask import Flask, abort, jsonify, request, send_file, send_from_directory
 import stats
 from werkzeug.security import safe_join
 from openpyxl import Workbook
@@ -275,7 +275,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/tuman', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/malumotlar', '/haqida']
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]
     body = ''.join(f'<url><loc>{escape(root + p)}</loc></url>' for p in paths)
@@ -299,9 +299,9 @@ def atlas_page():
 @app.get('/mahalla')
 @app.get('/mahalla/')
 def mahalla_index():
-    """Bare /mahalla opens the sample passport, whose navigator reaches every other mahalla."""
-    lang = request.args.get('lang')
-    return redirect('/mahalla/52' + ('?lang=' + lang if lang in ('uz', 'ru', 'en') else ''), 302)
+    """Choose a mahalla: search by name, region > district > mahalla, or the national map."""
+    title = 'Mahalla pasportlari · Ochiq Mahalla'
+    return Path('web/mahalla.html').read_text().replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title>' + preview_tags(title, '9 471 mahalla pasporti: nomi bo‘yicha qidiruv, hudud va tuman bo‘yicha tanlov yoki xarita.'))
 
 @app.get('/mahalla/<identifier>')
 def mahalla_page(identifier):

@@ -36,7 +36,7 @@ function chrome(){
  const link=(href,label,active)=>h('a',{href,'aria-current':active?'page':null},label);
  document.getElementById('omNav').replaceChildren(
   link('/xarita?lang='+lang,t('Xarita','Карта','Map')),
-  link('/mahalla/'+(tray[0]||'52')+'?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
+  link(tray[0]?'/mahalla/'+tray[0]+'?lang='+lang:'/mahalla?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport')),
   link('/tuman'+(DCODE?'/'+DCODE:'')+'?lang='+lang,t('Tumanlar','Районы','Districts'),PAGE==='district'||PAGE==='districts'),
   link('/bogchalar?lang='+lang,t('Bog‘chalar','Детские сады','Kindergartens'),PAGE==='kids'),
   link('/ogohlantirish?lang='+lang,t('Erta ogohlantirish','Раннее предупреждение','Early warning'),PAGE==='warning'),
@@ -140,7 +140,7 @@ function renderCompare(){
  if(!C.length){app.replaceChildren(head,picker,h('p',{class:'om-fine om-empty'},t('Mahalla qo‘shing yoki “Erta ogohlantirish” ro‘yxatidan tanlang.','Добавьте махаллю или выберите из списка «Раннее предупреждение».','Add a mahalla, or select from the early-warning list.')));return}
  const tabs=h('div',{class:'om-seg om-seg-wrap',role:'group','aria-label':t('Bo‘lim','Раздел','Section')},GROUPS.map(([k,lab])=>h('button',{type:'button','aria-pressed':String(group===k),onclick:()=>{group=k;renderCompare()}},pick(lab))));
  const rows=[];
- M.indicators.forEach((ind,i)=>{if(group!=='all'&&ind.group!==group)return;
+ M.indicators.forEach((ind,i)=>{if(ind.hidden||group!=='all'&&ind.group!==group)return;
   const vals=C.map(x=>x.row[1][i]),ok=vals.filter(v=>v!=null);
   const scales=new Set(C.map(x=>x.row[4])),mixed=ind.stratified&&scales.size>1;
   const same=ok.length>1&&ok.every(v=>v===ok[0]);
@@ -349,7 +349,7 @@ function renderHome(){
  const card=(k,href,title,desc,fact)=>h('a',{class:'om-home-card',href},h('span',{class:'om-home-icon'},icon(k)),h('h2',null,title),h('p',null,desc),fact?h('small',null,fact):null);
  const cards=h('section',{class:'om-home-cards'},
   card('map','/xarita?lang='+lang,t('Milliy xarita','Национальная карта','National map'),t('42 tematik qatlam mahalla, tuman va hudud darajasida; 2015–2030 yillar dinamikasi.','42 тематических слоя на уровне махалли, района и региона; динамика 2015–2030 гг.','42 thematic layers at mahalla, district and regional level, with change over 2015–2030.')),
-  card('passport','/mahalla/'+(tray[0]||'52')+'?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport'),t('Mahallaning to‘liq profili: tuman, hudud va respublika ko‘rsatkichlari bilan qiyoslash, o‘xshash mahallalar, PDF hisobot.','Полный профиль махалли: сопоставление с районом, регионом и страной, сходные махалли, отчёт в PDF.','A complete mahalla profile, benchmarked against its district, region and the country, with comparable mahallas and a PDF report.')),
+  card('passport',tray[0]?'/mahalla/'+tray[0]+'?lang='+lang:'/mahalla?lang='+lang,t('Mahalla pasporti','Паспорт махалли','Mahalla passport'),t('Mahallaning to‘liq profili: tuman, hudud va respublika ko‘rsatkichlari bilan qiyoslash, o‘xshash mahallalar, PDF hisobot.','Полный профиль махалли: сопоставление с районом, регионом и страной, сходные махалли, отчёт в PDF.','A complete mahalla profile, benchmarked against its district, region and the country, with comparable mahallas and a PDF report.')),
   card('tuman','/tuman?lang='+lang,t('Tuman profillari','Профили районов','District profiles'),t('205 tuman va shahar: demografiya, mehnat bozori, sog‘liqni saqlash va infratuzilma; 2010-yildan buyon dinamika va reyting.','205 районов и городов: демография, рынок труда, здравоохранение и инфраструктура; динамика с 2010 г. и рейтинги.','205 districts and cities: demography, labour market, health and infrastructure, with trends since 2010 and rankings.'),t('Rasmiy SIAT ma’lumotlari','Официальные данные SIAT','Official SIAT data')),
   card('kids','/bogchalar?lang='+lang,t('Maktabgacha ta’lim','Дошкольное образование','Pre-school education'),t('Navbat, qamrov darajasi va mahalla darajasidagi talab.','Очередь, уровень охвата и спрос на уровне махалли.','Waiting lists, enrolment coverage and demand at mahalla level.'),t('Qamrov 73,5% — maqsad 78%','Охват 73,5% — цель 78%','Coverage 73.5% vs 78% target')),
   card('warn','/ogohlantirish?lang='+lang,t('Erta ogohlantirish','Раннее предупреждение','Early warning'),t('Bir vaqtda bir nechta ekologik bosim kuzatilayotgan mahallalar — joyida tekshirish uchun ustuvorlik ro‘yxati.','Махалли с одновременным действием нескольких экологических нагрузок — приоритеты для проверки на месте.','Mahallas exposed to several environmental pressures at once, prioritised for field verification.'),t(`${num(sig[0].count,0)} mahallada kamida ikki bosim`,`${num(sig[0].count,0)} махаллей с двумя и более нагрузками`,`${num(sig[0].count,0)} mahallas with 2+ pressures`)),
@@ -470,7 +470,8 @@ function renderDistrict(){
  document.title=name+' · '+t('Tuman profili','Профиль района','District profile')+' · Ochiq Mahalla';setUrl({});
  const pop=d.s[P][py],growth=d.s[P][p15]?100*(pop-d.s[P][p15])/d.s[P][p15]:null,K=dIdx('kids_3_5');
  const stats=h('div',{class:'om-stats'},
-  h('div',{class:'om-stat'},h('strong',null,num(pop,0)),h('span',null,t(`Aholi, ${D.years[py]}`,`Население, ${D.years[py]}`,`Population, ${D.years[py]}`)),h('small',null,growth==null?'':(growth>0?'+':'')+num(growth,1)+'% '+t('2015-yildan','с 2015 г.','since 2015'))),
+  h('div',{class:'om-stat'},h('strong',null,num(pop,0)),h('span',null,t(`Aholi, 1-yanvar ${D.years[py]} (rasmiy)`,`Население на 1 января ${D.years[py]} (офиц.)`,`Population, 1 January ${D.years[py]} (official)`)),h('small',null,growth==null?'':(growth>0?'+':'')+num(growth,1)+'% '+t('2015-yildan','с 2015 г.','since 2015'))),
+  D.proj&&D.proj.districts[code]?h('div',{class:'om-stat'},h('strong',null,num(D.proj.districts[code][D.proj.years.indexOf(2035)],0)),h('span',null,t('Aholi prognozi, 2035','Прогноз населения, 2035','Population projection, 2035')),h('small',null,t('BMT WPP 2024 asosida','на основе WPP 2024 ООН','based on UN WPP 2024'))):null,
   h('div',{class:'om-stat'},h('strong',null,num(m.n,0)),h('span',null,t('Mahalla (xaritada)','Махалли (на карте)','Mahallas (mapped)')),h('small',null,t(`Rasmiy (SIAT, ${MC?MC.year:''}): ${m.official}`,`Официально (SIAT, ${MC?MC.year:''}): ${m.official}`,`Official (SIAT, ${MC?MC.year:''}): ${m.official}`)),h('small',null,m.ovl?t(`${m.ovl} tasining chegarasi ustma-ust`,`у ${m.ovl} границы перекрываются`,`${m.ovl} with overlapping boundaries`):t('Chegaralar ustma-ust tushmaydi','Границы без перекрытий','No boundary overlaps'))),
   h('div',{class:'om-stat'},h('strong',null,num(d.s[K][lastYear(K)],0)),h('span',null,t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5')),h('small',null,t('bog‘cha yoshidagi, rasmiy','дошкольный возраст, официально','preschool age, official'))),
   h('div',{class:'om-stat'},h('strong',null,num(m.any,0)),h('span',null,t('Signalli mahallalar','Махалли с сигналами','Mahallas with signals')),h('small',null,t(`${m.multi} tasida 2+ signal`,`в ${m.multi} — 2+ сигнала`,`${m.multi} with 2+ signals`))));
