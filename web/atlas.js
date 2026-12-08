@@ -192,6 +192,7 @@ function yearLabel(){const lay=layer;if(!lay.years)return lay.period;const y=lay
 
 function setState(push){
  const u=new URL(location.href);const p=u.searchParams;p.set('lang',lang);p.set('layer',layer.id);
+ healthFilter?p.set('health',healthFilter):p.delete('health');
  level==='mahalla'?p.delete('level'):p.set('level',level);layer.years?p.set('year',String(layer.years[year])):p.delete('year');
  mode==='change'&&layer.years?p.set('mode','change'):p.delete('mode');selected!=null?p.set('m',V.ids[selected]):p.delete('m');
  history[push?'pushState':'replaceState'](null,'',u);
@@ -204,6 +205,50 @@ async function syncPoints(){
  if(kgLayer)return;try{const pts=await kgPoints();if(!layer.points||kgLayer)return;
   const r=L.canvas({padding:.3});kgLayer=L.layerGroup(pts.map(p=>L.circleMarker([p[0],p[1]],{renderer:r,radius:4,weight:1.5,color:'#fff',fillColor:'#6a4ce2',fillOpacity:1}).bindTooltip((p[3]||p[5]||t('Nomsiz bog‘cha','Детский сад без названия','Unnamed kindergarten'))+' · OSM'))).addTo(map)}catch(err){console.warn(err)}}
 function refresh(){classify();choro.draw();renderLegend();renderDetail();setState();syncPoints()}
+
+const healthTypes={
+ all:['Barcha turlar','Все типы','All types'],
+ family:['Oilaviy tibbiyot va QVP','Семейная медицина и СВП','Family medicine and rural doctor posts'],
+ clinic:['Poliklinika yoki klinika','Поликлиника или клиника','Polyclinic or clinic'],
+ doctors:['Shifokor qabuli','Врачебный кабинет','Doctor’s practice'],
+ hospital:['Shifoxona','Больница','Hospital'],
+ specialist:['Ixtisoslashgan yordam','Специализированная помощь','Specialist care']
+};
+let healthFilter=Object.hasOwn(healthTypes,Q.get('health'))?Q.get('health'):'',healthData=null,healthMarkers=null,healthRequest=0;
+function healthControl(){
+ const select=h('select',{id:'atlasHealth',onchange:e=>{healthFilter=e.target.value;setState();syncHealth()}},
+  h('option',{value:''},t('Yashirish','Скрыть','Hide')),
+  Object.entries(healthTypes).map(([value,label])=>h('option',{value},pick(label))));
+ select.value=healthFilter;
+ return h('label',{class:'om-layer-name'},t('Tibbiyot muassasalari','Медицинские учреждения','Healthcare facilities'),' ',select,
+  h('small',{id:'healthStatus','aria-live':'polite'}));
+}
+async function syncHealth(){
+ const ticket=++healthRequest;
+ if(healthMarkers){healthMarkers.remove();healthMarkers=null}
+ const status=document.getElementById('healthStatus');
+ if(!status)return;
+ status.textContent='';
+ if(!healthFilter)return;
+ try{
+  if(!healthData)healthData=get('/assets/health-points.json');
+  const data=await healthData;
+  if(ticket!==healthRequest)return;
+  const rows=data.filter(row=>healthFilter==='all'||row[2]===healthFilter);
+  healthMarkers=L.layerGroup().addTo(map);
+  for(const [lat,lon,type,name,speciality,key] of rows){
+   const osmType={n:'node',w:'way',r:'relation'}[key[0]];
+   const popup=h('div',null,h('strong',null,name||pick(healthTypes[type])),h('div',null,pick(healthTypes[type])),
+    speciality?h('div',null,speciality.replace(/_/g,' ')):null,
+    h('a',{href:'https://www.openstreetmap.org/'+osmType+'/'+key.slice(1),target:'_blank',rel:'noopener'},'OpenStreetMap'));
+   L.circleMarker([lat,lon],{radius:5,color:'#fff',weight:1,fillColor:'#8b1747',fillOpacity:.9,bubblingMouseEvents:false}).bindPopup(popup).addTo(healthMarkers);
+  }
+  status.textContent=' · '+num(rows.length,0)+' · © OpenStreetMap contributors';
+ }catch(err){
+  healthData=null;
+  if(ticket===healthRequest)status.textContent=t('Yuklashda xato','Ошибка загрузки','Could not load facilities');
+ }
+}
 
 function renderPanel(){
  const list=h('div',{class:'om-layers'});
@@ -219,7 +264,8 @@ function renderPanel(){
    els.results=h('div',{class:'om-results',role:'listbox'})),
   h('div',{class:'om-seg',role:'group','aria-label':t('Daraja','Уровень','Level')},levels.map(([k,lab])=>h('button',{type:'button','aria-pressed':String(level===k),onclick:()=>{level=k;groupCache.clear();outline(level==='mahalla'?selected:null);renderPanel();refresh()}},pick(lab)))),
   h('p',{class:'om-panel-note'},t(`${layers.length} qatlam · rang bitta ko‘rsatkichni ko‘rsatadi`,`${layers.length} слоёв · цвет показывает один показатель`,`${layers.length} layers · colour shows one indicator`)),
-  list);
+  healthControl(),list);
+ syncHealth();
 }
 function search(q){
  q=q.trim().toLocaleLowerCase();els.results.replaceChildren();if(q.length<2)return;
