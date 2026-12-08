@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 TOL = 0.0003   # Douglas-Peucker tolerance in degrees (~30 m)
+TOL_LO = 0.002  # coarse shapes drawn first on slow connections (~200 m)
 Q = 10_000     # coordinate quantisation (1e-4 degrees, ~10 m)
 OUT = Path("web/atlas")
 
@@ -72,7 +73,16 @@ def encode(ring):
     return flat, ring_area(q)
 
 
-def shapes():
+def shapes(tol=None):
+    global TOL
+    keep, TOL = TOL, tol or TOL
+    try:
+        return _shapes()
+    finally:
+        TOL = keep
+
+
+def _shapes():
     ids, geoms = [], []
     for path in sorted(Path("web/boundaries").glob("*.json")):
         if path.name == "extents.json":
@@ -161,6 +171,65 @@ def main():
     # Small index for search and per-region totals on the early-warning and comparison pages.
     names = [[i, n, d] for i, n, d in zip(v["ids"], v["name"], v["dist"])]
     (OUT / "names.json").write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":")))
+    # Boundary overlaps (research/boundary_audit): per mahalla, the overlapping mahallas and the share
+    # of the smaller polygon they share. Shown as a warning on passports and map cards.
+    meta = json.loads(Path("web/passport/meta.json").read_text())
+    where = {i: (n, d) for i, n, d in zip(v["ids"], v["name"], v["dist"])}
+    overlaps = {}
+    for share, a, b in json.loads(Path("research/boundary_audit/overlaps.json").read_text()):
+        assert a in where and b in where, (a, b)
+        for x, y in ((a, b), (b, a)):
+            overlaps.setdefault(x, []).append([y, where[y][0], meta["districts"][where[y][1]][0], round(share * 100)])
+    (OUT / "overlaps.json").write_text(json.dumps(overlaps, ensure_ascii=False, separators=(",", ":")))
+    split(v, meta)
+    ids_lo, geoms_lo = shapes(TOL_LO)
+    assert ids_lo == ids
+    (OUT / "shapes_lo.json").write_text(json.dumps({"q": Q, "ids": ids, "g": geoms_lo}, separators=(",", ":")))
+
+
+def split(v, meta):
+    """The map loads a small core file plus only the layer on screen (web/atlas/l/*.json).
+    Annual series are stored as year-to-year differences, which compress far better."""
+    dump = lambda path, obj: (OUT / path).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
+    (OUT / "l").mkdir(exist_ok=True)
+    dump("core.json", {k: v[k] for k in ("version", "ids", "name", "dist", "area", "flags", "kids", "kids_flag")})
+    for key, col in zip((x["key"] for x in meta["indicators"]), v["ind"]):
+        dump(f"l/ind_{key}.json", col)
+    for key, col in zip(meta["services"], v["svc"]):
+        dump(f"l/svc_{key}.json", col)
+    def delta(series):
+        """Each value relative to the column's last known value (stored in full when there is none)."""
+        last, out = [None] * len(series[0]), []
+        for year in series:
+            row = []
+            for k, x in enumerate(year):
+                row.append(None if x is None else x if last[k] is None else round(x - last[k], 6))
+                if x is not None:
+                    last[k] = x
+            out.append(row)
+        return out
+
+    def undelta(d):
+        last, out = [None] * len(d[0]), []
+        for year in d:
+            row = []
+            for k, x in enumerate(year):
+                val = None if x is None else x if last[k] is None else last[k] + x
+                row.append(val)
+                if val is not None:
+                    last[k] = val
+            out.append(row)
+        return out
+
+    def checked(series):
+        d = delta(series)
+        for got, want in zip(undelta(d), series):
+            assert all((a is None) == (b is None) and (a is None or abs(a - b) < 1e-4) for a, b in zip(got, want))
+        return d
+
+    for key, series in v["hist"].items():
+        dump(f"l/hist_{key}.json", checked(series))
+    dump("l/wp.json", checked(v["wp"]))
 
 
 HERO_RAMP = ["#2a6253", "#2f6a55", "#4c9468", "#8fca78", "#dff58e"]  # night-lights style on the dark hero

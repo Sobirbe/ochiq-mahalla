@@ -49,3 +49,11 @@ Do not place private datasets in this public repository.
 ## Population levels
 
 Neither gridded model matches official district totals everywhere. Against the conditional 2026 estimate (official SIAT district totals), GHSL 2025 is within ±25% in 70% of districts (3–5 times too high in Tashkent's new high-rise southern districts, too low in the centre); the WorldPop mahalla series in `web/mahalla-history.b64` is within ±25% in only 30%, with 39 districts more than double. `prepare_passports.py` therefore anchors the yearly series: `series(y) = conditional_2026 × WorldPop(y) / WorldPop(2026)`, growth clipped to [0.25, 4], written to `web/passport/mahalla-history.b64` and used by the map, passport and directory timeline. The kindergarten estimate allocates official SIAT district counts of children aged 3–5 by the same conditional 2026 shares.
+
+## Boundary overlaps
+
+`research/boundary_audit/audit.py` (needs shapely; not part of the site build) checks every pair of mahalla polygons. On the pinned SOATO revision, 660 pairs overlap by at least 5% of the smaller polygon (993 mahallas); in 172 pairs one polygon lies almost entirely inside the other (for example Fozil Yo‘ldosh in Bulung‘ur contains three mahallas of Baxmal district). Research values were computed on these exact polygons, so the site flags overlaps (passport and map card, from `web/atlas/overlaps.json`) instead of changing geometry; repairs belong upstream, followed by re-extraction.
+
+## Map loading
+
+The map loads `web/atlas/core.json` (names, districts, areas, signals, children), coarse shapes `shapes_lo.json` (~200 m) and only the layer on screen (`web/atlas/l/*.json`; annual series stored relative to each column's last known value). Detailed shapes (`shapes.json`, ~30 m) replace the coarse ones in the background. On a simulated 1.6 Mbps link the first coloured map appears after about 5 s (previously 13 s); `values.json` is still built as a full download of every layer.
