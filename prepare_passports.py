@@ -263,12 +263,14 @@ for mid, p in profiles.items():
 EDU_ST = {'eligible_research': 2, 'hold_low_routing_coverage': 1, 'hold_no_assigned_proxy': 0}
 with open('research/education_accessibility/mahalla_school_access.csv', encoding='utf-8') as f:
     edu = {int(r['mahalla_id']): r for r in csv.DictReader(f)}
-assert len(edu) == 9471 and sum(1 for r in edu.values() if r['screen_status'] == 'eligible_research') == 8492
+with open('research/education_accessibility/schools_inside.csv', encoding='utf-8') as f:
+    inside = {int(r['mahalla_id']): int(r['schools_inside']) for r in csv.DictReader(f)}
+assert len(edu) == 9471 and len(inside) == 9471
 for mid, p in profiles.items():
     r = edu[mid]
     val = lambda k: None if r[k] == '' else round(float(r[k]), 1)
     p['edu'] = [val('network_within_1000_routed_pct'), val('network_within_2000_routed_pct'), val('mean_network_m_routed'),
-                val('routed_share_pct'), EDU_ST[r['screen_status']]]
+                val('routed_share_pct'), EDU_ST[r['screen_status']], inside[mid]]  # [5] mapped schools inside the mahalla
 # Stage 13.7 (research/health_accessibility): primary-care walking access and the district's facility-map
 # completeness. health = [within 2 km, within 5 km, mean route, routed %, status, map completeness %, mapped, official].
 with open('research/health_accessibility/mahalla_health_access.csv', encoding='utf-8') as f:

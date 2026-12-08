@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-08T08:00:49.748929+00:00",
+  "checked_at": "2026-12-08T12:15:28.466340+00:00",
   "boundary_revision": "57b7cf0b79360e37fc6e34567146b7955b1263f9",
   "mahallas": 9471,
   "district_groups": 205,
@@ -16,19 +16,21 @@
       "records": 10438,
       "unique_coordinates": 10334,
       "sha256": "900748ad42d13eea5555a104f08fa1ce2cf0502be5581621f0fd4d9a0d7873c2",
-      "snapped_coordinate_locations": 9847,
-      "source_nodes": 9746,
+      "snapped_coordinate_locations": 9921,
+      "source_nodes": 20833,
       "reachable_network_nodes": 4233839,
-      "snap_limit_m": 250.0
+      "snap_limit_m": 250.0,
+      "snap_method": "segment"
     },
     "preschool": {
       "records": 2223,
       "unique_coordinates": 2223,
       "sha256": "b1d87becd81b6e3bdad617654ddc6eb78b0c1bb9b2807b2a2a5d4ddfb43bafc4",
-      "snapped_coordinate_locations": 2217,
-      "source_nodes": 2138,
-      "reachable_network_nodes": 4241569,
-      "snap_limit_m": 250.0
+      "snapped_coordinate_locations": 2222,
+      "source_nodes": 4790,
+      "reachable_network_nodes": 4241571,
+      "snap_limit_m": 250.0,
+      "snap_method": "segment"
     }
   },
   "summary": {
@@ -39,16 +41,16 @@
         "unrouted_proxy": 339427.31307,
         "routed_share_pct": 92.864,
         "mean_straight_m": 933.41,
-        "mean_network_m_routed": 1345.82,
+        "mean_network_m_routed": 1312.7,
         "straight_within_500_pct": 35.632,
-        "network_within_500_routed_pct": 13.406,
-        "network_within_500_assigned_pct": 12.449,
+        "network_within_500_routed_pct": 14.795,
+        "network_within_500_assigned_pct": 13.739,
         "straight_within_1000_pct": 73.494,
-        "network_within_1000_routed_pct": 47.769,
-        "network_within_1000_assigned_pct": 44.36,
+        "network_within_1000_routed_pct": 49.668,
+        "network_within_1000_assigned_pct": 46.124,
         "straight_within_2000_pct": 93.502,
-        "network_within_2000_routed_pct": 85.884,
-        "network_within_2000_assigned_pct": 79.755,
+        "network_within_2000_routed_pct": 86.524,
+        "network_within_2000_assigned_pct": 80.349,
         "screen_status": "eligible_research"
       },
       "raw_grid_proxy": 4970279.0060453005,
@@ -63,20 +65,20 @@
     "preschool": {
       "national": {
         "assigned_proxy": 2486653.06567,
-        "routed_proxy": 2308954.71363,
-        "unrouted_proxy": 177698.35204,
+        "routed_proxy": 2308956.40126,
+        "unrouted_proxy": 177696.66441,
         "routed_share_pct": 92.854,
         "mean_straight_m": 7252.67,
-        "mean_network_m_routed": 9008.45,
+        "mean_network_m_routed": 8965.92,
         "straight_within_500_pct": 11.442,
-        "network_within_500_routed_pct": 4.952,
-        "network_within_500_assigned_pct": 4.598,
+        "network_within_500_routed_pct": 5.4,
+        "network_within_500_assigned_pct": 5.014,
         "straight_within_1000_pct": 22.178,
-        "network_within_1000_routed_pct": 14.913,
-        "network_within_1000_assigned_pct": 13.847,
+        "network_within_1000_routed_pct": 15.4,
+        "network_within_1000_assigned_pct": 14.299,
         "straight_within_2000_pct": 33.263,
-        "network_within_2000_routed_pct": 27.945,
-        "network_within_2000_assigned_pct": 25.948,
+        "network_within_2000_routed_pct": 28.225,
+        "network_within_2000_assigned_pct": 26.208,
         "screen_status": "eligible_research"
       },
       "raw_grid_proxy": 2598846.3015855653,
@@ -90,17 +92,11 @@
     }
   },
   "manifest": {
-    "uzb_m_10_2026_CN_100m_R2025A_v1.tif": {
-      "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_m_10_2026_CN_100m_R2025A_v1.tif",
-      "bytes": 36177606,
-      "sha256": "56fe705b479372750aad7da8bd66dc048b97ceb6be595fbdf4bca4a285a91ac5",
-      "last_modified": "Fri, 01 Aug 2025 22:52:29 GMT"
-    },
-    "uzb_m_01_2026_CN_100m_R2025A_v1.tif": {
-      "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_m_01_2026_CN_100m_R2025A_v1.tif",
-      "bytes": 36174280,
-      "sha256": "8a87c0079f9d18fa950501ad009796cf3db1b3fa298a440257ecba930981e462",
-      "last_modified": "Fri, 01 Aug 2025 22:52:28 GMT"
+    "uzb_f_01_2026_CN_100m_R2025A_v1.tif": {
+      "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_f_01_2026_CN_100m_R2025A_v1.tif",
+      "bytes": 36178288,
+      "sha256": "501dc45a36897894519ef0ab7ec295396c31f9a01ba7394cc293121e0922d3db",
+      "last_modified": "Fri, 01 Aug 2025 22:52:04 GMT"
     },
     "uzb_m_05_2026_CN_100m_R2025A_v1.tif": {
       "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_m_05_2026_CN_100m_R2025A_v1.tif",
@@ -108,16 +104,22 @@
       "sha256": "1914a1e32cbe4946b632bddf1adb549c216c9c33e438114b555d6754050cac2f",
       "last_modified": "Fri, 01 Aug 2025 22:52:28 GMT"
     },
+    "uzb_m_01_2026_CN_100m_R2025A_v1.tif": {
+      "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_m_01_2026_CN_100m_R2025A_v1.tif",
+      "bytes": 36174280,
+      "sha256": "8a87c0079f9d18fa950501ad009796cf3db1b3fa298a440257ecba930981e462",
+      "last_modified": "Fri, 01 Aug 2025 22:52:28 GMT"
+    },
+    "uzb_m_10_2026_CN_100m_R2025A_v1.tif": {
+      "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_m_10_2026_CN_100m_R2025A_v1.tif",
+      "bytes": 36177606,
+      "sha256": "56fe705b479372750aad7da8bd66dc048b97ceb6be595fbdf4bca4a285a91ac5",
+      "last_modified": "Fri, 01 Aug 2025 22:52:29 GMT"
+    },
     "uzb_f_05_2026_CN_100m_R2025A_v1.tif": {
       "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_f_05_2026_CN_100m_R2025A_v1.tif",
       "bytes": 36176026,
       "sha256": "103d3989e6478e9176d4303a1fff14cfbf6ad03157130fb210d333b3b19a0bcd",
-      "last_modified": "Fri, 01 Aug 2025 22:52:04 GMT"
-    },
-    "uzb_f_01_2026_CN_100m_R2025A_v1.tif": {
-      "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_f_01_2026_CN_100m_R2025A_v1.tif",
-      "bytes": 36178288,
-      "sha256": "501dc45a36897894519ef0ab7ec295396c31f9a01ba7394cc293121e0922d3db",
       "last_modified": "Fri, 01 Aug 2025 22:52:04 GMT"
     },
     "boundaries.zip": {
@@ -126,17 +128,17 @@
       "sha256": "df67fce42264165e7339af11495b108eb077938d5d82267b3f6dbec832db54dd",
       "last_modified": null
     },
-    "uzbekistan.osm.pbf": {
-      "url": "http://download.geofabrik.de/asia/uzbekistan/uzbekistan-261207.osm.pbf",
-      "bytes": 126351406,
-      "sha256": "50bae786533de1e78de33684161e243808ff3c0431aca8b26c4fa8b9cdfd7c5b",
-      "last_modified": "Mon, 07 Dec 2026 23:58:29 GMT"
-    },
     "uzb_f_10_2026_CN_100m_R2025A_v1.tif": {
       "url": "https://data.worldpop.org/GIS/AgeSex_structures/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/uzb_f_10_2026_CN_100m_R2025A_v1.tif",
       "bytes": 36174298,
       "sha256": "3e500d392506ac934d2a465e044b6afe4d421f10dc5d4b511aaa08be7b1756e1",
       "last_modified": "Fri, 01 Aug 2025 22:52:04 GMT"
+    },
+    "uzbekistan.osm.pbf": {
+      "url": "https://download.geofabrik.de/asia/uzbekistan/uzbekistan-261207.osm.pbf",
+      "bytes": 126351406,
+      "sha256": "50bae786533de1e78de33684161e243808ff3c0431aca8b26c4fa8b9cdfd7c5b",
+      "last_modified": "Mon, 07 Dec 2026 23:58:29 GMT"
     }
   },
   "limitations": [

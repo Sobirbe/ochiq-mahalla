@@ -89,6 +89,14 @@ def _district_table(path):
             [[r['district_code'], meta['districts'][r['district_code']][0], meta['regions'][meta['districts'][r['district_code']][1]], *[r[k] for k in keep]] for r in src])
 
 
+def _school_access():
+    header, rows = _with_names('research/education_accessibility/mahalla_school_access.csv',
+                               ['routed_share_pct', 'mean_network_m_routed', 'network_within_1000_routed_pct', 'network_within_2000_routed_pct', 'screen_status'])
+    with open('research/education_accessibility/schools_inside.csv', encoding='utf-8') as f:
+        inside = {int(r['mahalla_id']): r['schools_inside'] for r in csv.DictReader(f)}
+    return header + ['schools_inside'], [r + [inside[r[0]]] for r in rows]
+
+
 def _counts():
     mc = _json('web/atlas/mahalla_count.json')
     rows = [['1700', 'Uzbekistan', int(y), n] for y, n in sorted(mc['series'].items())]
@@ -127,8 +135,7 @@ DATASETS = {
                      'SIAT dataset 2838; WorldPop; GHSL; Stage 13.4–13.5'),
     'school_access': (('Maktabgacha piyoda yo‘l (7–13 yosh)', 'Пеший путь до школы (7–13 лет)', 'Walking route to school (age 7–13)'),
                       ('7–13 yoshli bolalarning eng yaqin xaritalangan maktabgacha 1 km va 2 km piyoda yo‘l ichidagi ulushi; faqat screen_status = eligible_research qatorlaridan foydalaning.', 'Доля детей 7–13 лет в пределах 1 км и 2 км пешего пути до ближайшей школы на карте; используйте только строки со screen_status = eligible_research.', 'Share of children aged 7–13 within 1 km and 2 km of a mapped school by walking route; publish only rows with screen_status = eligible_research.'),
-                      lambda: _with_names('research/education_accessibility/mahalla_school_access.csv',
-                                          ['routed_share_pct', 'mean_network_m_routed', 'network_within_1000_routed_pct', 'network_within_2000_routed_pct', 'screen_status']),
+                      lambda: _school_access(),
                       'WorldPop 2026; OpenStreetMap (Geofabrik); Stage 13.6'),
     'health_map_completeness': (('Tibbiyot xaritasi to‘liqligi (tumanlar)', 'Полнота карты медучреждений (районы)', 'Health facility map completeness (districts)'),
                                 ('OpenStreetMap’dagi birlamchi tibbiy yordam va shifoxona nuqtalari hamda rasmiy ambulator muassasalar soni, tumanlar bo‘yicha.', 'Точки первичной помощи и больниц в OpenStreetMap и официальное число амбулаторных учреждений по районам.', 'OpenStreetMap primary-care and hospital points against the official number of outpatient facilities, by district.'),

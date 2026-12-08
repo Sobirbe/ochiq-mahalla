@@ -73,7 +73,7 @@ assert page.status_code == 200 and b'data-mahalla="52"' in page.data and 'Urgut'
 assert client.get('/mahalla/0').status_code == 404
 d52 = json.loads(Path('web/passport/d/1718236.json').read_text())
 row = d52['mahallas']['52']
-assert len(row[8]) == 28 and len(row[9]) == 5 and len(row[10]) == 5 and len(row[11]) == 21 and len(row[12]) == 5 and len(row[13]) == 8 and d52['dist']
+assert len(row[8]) == 28 and len(row[9]) == 5 and len(row[10]) == 5 and len(row[11]) == 21 and len(row[12]) == 6 and len(row[13]) == 8 and d52['dist']
 assert client.get('/qr?path=/mahalla/52').mimetype == 'image/svg+xml'
 assert client.get('/qr?path=https://example.com').status_code == 400
 # National map explorer.
