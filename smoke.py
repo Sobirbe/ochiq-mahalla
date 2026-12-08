@@ -122,6 +122,8 @@ assert sum(d['m']['n'] for d in districts['districts'].values()) == 9471
 count = json.loads(Path('web/atlas/mahalla_count.json').read_text())
 assert count['national'] > 8000 and count['district_sum'] <= count['national'] * 1.02 and len(count['regions']) == 14
 assert sum(d['m']['official'] for d in districts['districts'].values()) <= count['district_sum']
+assert sum(d['m']['ogir'] for d in districts['districts'].values()) == 37
+assert len(json.loads(Path('web/atlas/official_flags.json').read_text())['ogir_districts']) == 37
 assert client.get('/assets/atlas/mahalla_count.json').status_code == 200
 mergers = json.loads(Path('web/atlas/mergers.json').read_text())
 assert len(mergers['ids']) >= 200 and all(v[1] in mergers['sources'] for v in mergers['ids'].values())

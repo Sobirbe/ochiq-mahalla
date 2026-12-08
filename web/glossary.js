@@ -29,6 +29,7 @@ const S={
  ilo:['ILO — unemployment rate definition (ILOSTAT)','https://ilostat.ilo.org/methods/concepts-and-definitions/description-unemployment-rate/'],
  ew4all:['UN Early Warnings for All initiative','https://www.un.org/en/climatechange/early-warnings-for-all'],
  wmo:['WMO climatological standard normals 1991–2020','https://wmo.int/'],
+ pq49:['Presidential Resolution PQ-49 of 5 February 2026 (lex.uz)','https://lex.uz/uz/docs/-8038302'],
  who_gho:['WHO Global Health Observatory — health workforce and hospital beds','https://www.who.int/data/gho'],
  undesa:['UN DESA World Population Prospects — demographic definitions','https://population.un.org/wpp/'],
 };
@@ -203,6 +204,10 @@ const G={
   ['SIAT 1907 (ming o‘rin) × 1000. Oxirgi yangilanishda o‘zgargan — tekshiruvda, reytingga kirmaydi.','SIAT 1907 (тыс. мест) × 1000. Изменён в последнем обновлении — на проверке, в рейтинг не входит.','SIAT 1907 (thousand places) × 1,000. Changed in the latest refresh — under review and not ranked.'],
   ['7–13 yoshli bolalar soni bilan solishtirib, maktab tanqisligini baholash.','Сравнение с числом детей 7–13 лет для оценки нехватки школ.','Comparing with children aged 7–13 to judge school shortages.'],
   ['UNESCO SDG 4.a (ta’lim muassasalari) bilan bog‘liq.','Связано с ЦУР 4.a ЮНЕСКО (учебные заведения).','Related to UNESCO SDG 4.a (education facilities).'],['siat','sdg']),
+ ogir_district:e(['Prezident qarori bilan “og‘ir” toifaga kiritilgan 37 ta tuman (2026).','37 районов, отнесённых постановлением Президента к категории «тяжёлых» (2026).','The 37 districts classified as “difficult” (og‘ir) by presidential resolution (2026).'],
+  ['Tumanlar infratuzilma, turmush darajasi, biznes faolligi va moliyaviy imkoniyatlar kabi 20 ta mezon bo‘yicha tanlangan (PQ-49, 5-ilova). Mahalla tumanning belgisini oladi.','Районы отобраны по 20 критериям, включая инфраструктуру, уровень жизни, деловую активность и финансовые возможности (ПП-49, приложение 5). Махалля наследует признак района.','Districts were selected on 20 criteria, including infrastructure, living standards, business activity and fiscal capacity (PQ-49, Appendix 5). Each mahalla inherits its district’s classification.'],
+  ['Davlat tomonidan qo‘shimcha moliyalashtiriladigan hududlarni aniqlash va natijalarni kuzatish.','Определение территорий с дополнительным государственным финансированием и мониторинг результатов.','Identifying territories that receive additional public funding and monitoring outcomes.'],
+  ['Hududiy kambag‘allikni qisqartirish dasturlarida keng qo‘llaniladigan manzilli yondashuv (Jahon banki).','Адресный подход, широко применяемый в программах сокращения территориальной бедности (Всемирный банк).','A geographic targeting approach widely used in territorial poverty-reduction programmes (World Bank).'],['pq49']),
  // ---------- scenarios ----------
  population_2035_baseline_soato:e(['2035-yil aholi ssenariysi (SOATO usulida taqsimlangan).','Сценарий населения на 2035 г. (распределение по методу SOATO).','2035 population scenario (SOATO-based allocation).'],
   ['Tuman prognozi × mahalla ulushi (ikki usul alohida saqlanadi).','Прогноз района × доля махалли (два метода хранятся отдельно).','District projection × mahalla share (the two methods are kept separate).'],
