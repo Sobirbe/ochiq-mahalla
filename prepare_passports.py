@@ -258,6 +258,17 @@ for mid, p in profiles.items():
     c = ctx[mid]
     p['svc'] = [[None if num(c.get(f'stage8_{k}_{f}')) is None else round(num(c.get(f'stage8_{k}_{f}')), 1)
                  for f in ('mean_route_m', 'within_pct_routable', 'routable_pct')] for k in SERVICES]
+# Stage 13.6 (research/education_accessibility): share of children aged 7-13 within 1 km and 2 km of a mapped
+# school by walking route, mean route, routed share and status (2 shown, 1 below the 80% routing check, 0 none).
+EDU_ST = {'eligible_research': 2, 'hold_low_routing_coverage': 1, 'hold_no_assigned_proxy': 0}
+with open('research/education_accessibility/mahalla_school_access.csv', encoding='utf-8') as f:
+    edu = {int(r['mahalla_id']): r for r in csv.DictReader(f)}
+assert len(edu) == 9471 and sum(1 for r in edu.values() if r['screen_status'] == 'eligible_research') == 8492
+for mid, p in profiles.items():
+    r = edu[mid]
+    val = lambda k: None if r[k] == '' else round(float(r[k]), 1)
+    p['edu'] = [val('network_within_1000_routed_pct'), val('network_within_2000_routed_pct'), val('mean_network_m_routed'),
+                val('routed_share_pct'), EDU_ST[r['screen_status']]]
 cond_i = ki['population_2026_conditional']
 members = defaultdict(list)
 for mid, p in profiles.items():
@@ -304,7 +315,7 @@ dump = lambda obj: json.dumps(obj, ensure_ascii=False, separators=(',', ':'), al
 by_district = defaultdict(dict)
 for mid, p in profiles.items():
     v = [None if x is None else round(x, 6) for x in p['v']]
-    by_district[p['dist']][mid] = [p['name'], v, p['s'], p['h'], p['scale'], p['area'], int(p['repaired']), p['w'], p['pct'], p['peers'], p['svc'], p['wp']]
+    by_district[p['dist']][mid] = [p['name'], v, p['s'], p['h'], p['scale'], p['area'], int(p['repaired']), p['w'], p['pct'], p['peers'], p['svc'], p['wp'], p['edu']]
 for code, rows in by_district.items():
     dbench = {k.rsplit('|', 1)[0]: v for k, v in bench.items() if k.endswith('|D:' + code)}
     ddist = {k.rsplit('|', 1)[0]: v for k, v in DIST.items() if k.endswith('|D:' + code)}

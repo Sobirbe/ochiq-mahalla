@@ -72,7 +72,7 @@ assert page.status_code == 200 and b'data-mahalla="52"' in page.data and 'Urgut'
 assert client.get('/mahalla/0').status_code == 404
 d52 = json.loads(Path('web/passport/d/1718236.json').read_text())
 row = d52['mahallas']['52']
-assert len(row[8]) == 28 and len(row[9]) == 5 and len(row[10]) == 5 and len(row[11]) == 21 and d52['dist']
+assert len(row[8]) == 28 and len(row[9]) == 5 and len(row[10]) == 5 and len(row[11]) == 21 and len(row[12]) == 5 and d52['dist']
 assert client.get('/qr?path=/mahalla/52').mimetype == 'image/svg+xml'
 assert client.get('/qr?path=https://example.com').status_code == 400
 # National map explorer.
@@ -113,7 +113,7 @@ core = json.loads(Path('web/atlas/core.json').read_text())
 lo = json.loads(Path('web/atlas/shapes_lo.json').read_text())
 assert core['ids'] == lo['ids'] == atlas_values['ids']
 assert json.loads(Path('web/atlas/l/ind_ghsl_population_2025.json').read_text()) == atlas_values['ind'][0]
-assert len(list(Path('web/atlas/l').glob('*.json'))) == 42  # 37 layers + 5 routing-check states
+assert len(list(Path('web/atlas/l').glob('*.json'))) == 44  # 37 layers + 5 routing-check states + 2 school-route layers
 # District profiles: official SIAT series for every district, plus the index page.
 districts = json.loads(Path('web/atlas/districts.json').read_text())
 assert set(districts['districts']) == set(meta['districts']) and len(districts['regions']) == 14
