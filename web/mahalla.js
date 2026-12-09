@@ -11,6 +11,7 @@ if(!LANGS.includes(lang)){try{lang=localStorage.getItem('om-lang')}catch{}}
 if(!LANGS.includes(lang))lang='uz';
 if(window.UZS)UZS.watch(()=>lang);
 const LI=()=>lang==='uzc'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
+const tx=(o,k)=>Array.isArray(o[k+'_i18n'])?pick(o[k+'_i18n']):o[k];
 const loc=()=>["uz-Latn-UZ","ru-RU","en-US"][LI()];
 function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 const SVG='http://www.w3.org/2000/svg';
@@ -102,11 +103,11 @@ function card(i,big){
  return h('article',{class:'om-card'+(big?' om-card-big':''),id:'ind-'+ind.key},
   h('div',{class:'om-card-head'},h('h3',null,pick(ind.label),info(ind.key,pick(ind.label))),badge(kind)),
   h('p',{class:'om-value'+(v==null?' om-na':'')},v==null?pick(STATUS[r.st[i]]):fmt(v,ind.unit)),
-  h('p',{class:'om-meta'},ind.period+' · '+(kind==='allocated'?t('Tumanning rasmiy aholisi, mahallalarga taqsimlangan','Официальный итог района, распределён по махаллям','Official district total, allocated to mahallas'):pick(EVIDENCE[ind.evidence]||[ind.evidence,ind.evidence,ind.evidence]))+(pct!=null&&ind.group!=='district'?' · '+t(`respublika bo‘yicha ${pct}-persentil`,`${pct}-й процентиль по стране`,`${ordEn(pct)} percentile nationally`):'')),
+  h('p',{class:'om-meta'},tx(ind,'period')+' · '+(kind==='allocated'?t('Tumanning rasmiy aholisi, mahallalarga taqsimlangan','Официальный итог района, распределён по махаллям','Official district total, allocated to mahallas'):pick(EVIDENCE[ind.evidence]||[ind.evidence,ind.evidence,ind.evidence]))+(pct!=null&&ind.group!=='district'?' · '+t(`respublika bo‘yicha ${pct}-persentil`,`${pct}-й процентиль по стране`,`${ordEn(pct)} percentile nationally`):'')),
   strip(i),
   h('p',{class:'om-legend'},t('● bu mahalla · ▮ mediana · quti: o‘rtadagi 50% · chiziq: 10–90-persentil · n: ma’lumoti bor mahallalar','● эта махалля · ▮ медиана · блок: средние 50% · линия: 10–90-й процентиль · n: махалли с данными','● this mahalla · ▮ median · box: middle 50% · line: 10th–90th percentile · n: mahallas with data'),' ',h('a',{href:'/qollanma?lang='+lang+'#t-median'},t('Mediana nima?','Что такое медиана?','What is a median?'))),
   h('details',{class:'om-source'},h('summary',null,t('Manba va cheklovlar','Источник и ограничения','Source & limitations')),
-   h('p',null,pick(ind.caveat)),h('p',null,ind.limitations),h('p',null,ind.archive+' / '+ind.member+' · '+ind.scope+' · '+ind.rule),h('p',{class:'om-hash'},'SHA-256 '+ind.sha256)));
+   h('p',null,pick(ind.caveat)),h('p',null,tx(ind,'limitations')),h('p',null,t('Hudud: ','Охват: ','Scope: ')+tx(ind,'scope')+' · '+t('Qoida: ','Правило: ','Rule: ')+tx(ind,'rule')),h('p',{class:'om-tech',translate:'no'},ind.archive+' / '+ind.member),h('p',{class:'om-hash',translate:'no'},'SHA-256 '+ind.sha256)));
 }
 function lineChart(values,years,unit,split){
  const ok=values.filter(x=>x!=null);if(!ok.length)return h('p',{class:'om-na'},pick(STATUS[1]));

@@ -170,3 +170,5 @@ main:focus{outline:0}
 .om-geo-note{margin:4px 0 0;font-size:12px;color:var(--muted)}
 .om-geo-status{margin:4px 0 0;font-size:13.5px;color:var(--ink)}.om-geo-status:empty{display:none}
 .om-geo-here{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--accent)}
+.om-tech{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;font-size:11.5px!important;color:var(--muted);overflow-wrap:anywhere}.om-hash{font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:11.5px}
+.om-source p.om-hash{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;font-size:11.5px;color:var(--muted)}

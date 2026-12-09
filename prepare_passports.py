@@ -57,6 +57,59 @@ CAVEATS = {
  'climate': ['Yirik kataklar bo‘yicha baho, mahalliy meteostansiya o‘lchovi emas. Suv balansi ichimlik yoki sug‘orish suvi borligini bildirmaydi.', 'Оценка по крупной сетке, не данные местной станции. Водный баланс не равен доступности питьевой или оросительной воды.', 'Coarse gridded estimate, not a local station reading. Water balance is not water supply.'],
  'hazard': ['Model yoki bilvosita ko‘rsatkich; kuzatilgan zarar yoki odamlarga bevosita ta’sir emas.', 'Модель или пространственный прокси, не наблюдаемый ущерб и не личная экспозиция.', 'Model or spatial proxy, not observed damage or personal exposure.'],
  'district': ['Tuman ma’lumoti, mahalla statistikasi emas. SIATning birlamchi metama’lumotlarini tekshirish kerak.', 'Данные района, не статистика махалли. Необходима проверка первичных метаданных SIAT.', 'District context, not mahalla statistics. Original SIAT metadata requires verification.']}
+# Uzbek and Russian for the registry's English provenance text (period, scope, rule, limitations). The English
+# fields stay as they are for the CSV/Excel downloads; the pages use the *_i18n copies.
+I18N = {
+ # periods
+ '2019–20 vs 2024–26': ('2019–2020 va 2024–2026', '2019–2020 и 2024–2026'),
+ '2024 on fixed 2022 crop footprint': ('2024 (2022-yilgi ekin maydonlari bo‘yicha)', '2024 (по посевным площадям 2022 г.)'),
+ '2031–2040 vs 1991–2020': ('2031–2040 va 1991–2020', '2031–2040 и 1991–2020'),
+ 'historical 1985–89 / recent 2017–21': ('1985–1989 va 2017–2021', '1985–1989 и 2017–2021'),
+ 'historical RP100 / GHSL 2025': ('100 yillik toshqin / GHSL 2025', 'паводок раз в 100 лет / GHSL 2025'),
+ 'source-specific 2025–2026': ('2025–2026 (manbaga qarab)', '2025–2026 (в зависимости от источника)'),
+ 'summer 2025': ('2025-yil yozi', 'лето 2025'),
+ # scope
+ 'mahalla polygon': ('mahalla chegarasi bo‘yicha', 'в границах махалли'),
+ 'district, inherited by mahalla': ('tuman bo‘yicha (mahallaga ham beriladi)', 'по району (передаётся махалле)'),
+ # rules
+ '12 valid months': ('12 oy ma’lumoti bor', 'есть данные за 12 месяцев'),
+ '30 valid years': ('30 yillik ma’lumot bor', 'есть данные за 30 лет'),
+ '8 valid models': ('8 ta model natijasi bor', 'есть результаты 8 моделей'),
+ 'finite/nonmissing': ('qiymat mavjud', 'значение есть'),
+ 'grid eligible and Aqueduct >=95% valid': ('katak mos va Aqueduct ma’lumotining ≥95 foizi yaroqli', 'ячейка подходит и ≥95% данных Aqueduct корректны'),
+ 'represented and finite': ('qiymat mavjud', 'значение есть'),
+ 'source LST quality': ('manbadagi harorat sifati talabi', 'требование к качеству температуры в источнике'),
+ 'source crop eligibility': ('manbadagi ekin maydoni talabi', 'требование к посевной площади в источнике'),
+ 'source joint fine eligibility': ('20 m ma’lumotlar sifati talabi', 'требование к качеству данных 20 м'),
+ 'source matched coverage quality': ('ikki davr qamrovi mos kelishi talabi', 'требование к совпадению охвата двух периодов'),
+ 'source quality, 20m only': ('sifat talabi, faqat 20 m', 'требование к качеству, только 20 м'),
+ 'source vegetation quality': ('manbadagi o‘simlik ma’lumoti sifati talabi', 'требование к качеству данных о растительности'),
+ 'valid area >=50%; provisional audit gate': ('hududning ≥50 foizida yaroqli ma’lumot; dastlabki tekshiruv', 'корректные данные на ≥50% площади; предварительная проверка'),
+ # limitations
+ 'GHSL 2025 projection; not official population or floor space.': ('GHSL 2025 prognozi; rasmiy aholi soni yoki bino maydoni emas.', 'Прогноз GHSL на 2025 год; не официальная численность населения и не площадь зданий.'),
+ 'Conditional district allocation, not official local count; retain both allocation methods.': ('Tuman ma’lumotini taqsimlash natijasi, mahallaning rasmiy hisobi emas; ikkala taqsimlash usuli ham saqlanadi.', 'Результат распределения районного итога, не официальный учёт по махалле; сохраняются оба метода распределения.'),
+ 'Mean of pixel temporal medians; not air temperature.': ('Piksellarning vaqt bo‘yicha medianalari o‘rtachasi; havo harorati emas.', 'Среднее из медиан по пикселям за период; не температура воздуха.'),
+ 'Includes crops; distinguish 20m vs 100m sampling.': ('Ekinlar ham kiradi; 20 m va 100 m aniqlikdagi baholarni farqlang.', 'Включает посевы; различайте оценки с разрешением 20 м и 100 м.'),
+ '20/100m samples separate; vegetation including crops.': ('20 m va 100 m aniqlikdagi baholar alohida; o‘simliklarga ekinlar ham kiradi.', 'Оценки 20 м и 100 м раздельны; растительность включает посевы.'),
+ 'Coarse source grid; not a local station reading.': ('Manba kataklari yirik; mahalliy meteostansiya o‘lchovi emas.', 'Крупная сетка источника; не данные местной метеостанции.'),
+ 'Not irrigation or drinking water availability.': ('Sug‘orish yoki ichimlik suvi borligini bildirmaydi.', 'Не показывает наличие поливной или питьевой воды.'),
+ '2025 not present; cross-product rainfall anomaly sign disagreement unresolved.': ('2025-yil ma’lumoti yo‘q; turli manbalarda yog‘in farqi yo‘nalishidagi nomuvofiqlik hal etilmagan.', 'Данных за 2025 год нет; расхождение источников в знаке аномалии осадков не устранено.'),
+ 'Coarse MERRA2 grid; not monitored PM2.5 or Aral source attribution.': ('MERRA-2 kataklari yirik; o‘lchangan PM2.5 emas va changning Oroldan kelganini ko‘rsatmaydi.', 'Крупная сетка MERRA-2; не измеренные PM2.5 и не указание на Арал как источник пыли.'),
+ 'Representative point to mapped complex; proximity is not personal exposure.': ('Mahallaning markaziy nuqtasidan xaritadagi Orol hududigacha; yaqinlik odamlarga bevosita ta’sirni bildirmaydi.', 'От центральной точки махалли до картированного Арала; близость не означает прямого воздействия на людей.'),
+ 'Not current measured salinity; noneligible includes below-scope land.': ('Hozirgi o‘lchangan sho‘rlanish emas; baholanmagan joylarga ekin maydoni yetarli bo‘lmagan yerlar ham kiradi.', 'Не текущая измеренная засолённость; к неоценённым относятся и земли без достаточной посевной площади.'),
+ 'Modeled overlap; JRC unmapped not verified dry. No observed flood counts.': ('Modellar kesishmasi; JRC xaritasida yo‘q joylar quruq ekani tekshirilmagan. Kuzatilgan toshqinlar soni emas.', 'Пересечение моделей; места вне карты JRC не проверены как сухие. Не число наблюдавшихся паводков.'),
+ 'Not a mahalla statistic; verify original SIAT metadata before publication.': ('Mahalla statistikasi emas; e’lon qilishdan oldin SIATning birlamchi metama’lumotlarini tekshiring.', 'Не статистика махалли; перед публикацией сверьте исходные метаданные SIAT.'),
+ 'Coarse CMIP6 scenario, not a deterministic forecast.': ('CMIP6 yirik ssenariysi, aniq prognoz emas.', 'Крупномасштабный сценарий CMIP6, не точный прогноз.'),
+ 'Research screening denominator; not resident exposure.': ('Tadqiqot uchun maxraj; aholiga ta’sirni bildirmaydi.', 'Знаменатель для исследования; не воздействие на жителей.'),
+ 'Alternative eligibility view of vegetation change; includes crops; 20 m sampling only; not an independent measurement.': ('O‘simlik qoplami o‘zgarishining muqobil ko‘rinishi; ekinlar ham kiradi; faqat 20 m aniqlik; mustaqil o‘lchov emas.', 'Альтернативный вид изменения растительности; включает посевы; только разрешение 20 м; не независимое измерение.'),
+}
+def i18n(en):
+    uz, ru = I18N.get(en, (en, en))
+    return [uz, ru, en]
+# Population indicators share the 'demo' group but the built-area sentence does not apply to them.
+CAVEAT_KEY = {k: ['Model bahosi, rasmiy mahalla statistikasi emas.', 'Модельная оценка, не официальная статистика махалли.', 'Model estimate; not an official local count.']
+              for k in ('ghsl_population_2025', 'ghsl_population_change')}
+CAVEAT_KEY['population_2026_conditional'] = ['Tumanning rasmiy aholisi mahallalarga taqsimlangan; mahallaning rasmiy hisobi emas.', 'Официальное население района, распределённое по махаллям; не официальный учёт по махалле.', 'Official district population allocated to mahallas; not an official local count.']
 STRATIFIED = {'sentinel_vegetation_fraction', 'vegetation_change', 'vegetation_change_fine', 'joint_fine_heat_vegetation'}
 STATUS = {'eligible': 0, 'missing': 1, 'not_eligible': 2}
 YEARS = [2021, 2022, 2023, 2024, 2025]
@@ -110,7 +163,9 @@ for line in LABELS.splitlines():
     indicators.append(dict(key=key, label=[uz, ru, en], group=group, unit=reg['unit'], period=reg['period'],
                            evidence=reg['evidence_class'], scope=reg['spatial_scope'], rule=reg['rule'],
                            limitations=reg['limitations'], archive=reg['archive'], member=reg['member'],
-                           sha256=src['member_sha256'], caveat=CAVEATS[group], stratified=key in STRATIFIED,
+                           sha256=src['member_sha256'], caveat=CAVEAT_KEY.get(key, CAVEATS[group]), stratified=key in STRATIFIED,
+                           period_i18n=i18n(reg['period']), scope_i18n=i18n(reg['spatial_scope']), rule_i18n=i18n(reg['rule']),
+                           limitations_i18n=i18n(reg['limitations']),
                            expected=int(reg['eligible']), hidden=key in HIDDEN))
 held = [k for k, r in registry.items() if r['release_status'] != 'conditional research display']
 assert len(order) == 28 and len(held) == 7

@@ -12,6 +12,7 @@ if(!LANGS.includes(lang)){try{lang=localStorage.getItem('om-lang')}catch{}}
 if(!LANGS.includes(lang))lang='uz';
 if(window.UZS)UZS.watch(()=>lang);
 const LI=()=>lang==='uzc'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
+const tx=(o,k)=>Array.isArray(o[k+'_i18n'])?pick(o[k+'_i18n']):o[k];
 const loc=()=>['uz-Latn-UZ','ru-RU','en-US'][LI()];
 function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'||lang==='uzc'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
@@ -143,9 +144,9 @@ function renderCompare(){
   const hi=ok.length>1&&!same&&!mixed?Math.max(...ok):null,lo=ok.length>1&&!same&&!mixed?Math.min(...ok):null;
   const s=ind.stratified?(mixed?null:String(C[0].row[4])):'all',nat=s?M.dist[i+'|'+s+'|N']:null;
   rows.push(h('tr',null,
-   h('th',{scope:'row'},h('span',{class:'om-ind'},pick(ind.label),info(ind.key,pick(ind.label))),h('span',{class:'om-ind-meta'},badge(badgeKind(ind)),' ',ind.period),
+   h('th',{scope:'row'},h('span',{class:'om-ind'},pick(ind.label),info(ind.key,pick(ind.label))),h('span',{class:'om-ind-meta'},badge(badgeKind(ind)),' ',tx(ind,'period')),
     mixed?h('span',{class:'om-warnline'},t('20 m va 100 m aniqlikdagi baholarni bevosita solishtirib bo‘lmaydi','Выборки 20 м и 100 м — не сравнивать напрямую','20 m and 100 m samples — do not compare directly')):null,
-    h('details',{class:'om-source'},h('summary',null,t('Manba va cheklovlar','Источник и ограничения','Source & limitations')),h('p',null,pick(ind.caveat)),h('p',null,ind.limitations),h('p',null,ind.archive+' / '+ind.member+' · '+ind.rule))),
+    h('details',{class:'om-source'},h('summary',null,t('Manba va cheklovlar','Источник и ограничения','Source & limitations')),h('p',null,pick(ind.caveat)),h('p',null,tx(ind,'limitations')),h('p',null,t('Qoida: ','Правило: ','Rule: ')+tx(ind,'rule')),h('p',{class:'om-tech',translate:'no'},ind.archive+' / '+ind.member))),
    ...C.map((x,j)=>{const v=vals[j],p=x.row[8][i],st=x.row[2][i];
     return h('td',{class:v!=null&&v===hi?'is-hi':v!=null&&v===lo?'is-lo':''},h('strong',null,v==null?'—':fmt(v,ind.unit)),
      v==null?h('small',null,st===2?t('Sifat talabiga javob bermaydi','Не прошло проверку качества','Not eligible'):t('Ma’lumot yo‘q','Нет данных','No data')):null,
