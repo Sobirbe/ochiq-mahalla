@@ -43,7 +43,7 @@ window.OMGrowth=function(o){
  const live=E('div',{class:'omg-now','aria-live':'polite'},year,val,tag,delta);
  const box=E('section',{class:'omg'},E('div',{class:'omg-head'},E('h2',null,o.title),play),
   E('div',{class:'omg-body'},E('div',{class:'omg-side'},E('div',{class:'omg-ballbox'},ball),live),E('div',{class:'omg-chart'},svg,slider)),
-  E('p',{class:'omg-note'},t(`${first[0]}–${o.official}: rasmiy ma’lumot; ${o.official+1}–${last[0]}: prognoz (chiziqli to‘ldirilgan ustunlar).`,`${first[0]}–${o.official}: официальные данные; ${o.official+1}–${last[0]}: прогноз (заштрихованные столбцы).`,`${first[0]}–${o.official}: official data; ${o.official+1}–${last[0]}: projection (hatched bars).`)+(o.note?' '+o.note:'')));
+  E('p',{class:'omg-note'},t(`${first[0]}–${o.official}: rasmiy ma’lumot; ${o.official+1}–${last[0]}: prognoz (shtrixlangan ustunlar).`,`${first[0]}–${o.official}: официальные данные; ${o.official+1}–${last[0]}: прогноз (заштрихованные столбцы).`,`${first[0]}–${o.official}: official data; ${o.official+1}–${last[0]}: projection (hatched bars).`)+(o.note?' '+o.note:'')));
  function show(k){
   bars.forEach((b,i)=>{const h=i<=k?+b.dataset.h:0;b.setAttribute('y',(H-h).toFixed(1));b.setAttribute('height',h.toFixed(1));b.classList.toggle('is-now',i===k)});
   const [y,v]=pts[k];year.textContent=String(y);val.textContent=num(v,0);
@@ -78,7 +78,7 @@ window.OMGrowthMap=function(o){
  const play=E('button',{type:'button',class:'om-btn om-btn-sm omg-play'},'▶ '+t('Ijro etish','Воспроизвести','Play'));
  const box=E('section',{class:'omg omgm'},E('div',{class:'omg-head'},E('h2',null,o.title),play),
   E('div',{class:'omgm-bar-top'},year,tag,hiVal),mapEl,slider,
-  E('p',{class:'omg-note'},t('Minora balandligi — aholi soni, kengligi ham u bilan birga o‘sadi. Minorani bosib, joy sahifasini oching.','Высота башни — численность населения, ширина растёт вместе с ней. Нажмите на башню, чтобы открыть страницу места.','Tower height shows population, and its width grows with it. Click a tower to open that place.')+' '+(o.note||'')));
+  E('p',{class:'omg-note'},t('Minora balandligi aholi sonini bildiradi, eni ham u bilan birga kattalashadi. Joy sahifasini ochish uchun minorani bosing.','Высота башни — численность населения, ширина растёт вместе с ней. Нажмите на башню, чтобы открыть страницу места.','Tower height shows population, and its width grows with it. Click a tower to open that place.')+' '+(o.note||'')));
  const cols=[];let k=n-1,timer=null;
  function show(i){k=i;const y=ys[i],proj=y>o.official;year.textContent=String(y);tag.textContent=proj?t('prognoz','прогноз','projection'):t('rasmiy','официально','official');tag.className='omg-tag'+(proj?' is-proj':'');
   for(const c of cols){const v=c.p.values[i];const r=v==null?0:v/max;c.bar.style.height=(r*HMAX).toFixed(1)+'px';c.bar.style.width=(8+16*Math.sqrt(r)).toFixed(1)+'px';OMTower.paint(c.bar,proj,c.p.hi);c.val.textContent=v==null?'':num(v,0)}

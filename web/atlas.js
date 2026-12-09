@@ -18,9 +18,9 @@ function s(tag,attrs,...kids){const n=document.createElementNS(SVG,tag);for(cons
 // Comparison link: the shared tray (kept by /ogohlantirish and /taqqoslash) plus this mahalla, at most four.
 function compareHref(id){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(id&&!ids.includes(String(id)))ids=[...ids.slice(-3),String(id)];return '/taqqoslash?lang='+lang+(ids.length?'&ids='+ids.join(','):'')}
 const num=(v,d=1)=>new Intl.NumberFormat(lang==='uz'||lang==='uzc'?'ru-RU':loc(),{maximumFractionDigits:d}).format(v);
-const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['1000 kishiga','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m'],km2:['kishi/km²','чел./км²','people/km²'],n:['','','']};
+const UNITS={people:['kishi','чел.','people'],days:['kun','дн.','days'],'days/year':['kun/yil','дн./год','days/year'],'mm/year':['mm/yil','мм/год','mm/year'],index:['','',''],'per 1000':['ta / 1000 kishi','на 1000 чел.','per 1,000'],pp:['f.b.','п.п.','pp'],C:['°C','°C','°C'],m2:['m²','м²','m²'],'ug/m3':['µg/m³','мкг/м³','µg/m³'],km:['km','км','km'],UZS:['so‘m','сум','UZS'],'%':['%','%','%'],fraction:['%','%','%'],mm:['mm','мм','mm'],m:['m','м','m'],km2:['kishi/km²','чел./км²','people/km²'],n:['','','']};
 function fmt(v,unit,short){if(v===undefined)return '…';if(v==null||!isFinite(v))return '—';const x=unit==='fraction'?v*100:v;const a=Math.abs(x);const d=unit==='index'?2:a>=100?0:a>=10?1:2;const u=pick(UNITS[unit]||[unit,unit,unit]);return (short&&a>=1e6?num(x/1e6,1)+'M':short&&a>=1e4?num(x/1e3,0)+'k':num(x,d))+(u?' '+u:'')}
-const BADGE={official:['Rasmiy','Официальные','Official'],allocated:['Rasmiy, taqsimlangan','Офиц., распределено','Official, allocated'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Eksperimental','Экспериментально','Experimental']};
+const BADGE={official:['Rasmiy','Официальные','Official'],allocated:['Rasmiy, taqsimlangan','Офиц., распределено','Official, allocated'],satellite:['Sun’iy yo‘ldosh','Спутник','Satellite'],model:['Model','Модель','Model'],scenario:['Ssenariy','Сценарий','Scenario'],experimental:['Tajribaviy','Экспериментально','Experimental']};
 const info=(key,label)=>window.OMG?OMG.button(key,label,lang):null;
 const badge=k=>h('span',{class:'om-badge om-badge-'+k},pick(BADGE[k]));
 // Official district totals (SIAT) split among mahallas: official at district level, an allocation below it.
@@ -57,7 +57,7 @@ function buildLayers(){
  const L=[],n=V.ids.length,area=V.area;
  const years16=Array.from({length:21},(_,i)=>2015+i);
  L.push({id:'wp_pop',group:'demo',label:['Aholi soni, 1-yanvar','Население на 1 января','Population, 1 January'],unit:'people',ramp:'blue',kind:'allocated',years:years16,proj:2026,
-  load:async function(){this.series=await seriesFile('wp')},period:'2015–2035',source:['2015–2026: Statistika agentligining rasmiy tuman jami mahallalarga taqsimlangan; 2027–2035: BMT WPP 2024 asosidagi prognoz','2015–2026: официальные итоги районов (Агентство статистики), распределённые по махаллям; 2027–2035: прогноз на основе WPP 2024 ООН','2015–2026: official district totals (Statistics Agency) allocated to mahallas; 2027–2035: projection based on UN WPP 2024'],agg:'sum',changePct:true});
+  load:async function(){this.series=await seriesFile('wp')},period:'2015–2035',source:['2015–2026: Statistika agentligining tuman bo‘yicha rasmiy ma’lumoti mahallalarga taqsimlangan; 2027–2035: BMT WPP 2024 asosidagi prognoz','2015–2026: официальные итоги районов (Агентство статистики), распределённые по махаллям; 2027–2035: прогноз на основе WPP 2024 ООН','2015–2026: official district totals (Statistics Agency) allocated to mahallas; 2027–2035: projection based on UN WPP 2024'],agg:'sum',changePct:true});
  L.push({id:'wp_density',group:'demo',label:['Aholi zichligi','Плотность населения','Population density'],unit:'km2',ramp:'blue',kind:'allocated',years:years16,proj:2026,
   load:async function(){const wp=await seriesFile('wp');this.series=wp.map(col=>col.map((v,i)=>v==null||!area[i]?null:v/area[i]));this.num=wp},den:area,period:'2015–2035',source:['Yillik aholi bahosi ÷ mahalla maydoni','Годовая оценка населения ÷ площадь махалли','Annual population estimate ÷ mahalla area'],agg:'ratio',changePct:true});
  M.indicators.forEach((ind,i)=>{
@@ -75,19 +75,19 @@ function buildLayers(){
  });
  // Kindergartens: children aged 3-5 = official SIAT district count (2026) x mahalla share of the district (built in prepare_atlas.py).
  L.push({id:'kg_children',group:'kids',points:'kg',label:['3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'],unit:'people',ramp:'orange',kind:'allocated',
-  values:V.kids,period:'2026',source:['SIAT: tuman bo‘yicha 3–5 yoshli bolalar (2026), mahallalarga aholi ulushi bo‘yicha taqsimlangan','SIAT: дети 3–5 лет по районам (2026), распределены по махаллям пропорционально населению','SIAT: children aged 3–5 by district (2026), allocated to mahallas by population share'],agg:'sum',points:true});
- L.push({id:'kg_density',group:'kids',points:'kg',label:['3–5 yoshli bolalar, km² ga','Дети 3–5 лет на км²','Children aged 3–5 per km²'],unit:'km2',ramp:'orange',kind:'allocated',
+  values:V.kids,period:'2026',source:['SIAT: tuman bo‘yicha 3–5 yoshli bolalar (2026), mahallalarga aholi ulushiga qarab taqsimlangan','SIAT: дети 3–5 лет по районам (2026), распределены по махаллям пропорционально населению','SIAT: children aged 3–5 by district (2026), allocated to mahallas by population share'],agg:'sum',points:true});
+ L.push({id:'kg_density',group:'kids',points:'kg',label:['3–5 yoshli bolalar, 1 km² ga','Дети 3–5 лет на км²','Children aged 3–5 per km²'],unit:'km2',ramp:'orange',kind:'allocated',
   values:V.kids.map((x,i)=>x==null||!V.area[i]?null:x/V.area[i]),num:[V.kids],den:V.area,period:'2026',source:['SIAT (3–5 yosh, 2026) ÷ mahalla maydoni','SIAT (3–5 лет, 2026) ÷ площадь махалли','SIAT (ages 3–5, 2026) ÷ mahalla area'],agg:'ratio',points:true,glossary:'kg_children'});
  // Stage 8 walking-access layers are no longer shown: the facility maps behind them are too incomplete (see Methodology).
  // Stage 13.6: walking route to the nearest mapped school for children aged 7-13 (shown where >=80% routed).
  for(const [km,lab] of [[1,['1 km','1 км','1 km']],[2,['2 km','2 км','2 km']]])L.push({id:'edu_school_'+km+'km',glossary:'edu_school',group:'schools',points:'school',load:async function(){this.values=await file('edu_school_'+km+'km')},
-  label:['Maktab '+lab[0]+' piyoda masofada (7–13 yosh)','Школа в '+lab[1]+' пешком (7–13 лет)','School within '+lab[2]+' walk (age 7–13)'],unit:'%',ramp:'blue',kind:'model',period:'2026',
-  source:['Eng yaqin xaritalangan maktabga piyoda yo‘li '+lab[0]+' dan oshmaydigan 7–13 yoshli bolalar ulushi (Giga maktablari, WorldPop 2026, OpenStreetMap; 13.6-bosqich)','Доля детей 7–13 лет, у которых пеший путь до ближайшей школы на карте не длиннее '+lab[1]+' (школы Giga, WorldPop 2026, OpenStreetMap; этап 13.6)','Share of children aged 7–13 whose walking route to the nearest mapped school is within '+lab[2]+' (Giga schools, WorldPop 2026, OpenStreetMap; Stage 13.6)'],agg:'median'});
+  label:['Maktab '+lab[0]+' piyoda masofada bo‘lgan bolalar (7–13 yosh)','Школа в '+lab[1]+' пешком (7–13 лет)','School within '+lab[2]+' walk (age 7–13)'],unit:'%',ramp:'blue',kind:'model',period:'2026',
+  source:['Xaritadagi eng yaqin maktabga boradigan piyoda yo‘li '+lab[0]+' dan oshmaydigan 7–13 yoshli bolalar ulushi (Giga maktablari, WorldPop 2026, OpenStreetMap; 13.6-bosqich)','Доля детей 7–13 лет, у которых пеший путь до ближайшей школы на карте не длиннее '+lab[1]+' (школы Giga, WorldPop 2026, OpenStreetMap; этап 13.6)','Share of children aged 7–13 whose walking route to the nearest mapped school is within '+lab[2]+' (Giga schools, WorldPop 2026, OpenStreetMap; Stage 13.6)'],agg:'median'});
  L.push({id:'health_map',glossary:'health_map',group:'health',load:async function(){this.values=await file('health_map')},label:['Tibbiyot xaritasi to‘liqligi (tuman)','Полнота карты медучреждений (район)','Health facility map completeness (district)'],unit:'%',ramp:'blue',kind:'experimental',period:'2025–2026',
   source:['OpenStreetMap’dagi birlamchi tibbiy yordam nuqtalari ÷ rasmiy ambulator muassasalar soni (SIAT 1362)','Точки первичной медпомощи в OpenStreetMap ÷ официальное число амбулаторных учреждений (SIAT 1362)','OpenStreetMap primary-care points ÷ official outpatient facilities (SIAT 1362)'],agg:'median'});
  if(OF){const og=new Set(OF.ogir_districts);L.push({id:'ogir_district',group:'district',label:['“Og‘ir” toifadagi tumanlar (2026)','Районы категории «тяжёлые» (2026)','Districts classified as “difficult” (2026)'],unit:'%',ramp:'orange',kind:'official',values:V.dist.map(c=>og.has(c)?100:0),period:'2026',source:['Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori, 5-ilova (37 ta tuman)','Постановление Президента ПП-49 от 5 февраля 2026 г., приложение 5 (37 районов)','Presidential Resolution PQ-49 of 5 February 2026, Appendix 5 (37 districts)'],agg:'mean',fixedBreaks:[1,25,50,75],binary:[['Boshqa tumanlar','Прочие районы','Other districts'],['“Og‘ir” toifadagi tuman','Район категории «тяжёлые»','“Difficult” district']]})}
  const cnt=V.flags.map(f=>{let c=0;for(let b=0;b<5;b++)if(f&(1<<b))c++;return c});
- L.push({id:'signals',group:'warning',label:['Skrining signallari soni','Число сигналов скрининга','Screening signals'],unit:'n',ramp:'orange',kind:'experimental',values:cnt,period:'2021–2025',source:'ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2',agg:'mean',fixedBreaks:[1,2,3,4]});
+ L.push({id:'signals',group:'warning',label:['Ogohlantirish signallari soni','Число сигналов скрининга','Screening signals'],unit:'n',ramp:'orange',kind:'experimental',values:cnt,period:'2021–2025',source:'ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2',agg:'mean',fixedBreaks:[1,2,3,4]});
  M.signals.forEach((sg,b)=>L.push({id:'sig_'+sg.key,group:'warning',label:sg.label,unit:'%',ramp:'orange',kind:'experimental',values:V.flags.map(f=>f&(1<<b)?100:0),period:'2021–2025',source:sg.note||'',agg:'mean',fixedBreaks:[1,25,50,75],flag:b}));
  layers=L;
 }
@@ -243,7 +243,7 @@ const healthTypes={
  clinic:['Poliklinika yoki klinika','Поликлиника или клиника','Polyclinic or clinic'],
  doctors:['Shifokor qabuli','Врачебный кабинет','Doctor’s practice'],
  hospital:['Shifoxona','Больница','Hospital'],
- specialist:['Ixtisoslashgan yordam','Специализированная помощь','Specialist care']
+ specialist:['Ixtisoslashtirilgan yordam','Специализированная помощь','Specialist care']
 };
 let healthFilter=Object.hasOwn(healthTypes,Q.get('health'))?Q.get('health'):'',healthData=null,healthMarkers=null,healthRequest=0;
 // Places drawn on top of the colours: null follows the colour layer (school access shows schools), 'none' hides them.
@@ -288,7 +288,7 @@ async function syncHealth(){
   syncLabels();
  }catch(err){
   healthData=null;
-  if(ticket===healthRequest)status.textContent=t('Yuklashda xato','Ошибка загрузки','Could not load facilities');
+  if(ticket===healthRequest)status.textContent=t('Muassasalarni yuklab bo‘lmadi','Ошибка загрузки','Could not load facilities');
  }
 }
 
@@ -313,10 +313,10 @@ function renderPanel(){
     h('input',{id:'omSearch',type:'search',autocomplete:'off',placeholder:t('Masalan: Navbahor','Например: Навбахор','e.g. Navbahor'),oninput:e=>search(e.target.value),onkeydown:e=>{if(e.key==='Enter'){const f=els.results.querySelector('button');f&&f.click()}}}),
     els.results=h('div',{class:'om-results',role:'listbox','aria-label':t('Natijalar','Результаты','Results')}))),
   group('pgColour',t('Xaritani bo‘yash','Раскраска карты','Colour the map'),
-   h('p',{class:'om-field-label',id:'pgLevel'},t('Qaysi daraja bo‘yicha','По какому уровню','By which level')),
+   h('p',{class:'om-field-label',id:'pgLevel'},t('Qaysi darajada','По какому уровню','By which level')),
    h('div',{class:'om-seg',role:'group','aria-labelledby':'pgLevel'},levels.map(([k,lab])=>h('button',{type:'button','aria-pressed':String(level===k),onclick:()=>{level=k;groupCache.clear();outline(level==='mahalla'?selected:null);renderPanel();refresh()}},pick(lab)))),
    h('p',{class:'om-field-label'},t('Ko‘rsatkich','Показатель','Indicator')),
-   h('p',{class:'om-panel-note'},showAll?t(`Barcha ${layers.length} qatlam; rang bitta ko‘rsatkichni ko‘rsatadi`,`Все ${layers.length} слоёв; цвет показывает один показатель`,`All ${layers.length} layers; colour shows one indicator`):t('Asosiy qatlamlar; rang bitta ko‘rsatkichni ko‘rsatadi','Основные слои; цвет показывает один показатель','Main layers; colour shows one indicator')),
+   h('p',{class:'om-panel-note'},showAll?t(`Barcha ${layers.length} ta qatlam; rang bitta ko‘rsatkichni ifodalaydi`,`Все ${layers.length} слоёв; цвет показывает один показатель`,`All ${layers.length} layers; colour shows one indicator`):t('Asosiy qatlamlar; rang bitta ko‘rsatkichni ifodalaydi','Основные слои; цвет показывает один показатель','Main layers; colour shows one indicator')),
    list,toggle),
   group('pgPlaces',t('Xaritadagi joylar','Места на карте','Places on the map'),placesControl()));
  syncHealth();
@@ -363,15 +363,15 @@ function renderLegend(){
  if(lay.years){
   const yrs=lay.years,proj=lay.proj&&yrs[year]>lay.proj;
   parts.push(h('div',{class:'om-time'},
-   h('button',{type:'button',class:'om-play','aria-label':playing?t('To‘xtatish','Стоп','Pause'):t('Ijro','Воспроизвести','Play'),onclick:()=>playing?stop():play()},playing?'❚❚':'▶'),
+   h('button',{type:'button',class:'om-play','aria-label':playing?t('To‘xtatish','Стоп','Pause'):t('Ijro etish','Воспроизвести','Play'),onclick:()=>playing?stop():play()},playing?'❚❚':'▶'),
    h('div',{class:'om-slider'},h('input',{type:'range',min:String(mode==='change'?1:0),max:String(yrs.length-1),value:String(year),'aria-label':t('Yil','Год','Year'),'aria-valuetext':String(yrs[year]),oninput:e=>{year=+e.target.value;refresh()}}),
     h('div',{class:'om-ticks'},yrs.map((y,j)=>(yrs.length<8||j%5===0||j===yrs.length-1)?h('span',{style:`left:${100*j/(yrs.length-1)}%`,class:lay.proj&&y>lay.proj?'is-proj':''},String(y)):null))),
    h('div',{class:'om-mode',role:'group'},['value','change'].map(m=>h('button',{type:'button','aria-pressed':String(mode===m),onclick:()=>{mode=m;if(m==='change'&&year===0)year=yrs.length-1;refresh()}},m==='value'?t('Qiymat','Значение','Value'):t(`${yrs[0]}-yildan o‘zgarish`,`Изменение с ${yrs[0]}`,`Change since ${yrs[0]}`))))));
-  if(proj)parts.push(h('p',{class:'om-proj'},t('2027–2035: prognoz, kuzatuv emas','2027–2035: прогноз, не наблюдение','2027–2035: projection, not observation')));
+  if(proj)parts.push(h('p',{class:'om-proj'},t('2027–2035: prognoz, kuzatuv natijasi emas','2027–2035: прогноз, не наблюдение','2027–2035: projection, not observation')));
  }
- if(ptsKind()==='school')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg',style:'background:#0F5A4A'}),t(' Maktablar (Giga, 10 438 ta davlat maktabi; to‘q sariq — ixtisoslashtirilgan va internat)',' Школы (Giga, 10 438 государственных школ; оранжевые — специализированные и интернаты)',' Schools (Giga, 10,438 public schools; orange: specialised and boarding)')));
- if(ptsKind()==='kg')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg'}),t('Bog‘chalar (OpenStreetMap: 2 223 ta, mamlakatda ~37 ming — xarita to‘liq emas)','Детские сады (OpenStreetMap: 2 223, в стране ~37 тыс. — карта неполная)','Kindergartens (OpenStreetMap: 2,223 of ~37,000 nationwide — map incomplete)'),info('kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'))));
- if(lay.svc)parts.push(h('p',{class:'om-proj'},t('Kulrang: baho yo‘q yoki marshrut qamrovi 80% dan past. 0% — model natijasi, muassasa yo‘qligi isboti emas.','Серый: нет оценки или охват маршрутами ниже 80%. 0% — модельный результат, а не доказательство отсутствия учреждения.','Grey: no estimate, or routing coverage below 80%. 0% is a modelled result, not proof that no facility exists.')));
+ if(ptsKind()==='school')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg',style:'background:#0F5A4A'}),t(' Maktablar (Giga, 10 438 ta davlat maktabi; to‘q sariq — ixtisoslashtirilgan maktablar va internatlar)',' Школы (Giga, 10 438 государственных школ; оранжевые — специализированные и интернаты)',' Schools (Giga, 10,438 public schools; orange: specialised and boarding)')));
+ if(ptsKind()==='kg')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg'}),t('Bog‘chalar (OpenStreetMap: 2 223 ta, mamlakatda esa ~37 ming — xarita to‘liq emas)','Детские сады (OpenStreetMap: 2 223, в стране ~37 тыс. — карта неполная)','Kindergartens (OpenStreetMap: 2,223 of ~37,000 nationwide — map incomplete)'),info('kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'))));
+ if(lay.svc)parts.push(h('p',{class:'om-proj'},t('Kulrang: baho yo‘q yoki yo‘l aholining 80 foizidan kamrog‘i uchun topilgan. 0% — model natijasi, muassasa yo‘qligining isboti emas.','Серый: нет оценки или охват маршрутами ниже 80%. 0% — модельный результат, а не доказательство отсутствия учреждения.','Grey: no estimate, or routing coverage below 80%. 0% is a modelled result, not proof that no facility exists.')));
  parts.push(h('p',{class:'om-legend-src'},badge(lay.kind),' ',Array.isArray(lay.source)?pick(lay.source):lay.source||''));
  els.legend.replaceChildren(...parts);
 }
@@ -400,18 +400,18 @@ let OVERLAP=null;fetch('/assets/atlas/overlaps.json').then(r=>r.json()).then(o=>
 // What a district- or region-level value is: a total, a median across its mahallas, etc.
 function aggPhrase(lay,i){const place=groupName(i),T=level==='tuman';
  if(lay.agg==='sum')return T?t('Tuman jami','Итог по району','District total'):t('Hudud jami','Итог по региону','Region total');
- if(lay.agg==='ratio')return T?t('Tuman bo‘yicha','По району','District as a whole'):t('Hudud bo‘yicha','По региону','Region as a whole');
- if(lay.agg==='first')return t('Tuman darajasidagi ko‘rsatkich','Показатель уровня района','District-level indicator');
- if(lay.agg==='mean'&&lay.flag!=null)return t(`${place}dagi mahallalar ulushi`,`Доля махаллей: ${place}`,`Share of mahallas in ${place}`);
- if(lay.agg==='mean')return t(`${place}dagi mahallalar o‘rtachasi`,`Среднее по махаллям: ${place}`,`Mean across mahallas in ${place}`);
- return t(`${place}dagi mahallalar medianasi`,`Медиана по махаллям: ${place}`,`Median across mahallas in ${place}`);}
+ if(lay.agg==='ratio')return T?t('Butun tuman bo‘yicha','По району','District as a whole'):t('Butun hudud bo‘yicha','По региону','Region as a whole');
+ if(lay.agg==='first')return t('Tuman bo‘yicha ko‘rsatkich','Показатель уровня района','District-level indicator');
+ if(lay.agg==='mean'&&lay.flag!=null)return t(`${place}: mahallalar ulushi`,`Доля махаллей: ${place}`,`Share of mahallas in ${place}`);
+ if(lay.agg==='mean')return t(`${place}: mahallalar o‘rtachasi`,`Среднее по махаллям: ${place}`,`Mean across mahallas in ${place}`);
+ return t(`${place}: mahallalar medianasi`,`Медиана по махаллям: ${place}`,`Median across mahallas in ${place}`);}
 function mahallaValue(lay,i){const keep=level;level='mahalla';const v=displayed(lay,year??0)[i];level=keep;return v}
 function densityOf(i){const l=layers.find(x=>x.id==='wp_density');if(!l)return null;if(!l.ready){ensure(l).then(()=>renderDetail()).catch(()=>{});return undefined}if(!l.series)return null;const k=l.years.indexOf(2026);return k<0?null:l.series[k][i]}
 function renderDetail(){
  const d=els.detail;
  if(selected==null){d.replaceChildren(h('div',{class:'om-detail-empty'},h('h2',null,t('Mahallani tanlang','Выберите махаллю','Select a mahalla')),
-   h('p',null,t('Xaritada mahallani tanlang yoki qidiruv panelidan foydalaning. Rang chap panelda tanlangan ko‘rsatkich qiymatini ifodalaydi.','Выберите махаллю на карте или воспользуйтесь поиском. Цветом обозначено значение показателя, выбранного на левой панели.','Select a mahalla on the map or use the search panel. Shading represents the indicator selected in the left panel.')),
-   h('p',{class:'om-note'},t('Tadqiqot loyihasi: model va sun’iy yo‘ldosh baholari rasmiy mahalla statistikasining o‘rnini bosmaydi.','Исследовательский проект: модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project: modelled and satellite-derived estimates do not substitute for official mahalla statistics.'))));d.hidden=false;return}
+   h('p',null,t('Xaritadan mahallani tanlang yoki qidiruvdan foydalaning. Rang chap paneldagi tanlangan ko‘rsatkich qiymatini bildiradi.','Выберите махаллю на карте или воспользуйтесь поиском. Цветом обозначено значение показателя, выбранного на левой панели.','Select a mahalla on the map or use the search panel. Shading represents the indicator selected in the left panel.')),
+   h('p',{class:'om-note'},t('Bu tadqiqot loyihasi: model va sun’iy yo‘ldosh asosidagi baholar mahallalar bo‘yicha rasmiy statistika o‘rnini bosmaydi.','Исследовательский проект: модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project: modelled and satellite-derived estimates do not substitute for official mahalla statistics.'))));d.hidden=false;return}
  const i=selected,lay=layer,v=shown[i],p=percentile(i),id=V.ids[i];
  const ind=k=>{const col=DETAIL[k];if(!col){file('ind_'+k).then(c=>{DETAIL[k]=c;renderDetail()}).catch(()=>{});return undefined}return col[i]};
  const sig=[0,1,2,3,4].filter(b=>V.flags[i]&(1<<b)).length;
@@ -425,7 +425,7 @@ function renderDetail(){
   h('h2',{id:'detailName'},level==='mahalla'?V.name[i]:groupName(i)),
   h('p',{class:'om-detail-sub'},level==='mahalla'?t('Mahalla','Махалля','Mahalla')+' · ID '+id:level==='tuman'?t('Tuman yoki shahar','Район или город','District or city'):t('Hudud','Регион','Region')),
   h('button',{type:'button',class:'om-sheet-btn','aria-controls':'atlasDetail','aria-expanded':String(!sheetMin),onclick:()=>setSheet(!sheetMin)},sheetMin?t('Ma’lumotni ochish','Показать данные','Show the profile'):t('Xaritaga qaytish','Вернуться к карте','Back to the map')),
-  lay.svc&&lay.st&&level==='mahalla'&&(lay.st[i]!==2||v===0)?h('p',{class:'om-overlap'},lay.st[i]===1?t('Natija ko‘rsatilmaydi: marshrut aholining 80% idan kami uchun hisoblandi.','Результат не показан: маршруты рассчитаны менее чем для 80% жителей.','Result not shown: routes could be calculated for less than 80% of residents.'):lay.st[i]===0?t('Baho yo‘q: marshrutni hisoblab bo‘lmadi.','Оценки нет: маршруты рассчитать не удалось.','No estimate: routes could not be calculated.'):t('0% — model natijasi; muassasa yo‘qligini anglatmaydi (xarita to‘liq emas).','0% — модельный результат; не означает отсутствия учреждения (карта неполная).','0% is a modelled result; it does not mean there is no facility (the map is incomplete).')):'',
+  lay.svc&&lay.st&&level==='mahalla'&&(lay.st[i]!==2||v===0)?h('p',{class:'om-overlap'},lay.st[i]===1?t('Natija ko‘rsatilmaydi: yo‘l aholining 80 foizidan kamrog‘i uchun hisoblandi.','Результат не показан: маршруты рассчитаны менее чем для 80% жителей.','Result not shown: routes could be calculated for less than 80% of residents.'):lay.st[i]===0?t('Baho yo‘q: yo‘lni hisoblab bo‘lmadi.','Оценки нет: маршруты рассчитать не удалось.','No estimate: routes could not be calculated.'):t('0% — model natijasi; bu muassasa yo‘q degani emas (xarita to‘liq emas).','0% — модельный результат; не означает отсутствия учреждения (карта неполная).','0% is a modelled result; it does not mean there is no facility (the map is incomplete).')):'',
   h('div',{class:'om-detail-value'},h('span',null,(level!=='mahalla'?aggPhrase(lay,i)+' · ':'')+pick(lay.label),info(lay.glossary||lay.id,pick(lay.label))),
    h('div',{class:'om-detail-num'},v==null?h('strong',{class:'om-na'},t('Ma’lumot yo‘q','Нет данных','No data')):h('strong',null,valueText(v,lay)),h('em',{class:'om-detail-year'},yearLabel())),
    p!=null?h('small',null,t(`${level==='mahalla'?'mahallalar':level==='tuman'?'tumanlar':'hududlar'} orasida ${p}-persentil`,`${p}-й процентиль среди ${level==='mahalla'?'махаллей':level==='tuman'?'районов':'регионов'}`,`${ordEn(p)} percentile among ${level==='mahalla'?'mahallas':level==='tuman'?'districts':'regions'}`)):null,
@@ -433,7 +433,7 @@ function renderDetail(){
   (level!=='mahalla'&&lay.years?null:spark(lay,i))||'',
   level!=='mahalla'?h('div',{class:'om-picked'},h('span',null,t('Tanlangan mahalla','Выбранная махалля','Selected mahalla')),h('strong',null,V.name[i]),
    mode==='value'?h('small',null,pick(lay.label)+': '+valueText(mahallaValue(lay,i),lay)):null,
-   h('button',{type:'button',class:'om-linkbtn',onclick:()=>{level='mahalla';groupCache.clear();outline(i);renderPanel();refresh()}},t('Mahalla darajasida ko‘rish','Показать на уровне махалли','View at mahalla level'))):'',
+   h('button',{type:'button',class:'om-linkbtn',onclick:()=>{level='mahalla';groupCache.clear();outline(i);renderPanel();refresh()}},t('Mahallalar bo‘yicha ko‘rish','Показать на уровне махалли','View at mahalla level'))):'',
   h('div',{class:'om-minis'},level!=='mahalla'?h('p',{class:'om-minis-head'},t(`${V.name[i]} mahallasi bo‘yicha`,`По махалле ${V.name[i]}`,`For ${V.name[i]} mahalla`)):null,
    kp(t('Taxminiy aholi, 2026','Оценка населения, 2026','Estimated population, 2026'),fmt(ind('population_2026_conditional'),'people')),
    kp(t('Aholi zichligi, 2026','Плотность, 2026','Density, 2026'),fmt(densityOf(i),'km2')),
@@ -441,8 +441,8 @@ function renderDetail(){
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5'),
    lay.group==='kids'?[kp(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),
     ]:null),
-  MERGED&&MERGED.ids[id]?h('p',{class:'om-overlap om-merged'},t('Birlashtirilgan: ','Объединена с: ','Merged into: '),MERGED.ids[id][0].join(', '),' ('+MERGED.sources[MERGED.ids[id][1]].date.slice(0,4)+')'):'',
-  OVERLAP&&OVERLAP[id]?h('p',{class:'om-overlap'},t('Chegara boshqa mahalla bilan ustma-ust: ','Граница перекрывается с: ','Boundary overlaps: '),OVERLAP[id].slice(0,3).map(o=>o[1]+' ('+o[3]+'%)').join(', ')):'',
+  MERGED&&MERGED.ids[id]?h('p',{class:'om-overlap om-merged'},t('Qo‘shilgan mahalla: ','Объединена с: ','Merged into: '),MERGED.ids[id][0].join(', '),' ('+MERGED.sources[MERGED.ids[id][1]].date.slice(0,4)+')'):'',
+  OVERLAP&&OVERLAP[id]?h('p',{class:'om-overlap'},t('Chegarasi boshqa mahalla bilan ustma-ust: ','Граница перекрывается с: ','Boundary overlaps: '),OVERLAP[id].slice(0,3).map(o=>o[1]+' ('+o[3]+'%)').join(', ')):'',
   level!=='mahalla'?h('div',{class:'om-detail-actions om-detail-profile'},h('a',{class:'om-btn om-btn-primary',href:(level==='tuman'?'/tuman/'+V.dist[i]:'/hudud/'+regionOf(i))+'?lang='+lang},level==='tuman'?t('Tuman profili (rasmiy statistika)','Профиль района (офиц. статистика)','District profile (official statistics)'):t('Hudud profili (rasmiy statistika)','Профиль региона (офиц. статистика)','Region profile (official statistics)'))):'',
   h('div',{class:'om-detail-actions'},h('a',{class:'om-btn'+(level==='mahalla'?' om-btn-primary':''),href:'/mahalla/'+encodeURIComponent(id)+'?lang='+lang},level==='mahalla'?t('To‘liq pasport','Полный паспорт','Full passport'):t('Mahalla pasporti','Паспорт махалли','Mahalla profile')),
    h('a',{class:'om-btn',href:compareHref(id)},t('Taqqoslash','Сравнить','Compare')),
@@ -461,10 +461,10 @@ async function share(btn){const url=location.href;try{if(navigator.share){await 
 
 // First-visit guide: four short steps pointing at the real controls; shown once, reopened with “?”.
 const GUIDE=[
- ['.om-layers',['Qatlamni tanlang','Выберите слой','Pick a layer'],['Chapdagi ro‘yxatdan ko‘rsatkich tanlang: aholi, bog‘chalar, issiqlik, suv, xavf… Har birining yonidagi ⓘ — nima ekanligi va manbasi.','Выберите показатель в списке слева: население, сады, жара, вода, риски… Значок ⓘ рядом объясняет, что это и откуда данные.','Choose an indicator on the left: population, kindergartens, heat, water, hazards… The ⓘ next to each explains what it is and where it comes from.']],
- ['.om-seg',['Darajani almashtiring','Смените уровень','Switch the level'],['Mahalla, tuman yoki hudud bo‘yicha ko‘ring. Tuman va hududda qiymatlar yig‘iladi yoki mediana olinadi.','Смотрите по махаллям, районам или регионам. Для районов и регионов значения суммируются или берётся медиана.','View by mahalla, district or region. Districts and regions show totals or medians.']],
- ['.om-atlas-legend',['Rang va yillar','Цвета и годы','Colours and years'],['Pastdagi legenda ranglarni tushuntiradi. Yillik qatlamlarda ▶ tugmasi va slayder bor, “O‘zgarish” esa birinchi yildan beri farqni ko‘rsatadi.','Легенда внизу объясняет цвета. У годовых слоёв есть кнопка ▶ и ползунок, а «Изменение» показывает разницу с первым годом.','The legend explains the colours. Annual layers have ▶ and a slider; “Change” shows the difference since the first year.']],
- ['#atlasMap',['Mahallani bosing','Нажмите на махаллю','Click a mahalla'],['Mahalla ustiga bosing — o‘ng tomonda qisqa ma’lumot, to‘liq pasport va taqqoslash havolalari chiqadi. Havolani ulashish mumkin.','Нажмите на махаллю — справа появится карточка со ссылками на паспорт и сравнение. Ссылкой можно поделиться.','Click a mahalla for a card with links to its full passport and comparison. The link can be shared.']]];
+ ['.om-layers',['Qatlamni tanlang','Выберите слой','Pick a layer'],['Chapdagi ro‘yxatdan ko‘rsatkich tanlang: aholi, bog‘chalar, issiqlik, suv, xavflar… Har birining yonidagi ⓘ belgisi ko‘rsatkich nimaligini va manbasini tushuntiradi.','Выберите показатель в списке слева: население, сады, жара, вода, риски… Значок ⓘ рядом объясняет, что это и откуда данные.','Choose an indicator on the left: population, kindergartens, heat, water, hazards… The ⓘ next to each explains what it is and where it comes from.']],
+ ['.om-seg',['Darajani o‘zgartiring','Смените уровень','Switch the level'],['Mahalla, tuman yoki hudud bo‘yicha ko‘ring. Tuman va hudud uchun qiymatlar qo‘shiladi yoki mediana olinadi.','Смотрите по махаллям, районам или регионам. Для районов и регионов значения суммируются или берётся медиана.','View by mahalla, district or region. Districts and regions show totals or medians.']],
+ ['.om-atlas-legend',['Rang va yillar','Цвета и годы','Colours and years'],['Pastdagi shartli belgilar ranglarni tushuntiradi. Yillik qatlamlarda ▶ tugmasi va surgich bor, “O‘zgarish” esa birinchi yildan beri o‘zgarishni ko‘rsatadi.','Легенда внизу объясняет цвета. У годовых слоёв есть кнопка ▶ и ползунок, а «Изменение» показывает разницу с первым годом.','The legend explains the colours. Annual layers have ▶ and a slider; “Change” shows the difference since the first year.']],
+ ['#atlasMap',['Mahallani bosing','Нажмите на махаллю','Click a mahalla'],['Mahalla ustiga bosing — o‘ng tomonda qisqacha ma’lumot hamda to‘liq pasport va taqqoslash havolalari chiqadi. Havolani boshqalarga yuborish mumkin.','Нажмите на махаллю — справа появится карточка со ссылками на паспорт и сравнение. Ссылкой можно поделиться.','Click a mahalla for a card with links to its full passport and comparison. The link can be shared.']]];
 let guideStep=-1,guideEl=null;
 function guide(step){
  document.querySelectorAll('.om-guide-target').forEach(n=>n.classList.remove('om-guide-target'));
