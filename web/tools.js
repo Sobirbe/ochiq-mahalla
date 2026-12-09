@@ -415,7 +415,10 @@ function pjPilot(R){
    form,h('label',{for:'pjForm',class:'om-btn'},fb?t('Boshqa to‘ldirilgan shaklni yuklash','Загрузить другую заполненную форму','Upload another completed form'):t('To‘ldirilgan shaklni yuklash','Загрузить заполненную форму','Upload the completed form'))),
   h('div',{class:'om-sl-row om-pilot-time'},numIn('before',t('Oldin: qo‘lda moslash va xarita, daqiqa','Раньше: ручное сопоставление и карта, мин','Before: manual matching and map, minutes')),numIn('with',t('Ochiq Mahalla bilan, daqiqa','С Ochiq Mahalla, мин','With Ochiq Mahalla, minutes'))),
   h('div',{class:'om-pilot-m'},M2.map(([a,b])=>h('div',null,h('strong',null,b),h('span',null,a)))),
-  h('button',{type:'button',class:'om-btn',onclick:report},t('Pilot hisoboti (CSV)','Отчёт о пилоте (CSV)','Pilot report (CSV)')));
+  h('button',{type:'button',class:'om-btn',onclick:report},t('Pilot hisoboti (CSV)','Отчёт о пилоте (CSV)','Pilot report (CSV)')),
+  h('p',{class:'om-fine om-pilot-contact'},t('Tashkilotingiz bilan pilot o‘tkazish uchun: ','Чтобы провести пилот с вашей организацией: ','To run a pilot with your organisation: '),
+   h('a',{href:'mailto:s.shukurov@imrs.uz?subject=Ochiq%20Mahalla%20pilot'},'s.shukurov@imrs.uz'),t(' yoki ',' или ',' or '),
+   h('a',{href:'/haqida?lang='+lang+'#contact'},t('aloqa shakli','форма обратной связи','the contact form')),'.'));
 }
 async function pjDrawMap(R){
  const el=document.getElementById('pjMap');if(!el)return;
