@@ -107,7 +107,13 @@ def contact(form, request):
         return True, None
     name, email, body = (form.get(k, '').strip() for k in ('name', 'email', 'message'))
     org, topic = form.get('org', '').strip(), form.get('topic', 'other')
-    if not name or not body or not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email):
+    if topic == 'error':  # error reports from passports and the map: name and e-mail are optional
+        name = name or 'Anonim'
+        if email and not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email):
+            return False, 'invalid'
+        if not body:
+            return False, 'invalid'
+    elif not name or not body or not re.fullmatch(r'[^@\s]+@[^@\s]+\.[^@\s]+', email):
         return False, 'invalid'
     if len(name) > 120 or len(org) > 160 or len(email) > 160 or len(body) > 5000 or topic not in TOPICS:
         return False, 'invalid'
@@ -132,7 +138,7 @@ def authorised(token):
     return bool(expected) and hmac.compare_digest(token or '', expected)
 
 
-def admin_html(days=30):
+def admin_html(days=30, token=''):
     con = db()
     since = (date.today() - timedelta(days=days - 1)).isoformat()
     q = lambda sql, *a: con.execute(sql, a).fetchall()
@@ -157,7 +163,7 @@ def admin_html(days=30):
     return f'''<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ochiq Mahalla · admin</title>
 <style>body{{font:14px/1.5 Inter,system-ui,sans-serif;margin:24px;color:#13302A;max-width:1100px}}h1{{font-size:22px}}h2{{font-size:16px;margin-top:28px}}
 table{{border-collapse:collapse;margin:8px 0}}td,th{{border-bottom:1px solid #DCE4DD;padding:4px 10px;text-align:left}}.n{{text-align:right}}
-td i{{display:block;height:8px;background:#0F5A4A;border-radius:4px;min-width:2px;width:0}}td:last-child{{width:260px}}
+article p{{white-space:pre-wrap}}td i{{display:block;height:8px;background:#0F5A4A;border-radius:4px;min-width:2px;width:0}}td:last-child{{width:260px}}
 article{{border:1px solid #DCE4DD;border-radius:8px;padding:10px 12px;margin:8px 0}}article p{{white-space:pre-wrap;margin:6px 0}}small{{color:#55665F}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}</style></head><body>
 <h1>Ochiq Mahalla · usage and messages</h1><p>Last {days} days: <b>{total[0]}</b> page views, <b>{total[1]}</b> visitor-days. Storage: {store}.</p>
@@ -166,4 +172,4 @@ article{{border:1px solid #DCE4DD;border-radius:8px;padding:10px 12px;margin:8px
 <div><h2>Most viewed mahallas</h2>{table(top_m, ("Page", "Views"))}</div>
 <div><h2>Referrers</h2>{table(refs, ("Site", "Views"))}</div>
 <div><h2>Language and device</h2>{table(langs, ("Lang", "Views"))}{table(devices, ("Device", "Views"))}</div></div>
-<h2>Contact messages ({len(msgs)})</h2>{msg_html}</body></html>'''
+<h2>Contact messages ({len(msgs)})</h2><p><a href="/admin/messages.csv?token={e(token)}">All messages (CSV)</a> · <a href="/admin/messages.csv?topic=error&amp;token={e(token)}">Error reports only (CSV)</a></p>{msg_html}</body></html>'''

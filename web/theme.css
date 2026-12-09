@@ -172,3 +172,20 @@ main:focus{outline:0}
 .om-geo-here{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--accent)}
 .om-tech{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;font-size:11.5px!important;color:var(--muted);overflow-wrap:anywhere}.om-hash{font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:11.5px}
 .om-source p.om-hash{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important;font-size:11.5px;color:var(--muted)}
+/* report-an-error dialog */
+.om-linkbtn{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--accent);text-decoration:underline;text-decoration-color:rgba(163,33,61,.35);cursor:pointer;text-align:left;font-family:Inter,system-ui,sans-serif;font-style:normal}
+.om-linkbtn:hover{text-decoration-color:currentColor}
+.om-detail-report{margin:12px 0 0}
+.om-report{border:1px solid var(--rule);border-radius:4px;background:var(--plate);color:var(--ink);padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+.om-report::backdrop{background:rgba(28,37,38,.45)}
+.om-report-form{display:flex;flex-direction:column;gap:6px;padding:20px 22px}
+.om-report h2{margin:0;font-size:22px}
+.om-report-ctx{margin:0 0 8px;font:italic 400 14px/1.4 var(--serif);color:var(--muted)}
+.om-report label{font-size:13px;font-weight:600;margin-top:6px}
+.om-report select,.om-report textarea,.om-report input{width:100%;box-sizing:border-box;padding:8px 10px;min-height:40px}
+.om-report-who{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.om-report-actions{display:flex;gap:8px;margin-top:12px}
+.om-report-status{margin:0;font-size:13.5px}.om-report-status:empty{display:none}
+.om-report .om-fine{font-size:12px;color:var(--muted);margin:6px 0 0}
+@media(max-width:560px){.om-report-who{grid-template-columns:1fr}}
+.om-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}

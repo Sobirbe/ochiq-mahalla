@@ -97,6 +97,7 @@ function strip(i){
    v!=null&&h('span',{class:'om-strip-dot',style:`left:${X(v)}`})),
   h('span',{class:'om-strip-value'},fmt(q[2],ind.unit))]));
 }
+const REPORT_PLACE=()=>{const h1=document.querySelector('.om-hero h1');const d=document.querySelectorAll('.om-crumbs a');return (h1?h1.textContent:'')+(d.length?', '+d[d.length-1].textContent:'')};
 function card(i,big){
  const ind=M.indicators[i],r=R(),v=r.v[i],kind=badgeKind(ind);
  const pct=r.pct[i];
@@ -107,7 +108,8 @@ function card(i,big){
   strip(i),
   h('p',{class:'om-legend'},t('● bu mahalla · ▮ mediana · quti: o‘rtadagi 50% · chiziq: 10–90-persentil · n: ma’lumoti bor mahallalar','● эта махалля · ▮ медиана · блок: средние 50% · линия: 10–90-й процентиль · n: махалли с данными','● this mahalla · ▮ median · box: middle 50% · line: 10th–90th percentile · n: mahallas with data'),' ',h('a',{href:'/qollanma?lang='+lang+'#t-median'},t('Mediana nima?','Что такое медиана?','What is a median?'))),
   h('details',{class:'om-source'},h('summary',null,t('Manba va cheklovlar','Источник и ограничения','Source & limitations')),
-   h('p',null,pick(ind.caveat)),h('p',null,tx(ind,'limitations')),h('p',null,t('Hudud: ','Охват: ','Scope: ')+tx(ind,'scope')+' · '+t('Qoida: ','Правило: ','Rule: ')+tx(ind,'rule')),h('p',{class:'om-tech',translate:'no'},ind.archive+' / '+ind.member),h('p',{class:'om-hash',translate:'no'},'SHA-256 '+ind.sha256)));
+   h('p',null,pick(ind.caveat)),h('p',null,tx(ind,'limitations')),h('p',null,t('Hudud: ','Охват: ','Scope: ')+tx(ind,'scope')+' · '+t('Qoida: ','Правило: ','Rule: ')+tx(ind,'rule')),h('p',{class:'om-tech',translate:'no'},ind.archive+' / '+ind.member),h('p',{class:'om-hash',translate:'no'},'SHA-256 '+ind.sha256),
+   window.OMReport?h('p',null,h('button',{type:'button',class:'om-linkbtn',onclick:e=>OMReport.open({place:REPORT_PLACE(),id:ID,indicator:pick(ind.label),kind:'number',returnFocus:e.currentTarget})},t('Bu ko‘rsatkichda xato bormi? Xabar bering','Ошибка в этом показателе? Сообщите','Something wrong with this figure? Tell us'))):null));
 }
 function lineChart(values,years,unit,split){
  const ok=values.filter(x=>x!=null);if(!ok.length)return h('p',{class:'om-na'},pick(STATUS[1]));
@@ -401,7 +403,8 @@ function render(){
   h('section',{class:'om-hero'},h('div',null,
     h('nav',{class:'om-crumbs','aria-label':t('Joylashuv','Расположение','Location')},h('a',{href:'/?lang='+lang},'O‘zbekiston'),' › ',h('a',{href:'/hudud/'+reg+'?lang='+lang},M.regions[reg]),' › ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},dname)),
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
-   h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),qr)),
+   h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),
+    window.OMReport?h('button',{type:'button',class:'om-btn om-report-btn',onclick:e=>OMReport.open({place:r.name+', '+dname,id:ID,returnFocus:e.currentTarget})},t('Xato haqida xabar berish','Сообщить об ошибке','Report an error')):null,qr)),
   overview(),
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
   mergedNote()||'',overlapNote()||'',signalsPanel(),
