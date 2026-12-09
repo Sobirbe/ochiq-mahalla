@@ -197,7 +197,7 @@ function valueText(v,lay,short){const u=unitFor(lay);const s=fmt(v,u,short);retu
 function yearLabel(){const lay=layer;if(!lay.years)return lay.period;const y=lay.years[year];return mode==='change'?lay.years[0]+'→'+y:String(y)}
 
 function setState(push){
- const u=new URL(location.href);const p=u.searchParams;p.set('lang',lang);p.set('layer',layer.id);
+ const u=new URL(location.href);const p=u.searchParams;p.delete('locate');p.set('lang',lang);p.set('layer',layer.id);
  healthFilter?p.set('health',healthFilter):p.delete('health');placeKind?p.set('places',placeKind):p.delete('places');
  level==='mahalla'?p.delete('level'):p.set('level',level);layer.years?p.set('year',String(layer.years[year])):p.delete('year');
  mode==='change'&&layer.years?p.set('mode','change'):p.delete('mode');selected!=null?p.set('m',V.ids[selected]):p.delete('m');
@@ -292,6 +292,26 @@ async function syncHealth(){
  }
 }
 
+// "Find my mahalla by location": the browser asks the visitor for permission; coordinates stay in the browser
+// (matched against the mahalla shapes already loaded here) and are never sent to the server or written into links.
+let geoMsg='',geoLayer=null,geoHere=null,geoAcc=0;
+function geoText(code){return code===1?t('Joylashuvga ruxsat berilmadi. Brauzer sozlamalarida bu sayt uchun joylashuvni yoqishingiz yoki mahallani nomi bo‘yicha qidirishingiz mumkin.','Доступ к местоположению не разрешён. Его можно включить для этого сайта в настройках браузера или найти махаллю по названию.','Location access was not allowed. You can turn it on for this site in your browser settings, or search for the mahalla by name.')
+ :code===3?t('Joylashuvni aniqlash juda uzoq davom etdi. Qayta urinib ko‘ring yoki nomi bo‘yicha qidiring.','Определение местоположения заняло слишком много времени. Попробуйте ещё раз или найдите махаллю по названию.','Finding your location took too long. Try again, or search by name.')
+ :t('Joylashuvni aniqlab bo‘lmadi. Nomi bo‘yicha qidirib ko‘ring.','Не удалось определить местоположение. Попробуйте найти махаллю по названию.','Your location could not be found. Try searching by name.')}
+function setGeoMsg(m){geoMsg=m;const el=document.getElementById('geoStatus');if(el)el.textContent=m}
+function showGeo(lat,lon,acc){
+ const ll=L.latLng(lat,lon);if(geoLayer)geoLayer.remove();
+ geoLayer=L.layerGroup([L.circle(ll,{radius:Math.max(acc||0,15),color:'#1C2526',weight:1,dashArray:'3 3',fillColor:'#1C2526',fillOpacity:.06,interactive:false}),
+  L.circleMarker(ll,{radius:6,color:'#fff',weight:2.5,fillColor:'#1C2526',fillOpacity:1,interactive:false})]).addTo(map);
+ const i=hit(ll),a=Math.round(acc||0);
+ if(i==null){map.setView(ll,Math.max(map.getZoom(),12));setGeoMsg(t('Siz turgan joyda xaritadagi mahalla topilmadi: joy O‘zbekistondan tashqarida yoki mahallalar chegarasi orasida bo‘lishi mumkin.','В этой точке махалля на карте не найдена: место может быть за пределами Узбекистана или между границами махаллей.','No mapped mahalla at this point: you may be outside Uzbekistan or between mahalla boundaries.'));return}
+ if(level!=='mahalla'){level='mahalla';groupCache.clear();renderPanel();refresh()}
+ geoHere=i;geoAcc=a;select(i);map.setView(ll,Math.max(map.getZoom(),15));
+ setGeoMsg(t(`Siz ${V.name[i]} mahallasidasiz (taxminan; aniqlik ±${a} m).`,`Вы в махалле ${V.name[i]} (примерно; точность ±${a} м).`,`You are in ${V.name[i]} mahalla (approximately; accuracy ±${a} m).`)+(a>300?' '+t('Aniqlik past — qo‘shni mahallalarni ham tekshiring.','Точность низкая — проверьте и соседние махалли.','Accuracy is low; check the neighbouring mahallas too.'):' '+t('Chegaralar taxminiy.','Границы приблизительные.','Boundaries are approximate.')))}
+function locateMe(){
+ if(!navigator.geolocation){setGeoMsg(t('Brauzeringiz joylashuvni aniqlay olmaydi.','Ваш браузер не умеет определять местоположение.','Your browser cannot determine location.'));return}
+ setGeoMsg(t('Joylashuv aniqlanmoqda… Brauzer ruxsat so‘rasa, “Ruxsat berish”ni bosing.','Определяем местоположение… Если браузер спросит разрешение, нажмите «Разрешить».','Finding your location… If the browser asks, choose “Allow”.'));
+ navigator.geolocation.getCurrentPosition(p=>showGeo(p.coords.latitude,p.coords.longitude,p.coords.accuracy),e=>setGeoMsg(geoText(e.code)),{enableHighAccuracy:true,timeout:20000,maximumAge:60000})}
 function renderPanel(){
  const list=h('div',{class:'om-layers'});
  const row=l=>h('label',{class:'om-layer'+(l===layer?' is-active':'')},h('input',{type:'radio',name:'layer',value:l.id,checked:l===layer,onchange:()=>chooseLayer(l)}),
@@ -311,7 +331,10 @@ function renderPanel(){
   group('pgFind',t('Joyni topish','Найти место','Find a place'),
    h('div',{class:'om-search'},h('label',{class:'om-field-label',for:'omSearch'},t('Mahalla yoki tuman nomi','Название махалли или района','Mahalla or district name')),
     h('input',{id:'omSearch',type:'search',autocomplete:'off',placeholder:t('Masalan: Navbahor','Например: Навбахор','e.g. Navbahor'),oninput:e=>search(e.target.value),onkeydown:e=>{if(e.key==='Enter'){const f=els.results.querySelector('button');f&&f.click()}}}),
-    els.results=h('div',{class:'om-results',role:'listbox','aria-label':t('Natijalar','Результаты','Results')}))),
+    els.results=h('div',{class:'om-results',role:'listbox','aria-label':t('Natijalar','Результаты','Results')})),
+   h('button',{type:'button',class:'om-btn om-geo-btn',onclick:locateMe},t('Joylashuvim bo‘yicha topish','Найти по моему местоположению','Find by my location')),
+   h('p',{class:'om-geo-note'},t('Joylashuvingiz faqat brauzeringizda ishlatiladi, serverga yuborilmaydi va saqlanmaydi.','Ваше местоположение используется только в браузере: оно не отправляется на сервер и не сохраняется.','Your location is used only in your browser: it is not sent to the server or stored.')),
+   h('p',{id:'geoStatus',class:'om-geo-status',role:'status','aria-live':'polite'},geoMsg)),
   group('pgColour',t('Xaritani bo‘yash','Раскраска карты','Colour the map'),
    h('p',{class:'om-field-label',id:'pgLevel'},t('Qaysi darajada','По какому уровню','By which level')),
    h('div',{class:'om-seg',role:'group','aria-labelledby':'pgLevel'},levels.map(([k,lab])=>h('button',{type:'button','aria-pressed':String(level===k),onclick:()=>{level=k;groupCache.clear();outline(level==='mahalla'?selected:null);renderPanel();refresh()}},pick(lab)))),
@@ -422,6 +445,7 @@ function renderDetail(){
    h('li',null,h('a',{href:'/hudud/'+regionOf(i)+'?lang='+lang},M.regions[regionOf(i)])),
    level!=='hudud'?h('li',null,h('a',{href:'/tuman/'+V.dist[i]+'?lang='+lang},M.districts[V.dist[i]][0])):null,
    level==='mahalla'?h('li',{'aria-current':'page'},V.name[i]):null)),
+  selected===geoHere&&level==='mahalla'?h('p',{class:'om-geo-here'},t(`Siz shu mahalladasiz (joylashuvingiz bo‘yicha, ±${geoAcc} m)`,`Вы находитесь в этой махалле (по местоположению, ±${geoAcc} м)`,`You are in this mahalla (from your location, ±${geoAcc} m)`)):null,
   h('h2',{id:'detailName'},level==='mahalla'?V.name[i]:groupName(i)),
   h('p',{class:'om-detail-sub'},level==='mahalla'?t('Mahalla','Махалля','Mahalla')+' · ID '+id:level==='tuman'?t('Tuman yoki shahar','Район или город','District or city'):t('Hudud','Регион','Region')),
   h('button',{type:'button',class:'om-sheet-btn','aria-controls':'atlasDetail','aria-expanded':String(!sheetMin),onclick:()=>setSheet(!sheetMin)},sheetMin?t('Ma’lumotni ochish','Показать данные','Show the profile'):t('Xaritaga qaytish','Вернуться к карте','Back to the map')),
@@ -520,6 +544,9 @@ async function main(){
  map.on('click',e=>{const i=hit(e.latlng);if(i==null)return;select(i);document.body.classList.remove('om-show-panel')});
  chrome();renderPanel();refresh();
  if(selected!=null){zoomTo([selected],13);outline(level==='mahalla'?selected:null)}
+ let handoff=null;try{handoff=JSON.parse(sessionStorage.getItem('om-geo'));sessionStorage.removeItem('om-geo')}catch{}
+ if(handoff&&isFinite(handoff.lat)&&isFinite(handoff.lon)&&Date.now()-(handoff.at||0)<120000)showGeo(handoff.lat,handoff.lon,handoff.acc);
+ else if(Q.get('locate')==='1')locateMe();
  // Full-detail shapes (~0.9 MB) only where they add something: on fast connections at once, on slow,
  // data-saving or small-screen devices only once the user zooms in to street level.
  const conn=navigator.connection||{},lean=conn.saveData||/(^|-)(2g|3g)$/.test(conn.effectiveType||'')||innerWidth<700;
@@ -528,7 +555,7 @@ async function main(){
  for(const k of DETAIL_KEYS)file('ind_'+k).catch(()=>{});
  addEventListener('keydown',e=>{if(e.key==='Escape'){if(guideStep>=0){guide(-1);return}select(null);document.body.classList.remove('om-show-panel')}});
  let seen=null;try{seen=localStorage.getItem('om-guide')}catch{}
- if(!seen&&!Q.get('m'))setTimeout(()=>guide(0),600);
+ if(!seen&&!Q.get('m')&&!handoff&&Q.get('locate')!=='1')setTimeout(()=>guide(0),600);
 }
 main().catch(err=>{console.error(err);document.getElementById('atlasMap').append(h('p',{class:'om-error'},t('Xaritani yuklab bo‘lmadi. Iltimos, sahifani qayta yuklang.','Не удалось загрузить карту. Пожалуйста, перезагрузите страницу.','The map could not be loaded. Please reload the page.')))});
 })();

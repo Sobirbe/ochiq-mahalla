@@ -381,6 +381,8 @@ function renderHome(){
    h('div',{class:'om-home-find'},
     h('label',{for:'homeSearch',class:'om-home-label'},t('Mahalla yoki tuman nomi','Название махалли или района','Mahalla or district name')),
     h('div',{class:'om-search om-home-search'},input,results),
+    h('div',{class:'om-home-geo'},h('button',{type:'button',class:'om-btn',onclick:e=>homeLocate(e.currentTarget)},t('Joylashuvim bo‘yicha topish','Найти по моему местоположению','Find by my location')),
+     h('span',{id:'homeGeoStatus',role:'status','aria-live':'polite'},t('Mahallangiz nomini bilmasangiz. Joylashuv faqat brauzeringizda ishlatiladi.','Если не знаете название махалли. Местоположение используется только в браузере.','If you don’t know your mahalla’s name. Your location is used only in your browser.'))),
     h('p',{id:'homeSearchHint',class:'om-home-hint'},t('Natijalarda tuman va hudud ham ko‘rsatiladi — bir xil nomli mahallalarni adashtirmaysiz.','В результатах указаны район и регион — так различаются махалли с одинаковыми названиями.','Results show the district and region, so mahallas with the same name are easy to tell apart.'))),
    h('div',{class:'om-home-browse'},
     h('p',{class:'om-home-label',id:'homeBrowse'},t('Yoki ro‘yxatdan tanlang','Или выберите из списка','Or choose from the lists')),
@@ -395,6 +397,13 @@ function renderHome(){
   h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
    h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Cheklovlar →','Ограничения →','Limitations →'))));
 }
+// Home "Find by my location": ask the browser, then hand the point to the map in sessionStorage (never in the URL or to the server).
+function homeLocate(btn){const st=document.getElementById('homeGeoStatus'),say=m=>{if(st)st.textContent=m};
+ if(!navigator.geolocation){say(t('Brauzeringiz joylashuvni aniqlay olmaydi.','Ваш браузер не умеет определять местоположение.','Your browser cannot determine location.'));return}
+ btn.disabled=true;say(t('Joylashuv aniqlanmoqda… Brauzer ruxsat so‘rasa, “Ruxsat berish”ni bosing.','Определяем местоположение… Если браузер спросит разрешение, нажмите «Разрешить».','Finding your location… If the browser asks, choose “Allow”.'));
+ navigator.geolocation.getCurrentPosition(p=>{try{sessionStorage.setItem('om-geo',JSON.stringify({lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy,at:Date.now()}))}catch{}location.href='/xarita?lang='+lang+(sessionStorage.getItem('om-geo')?'':'&locate=1')},
+  e=>{btn.disabled=false;say(e.code===1?t('Joylashuvga ruxsat berilmadi. Mahallani nomi bo‘yicha qidiring yoki brauzer sozlamalarida ruxsat bering.','Доступ к местоположению не разрешён. Найдите махаллю по названию или разрешите доступ в настройках браузера.','Location access was not allowed. Search by name, or allow it in your browser settings.'):t('Joylashuvni aniqlab bo‘lmadi. Nomi bo‘yicha qidirib ko‘ring.','Не удалось определить местоположение. Попробуйте найти махаллю по названию.','Your location could not be found. Try searching by name.'))},
+  {enableHighAccuracy:true,timeout:20000,maximumAge:60000})}
 let HERO={breaks:[0,0,0,0]};
 const HERO_RAMP=['#DCE6EC','#A9C6DA','#6D9FC4','#3A73A8','#1B4479'];
 
