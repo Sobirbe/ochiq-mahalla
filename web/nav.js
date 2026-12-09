@@ -27,17 +27,17 @@ function render(opts){
   d.addEventListener('toggle',()=>{if(d.open)closeAll(d)});return d};
  const ids=trayIds(mid);
  const topics=dd('topics',t('Mavzular','Темы','Topics'),[
-  item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools',t('Piyoda yetib borish, 7–13 yosh','Пешая доступность, 7–13 лет','Walking access, ages 7–13')),
-  item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids',t('Navbat, qamrov va talab','Очередь, охват и спрос','Waiting lists, coverage, demand')),
-  item(q('/xarita',{health:'all'}),t('Tibbiyot muassasalari xaritada','Медучреждения на карте','Health facilities on the map'),false,t('Turi bo‘yicha saralang: oilaviy tibbiyot, shifoxona…','Фильтр по типу: семейная медицина, больницы…','Filter by type: family medicine, hospitals…')),
-  item(q('/tibbiyot-xaritasi'),t('Tibbiyot xaritasining qamrovi','Полнота карты медучреждений','Health mapping coverage'),page==='healthmap',t('Xaritadagi va rasmiy sonlar farqi, tuman bo‘yicha','Разница между картой и официальными данными по районам','Mapped vs official counts by district')),
-  item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Atrof-muhit bosimi signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
+  item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools',t('Piyoda borish masofasi, 7–13 yosh','Пешая доступность, 7–13 лет','Walking access, ages 7–13')),
+  item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids',t('Navbat, qamrab olish va ehtiyoj','Очередь, охват и спрос','Waiting lists, coverage, demand')),
+  item(q('/xarita',{health:'all'}),t('Tibbiyot muassasalari xaritada','Медучреждения на карте','Health facilities on the map'),false,t('Turi bo‘yicha saralang: oilaviy poliklinika, shifoxona…','Фильтр по типу: семейная медицина, больницы…','Filter by type: family medicine, hospitals…')),
+  item(q('/tibbiyot-xaritasi'),t('Tibbiyot xaritasining to‘liqligi','Полнота карты медучреждений','Health mapping coverage'),page==='healthmap',t('Xaritadagi va rasmiy sonlar farqi, tumanlar bo‘yicha','Разница между картой и официальными данными по районам','Mapped vs official counts by district')),
+  item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Ekologik ogohlantirish signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
   el('hr'),
   item(q('/loyiham'),t('Loyihamni xaritaga tushirish','Мой проект на карте','Map my project'),page==='project',t('Ro‘yxatingizni yuklang: qamrov va bo‘shliqlar','Загрузите список: охват и пробелы','Upload your sites: coverage and gaps')),
-  item(q('/saralash'),t('Dala tekshiruvi uchun saralash','Отбор махаллей для выезда','Shortlist for field visits'),page==='shortlist',t('Maktabga yetib borish bo‘yicha nomzodlar','Кандидаты по доступности школ','Candidates by school access')),
-  item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare',t('To‘rttagacha mahalla yonma-yon','До четырёх махаллей рядом','Up to four side by side'))]);
+  item(q('/saralash'),t('Dala tekshiruvi uchun mahallalarni saralash','Отбор махаллей для выезда','Shortlist for field visits'),page==='shortlist',t('Maktabga piyoda masofa bo‘yicha nomzodlar','Кандидаты по доступности школ','Candidates by school access')),
+  item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare',t('To‘rttagacha mahallani yonma-yon solishtirish','До четырёх махаллей рядом','Up to four side by side'))]);
  const data=dd('data',t('Ma’lumotlar','Данные','Data'),[
-  item(q('/qollanma'),t('Qo‘llanma: saytdan qanday foydalanish','Руководство: как пользоваться сайтом','Guide: how to use the site'),page==='guide',t('Atamalar va raqamlarni o‘qish','Термины и как читать цифры','Terms and how to read the numbers')),
+  item(q('/qollanma'),t('Qo‘llanma: saytdan qanday foydalanish','Руководство: как пользоваться сайтом','Guide: how to use the site'),page==='guide',t('Atamalar va raqamlarni tushunish','Термины и как читать цифры','Terms and how to read the numbers')),
   item(q('/yuklash'),t('Yuklab olish','Скачать','Downloads'),page==='data',t('CSV, Excel, GeoJSON · CC BY 4.0','CSV, Excel, GeoJSON · CC BY 4.0','CSV, Excel, GeoJSON · CC BY 4.0')),
   item(q('/metodologiya'),t('Metodologiya','Методология','Methodology'),page==='method',t('Ko‘rsatkichlar, manbalar, cheklovlar','Показатели, источники, ограничения','Indicators, sources, limitations')),
   item(q('/yangiliklar'),t('Yangiliklar','Что нового','What’s new'),page==='news'),

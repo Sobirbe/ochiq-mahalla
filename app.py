@@ -157,11 +157,11 @@ def dataset_catalogue():
 
 @app.get('/maktablar')
 def schools_page():
-    return insight_page('schools', ('Maktablar: piyoda yetib borish · Ochiq Mahalla', '7–13 yoshli bolalarning maktabgacha piyoda yo‘li, mahalla hududidagi va yaqin maktablar, hududlar bo‘yicha.'))
+    return insight_page('schools', ('Maktablar: piyoda yetib borish · Ochiq Mahalla', '7–13 yoshli bolalarning maktabga piyoda yo‘li, mahalla hududidagi va yaqin atrofdagi maktablar, hududlar bo‘yicha.'))
 
 @app.get('/yangiliklar')
 def news_page():
-    return insight_page('news', ('Yangiliklar · Ochiq Mahalla', 'Ochiq Mahalla ma’lumotlar nashrlari, usuldagi o‘zgarishlar va yangi imkoniyatlar.'))
+    return insight_page('news', ('Yangiliklar · Ochiq Mahalla', 'Ochiq Mahalla: ma’lumotlar yangilanishi, hisoblash usulidagi o‘zgarishlar va yangi imkoniyatlar.'))
 
 @app.get('/tibbiyot-xaritasi')
 def health_map_page():
@@ -169,7 +169,7 @@ def health_map_page():
 
 @app.get('/yuklash')
 def data_page():
-    return insight_page('data', ('Ochiq ma’lumotlar · Ochiq Mahalla', 'Ochiq Mahalla jadvallarini CSV formatida yuklab oling: mahalla aholisi, tuman va hudud statistikasi, bolalar, maktabgacha yo‘l, ma’lumotlar lug‘ati (CC BY 4.0).'))
+    return insight_page('data', ('Ochiq ma’lumotlar · Ochiq Mahalla', 'Ochiq Mahalla jadvallarini CSV formatida yuklab oling: mahalla aholisi, tuman va hudud statistikasi, bolalar, maktabga piyoda yo‘l, ko‘rsatkichlar izohi (CC BY 4.0).'))
 
 @app.get('/download/<fmt>')
 def export(fmt):
@@ -246,22 +246,22 @@ def preview_tags(title, description):
 
 PAGE_META = {
     'guide': ('Qo‘llanma: Ochiq Mahalla’dan qanday foydalanish',
-              'Sayt nima uchun, mahalla pasportini qanday o‘qish, mediana, iqlim xavfi, erta ogohlantirish va boshqa atamalar oddiy tilda.'),
+              'Sayt nima uchun kerak, mahalla pasportini qanday o‘qish, mediana, iqlim xavfi, erta ogohlantirish va boshqa atamalar — oddiy tilda.'),
     'project': ('Loyihamni xaritaga tushirish · Ochiq Mahalla',
-                'Loyiha joylari ro‘yxatini yuklang: mahallalarga bog‘lash, qamrov va maktabga yetib borish past, ammo portfelda loyiha qayd etilmagan mahallalar. Fayl brauzerdan chiqmaydi.'),
+                'Loyiha obyektlari ro‘yxatini yuklang: sayt ularni mahallalarga bog‘laydi, qamrovni va maktab uzoq, ammo portfelda loyiha yo‘q mahallalarni ko‘rsatadi. Fayl brauzeringizdan tashqariga chiqmaydi.'),
     'shortlist': ('Maktabga yetib borish: dala tekshiruvi uchun saralash · Ochiq Mahalla',
-                  'Hududlar va tashriflar sonini tanlang: piyoda yo‘l bo‘yicha nomzod mahallalar, tanlanish sababi, ikki mezon bo‘yicha taqqoslash va baholab bo‘lmaydigan joylar.'),
-    'home': ('Ochiq Mahalla — O‘zbekiston mahallalari bo‘yicha ochiq ma’lumotlar observatoriyasi',
-             'Mahalla darajasida demografiya, iqlim, atrof-muhit, tabiiy xavflar va ijtimoiy xizmatlar ko‘rsatkichlari — manbasi va metodologiyasi bilan.'),
+                  'Hududlar va tashriflar sonini tanlang: maktabga piyoda yo‘l bo‘yicha nomzod mahallalar, ular nega tanlangani, ikki mezon bo‘yicha solishtirish va baholab bo‘lmaydigan joylar.'),
+    'home': ('Ochiq Mahalla — O‘zbekiston mahallalari bo‘yicha ochiq ma’lumotlar platformasi',
+             'Har bir mahalla bo‘yicha aholi, iqlim, atrof-muhit, tabiiy xavflar va ijtimoiy xizmatlar ko‘rsatkichlari — manbasi va hisoblash usuli bilan.'),
     'kids': ('Maktabgacha ta’lim: o‘rinlar yetishmovchiligi · Ochiq Mahalla',
-             'Navbatdagi 1,7 mln bola, qamrov 73,5% (maqsad 78%): hududlar va mahallalar kesimida maktabgacha ta’limga talab.'),
-    'warning': ('Erta ogohlantirish · Ochiq Mahalla', 'Bir nechta ekologik bosim to‘plangan mahallalar — joyida tekshirish uchun.'),
+             'Navbatda 1,7 mln bola, qamrab olish 73,5% (maqsad — 78%): hududlar va mahallalar kesimida maktabgacha ta’limga ehtiyoj.'),
+    'warning': ('Erta ogohlantirish · Ochiq Mahalla', 'Bir nechta ekologik muammo bir joyda to‘plangan mahallalar — joyida tekshirish uchun.'),
     'compare': ('Mahallalarni taqqoslash · Ochiq Mahalla', 'To‘rttagacha mahallani yonma-yon solishtiring.'),
     'districts': ('Tuman profillari · Ochiq Mahalla',
-                  '205 tuman va shahar: aholi, mehnat, sog‘liqni saqlash va turmush — rasmiy SIAT ma’lumotlari, 2010–2026, reyting va trendlar.'),
+                  '205 ta tuman va shahar: aholi, mehnat, sog‘liqni saqlash va turmush sharoiti — SIAT rasmiy ma’lumotlari, 2010–2026, reyting va dinamika.'),
     'about': ('Loyiha haqida va iqtibos · Ochiq Mahalla',
-              'Ochiq Mahalla: maqsad, muallif, iqtibos keltirish tartibi, ma’lumotlar nashrlari, litsenziya va hamkorlik.'),
-    'method': ('Metodologiya · Ochiq Mahalla', 'Har bir ko‘rsatkich: nima, qanday hisoblangan, xalqaro ta’rif va manba.'),
+              'Ochiq Mahalla: maqsadi, muallifi, iqtibos keltirish tartibi, ma’lumotlar versiyalari, litsenziya va hamkorlik.'),
+    'method': ('Metodologiya · Ochiq Mahalla', 'Har bir ko‘rsatkich: nima ekani, qanday hisoblangani, xalqaro ta’rifi va manbasi.'),
 }
 
 
@@ -322,7 +322,7 @@ def district_page(code):
     region = passport_meta()['regions'][row[1]]
     return insight_page('district', (f'{row[0]} · {region} · Ochiq Mahalla',
                                      f'{row[0]} ({region}): aholi, tug‘ilish, migratsiya, ish haqi, ishsizlik, korxonalar, shifokorlar va suv ta’minoti — '
-                                     'rasmiy SIAT ma’lumotlari 2010–2026, hudud va respublika bilan solishtirish.'), code)
+                                     'SIAT rasmiy ma’lumotlari, 2010–2026, hudud va respublika bilan solishtirilgan.'), code)
 
 @app.get('/robots.txt')
 def robots():
@@ -352,7 +352,7 @@ def method_page():
 @app.get('/xarita')
 def atlas_page():
     title = 'Milliy xarita · Ochiq Mahalla'
-    head = f'<title>{title}</title>' + preview_tags(title, '9 471 mahalla bo‘yicha mavzuli qatlamlar: aholi, bog‘chalar, issiqlik, o‘simlik, suv va xavf omillari, 2015–2035.')
+    head = f'<title>{title}</title>' + preview_tags(title, '9 471 ta mahalla bo‘yicha mavzuli qatlamlar: aholi, bog‘chalar, issiqlik, o‘simlik, suv va xavf omillari, 2015–2035.')
     return app.response_class(Path('web/atlas.html').read_text().replace('<title>Ochiq Mahalla</title>', head, 1), mimetype='text/html')
 
 @app.get('/mahalla')
@@ -360,7 +360,7 @@ def atlas_page():
 def mahalla_index():
     """Choose a mahalla: search by name, region > district > mahalla, or the national map."""
     title = 'Mahalla pasportlari · Ochiq Mahalla'
-    return Path('web/mahalla.html').read_text().replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title>' + preview_tags(title, '9 471 mahalla pasporti: nomi bo‘yicha qidiruv, hudud va tuman bo‘yicha tanlov yoki xarita.'))
+    return Path('web/mahalla.html').read_text().replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title>' + preview_tags(title, '9 471 ta mahalla pasporti: nomi bo‘yicha qidiring, hudud va tuman bo‘yicha tanlang yoki xaritadan toping.'))
 
 @app.get('/mahalla/<identifier>')
 def mahalla_page(identifier):

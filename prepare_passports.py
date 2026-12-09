@@ -21,42 +21,42 @@ OUT = Path('web/passport')
 
 # Display order, editorial trilingual labels and passport group (from the Stage 12.3 prototype).
 LABELS = '''ghsl_population_2025|Aholi soni — sun’iy yo‘ldosh modeli (GHSL, 2025)|Население — спутниковая модель (GHSL, 2025)|Population — satellite model (GHSL, 2025)|demo
-population_2026_conditional|Aholi soni, 1-yanvar 2026 (rasmiy tuman jami, taqsimlangan)|Население на 1 января 2026 (официальный итог района, распределён)|Population, 1 January 2026 (official district total, allocated)|demo
+population_2026_conditional|Aholi soni, 2026-yil 1-yanvar (tuman bo‘yicha rasmiy son, taqsimlangan)|Население на 1 января 2026 (официальный итог района, распределён)|Population, 1 January 2026 (official district total, allocated)|demo
 ghsl_population_change|Aholi sonining o‘zgarishi|Изменение численности населения|Population change|demo
-ghsl_built_surface_2025|Qurilgan sirt maydoni|Площадь застроенной поверхности|Built-up surface area|demo
-ghsl_built_change|Qurilgan sirt o‘zgarishi|Изменение застроенной поверхности|Built-up surface change|demo
-landsat_summer_lst|Yozgi yer sirti harorati (Landsat)|Летняя температура поверхности (Landsat)|Summer surface temperature (Landsat)|env
+ghsl_built_surface_2025|Qurilgan maydon|Площадь застроенной поверхности|Built-up surface area|demo
+ghsl_built_change|Qurilgan maydon o‘zgarishi|Изменение застроенной поверхности|Built-up surface change|demo
+landsat_summer_lst|Yozda yer yuzasi harorati (Landsat)|Летняя температура поверхности (Landsat)|Summer surface temperature (Landsat)|env
 sentinel_vegetation_fraction|O‘simlik qoplami ulushi|Доля растительного покрова|Vegetation cover proxy|env
 vegetation_change|O‘simlik qoplami o‘zgarishi|Изменение растительного покрова|Vegetation cover change|env
 modis_ndvi_2025|Yozgi NDVI (MODIS)|Летний NDVI (MODIS)|Summer NDVI (MODIS)|env
-modis_summer_lst_2025|Yozgi yer sirti harorati (MODIS)|Летняя температура поверхности (MODIS)|Summer surface temperature (MODIS)|env
+modis_summer_lst_2025|Yozda yer yuzasi harorati (MODIS)|Летняя температура поверхности (MODIS)|Summer surface temperature (MODIS)|env
 annual_hot_days_2025|Issiq kunlar (≥35°C)|Жаркие дни (≥35°C)|Hot days (≥35°C)|climate
-rain_anomaly_2025|Yog‘in anomaliyasi|Аномалия осадков|Rainfall anomaly|climate
+rain_anomaly_2025|Yog‘inning me’yordan farqi|Аномалия осадков|Rainfall anomaly|climate
 climatic_water_deficit_baseline|Iqlimiy suv tanqisligi|Климатический дефицит влаги|Climatic water deficit|climate
 pdsi_2024|Qurg‘oqchilik indeksi (PDSI)|Индекс засухи (PDSI)|Drought index (PDSI)|climate
 fine_mineral_dust|Mayda mineral chang|Мелкодисперсная минеральная пыль|Fine mineral dust|hazard
-aral_distance|Orol dengizi majmuasigacha masofa|Расстояние до комплекса Аральского моря|Distance to Aral Sea complex|hazard
+aral_distance|Qurigan Orol dengizigacha masofa|Расстояние до комплекса Аральского моря|Distance to Aral Sea complex|hazard
 saline_crop_share|Sho‘rlangan ekin maydoni ulushi|Доля засоленных посевных площадей|Saline cropland share|hazard
-flood_both_model_population|Ikki suv toshqini modelidagi aholi|Население в зоне совпадения двух моделей затопления|Population in overlapping flood models|hazard
+flood_both_model_population|Suv toshqini xavfi ostidagi aholi (ikki model bo‘yicha)|Население в зоне совпадения двух моделей затопления|Population in overlapping flood models|hazard
 district_unemployment|Ishsizlik (tuman)|Безработица (район)|Unemployment (district)|district
 district_wage|Ish haqi (tuman)|Заработная плата (район)|Wages (district)|district
 district_enterprise_density|Korxonalar zichligi (tuman)|Плотность предприятий (район)|Enterprise density (district)|district
-district_housing_water|Uy-joy suv ta’minoti (tuman)|Водоснабжение жилья (район)|Housing water provision (district)|district
+district_housing_water|Uy-joylarning suv bilan ta’minlanishi (tuman)|Водоснабжение жилья (район)|Housing water provision (district)|district
 population_2035_baseline_soato|2035-yil aholi ssenariysi (SOATO)|Сценарий населения 2035 (СОАТО)|2035 population scenario (SOATO)|future
 population_2035_baseline_worldpop|2035-yil aholi ssenariysi (WorldPop)|Сценарий населения 2035 (WorldPop)|2035 population scenario (WorldPop)|future
 hot_days_delta_2035_ssp245|Qo‘shimcha issiq kunlar (SSP2-4.5)|Дополнительные жаркие дни (SSP2-4.5)|Additional hot days (SSP2-4.5)|future
 hot_days_delta_2035_ssp585|Qo‘shimcha issiq kunlar (SSP5-8.5)|Дополнительные жаркие дни (SSP5-8.5)|Additional hot days (SSP5-8.5)|future
-joint_fine_heat_vegetation|Harorat — 20 m o‘simlik bilan qo‘shma tanlama|Температура — совместная выборка с растительностью 20 м|Heat — joint fine vegetation sample|alt
-vegetation_change_fine|O‘simlik o‘zgarishi — 20 m tanlama|Изменение растительности — выборка 20 м|Vegetation change — fine sample|alt'''
+joint_fine_heat_vegetation|Harorat — 20 m aniqlikdagi o‘simlik ma’lumoti bilan|Температура — совместная выборка с растительностью 20 м|Heat — joint fine vegetation sample|alt
+vegetation_change_fine|O‘simlik qoplami o‘zgarishi — 20 m aniqlikda|Изменение растительности — выборка 20 м|Vegetation change — fine sample|alt'''
 
 CAVEATS = {
- 'demo': ['Model bahosi, rasmiy mahalla soni emas. Qurilgan sirt yashash maydoni emas.', 'Модельная оценка, не официальная статистика махалли. Застроенная поверхность не равна жилой площади.', 'Model estimate; not an official local count. Built surface is not floor space.'],
- 'future': ['Ssenariy, aniq prognoz emas. Muqobil modellarni birlashtirmang.', 'Сценарий, не точный прогноз. Не объединяйте альтернативные модели.', 'Scenario, not a deterministic forecast. Do not average alternative models.'],
- 'env': ['Sun’iy yo‘ldosh ko‘rsatkichi. Sirt harorati havo harorati emas; o‘simlik qoplami ekinlarni ham o‘z ichiga oladi.', 'Спутниковый показатель. Температура поверхности не равна температуре воздуха; растительность включает посевы.', 'Satellite-derived; surface temperature is not air temperature, and vegetation includes crops.'],
- 'alt': ['Muqobil tanlama; mustaqil o‘lchov emas.', 'Альтернативная выборка, не независимое измерение.', 'Alternative eligibility view, not an independent measurement.'],
- 'climate': ['Yirik fazoviy kataklar bo‘yicha baho, mahalliy stansiya o‘lchovi emas. Suv balansi ichimlik yoki sug‘orish suvi mavjudligini bildirmaydi.', 'Оценка по крупной сетке, не данные местной станции. Водный баланс не равен доступности питьевой или оросительной воды.', 'Coarse gridded estimate, not a local station reading. Water balance is not water supply.'],
- 'hazard': ['Model yoki fazoviy proksi; kuzatilgan zarar yoki shaxsiy ta’sir emas.', 'Модель или пространственный прокси, не наблюдаемый ущерб и не личная экспозиция.', 'Model or spatial proxy, not observed damage or personal exposure.'],
- 'district': ['Tuman ma’lumoti, mahalla statistikasi emas. Birlamchi SIAT metama’lumotlari tekshirilishi kerak.', 'Данные района, не статистика махалли. Необходима проверка первичных метаданных SIAT.', 'District context, not mahalla statistics. Original SIAT metadata requires verification.']}
+ 'demo': ['Model bahosi, rasmiy mahalla statistikasi emas. Qurilgan maydon yashash maydoni degani emas.', 'Модельная оценка, не официальная статистика махалли. Застроенная поверхность не равна жилой площади.', 'Model estimate; not an official local count. Built surface is not floor space.'],
+ 'future': ['Ssenariy, aniq prognoz emas. Turli modellar natijalarini birlashtirmang.', 'Сценарий, не точный прогноз. Не объединяйте альтернативные модели.', 'Scenario, not a deterministic forecast. Do not average alternative models.'],
+ 'env': ['Sun’iy yo‘ldosh ma’lumoti. Yer yuzasi harorati havo harorati emas; o‘simlik qoplamiga ekinlar ham kiradi.', 'Спутниковый показатель. Температура поверхности не равна температуре воздуха; растительность включает посевы.', 'Satellite-derived; surface temperature is not air temperature, and vegetation includes crops.'],
+ 'alt': ['Muqobil ko‘rinish; mustaqil o‘lchov emas.', 'Альтернативная выборка, не независимое измерение.', 'Alternative eligibility view, not an independent measurement.'],
+ 'climate': ['Yirik kataklar bo‘yicha baho, mahalliy meteostansiya o‘lchovi emas. Suv balansi ichimlik yoki sug‘orish suvi borligini bildirmaydi.', 'Оценка по крупной сетке, не данные местной станции. Водный баланс не равен доступности питьевой или оросительной воды.', 'Coarse gridded estimate, not a local station reading. Water balance is not water supply.'],
+ 'hazard': ['Model yoki bilvosita ko‘rsatkich; kuzatilgan zarar yoki odamlarga bevosita ta’sir emas.', 'Модель или пространственный прокси, не наблюдаемый ущерб и не личная экспозиция.', 'Model or spatial proxy, not observed damage or personal exposure.'],
+ 'district': ['Tuman ma’lumoti, mahalla statistikasi emas. SIATning birlamchi metama’lumotlarini tekshirish kerak.', 'Данные района, не статистика махалли. Необходима проверка первичных метаданных SIAT.', 'District context, not mahalla statistics. Original SIAT metadata requires verification.']}
 STRATIFIED = {'sentinel_vegetation_fraction', 'vegetation_change', 'vegetation_change_fine', 'joint_fine_heat_vegetation'}
 STATUS = {'eligible': 0, 'missing': 1, 'not_eligible': 2}
 YEARS = [2021, 2022, 2023, 2024, 2025]
@@ -65,16 +65,16 @@ HISTORY = [('hot35', ['Issiq kunlar (≥35°C)', 'Жаркие дни (≥35°C)
            ('rain_mm', ['Yillik yog‘in', 'Годовые осадки', 'Annual rainfall'], 'mm', 'CHIRPS')]
 # Early-warning screening signals (bit flags). Thresholds reproduce the research stages; none is a risk probability.
 SIGNALS = [
- ('compound', ['Bir vaqtda kamida ikki ekologik bosim', 'Не менее двух экологических нагрузок одновременно', 'Two or more environmental pressures'],
-  ['Issiq kunlar ko‘payishi, yog‘in tanqisligi va o‘simlik pasayishidan kamida ikkitasi (2025, 25% chekka).', 'Не менее двух из трёх: рост жарких дней, дефицит осадков, снижение растительности (2025, 25% хвост).', 'At least two of three conditions: an increase in hot days, a rainfall deficit and a decline in vegetation (2025; adverse 25% tail).']),
- ('compound_robust', ['Barqaror: barcha chegaralarda saqlanadi', 'Устойчиво при всех порогах', 'Robust across all thresholds'],
-  ['20%, 25% va 30% chegaralarning barchasida aniqlangan.', 'Выявлено при порогах 20%, 25% и 30%.', 'Identified at each of the 20%, 25% and 30% thresholds.']),
- ('combined', ['Ekologik bosim + tuman ijtimoiy-iqtisodiy zaifligi', 'Экологическая нагрузка + социально-экономическая уязвимость района', 'Environmental pressure + district socioeconomic vulnerability'],
-  ['Barcha uch chegarada; ijtimoiy qism tuman darajasidagi eksperimental indeks (HIZI).', 'При всех трёх порогах; социальная часть — экспериментальный районный индекс (HIZI).', 'At all three cut-offs; the socioeconomic part is an experimental district-level index (HIZI).']),
- ('heat_green', ['Issiq sirt va kam o‘simlik (2025-yil yozi)', 'Жаркая поверхность и мало растительности (лето 2025)', 'High surface temperature and low vegetation (summer 2025)'],
-  ['Landsat harorati yuqori chorakda va Sentinel-2 o‘simlik ulushi quyi chorakda (7 329 taqqoslanadigan mahalla).', 'Температура Landsat в верхнем квартиле и доля растительности Sentinel-2 в нижнем (7 329 сопоставимых махаллей).', 'Landsat surface temperature in the top quartile and Sentinel-2 vegetation in the bottom quartile (7,329 comparable mahallas).']),
- ('veg_loss', ['O‘simlik qoplami ≥5 f.b. kamaygan', 'Растительный покров сократился на ≥5 п.п.', 'Vegetation cover down ≥5 pp'],
-  ['2019–20 va 2024–26 yozlari taqqoslandi; ekinlar ham kiradi.', 'Сравнение лета 2019–20 и 2024–26; включает посевы.', 'Comparison of summers 2019–20 and 2024–26; cropland is included.'])]
+ ('compound', ['Bir vaqtda kamida ikkita ekologik muammo', 'Не менее двух экологических нагрузок одновременно', 'Two or more environmental pressures'],
+  ['Issiq kunlar ko‘payishi, yog‘in kamligi va o‘simlik qoplami qisqarishidan kamida ikkitasi (2025; eng noqulay 25%).', 'Не менее двух из трёх: рост жарких дней, дефицит осадков, снижение растительности (2025, 25% хвост).', 'At least two of three conditions: an increase in hot days, a rainfall deficit and a decline in vegetation (2025; adverse 25% tail).']),
+ ('compound_robust', ['Barqaror: barcha chegaraviy qiymatlarda saqlanadi', 'Устойчиво при всех порогах', 'Robust across all thresholds'],
+  ['20%, 25% va 30% chegaraviy qiymatlarning har birida aniqlangan.', 'Выявлено при порогах 20%, 25% и 30%.', 'Identified at each of the 20%, 25% and 30% thresholds.']),
+ ('combined', ['Ekologik muammo + tumanning ijtimoiy-iqtisodiy zaifligi', 'Экологическая нагрузка + социально-экономическая уязвимость района', 'Environmental pressure + district socioeconomic vulnerability'],
+  ['Uchala chegaraviy qiymatda; ijtimoiy qismi — tuman bo‘yicha tajribaviy indeks (HIZI).', 'При всех трёх порогах; социальная часть — экспериментальный районный индекс (HIZI).', 'At all three cut-offs; the socioeconomic part is an experimental district-level index (HIZI).']),
+ ('heat_green', ['Issiq yuza va kam o‘simlik (2025-yil yozi)', 'Жаркая поверхность и мало растительности (лето 2025)', 'High surface temperature and low vegetation (summer 2025)'],
+  ['Landsat harorati eng yuqori chorakda, Sentinel-2 o‘simlik ulushi esa eng quyi chorakda (taqqoslash mumkin bo‘lgan 7 329 mahalla).', 'Температура Landsat в верхнем квартиле и доля растительности Sentinel-2 в нижнем (7 329 сопоставимых махаллей).', 'Landsat surface temperature in the top quartile and Sentinel-2 vegetation in the bottom quartile (7,329 comparable mahallas).']),
+ ('veg_loss', ['O‘simlik qoplami ≥5 foiz punktga kamaygan', 'Растительный покров сократился на ≥5 п.п.', 'Vegetation cover down ≥5 pp'],
+  ['2019–2020 va 2024–2026-yillar yozi solishtirildi; ekinlar ham hisobga olingan.', 'Сравнение лета 2019–20 и 2024–26; включает посевы.', 'Comparison of summers 2019–20 and 2024–26; cropland is included.'])]
 
 
 def num(x):
