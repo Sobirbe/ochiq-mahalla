@@ -39,7 +39,7 @@ const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 let OVERLAP=[],MERGED=null,OGIR=false;
 // Mahallas that a regional council decision abolished or merged into another (research/mergers).
 function mergedNote(){if(!MERGED)return null;const [to,key,entry,fuzzy]=MERGED.row,src=MERGED.sources[key];
- const norm=x=>String(x).toLocaleLowerCase().replace(/[ʻʼ‘’'`\s.-]/g,'');
+ const norm=x=>(window.UZS?UZS.fold(x):String(x).toLocaleLowerCase()).replace(/[ʻʼ‘’'`\s.-]/g,'');
  const link=n=>{const hit=Object.entries(D.mahallas).find(([id,r])=>id!==ID&&norm(r[0])===norm(n));return hit?h('a',{href:'/mahalla/'+hit[0]+'?lang='+lang},n):n};
  return h('p',{class:'om-note om-note-merged'},h('strong',null,t('Birlashtirilgan mahalla: ','Объединённая махалля: ','Merged mahalla: ')),
   t('rasmiy qarorga ko‘ra bu mahalla tugatilib, ','по официальному решению эта махалля упразднена и присоединена к ','by an official decision this mahalla was abolished and joined to '),
@@ -182,7 +182,7 @@ function schoolsTab(){
 function drawSchoolMap(){
  const el=document.getElementById('omSchoolMap');if(!el||!el.isConnected||!geometry||!SCH||SCH.error||!window.L)return;
  if(schoolMap){try{schoolMap.remove()}catch{}schoolMap=null}
- const ns=nearSchools(),poly=L.geoJSON(geometry,{style:{color:'#D97706',weight:3,fillColor:'#4F9C7A',fillOpacity:.15}}),b=poly.getBounds();
+ const ns=nearSchools(),poly=L.geoJSON(geometry,{style:{color:'#A3213D',weight:3,fillColor:'#A3213D',fillOpacity:.08}}),b=poly.getBounds();
  if(ns)for(const x of [...ns.inside,...ns.near])b.extend([x.p[1],x.p[0]]);
  schoolMap=L.map(el,{scrollWheelZoom:false});schoolMap.fitBounds(b,{padding:[18,18],maxZoom:16});  // a view first, then the layers
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap · Giga'}).addTo(schoolMap);
@@ -245,7 +245,7 @@ function overview(){
  const rankNote=x=>x?t(`tumanda ${x[0]}-o‘rin (${x[1]} mahalladan)`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district`):null;
  return h('section',{class:'om-overview'},
   h('div',{class:'om-bigmap-wrap'},h('div',{id:'omBigMap',class:'om-bigmap',role:'img','aria-label':t('Mahalla va tumandagi qo‘shni mahallalar xaritasi','Карта махалли и соседних махаллей района','Map of the mahalla and neighbouring mahallas in the district')}),
-   h('p',{class:'om-bigmap-hint'},t('To‘q sariq — shu mahalla. Qo‘shni mahallani bosib, uning pasportini oching.','Оранжевым — эта махалля. Нажмите на соседнюю махаллю, чтобы открыть её паспорт.','Orange: this mahalla. Click a neighbouring mahalla to open its passport.'))),
+   h('p',{class:'om-bigmap-hint'},t('Qizil chegara — shu mahalla. Qo‘shni mahallani bosib, uning pasportini oching.','Красная граница — эта махалля. Нажмите на соседнюю махаллю, чтобы открыть её паспорт.','Red outline: this mahalla. Click a neighbouring mahalla to open its passport.'))),
   h('div',{class:'om-facts-col'},
    fact(t('Mahallaning taxminiy aholisi, 2026','Оценка населения махалли, 2026','Estimated mahalla population, 2026'),p26==null?'—':num(p26,0),t('kishi · rasmiy tuman jamidan','человек · из официального итога района','people · from the official district total')+(rk.pop?' · '+rankNote(rk.pop):''),true),
    h('div',{class:'om-facts-row'},
@@ -316,7 +316,7 @@ function drawBigMap(){
  bigMap=L.map(el,{scrollWheelZoom:false,attributionControl:true});
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(bigMap);
  let mine=null;
- L.geoJSON(FC,{style:f=>String(f.properties.id)===ID?{color:'#D97706',weight:3.5,fillColor:'#F59E0B',fillOpacity:.28}:{color:'#0F5A4A',weight:1,opacity:.7,fillColor:'#4F9C7A',fillOpacity:.06},
+ L.geoJSON(FC,{style:f=>String(f.properties.id)===ID?{color:'#A3213D',weight:3.5,fillColor:'#A3213D',fillOpacity:.12}:{color:'#55605D',weight:1,opacity:.7,fillColor:'#FBFAF5',fillOpacity:.15},
   onEachFeature:(f,l)=>{const id=String(f.properties.id);if(id===ID){mine=l;return}
    l.bindTooltip(f.properties.name||id,{sticky:true});l.on('mouseover',()=>l.setStyle({fillOpacity:.22}));l.on('mouseout',()=>l.setStyle({fillOpacity:.06}));
    l.on('click',()=>{location.href='/mahalla/'+id+'?lang='+lang})}}).addTo(bigMap);
@@ -444,7 +444,7 @@ function drawMap(){
  if(miniMap)miniMap.remove();
  miniMap=L.map(el,{zoomControl:false,attributionControl:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false});
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(miniMap);
- const layer=L.geoJSON(geometry,{style:{color:'#D97706',weight:3,fillColor:'#4F9C7A',fillOpacity:.25}}).addTo(miniMap);
+ const layer=L.geoJSON(geometry,{style:{color:'#A3213D',weight:3,fillColor:'#A3213D',fillOpacity:.12}}).addTo(miniMap);
  miniMap.fitBounds(layer.getBounds(),{padding:[16,16]});
 }
 for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);if(M)(ID?render:renderChooser)()});

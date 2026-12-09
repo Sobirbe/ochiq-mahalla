@@ -14,7 +14,7 @@ function closeAll(except){for(const d of document.querySelectorAll('.om-dd[open]
 let wired=false;
 function wire(){if(wired)return;wired=true;
  document.addEventListener('click',e=>{if(!e.target.closest('.om-dd'))closeAll()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=document.querySelector('.om-dd[open]');if(o){o.open=false;o.querySelector('summary').focus()}}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const tp=document.querySelector('.om-top.is-open');if(tp&&!document.querySelector('.om-dd[open]')){tp.classList.remove('is-open');const b=document.getElementById('omMenuBtn');if(b){b.setAttribute('aria-expanded','false');b.focus()}}const o=document.querySelector('.om-dd[open]');if(o){o.open=false;o.querySelector('summary').focus()}}});
 }
 // opts: {lang, t(uz,ru,en), page, mahalla (id), district (code)}
 function render(opts){
@@ -49,6 +49,10 @@ function render(opts){
   link(q('/xarita',mid?{m:mid}:null),t('Xarita','Карта','Map'),sec==='map'),
   link(dcode?q('/tuman/'+dcode):q('/hudud'),t('Hududlar','Регионы','Regions'),sec==='areas'),
   topics,data);
+ const tag=document.getElementById('omTagline');if(tag)tag.textContent=t('O‘zbekiston mahallalari atlasi','Атлас махаллей Узбекистана','Atlas of Uzbekistan’s mahallas');
+ const sk=document.getElementById('omSkip');if(sk)sk.textContent=t('Asosiy qismga o‘tish','Перейти к содержанию','Skip to content');
+ const mb=document.getElementById('omMenuBtn');
+ if(mb){mb.textContent=t('Menyu','Меню','Menu');mb.setAttribute('aria-label',t('Menyu','Меню','Menu'));if(!mb.dataset.w){mb.dataset.w=1;mb.addEventListener('click',()=>{const top=mb.closest('.om-top'),o=!top.classList.contains('is-open');top.classList.toggle('is-open',o);mb.setAttribute('aria-expanded',o)})}}
  wire();
 }
 window.OMNav={render};

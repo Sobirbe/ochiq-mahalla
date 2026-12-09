@@ -1,7 +1,7 @@
 FROM node:22-alpine AS assets
 WORKDIR /build
-RUN npm install --ignore-scripts leaflet@1.9.4 xlsx@0.18.5 @fontsource/inter@5 @fontsource/space-grotesk@5 \
- && mkdir fonts && cp node_modules/@fontsource/inter/files/inter-*-[4-7]00-normal.woff2 node_modules/@fontsource/space-grotesk/files/space-grotesk-*-[67]00-normal.woff2 fonts/
+RUN npm install --ignore-scripts leaflet@1.9.4 xlsx@0.18.5 @fontsource/inter@5 @fontsource/source-serif-4@5 \
+ && mkdir fonts && cp node_modules/@fontsource/inter/files/inter-*-[4-7]00-normal.woff2 node_modules/@fontsource/source-serif-4/files/source-serif-4-*-[467]00-normal.woff2 node_modules/@fontsource/source-serif-4/files/source-serif-4-*-400-italic.woff2 fonts/
 FROM python:3.12-slim
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
