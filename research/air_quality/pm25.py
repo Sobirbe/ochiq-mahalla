@@ -15,7 +15,7 @@ import netCDF4
 
 OUT = Path('research/air_quality'); OUT.mkdir(parents=True, exist_ok=True)
 TMP = Path('inputs'); TMP.mkdir(exist_ok=True)
-BUCKET = 'https://v6.gl.02.04.s3.us-west-2.amazonaws.com'
+BUCKET = 'https://s3.us-west-2.amazonaws.com/v6.gl.02.04'  # path style: the bucket name has dots
 REV = '57b7cf0b79360e37fc6e34567146b7955b1263f9'
 BOX = (55.8, 37.0, 73.3, 45.7)  # lon0, lat0, lon1, lat1
 FIRST = int(os.environ.get('FIRST_YEAR', '2015'))
