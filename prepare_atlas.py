@@ -246,7 +246,7 @@ def split(v, meta):
     dump("l/wp.json", checked(v["wp"]))
 
 
-HERO_RAMP = ["#2a6253", "#2f6a55", "#4c9468", "#8fca78", "#dff58e"]  # night-lights style on the dark hero
+HERO_RAMP = ["#DCE6EC", "#A9C6DA", "#6D9FC4", "#3A73A8", "#1B4479"]  # light to dark on the paper home page (same order as insight.js HERO_RAMP)
 
 
 def hero(v, geoms):
@@ -281,7 +281,7 @@ def hero(v, geoms):
                 continue
             seg = [f"M{q[0][0]:g} {q[0][1]:g}"] + [f"l{b[0] - a[0]:g} {b[1] - a[1]:g}" for a, b in zip(q, q[1:])]
             paths[c].append("".join(seg) + "z")
-    colours = HERO_RAMP + ["#1a3f36"]
+    colours = HERO_RAMP + ["#E4DFD2"]
     body = "".join(f'<path fill="{col}" stroke="{col}" d="{"".join(p)}"/>' for col, p in zip(colours, paths) if p)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
            f'aria-label="Map of Uzbekistan mahallas by population density">'

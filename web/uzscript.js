@@ -70,5 +70,9 @@ function watch(getLang){
  run([document.body]);
  const t=document.title;if(mode())document.title=convert(t,mode());
 }
-window.UZS={convert,watch,newLatin,cyrWord};
+// Search key that ignores the script: 1995 Latin, 2026 Latin, Uzbek or Russian Cyrillic all fold to the same letters
+// (Russian spelling writes х for both x and h, к for both k and q, so those pairs fold together).
+const FOLD={а:'a',б:'b',в:'v',г:'g',ғ:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',қ:'k',л:'l',м:'m',н:'n',о:'o',ў:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ҳ:'x',ц:'s',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ö:'o',ğ:'g',ş:'sh',ç:'ch'};
+function fold(x){return String(x).toLowerCase().replace(/[а-яёўқғҳöğşç]/g,c=>FOLD[c]??c).replace(/[ʻʼ‘’'`]/g,'').replace(/h/g,'x').replace(/q/g,'k').replace(/ts/g,'s')}
+window.UZS={convert,watch,newLatin,cyrWord,fold};
 })();

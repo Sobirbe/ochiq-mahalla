@@ -277,7 +277,7 @@ const T={what:['Bu nima','Что это','What it is'],how:['Qanday hisoblanadi'
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 function body(key,lang){const g=G[key];if(!g)return null;const i=Math.max(0,LANGS.indexOf(lang));
  return [['what',g.what],['how',g.how],['use',g.use],['intl',g.intl]].filter(([,v])=>v&&v[i]&&v[i]!=='—').map(([k,v])=>el('div',{class:'omg-row'},el('dt',null,T[k][i]),el('dd',null,v[i])))
-  .concat(el('div',{class:'omg-row'},el('dt',null,T.src[i]),el('dd',null,g.src.map((s,j)=>[j?' · ':'',el('a',{href:S[s][1],target:'_blank',rel:'noopener'},S[s][0])]))))}
+  .concat(el('div',{class:'omg-row'},el('dt',null,T.src[i]),el('dd',null,g.src.map((s,j)=>[j?' · ':'',el('a',{class:'om-cite',href:S[s][1],target:'_blank',rel:'noopener'},S[s][0])]))))}
 let pop=null;
 function close(){if(pop){pop.remove();pop=null;document.removeEventListener('keydown',esc,true);document.removeEventListener('pointerdown',outside,true)}}
 function esc(e){if(e.key==='Escape'){e.stopPropagation();const b=pop&&pop._btn;close();b&&b.focus()}}
@@ -299,13 +299,13 @@ function button(key,title,lang){if(!G[key])return null;const i=Math.max(0,LANGS.
  return el('button',{type:'button',class:'omg-i','aria-label':T.info[i]+': '+(title||key),onclick:ev=>{ev.preventDefault();ev.stopPropagation();pop&&pop._btn===ev.currentTarget?close():open(ev.currentTarget,key,title,lang)}},'i')}
 window.OMG={entries:G,sources:S,evidence:EVIDENCE,labels:T,has:k=>!!G[k],button,body,close};
 // Styles live here so every page gets them with the script.
-const css=`.omg-i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-width:22px;border-radius:50%;border:1.5px solid #8aa59a;background:#fff;color:#0F5A4A;font:700 12px/1 Georgia,serif;font-style:italic;cursor:pointer;vertical-align:middle;margin-left:6px;padding:0;position:relative}
+const css=`.omg-i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;min-width:22px;border-radius:50%;border:1.5px solid #857D6A;background:#FBFAF5;color:#1C2526;font:600 12px/1 'Source Serif 4',Georgia,serif;font-style:italic;cursor:pointer;vertical-align:middle;margin-left:6px;padding:0;position:relative}
 .omg-i::after{content:'';position:absolute;inset:-11px}
-.omg-i:hover,.omg-i:focus-visible{background:#0F5A4A;color:#fff;border-color:#0F5A4A;outline:none}
-.omg-pop{position:absolute;z-index:3000;background:#fff;color:#13302A;border:1px solid #DCE4DD;border-radius:12px;box-shadow:0 10px 32px rgba(15,40,32,.22);padding:12px 14px 12px;font:13.5px/1.45 Inter,system-ui,sans-serif;max-height:70vh;overflow:auto}
+.omg-i:hover,.omg-i:focus-visible{background:#1C2526;color:#fff;border-color:#1C2526}.omg-i:focus-visible{outline:2px solid #A3213D;outline-offset:2px}
+.omg-pop{position:absolute;z-index:3000;background:#FBFAF5;color:#1C2526;border:1px solid #CFC8B8;border-radius:4px;box-shadow:0 10px 32px rgba(15,40,32,.22);padding:12px 14px 12px;font:13.5px/1.45 Inter,system-ui,sans-serif;max-height:70vh;overflow:auto}
 .omg-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:6px}.omg-head strong{font-size:14.5px}
-.omg-x{border:0;background:#EEF2EC;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer;flex:none}
-.omg-pop dl{margin:0}.omg-row{padding:6px 0;border-top:1px solid #EEF2EC}.omg-row dt{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#55665F;margin-bottom:1px}.omg-row dd{margin:0}
-.omg-row a{color:#0F5A4A}.omg-more{display:inline-block;margin-top:8px;font-weight:600;color:#0F5A4A}`;
+.omg-x{border:0;background:#ECE7DA;border-radius:50%;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer;flex:none}
+.omg-pop dl{margin:0}.omg-row{padding:6px 0;border-top:1px solid #ECE7DA}.omg-row dt{font-size:12.5px;font-weight:600;color:#55605D;margin-bottom:1px}.omg-row dd{margin:0}
+.omg-row a{color:#1C2526}.omg-more{display:inline-block;margin-top:8px;font-weight:600;color:#1C2526}`;
 document.head.append(el('style',null,css));
 })();
