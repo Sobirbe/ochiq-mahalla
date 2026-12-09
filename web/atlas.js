@@ -65,7 +65,7 @@ function buildLayers(){
   if(ind.group==='alt'||ind.hidden||ind.key==='population_2026_conditional')return;
   const st=STYLE[ind.key]||['blue'];
   const key=ind.key,hist={annual_hot_days_2025:'hot35',modis_ndvi_2025:'ndvi'}[key];
-  const lay={id:key,group:ind.group,label:ind.label,unit:ind.unit,kind:badgeKind(ind),load:async function(){this.values=await file('ind_'+key)},period:ind.period,source:ind.caveat||ind.evidence,
+  const lay={id:key,group:ind.group,label:ind.label,unit:ind.unit,kind:badgeKind(ind),load:async function(){this.values=await file('ind_'+key)},period:ind.period_i18n||ind.period,source:ind.caveat||ind.evidence,
    ramp:st[0]==='div'?null:st[0],reverse:st[1],div:st[0]==='div',agg:COUNT_UNITS.includes(ind.unit)?'sum':'median',caveat:ind.caveat};
   if(hist){const hm=M.history.find(x=>x.key===hist);lay.years=hm.years;lay.load=async function(){this.series=await seriesFile('hist_'+hist)};lay.period=hm.years[0]+'–'+hm.years.at(-1);lay.source=hm.source}
   if(ind.group==='district')lay.agg='first';
@@ -194,7 +194,7 @@ function groupName(i){if(level==='tuman')return M.districts[V.dist[i]][0];if(lev
 function subName(i){const d=M.districts[V.dist[i]];return level==='hudud'?t('Hudud','Регион','Region'):level==='tuman'?M.regions[d[1]]:d[0]+' · '+M.regions[d[1]]}
 function unitFor(lay){return mode==='change'&&lay.years?(lay.changePct?'%':lay.unit==='fraction'?'pp':lay.unit):lay.unit}
 function valueText(v,lay,short){const u=unitFor(lay);const s=fmt(v,u,short);return mode==='change'&&lay.years&&v!=null&&v>0?'+'+s:s}
-function yearLabel(){const lay=layer;if(!lay.years)return lay.period;const y=lay.years[year];return mode==='change'?lay.years[0]+'→'+y:String(y)}
+function yearLabel(){const lay=layer;if(!lay.years)return Array.isArray(lay.period)?pick(lay.period):lay.period;const y=lay.years[year];return mode==='change'?lay.years[0]+'→'+y:String(y)}
 
 function setState(push){
  const u=new URL(location.href);const p=u.searchParams;p.delete('locate');p.set('lang',lang);p.set('layer',layer.id);
