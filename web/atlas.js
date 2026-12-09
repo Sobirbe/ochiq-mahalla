@@ -470,7 +470,8 @@ function renderDetail(){
   level!=='mahalla'?h('div',{class:'om-detail-actions om-detail-profile'},h('a',{class:'om-btn om-btn-primary',href:(level==='tuman'?'/tuman/'+V.dist[i]:'/hudud/'+regionOf(i))+'?lang='+lang},level==='tuman'?t('Tuman profili (rasmiy statistika)','Профиль района (офиц. статистика)','District profile (official statistics)'):t('Hudud profili (rasmiy statistika)','Профиль региона (офиц. статистика)','Region profile (official statistics)'))):'',
   h('div',{class:'om-detail-actions'},h('a',{class:'om-btn'+(level==='mahalla'?' om-btn-primary':''),href:'/mahalla/'+encodeURIComponent(id)+'?lang='+lang},level==='mahalla'?t('To‘liq pasport','Полный паспорт','Full passport'):t('Mahalla pasporti','Паспорт махалли','Mahalla profile')),
    h('a',{class:'om-btn',href:compareHref(id)},t('Taqqoslash','Сравнить','Compare')),
-   h('button',{type:'button',class:'om-btn',onclick:()=>zoomTo([i],15)},t('Yaqinlashtirish','Приблизить','Zoom in'))));
+   h('button',{type:'button',class:'om-btn',onclick:()=>zoomTo([i],15)},t('Yaqinlashtirish','Приблизить','Zoom in'))),
+  level==='mahalla'&&window.OMReport?h('p',{class:'om-detail-report'},h('button',{type:'button',class:'om-linkbtn',onclick:e=>OMReport.open({place:V.name[i]+', '+M.districts[V.dist[i]][0],id,returnFocus:e.currentTarget})},t('Chegara, nom yoki raqamda xato bormi? Xabar bering','Ошибка в границе, названии или цифрах? Сообщите','Wrong boundary, name or figure? Tell us'))):null);
  d.hidden=false;d.classList.toggle('is-min',sheetMin);d.setAttribute('aria-labelledby','detailName');
 }
 

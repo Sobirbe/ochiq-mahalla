@@ -4,6 +4,7 @@ from html import escape
 import io
 import json
 import mimetypes
+import re
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
@@ -50,7 +51,25 @@ def contact():
 def admin():
     if not stats.authorised(request.args.get('token')):
         abort(404)
-    return app.response_class(stats.admin_html(min(365, max(1, request.args.get('days', 30, type=int)))), mimetype='text/html')
+    return app.response_class(stats.admin_html(min(365, max(1, request.args.get('days', 30, type=int))), request.args.get('token', '')), mimetype='text/html')
+
+@app.get('/admin/messages.csv')
+def admin_messages_csv():
+    """All contact messages and error reports as CSV (Excel-friendly), newest first. ?topic=error for reports only."""
+    if not stats.authorised(request.args.get('token')):
+        abort(404)
+    topic = request.args.get('topic')
+    con = stats.db()
+    sql = 'SELECT at, topic, name, org, email, lang, page, body FROM messages' + (' WHERE topic=?' if topic else '') + ' ORDER BY rowid DESC'
+    rows = con.execute(sql, (topic,) if topic else ()).fetchall()
+    con.close()
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(['received', 'topic', 'name', 'org', 'email', 'lang', 'page', 'message'])
+    w.writerows(rows)
+    return app.response_class('\ufeff' + buf.getvalue(), mimetype='text/csv',
+                              headers={'Content-Disposition': f'attachment; filename=ochiq-mahalla-{topic or "messages"}.csv'})
+
 
 DIRECTORY_PARAMS = ('view', 'region', 'district', 'mahalla', 'pin')
 
@@ -244,6 +263,61 @@ def preview_tags(title, description):
             f'<meta name="twitter:card" content="summary_large_image">')
 
 
+# --- Search engines: Uzbek Cyrillic names, language versions, canonical links -------------------------------
+_APOS = "‘ʻ'`"
+_LAT = dict(zip('abdefghijklmnopqrstuvxyzcw', 'абдефгҳижклмнопқрстувхйзсв'))
+_LAT['h'] = 'ҳ'
+
+
+def uz_cyr_word(w):
+    """1995 Uzbek Latin -> Uzbek Cyrillic for one word (same rules as web/uzscript.js, without the loanword list)."""
+    lower = w.lower()
+    up = w[:1] != lower[:1]
+    s = lower
+    for a in _APOS:
+        s = s.replace('o' + a, 'ў').replace('g' + a, 'ғ')
+    s = s.replace('’', 'ъ').replace('ʼ', 'ъ')
+    for a, b in (('sh', 'ш'), ('ch', 'ч'), ('yo', 'ё'), ('yu', 'ю'), ('ya', 'я')):
+        s = s.replace(a, b)
+    if s.startswith('ye'):
+        s = 'е' + s[2:]
+    s = re.sub(r'([аоуиеўэ])ye', r'\1е', s)
+    if s.startswith('e'):
+        s = 'э' + s[1:]
+    s = re.sub(r'([аоуиеўэё])e', r'\1э', s)
+    s = ''.join(_LAT.get(c, c) for c in s)
+    return s[:1].upper() + s[1:] if up else s
+
+
+def uz_cyr(text):
+    """Uzbek Latin text -> Uzbek Cyrillic; the brand name stays as written."""
+    conv = lambda part: re.sub(r"[A-Za-z‘ʻ'`’ʼ]+", lambda m: uz_cyr_word(m.group(0)), part)
+    return 'Ochiq Mahalla'.join(conv(x) for x in text.split('Ochiq Mahalla'))
+
+
+HTML_LANG = {'uz': 'uz', 'uzc': 'uz-Cyrl', 'ru': 'ru', 'en': 'en'}
+
+
+def page_lang():
+    lang = request.args.get('lang', 'uz')
+    return lang if lang in HTML_LANG else 'uz'
+
+
+def seo_links(path=None):
+    """Canonical link for this language version and hreflang links to the other three."""
+    root = request.url_root.rstrip('/')
+    path = path or request.path
+    url = lambda l: escape(root + path + ('' if l == 'uz' else ('&' if '?' in path else '?') + 'lang=' + l))
+    out = f'<link rel="canonical" href="{url(page_lang())}">'
+    out += ''.join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{url(l)}">' for l in HTML_LANG)
+    return out + f'<link rel="alternate" hreflang="x-default" href="{url("uz")}">'
+
+
+def with_seo(html, path=None):
+    return (html.replace('<html lang="uz">', f'<html lang="{HTML_LANG[page_lang()]}">', 1)
+                .replace('</head>', seo_links(path) + '</head>', 1))
+
+
 PAGE_META = {
     'guide': ('Qo‘llanma: Ochiq Mahalla’dan qanday foydalanish',
               'Sayt nima uchun kerak, mahalla pasportini qanday o‘qish, mediana, iqlim xavfi, erta ogohlantirish va boshqa atamalar — oddiy tilda.'),
@@ -271,7 +345,7 @@ def insight_page(page, meta=None, district=''):
     html = (Path('web/insight.html').read_text()
             .replace('data-page=""', f'data-page="{page}" data-district="{escape(district)}"')
             .replace('<title>Ochiq Mahalla</title>', head))
-    return app.response_class(html, mimetype='text/html')
+    return app.response_class(with_seo(html), mimetype='text/html')
 
 @app.get('/ogohlantirish')
 def warning_page():
@@ -353,14 +427,14 @@ def method_page():
 def atlas_page():
     title = 'Milliy xarita · Ochiq Mahalla'
     head = f'<title>{title}</title>' + preview_tags(title, '9 471 ta mahalla bo‘yicha mavzuli qatlamlar: aholi, bog‘chalar, issiqlik, o‘simlik, suv va xavf omillari, 2015–2035.')
-    return app.response_class(Path('web/atlas.html').read_text().replace('<title>Ochiq Mahalla</title>', head, 1), mimetype='text/html')
+    return app.response_class(with_seo(Path('web/atlas.html').read_text().replace('<title>Ochiq Mahalla</title>', head, 1), '/xarita'), mimetype='text/html')
 
 @app.get('/mahalla')
 @app.get('/mahalla/')
 def mahalla_index():
     """Choose a mahalla: search by name, region > district > mahalla, or the national map."""
     title = 'Mahalla pasportlari · Ochiq Mahalla'
-    return Path('web/mahalla.html').read_text().replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title>' + preview_tags(title, '9 471 ta mahalla pasporti: nomi bo‘yicha qidiring, hudud va tuman bo‘yicha tanlang yoki xaritadan toping.'))
+    return with_seo(Path('web/mahalla.html').read_text().replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title>' + preview_tags(title, '9 471 ta mahalla pasporti: nomi bo‘yicha qidiring, hudud va tuman bo‘yicha tanlang yoki xaritadan toping.')), '/mahalla')
 
 @app.get('/mahalla/<identifier>')
 def mahalla_page(identifier):
@@ -369,11 +443,40 @@ def mahalla_page(identifier):
     if not code:
         abort(404)
     row = passport_district(code)['mahallas'][identifier]
-    district, region = passport_meta()['districts'][code][:2]
-    title = escape(f"{row[0]} · {district} · Ochiq Mahalla")
-    html = Path('web/mahalla.html').read_text()
-    description = escape(f"{row[0]} mahallasi ({district}): aholi, bog‘chalar, issiqlik, o‘simlik, suv va xavf omillari — tuman va respublika bilan solishtirish.")
-    return (html.replace('<title>Ochiq Mahalla</title>', f'<title>{title}</title>' + preview_tags(title, description))
+    meta = passport_meta()
+    district, region_key = meta['districts'][code][:2]
+    region = meta['regions'].get(region_key, '')
+    name = row[0].replace('ʻ', '‘')
+    pop_i = [i['key'] for i in meta['indicators']].index('population_2026_conditional')
+    pop = row[1][pop_i] if row[1][pop_i] is not None else None
+    pop_s = f'{round(pop):,}'.replace(',', '\u00a0') if pop else None
+    area = f'{row[5]:.2f}'.replace('.', ',') if isinstance(row[5], (int, float)) else None
+    lang = page_lang()
+    cname, cdist, creg = uz_cyr(name), uz_cyr(district), uz_cyr(region)
+    if lang == 'ru':
+        title = f'Махалля «{cname}», {cdist} — паспорт · Ochiq Mahalla'
+        lead = f'Махалля «{cname}» ({cdist}, {creg})' + (f': население около {pop_s} чел. (2026)' if pop_s else '') + (f', площадь {area} км²' if area else '') + '. Расстояние до школ, детских садов и медучреждений, климат и риски — в сравнении с районом и страной.'
+    elif lang == 'en':
+        title = f'{name} mahalla, {district} — profile · Ochiq Mahalla'
+        lead = f'{name} mahalla ({district}, {region})' + (f': population about {pop_s} (2026)' if pop_s else '') + (f', area {area} km²' if area else '') + '. Distance to schools, kindergartens and clinics, climate and hazards, compared with the district and the country.'
+    else:
+        title = f'{name} mahallasi, {district} — pasport · Ochiq Mahalla'
+        lead = f'{name} mahallasi ({district}, {region})' + (f': aholisi taxminan {pop_s} kishi (2026)' if pop_s else '') + (f', maydoni {area} km²' if area else '') + '. Maktab, bog‘cha va tibbiyot muassasalarigacha masofa, iqlim va xavflar — tuman va respublika bilan solishtirilgan.'
+        if lang == 'uzc':
+            title, lead = uz_cyr(title), uz_cyr(lead)
+        elif cname != name:
+            lead = lead.replace(f'{name} mahallasi (', f'{name} ({cname}) mahallasi (', 1)
+    root = request.url_root.rstrip('/')
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'Place', 'name': name, 'alternateName': cname,
+                     'url': root + '/mahalla/' + identifier, 'description': lead,
+                     'containedInPlace': {'@type': 'AdministrativeArea', 'name': district, 'alternateName': cdist,
+                                          'containedInPlace': {'@type': 'AdministrativeArea', 'name': region}}}, ensure_ascii=False)
+    html = with_seo(Path('web/mahalla.html').read_text(), '/mahalla/' + identifier)
+    # A plain summary in the page itself, for search engines that do not run scripts; the app replaces it on load.
+    summary = f'<h1>{escape(title.split(" — ")[0])}</h1><p>{escape(lead)}</p><p class="om-loading">…</p>'
+    return (html.replace('<title>Ochiq Mahalla</title>', f'<title>{escape(title)}</title>' + preview_tags(escape(title), escape(lead))
+                         + '<script type="application/ld+json">' + ld.replace('</', '<\\/') + '</script>')
+                .replace('<p class="om-loading">…</p>', summary, 1)
                 .replace('data-mahalla=""', f'data-mahalla="{escape(identifier)}" data-district="{escape(code)}"'))
 
 @lru_cache(maxsize=1)
