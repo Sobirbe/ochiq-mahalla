@@ -357,3 +357,18 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:15px}
 .om-purpose-more>span{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 @media(max-width:900px){.om-dtop{grid-template-columns:1fr}.om-dfacts{grid-template-columns:1fr 1fr!important}}
 .om-read-dot{width:7px!important;height:7px!important;top:3.5px!important;left:12px!important}.om-read-med{z-index:2}
+/* District selection and territory heading (shortlist, coverage report). */
+.om-dpick{margin-top:10px;border:1px dashed var(--line);border-radius:12px;padding:8px 12px}
+.om-dpick>summary{cursor:pointer;font-size:14px;color:#3F534C}.om-dpick>summary strong{color:var(--brand)}
+.om-dpick-g{margin-top:8px}.om-dpick-r{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.om-chip-sm{padding:4px 10px;font-size:13px}
+.om-territory{margin:14px 0 4px;padding:10px 14px;border-radius:12px;background:#0F3B33;color:#fff;font-size:15px;font-weight:600}
+.om-territory span{color:#B7D9C9;font-weight:500}
+/* Pilot step (Map my project). */
+.om-pilot-plan{margin:10px 0;padding-left:22px;display:grid;gap:4px;font-size:14px}
+.om-pilot-plan small{color:var(--muted)}.om-pilot-plan .om-linkbtn{margin-left:8px;text-decoration:none;color:#A11}
+.om-pilot-time{margin-top:12px}
+.om-pilot-m{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.om-pilot-m div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.om-pilot-m strong{font-family:'Space Grotesk',Inter,sans-serif;font-size:22px}.om-pilot-m span{font-size:12.5px;color:#3F534C}
+@media(max-width:900px){.om-pilot-m{grid-template-columns:1fr 1fr}}

@@ -8,8 +8,8 @@ const Q0=new URLSearchParams(location.search);
 let SL=null,slMap=null;
 let PJ_SL=null,PJ_SHAPES=null,pjMap=null;
 let PJ_IDX=null;
-const SL_STATE={r:(Q0.get('r')||'').split(',').filter(Boolean),d:Q0.get('d')==='2'?2:1,n:Math.min(50,Math.max(1,+Q0.get('n')||10)),o:Q0.get('o')==='count'?'count':'share',min:Math.max(0,+(Q0.get('min')??50)||0)};
-const PJ={showAll:false,gapN:25,file:null,head:[],raw:[],map:{},rows:[],regions:[],thr:50,demo:false};
+const SL_STATE={dd:(Q0.get('dd')||'').split(',').filter(Boolean),r:(Q0.get('r')||'').split(',').filter(Boolean),d:Q0.get('d')==='2'?2:1,n:Math.min(50,Math.max(1,+Q0.get('n')||10)),o:Q0.get('o')==='count'?'count':'share',min:Math.max(0,+(Q0.get('min')??50)||0)};
+const PJ={dists:[],visitN:10,visitBy:'share',drop:new Set(),fb:null,mins:{before:'',with:''},t0:0,showAll:false,gapN:25,file:null,head:[],raw:[],map:{},rows:[],regions:[],thr:50,demo:false};
 
 window.OMTools=function(env){
 const {h,t,pick,num,loc,lang,M,NAMES,BYID,Q,chrome,setUrl,get,dName,dReg}=env;
@@ -17,10 +17,22 @@ const {h,t,pick,num,loc,lang,M,NAMES,BYID,Q,chrome,setUrl,get,dName,dReg}=env;
 // Programme teams pick regions, a walking distance and a visit budget; the page ranks assessable mahallas two
 // ways (lowest share of children within reach; most children beyond it), shows where the two lists agree,
 // and lists the places that could not be assessed. Settings live in the URL so a shortlist can be reproduced.
+// ---- territory: regions plus, optionally, districts/cities within them (district hokims, implementing partners,
+// organisations with a geographically limited mandate). Shared by the shortlist and the coverage report.
+function inTerritory(code,regs,dists){const d=M.districts[code];if(!d||!regs.includes(d[1]))return false;const own=dists.filter(c=>M.districts[c]&&M.districts[c][1]===d[1]);return !own.length||own.includes(code)}
+function territoryLabel(regs,dists,en){return regs.map(k=>{const own=dists.filter(c=>M.districts[c]&&M.districts[c][1]===k);const name=en?M.regions[k]:M.regions[k];
+ return name+(own.length?': '+own.map(c=>dName(c)).join(', '):en?' (all districts)':' ('+t('barcha tumanlar','все районы','all districts')+')')}).join(' · ')}
+function districtPicker(regs,dists,onChange){if(!regs.length)return null;
+ const groups=regs.map(k=>{const codes=Object.keys(M.districts).filter(c=>M.districts[c][1]===k).sort((a,b)=>dName(a).localeCompare(dName(b),loc()));
+  return h('div',{class:'om-dpick-g'},h('span',{class:'om-dpick-r'},M.regions[k]),h('div',{class:'om-chips'},codes.map(c=>h('label',{class:'om-chip om-chip-sm'+(dists.includes(c)?' is-on':'')},h('input',{type:'checkbox',checked:dists.includes(c),onchange:e=>onChange(e.target.checked?[...dists,c]:dists.filter(x=>x!==c))}),dName(c)))))});
+ return h('details',{class:'om-dpick',open:dists.length>0},h('summary',null,t('Tuman yoki shaharni tanlash (ixtiyoriy)','Выбрать район или город (необязательно)','Choose districts or cities (optional)'),' · ',h('strong',null,dists.length?t(`${dists.length} ta tanlandi`,`выбрано: ${dists.length}`,`${dists.length} selected`):t('barcha tumanlar','все районы','all districts'))),
+  h('p',{class:'om-fine'},t('Hech biri tanlanmasa, hududdagi barcha tumanlar olinadi.','Если ничего не выбрано, берутся все районы региона.','If none is selected, every district of the region is included.')),...groups,
+  dists.length?h('button',{type:'button',class:'om-btn om-btn-sm',onclick:()=>onChange([])},t('Tanlovni tozalash','Сбросить выбор','Clear selection')):null)}
+const territoryHead=(regs,dists)=>h('p',{class:'om-territory'},h('span',null,t('Hudud: ','Территория: ','Territory: ')),territoryLabel(regs,dists));
 function slCompute(){
  const S=SL_STATE,regs=new Set(S.r),c=SL.cols,ix=k=>c.indexOf(k);
  const I={id:ix('id'),name:ix('name'),dist:ix('district'),lat:ix('lat'),lon:ix('lon'),kids:ix('children_7_13'),w1:ix('within_1km_pct'),w2:ix('within_2km_pct'),route:ix('mean_route_m'),st:ix('status'),inside:ix('schools_inside')};
- const inScope=SL.rows.filter(r=>M.districts[r[I.dist]]&&regs.has(M.districts[r[I.dist]][1]));
+ const inScope=SL.rows.filter(r=>inTerritory(r[I.dist],S.r,S.dd));
  const share=r=>r[S.d===2?I.w2:I.w1];
  const rows=inScope.map(r=>{const sh=share(r),kids=r[I.kids];return {id:String(r[I.id]),name:r[I.name],dist:r[I.dist],lat:r[I.lat],lon:r[I.lon],kids,share:sh,route:r[I.route],st:r[I.st],inside:r[I.inside],
   beyond:sh==null||kids==null?null:Math.round(kids*(100-sh)/100)}});
@@ -42,7 +54,7 @@ function slReason(r,R){
 function slCsv(R){
  const S=SL_STATE,list=S.o==='share'?R.A:R.B,other=S.o==='share'?R.inB:R.inA;
  const esc=x=>{const s=x==null?'':String(x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
- const head=[['# Ochiq Mahalla shortlist'],['# Regions',S.r.map(k=>M.regions[k]).join('; ')],['# Walking distance km',S.d],['# Visits',S.n],['# Priority',S.o==='share'?'lowest share within reach':'most children beyond reach'],['# Minimum children aged 7-13',S.min],
+ const head=[['# Ochiq Mahalla shortlist'],['# Territory',territoryLabel(S.r,S.dd,true)],['# Walking distance km',S.d],['# Visits',S.n],['# Priority',S.o==='share'?'lowest share within reach':'most children beyond reach'],['# Minimum children aged 7-13',S.min],
   ['# Data release',SL.release],['# Boundaries',SL.boundary+' (pre-2025 mahalla boundaries)'],['# Children 7-13',SL.sources.children],['# Access',SL.sources.access],['# Link',location.href],
   ['# Screening for field visits only: it does not establish need for funding.'],[]];
  const cols=['rank','mahalla_id','mahalla','district','region','children_7_13_est','share_within_km_pct','children_beyond_est','mean_route_m','schools_inside','also_on_other_list','reason'];
@@ -66,14 +78,14 @@ async function slDrawMap(R){
 function renderShortlist(){
  const app=document.getElementById('app');chrome();document.title=t('Dala tekshiruvi uchun saralash','Отбор махаллей для выезда','Shortlist for field visits')+' · Ochiq Mahalla';
  if(!SL){app.replaceChildren(h('p',{class:'om-note'},t('Ma’lumotlarni yuklab bo‘lmadi.','Не удалось загрузить данные.','The data could not be loaded.')));return}
- const S=SL_STATE;setUrl({r:S.r.join(',')||null,d:S.d,n:S.n,o:S.o,min:S.min});
+ const S=SL_STATE;S.dd=S.dd.filter(c=>M.districts[c]&&S.r.includes(M.districts[c][1]));setUrl({dd:S.dd.join(',')||null,r:S.r.join(',')||null,d:S.d,n:S.n,o:S.o,min:S.min});
  const upd=f=>e=>{f(e);renderShortlist()};
  const regKeys=Object.keys(M.regions).sort((a,b)=>M.regions[a].localeCompare(M.regions[b],loc()));
  const chip=k=>h('label',{class:'om-chip'+(S.r.includes(k)?' is-on':'')},h('input',{type:'checkbox',checked:S.r.includes(k),onchange:upd(e=>{S.r=e.target.checked?[...S.r,k]:S.r.filter(x=>x!==k)})}),M.regions[k]);
  const seg=(label,key,opts)=>h('div',{class:'om-sl-field'},h('span',{class:'om-sl-label'},label),h('div',{class:'om-seg',role:'group','aria-label':label},opts.map(([v,l])=>h('button',{type:'button','aria-pressed':String(S[key]===v),onclick:()=>{S[key]=v;renderShortlist()}},l))));
  const numIn=(label,key,min,max,note)=>h('label',{class:'om-sl-field'},h('span',{class:'om-sl-label'},label),h('input',{type:'number',min:String(min),max:String(max),value:String(S[key]),onchange:upd(e=>{S[key]=Math.min(max,Math.max(min,Math.round(+e.target.value||min)))})}),note?h('small',null,note):null);
  const form=h('section',{class:'om-panel om-sl-form'},
-  h('div',{class:'om-sl-field om-sl-regions'},h('span',{class:'om-sl-label'},t('1. Hududlarni tanlang','1. Выберите регионы','1. Choose regions')),h('div',{class:'om-chips'},regKeys.map(chip))),
+  h('div',{class:'om-sl-field om-sl-regions'},h('span',{class:'om-sl-label'},t('1. Hududlarni tanlang','1. Выберите регионы','1. Choose regions')),h('div',{class:'om-chips'},regKeys.map(chip)),districtPicker(S.r,S.dd,v=>{S.dd=v;renderShortlist()})),
   h('div',{class:'om-sl-row'},
    seg(t('2. Piyoda masofa','2. Пешее расстояние','2. Walking distance'),'d',[[1,'1 km'],[2,'2 km']]),
    numIn(t('3. Tashriflar soni','3. Число выездов','3. Number of visits'),'n',1,50),
@@ -91,7 +103,7 @@ function renderShortlist(){
    h('td',null,h('a',{href:'/mahalla/'+r.id+'?lang='+lang+'#tab=schools'},r.name),h('small',null,dName(r.dist)+' · '+M.regions[dReg(r.dist)]),mark&&mark.has(r.id)?h('span',{class:'om-sl-both'},t('ikkala ro‘yxatda','в обоих списках','on both lists')):null),
    h('td',null,num(r.share,0)+'%'),h('td',null,num(r.kids,0)),h('td',null,h('strong',null,num(r.beyond,0))),h('td',null,r.inside==null?'—':String(r.inside)),h('td',{class:'om-sl-why'},slReason(r,R)))))));
  const onlyP=primary.filter(r=>!altSet.has(r.id)).length;
- app.replaceChildren(hero,form,
+ app.replaceChildren(hero,form,territoryHead(S.r,S.dd),
   h('section',{class:'om-stats'},
    h('div',{class:'om-stat'},h('strong',null,num(R.rows.length,0)),h('span',null,t('mahalla tanlangan hududlarda','махаллей в выбранных регионах','mahallas in the selected regions'))),
    h('div',{class:'om-stat'},h('strong',null,num(R.pool.length,0)),h('span',null,t('baholandi va saralandi','оценены и ранжированы','assessed and ranked'))),
@@ -193,7 +205,7 @@ async function pjTable(file){
  rows=rows.filter(r=>r.some(x=>String(x).trim()!==''));
  return {head:(rows.shift()||[]).map(x=>String(x).trim()),rows};
 }
-async function pjRead(file){const T=await pjTable(file);PJ.head=T.head;PJ.raw=T.rows;PJ.file=file.name;PJ.demo=false;pjAutoMap()}
+async function pjRead(file){PJ.t0=Date.now();PJ.fb=null;PJ.drop.clear();const T=await pjTable(file);PJ.head=T.head;PJ.raw=T.rows;PJ.file=file.name;PJ.demo=false;pjAutoMap()}
 // Earlier list for the annual comparison: the matched file saved from this page last year (or any earlier date).
 async function pjReadPrev(file){
  const T=await pjTable(file),col=n=>T.head.findIndex(c=>c.trim().toLowerCase()===n);
@@ -220,15 +232,15 @@ async function pjDemo(){
  const sl=await pjSl();const byId=new Map(sl.rows.map(r=>[String(r[0]),r]));
  b.forEach((r,k)=>{const s=byId.get(String(r[0]));rows.push(['D-'+(100+k),t(`Maktab (namuna) ${100+k}`,`Школа (пример) ${100+k}`,`School (demo) ${100+k}`),'Qashqadaryo','',k%4===0?'':r[1],s?s[3]:'',s?s[4]:'',['active','planned'][k%2],''])});
  rows.push(['D-900',t('Maktab (namuna) 900','Школа (пример) 900','School (demo) 900'),'','','Oʻrikzor','','','active','']);
- PJ.head=['site_id','site_name','region','district','mahalla','latitude','longitude','status','mahalla_id'];PJ.raw=rows;PJ.file='demo.csv';PJ.demo=true;pjAutoMap();
+ PJ.head=['site_id','site_name','region','district','mahalla','latitude','longitude','status','mahalla_id'];PJ.raw=rows;PJ.file='demo.csv';PJ.demo=true;PJ.t0=Date.now();PJ.fb=null;PJ.drop.clear();pjAutoMap();
 }
 async function pjSl(){if(!PJ_SL)PJ_SL=await get('/assets/atlas/shortlist.json');return PJ_SL}
 function pjNameOf(id){const r=BYID.get(id)||BYID.get(+id);return r?{name:r[1],dist:dName(r[2]),reg:M.regions[dReg(r[2])],code:r[2]}:{name:id,dist:'',reg:'',code:''}}
 async function pjReport(){
  const sl=await pjSl(),c=sl.cols,ix=k=>c.indexOf(k),covered=new Map();
  for(const r of PJ.rows)if(r.match&&r.state==='ok'){if(!covered.has(r.match))covered.set(r.match,[]);covered.get(r.match).push(r)}
- const regs=new Set(PJ.regions);
- const inScope=sl.rows.filter(r=>M.districts[r[ix('district')]]&&regs.has(M.districts[r[ix('district')]][1]));
+ PJ.dists=PJ.dists.filter(c=>M.districts[c]&&PJ.regions.includes(M.districts[c][1]));
+ const inScope=sl.rows.filter(r=>inTerritory(r[ix('district')],PJ.regions,PJ.dists));
  const gaps=[],cov=[];
  for(const r of inScope){const id=String(r[ix('id')]),share=r[ix('within_1km_pct')],kids=r[ix('children_7_13')],ok=r[ix('status')]===2&&share!=null;
   const row={id,name:r[ix('name')],dist:r[ix('district')],lat:r[ix('lat')],lon:r[ix('lon')],share,kids,beyond:ok&&kids!=null?Math.round(kids*(100-share)/100):null,inside:r[ix('schools_inside')],ok};
@@ -261,11 +273,11 @@ function renderProject(){
  const HOW={id:t('ID','ID','ID'),coords:t('koordinata','координаты','coordinates'),name:t('nom','название','name'),similar:t('o‘xshash nom','похожее название','similar name')};
  const where=id=>{const x=pjNameOf(id);return x.name+' · '+x.dist+' · '+x.reg};
  const fix=r=>{const input=h('input',{type:'search',placeholder:t('Mahalla nomi…','Название махалли…','Mahalla name…'),oninput:e=>{const q=pjKey(e.target.value);list.replaceChildren();if(q.length<2)return;
-   list.append(...NAMES.filter(x=>pjKey(x[1]).includes(q)).slice(0,8).map(x=>h('button',{type:'button',onclick:()=>{r.match=String(x[0]);r.state='ok';r.how='manual';renderProject()}},x[1]+' · '+dName(x[2])+' · '+M.regions[dReg(x[2])])))}}),list=h('div',{class:'om-pj-pick'});
+   list.append(...NAMES.filter(x=>pjKey(x[1]).includes(q)).slice(0,8).map(x=>h('button',{type:'button',onclick:()=>{r.match=String(x[0]);r.state='ok';r.how='manual';r.touched=true;renderProject()}},x[1]+' · '+dName(x[2])+' · '+M.regions[dReg(x[2])])))}}),list=h('div',{class:'om-pj-pick'});
   return h('div',{class:'om-pj-fix'},input,list)};
  const cell=r=>r.state==='ok'?h('span',null,where(r.match)):
-  r.cands.length?h('div',null,h('select',{onchange:e=>{r.match=e.target.value;renderProject()}},r.cands.map(id=>h('option',{value:id,selected:r.match===id},where(id)))),
-   h('button',{type:'button',class:'om-btn om-btn-sm',onclick:()=>{r.state='ok';r.how=r.how==='similar'?'confirmed':r.how;renderProject()}},t('Tasdiqlash','Подтвердить','Confirm')),fix(r)):fix(r);
+  r.cands.length?h('div',null,h('select',{onchange:e=>{r.match=e.target.value;r.touched=true;renderProject()}},r.cands.map(id=>h('option',{value:id,selected:r.match===id},where(id)))),
+   h('button',{type:'button',class:'om-btn om-btn-sm',onclick:()=>{r.state='ok';r.how=r.how==='similar'?'confirmed':r.how;r.touched=true;renderProject()}},t('Tasdiqlash','Подтвердить','Confirm')),fix(r)):fix(r);
  const order={none:0,check:1,ok:2};
  const step3=h('section',{class:'om-panel om-pj-step'},h('h2',null,t('2. Mosliklarni tekshiring','2. Проверьте сопоставления','2. Check the matches')),
   h('div',{class:'om-pj-counts'},h('span',{class:'is-ok'},t(`${n.ok} bog‘landi`,`${n.ok} сопоставлено`,`${n.ok} matched`)),h('span',{class:'is-check'},t(`${n.check} tasdiqlash kerak`,`${n.check} нужно подтвердить`,`${n.check} to confirm`)),h('span',{class:'is-none'},t(`${n.none} topilmadi`,`${n.none} не найдено`,`${n.none} not found`))),
@@ -287,7 +299,7 @@ async function pjRenderReport(){
   h('div',{class:'om-pj-thr'},h('input',{type:'range',min:'10',max:'90',step:'5',value:String(PJ.thr),oninput:e=>{PJ.thr=+e.target.value;e.target.nextSibling.textContent=PJ.thr+'%'},onchange:()=>pjRenderReport()}),h('strong',null,PJ.thr+'%')),
   h('small',null,t('1 km piyoda yo‘l ichidagi 7–13 yoshli bolalar ulushi shu qiymatdan past bo‘lgan mahallalar','махалли, где доля детей 7–13 лет в пределах 1 км пешком ниже этого значения','mahallas where the share of children aged 7–13 within a 1 km walk is below this value')));
  const head=h('section',{class:'om-panel om-pj-step'},h('h2',null,t('3. Qamrov va bo‘shliqlar','3. Охват и пробелы','3. Coverage and gaps')),
-  h('div',{class:'om-sl-field'},h('span',{class:'om-sl-label'},t('Hududlar','Регионы','Regions')),chips),thr);
+  h('div',{class:'om-sl-field'},h('span',{class:'om-sl-label'},t('Hududlar','Регионы','Regions')),chips,districtPicker(PJ.regions,PJ.dists,v=>{PJ.dists=v;pjRenderReport()})),thr);
  if(!PJ.regions.length){box.replaceChildren(head);return}
  const R=await pjReport(),ver=PJ.rows.filter(r=>r.state!=='ok');
  const NOPROJ='Portfelda loyiha qayd etilmagan / No project recorded in this portfolio';
@@ -295,14 +307,14 @@ async function pjRenderReport(){
   const keep=PJ.head.map((c,j)=>j).filter(j=>j!==PJ.map.mid&&!extra.includes(PJ.head[j]));const today=new Date().toISOString().slice(0,10);
   pjDownload((PJ.file||'portfolio').replace(/(-matched)?\.[a-z]+$/i,'')+'-matched.csv',[keep.map(j=>PJ.head[j]).concat(extra),...PJ.rows.map(r=>{const x=r.match?pjNameOf(r.match):null;
    const ok=r.state==='ok';return keep.map(j=>r.src[j]).concat([ok?r.match:'',x?x.name:'',x?x.dist:'',x?x.reg:'',r.how,ok?'matched':r.state==='check'?'to confirm':'not found',PJ_SL.release,PJ_SL.boundary,today])})])};
- const exportGaps=()=>{const L=[['# Ochiq Mahalla coverage report / Qamrov hisoboti'],['# Portfolio / Portfel',PJ.file+(PJ.demo?' (demonstration / namuna)':'')],['# Regions / Hududlar',PJ.regions.map(k=>M.regions[k]).join('; ')],
+ const exportGaps=()=>{const L=[['# Ochiq Mahalla coverage report / Qamrov hisoboti'],['# Portfolio / Portfel',PJ.file+(PJ.demo?' (demonstration / namuna)':'')],['# Territory / Hudud',territoryLabel(PJ.regions,PJ.dists,true)],
    ['# Criterion / Mezon','share of children aged 7-13 within a 1 km walk below '+PJ.thr+'% / 1 km ichidagi 7-13 yoshli bolalar ulushi '+PJ.thr+'% dan past'],['# Data release',PJ_SL.release],['# Boundaries',PJ_SL.boundary+' (pre-2025)'],['# Children 7-13',PJ_SL.sources.children],['# Access',PJ_SL.sources.access],
    ['# "No project recorded in this portfolio" describes the uploaded list only, not all activity in the mahalla.'],[],
    ['Mahalla','Tuman / District','Hudud / Region','1 km ichida / Within 1 km %','Bolalar 7-13 (taxm.) / Children 7-13 (est.)','1 km dan uzoqda (taxm.) / Beyond 1 km (est.)','Ichidagi maktablar (Giga) / Schools inside (Giga)','Portfel / Portfolio','mahalla_id'],
    ...R.gaps.map(r=>[r.name,dName(r.dist),M.regions[dReg(r.dist)],r.share,r.kids,r.beyond,r.inside,NOPROJ,r.id])];pjDownload('ochiq-mahalla-coverage-gaps.csv',L)};
  const table=(rows,cols)=>h('div',{class:'om-scroll'},h('table',{class:'om-table om-sl-table'},h('thead',null,h('tr',null,cols.map(c=>h('th',{scope:'col'},c[0])))),h('tbody',null,rows.map(r=>h('tr',null,cols.map(c=>h('td',null,c[1](r))))))));
  const link=r=>h('span',null,h('a',{href:'/mahalla/'+r.id+'?lang='+lang+'#tab=schools'},r.name),h('small',null,dName(r.dist)+' · '+M.regions[dReg(r.dist)]));
- box.replaceChildren(head,PJ.prev?pjChange(R):'',
+ box.replaceChildren(head,territoryHead(PJ.regions,PJ.dists),PJ.prev?pjChange(R):'',
   h('section',{class:'om-stats'},
    h('div',{class:'om-stat'},h('strong',null,num(R.cov.length,0)),h('span',null,t('mahallada portfelingiz bor','махаллей с вашими объектами','mahallas where you already work')),h('small',null,t(`tanlangan ${num(R.inScope.length,0)} ta mahalladan`,`из ${num(R.inScope.length,0)} в выбранных регионах`,`of ${num(R.inScope.length,0)} in the selected regions`))),
    h('div',{class:'om-stat'},h('strong',null,num(R.gaps.length,0)),h('span',null,t('ehtiyoj ehtimoli bor, portfelda loyiha yo‘q','возможная потребность, в портфеле нет проекта','possible need, no project in this portfolio')),h('small',null,t(`1 km ichida < ${PJ.thr}%`,`в пределах 1 км < ${PJ.thr}%`,`within 1 km < ${PJ.thr}%`))),
@@ -316,6 +328,7 @@ async function pjRenderReport(){
    h('p',{class:'om-fine'},t('“Portfelda loyiha qayd etilmagan” faqat yuklangan ro‘yxatga tegishli: mahallada boshqa tashkilotlar yoki davlat dasturlari ishlayotgan bo‘lishi mumkin.','«В портфеле нет проекта» относится только к загруженному списку: в махалле могут работать другие организации или госпрограммы.','“No project recorded in this portfolio” describes the uploaded list only: other organisations or government programmes may work in the mahalla.')),
    table(R.gaps.slice(0,PJ.gapN),[[t('Mahalla','Махалля','Mahalla'),link],[t('1 km ichida','В пределах 1 км','Within 1 km'),r=>num(r.share,0)+'%'],[t('Bolalar 7–13 (taxm.)','Дети 7–13 (оц.)','Children 7–13 (est.)'),r=>r.kids==null?'—':num(r.kids,0)],[t('1 km dan uzoqda (taxm.)','Дальше 1 км (оц.)','Beyond 1 km (est.)'),r=>r.beyond==null?'—':h('strong',null,num(r.beyond,0))],[t('Ichidagi maktablar','Школ внутри','Schools inside'),r=>r.inside==null?'—':String(r.inside)],[t('Portfel','Портфель','Portfolio'),()=>h('span',{class:'om-pj-none'},t('Portfelda loyiha qayd etilmagan','В портфеле нет проекта','No project recorded in this portfolio'))]]),
    R.gaps.length>PJ.gapN?h('p',{class:'om-fine'},h('button',{type:'button',class:'om-btn om-btn-sm',onclick:()=>{PJ.gapN+=50;pjRenderReport()}},t('Yana 50 tasini ko‘rsatish','Показать ещё 50','Show 50 more')),' ',t(`${num(PJ.gapN,0)} / ${num(R.gaps.length,0)} ko‘rsatildi; to‘liq ro‘yxat CSV faylida.`,`Показано ${num(PJ.gapN,0)} из ${num(R.gaps.length,0)}; полный список — в CSV.`,`Showing ${num(PJ.gapN,0)} of ${num(R.gaps.length,0)}; the full list is in the CSV.`)):null),
+  pjPilot(R),
   h('details',{class:'om-panel om-sl-alt'},h('summary',null,t(`Portfeldagi mahallalar (${R.cov.length})`,`Махалли с объектами портфеля (${R.cov.length})`,`Mahallas in your portfolio (${R.cov.length})`)),
    table(R.cov,[[t('Mahalla','Махалля','Mahalla'),link],[t('Obyektlar','Объекты','Sites'),r=>R.covered.get(r.id).map(x=>x.site+(x.status?' ('+x.status+')':'')).join('; ')],[t('1 km ichida','В пределах 1 км','Within 1 km'),r=>r.ok?num(r.share,0)+'%':t('baho yo‘q','нет оценки','no estimate')]])));
  pjDrawMap(R).catch(err=>console.warn(err));
@@ -358,6 +371,51 @@ function pjChange(R){
    card(removed.length,t('obyekt ro‘yxatdan chiqdi','объектов удалено из списка','sites removed from the list'),removed.map(r=>r.site)),
    card(carried.length,t('yozuv hali ham hal qilinmagan','записей всё ещё не решены','records still unresolved'),carried.map(r=>r.site)),
    gone.length?card(gone.length,t('mahalla ID joriy chegaralarda yo‘q (chegara o‘zgarishi)','ID махалли нет в текущих границах (пересмотр границ)','mahalla IDs not in the current boundaries (boundary revision)'),gone):null));
+}
+// ---- pilot: narrow the places to investigate to a visit plan, take a field form out, bring it back, and measure
+// what the pilot changed (visits completed, estimates confirmed or contradicted, decisions, corrections, time).
+// Whole-word answers in English, Uzbek (Latin or Cyrillic) and Russian; "yo‘q" must not read as "y".
+const yn=x=>String(x||'').trim().toLowerCase().replace(/[ʻʼ‘’'`]/g,''),yes=x=>/^(y|yes|ha|ҳа|да|da|1|true|✓)$/.test(yn(x)),no=x=>/^(n|no|yoq|йўқ|йук|нет|net|0|false|✗)$/.test(yn(x));
+function pjDecision(x){const k=pjKey(x);if(!k)return '';if(/(include|kirit|vkluch|select|support|yes)/.test(k))return 'include';if(/(not|kerak emas|ne nuzh|drop|reject)/.test(k))return 'not_needed';if(/(more|qoshimcha|dopol|evidence|unclear)/.test(k))return 'more_evidence';return k}
+function pjPlan(R){const c=PJ.visitBy==='share'?R.gaps.slice():R.gaps.slice().sort((a,b)=>(b.beyond??-1)-(a.beyond??-1)||a.share-b.share);return c.filter(r=>!PJ.drop.has(r.id)).slice(0,PJ.visitN)}
+const FORM_COLS=['visit_no','mahalla_id','mahalla','district','region','within_1km_pct','children_beyond_1km_est','schools_inside_giga','why_selected','visit_date','visited','school_within_walk','route_problems','notes','decision'];
+function pjPlanCsv(plan){const L=[['# Ochiq Mahalla visit plan and field form / Tashrif rejasi va dala shakli'],['# Territory / Hudud',territoryLabel(PJ.regions,PJ.dists,true)],['# Portfolio / Portfel',PJ.file+(PJ.demo?' (demonstration / namuna)':'')],['# Data release',PJ_SL.release],
+ ['# Fill in after each visit / Har tashrifdan keyin to‘ldiring: visit_date (YYYY-MM-DD); visited (yes/no · ha/yo‘q); school_within_walk (yes/no/unclear) = a school children can walk to was found / bolalar piyoda boradigan maktab topildi; route_problems; notes; decision (include / not_needed / more_evidence)'],
+ ['# Then upload this file on the Map my project page / Keyin faylni “Loyihamni xaritaga tushirish” sahifasiga yuklang.'],FORM_COLS,
+ ...plan.map((r,k)=>[k+1,r.id,r.name,dName(r.dist),M.regions[dReg(r.dist)],r.share,r.beyond,r.inside,`${num(r.share,0)}% within 1 km; ~${num(r.beyond,0)} children beyond 1 km; no project recorded in this portfolio`,'','','','','',''])];
+ pjDownload('ochiq-mahalla-visit-plan.csv',L)}
+async function pjReadForm(file){const T=await pjTable(file);let rows=[T.head,...T.rows].filter(r=>!String(r[0]||'').trim().startsWith('#'));const head=(rows.shift()||[]).map(x=>String(x).trim().toLowerCase());
+ const ix=k=>head.indexOf(k);if(ix('mahalla_id')<0||ix('visited')<0)throw Error('form');
+ PJ.fb=rows.map(r=>{const g=k=>ix(k)<0?'':String(r[ix(k)]??'').trim();return {id:g('mahalla_id'),name:g('mahalla'),district:g('district'),date:g('visit_date'),visited:yes(g('visited')),school:yes(g('school_within_walk'))?'yes':no(g('school_within_walk'))?'no':g('school_within_walk')?'unclear':'',route:g('route_problems'),notes:g('notes'),decision:pjDecision(g('decision'))}}).filter(r=>r.id)}
+function pjPilot(R){
+ const plan=pjPlan(R),fb=PJ.fb,touched=PJ.rows.filter(r=>r.touched).length,session=PJ.t0?Math.max(1,Math.round((Date.now()-PJ.t0)/60000)):'';
+ if(PJ.mins.with===''&&session)PJ.mins.with=String(session);
+ const v=fb?fb.filter(r=>r.visited):[],conf=v.filter(r=>r.school==='no').length,contra=v.filter(r=>r.school==='yes').length,uncl=v.length-conf-contra;
+ const dec=k=>v.filter(r=>r.decision===k).length,saved=PJ.mins.before!==''&&PJ.mins.with!==''?(+PJ.mins.before)-(+PJ.mins.with):null;
+ const M2=[[t('Tekshirish uchun joylar','Мест для проверки','Places to investigate'),num(R.gaps.length,0)],[t('Rejalashtirilgan tashriflar','Запланировано выездов','Visits planned'),String(plan.length)],
+  [t('Xodimlar tuzatgan mosliklar','Сопоставлений исправлено сотрудниками','Matches corrected by staff'),touched+' / '+PJ.rows.length],
+  [t('Tashriflar bajarildi','Выездов выполнено','Visits completed'),fb?v.length+' / '+fb.length:'—'],
+  [t('Baho tasdiqlandi (maktab yo‘q)','Оценка подтвердилась (школы нет)','Estimate confirmed (no school)'),fb?String(conf):'—'],
+  [t('Baho noto‘g‘ri chiqdi (maktab bor)','Оценка не подтвердилась (школа есть)','Estimate contradicted (school found)'),fb?String(contra):'—'],
+  [t('Qaror o‘zgardi (kerak emas yoki qo‘shimcha dalil)','Решение изменилось (не нужно или нужны данные)','Decisions changed (not needed or more evidence)'),fb?String(dec('not_needed')+dec('more_evidence')):'—'],
+  [t('Tejalgan vaqt','Сэкономлено времени','Time saved'),saved==null?'—':t(`${num(saved,0)} daqiqa`,`${num(saved,0)} мин`,`${num(saved,0)} min`)]];
+ const report=()=>{const L=[['# Ochiq Mahalla pilot report / Pilot hisoboti'],['# Territory / Hudud',territoryLabel(PJ.regions,PJ.dists,true)],['# Portfolio / Portfel',PJ.file+(PJ.demo?' (demonstration / namuna)':'')],['# Data release',PJ_SL.release],
+   ['# Minutes before (manual reconciliation and coverage map) / Oldin, daqiqa',PJ.mins.before],['# Minutes with Ochiq Mahalla / Ochiq Mahalla bilan, daqiqa',PJ.mins.with],[],['measure','value'],...M2.map(([a,b])=>[a,b]),[],
+   ['mahalla_id','mahalla','district','visit_date','visited','school_within_walk','decision','route_problems','notes'],...(fb||[]).map(r=>[r.id,r.name,r.district,r.date,r.visited?'yes':'no',r.school,r.decision,r.route,r.notes])];pjDownload('ochiq-mahalla-pilot-report.csv',L)};
+ const numIn=(k,label)=>h('label',{class:'om-sl-field'},h('span',{class:'om-sl-label'},label),h('input',{type:'number',min:'0',value:PJ.mins[k],onchange:e=>{PJ.mins[k]=e.target.value;pjRenderReport()}}));
+ const form=h('input',{type:'file',accept:'.csv,.xlsx,.xls,.ods',id:'pjForm',class:'om-sr',onchange:async e=>{const f=e.target.files[0];if(!f)return;try{await pjReadForm(f);pjRenderReport()}catch{alert(t('Bu fayl shu sahifadan olingan tashrif rejasi emas (mahalla_id yoki visited ustuni yo‘q).','Это не план выездов с этой страницы (нет столбца mahalla_id или visited).','This is not a visit plan from this page (no mahalla_id or visited column).'))}}});
+ return h('section',{class:'om-panel om-pj-step om-pilot'},h('h2',null,t('4. Pilot: tashriflar va dala tekshiruvi','4. Пилот: выезды и полевая проверка','4. Pilot: visits and field verification')),
+  h('p',{class:'om-fine'},t('Tekshirish uchun joylarni tashriflar soniga qisqartiring, dala shaklini yuklab oling, tashriflardan keyin to‘ldirilgan shaklni qaytaring — sayt pilot natijalarini hisoblaydi.','Сократите список мест до числа выездов, скачайте полевую форму, после выездов загрузите заполненную форму — сайт посчитает итоги пилота.','Narrow the places to investigate to the visits you can make, download the field form, and after the visits upload the completed form: the site calculates the pilot results.')),
+  h('div',{class:'om-sl-row'},h('label',{class:'om-sl-field'},h('span',{class:'om-sl-label'},t('Tashriflar soni','Число выездов','Number of visits')),h('input',{type:'number',min:'1',max:'50',value:String(PJ.visitN),onchange:e=>{PJ.visitN=Math.min(50,Math.max(1,+e.target.value||10));pjRenderReport()}})),
+   h('div',{class:'om-sl-field'},h('span',{class:'om-sl-label'},t('Ustuvorlik','Приоритет','Priority')),h('div',{class:'om-seg'},[['share',t('Eng past ulush','Наименьшая доля','Lowest share')],['count',t('Eng ko‘p bola','Больше всего детей','Most children')]].map(([k,l])=>h('button',{type:'button','aria-pressed':String(PJ.visitBy===k),onclick:()=>{PJ.visitBy=k;pjRenderReport()}},l))))),
+  h('ol',{class:'om-pilot-plan'},plan.map(r=>h('li',null,h('a',{href:'/mahalla/'+r.id+'?lang='+lang+'#tab=schools'},r.name),h('small',null,' · '+dName(r.dist)+' · '+num(r.share,0)+'% · ~'+num(r.beyond,0)+' '+t('bola uzoqda','детей далеко','children beyond')),
+   h('button',{type:'button',class:'om-linkbtn',title:t('Rejadan olib tashlash','Убрать из плана','Remove from plan'),onclick:()=>{PJ.drop.add(r.id);pjRenderReport()}},'✕')))),
+  PJ.drop.size?h('button',{type:'button',class:'om-btn om-btn-sm',onclick:()=>{PJ.drop.clear();pjRenderReport()}},t(`Olib tashlanganlarni qaytarish (${PJ.drop.size})`,`Вернуть убранные (${PJ.drop.size})`,`Restore removed (${PJ.drop.size})`)):null,
+  h('div',{class:'om-sl-actions'},h('button',{type:'button',class:'om-btn om-btn-primary',onclick:()=>pjPlanCsv(plan)},t('Tashrif rejasi va dala shakli (CSV)','План выездов и полевая форма (CSV)','Visit plan and field form (CSV)')),
+   form,h('label',{for:'pjForm',class:'om-btn'},fb?t('Boshqa to‘ldirilgan shaklni yuklash','Загрузить другую заполненную форму','Upload another completed form'):t('To‘ldirilgan shaklni yuklash','Загрузить заполненную форму','Upload the completed form'))),
+  h('div',{class:'om-sl-row om-pilot-time'},numIn('before',t('Oldin: qo‘lda moslash va xarita, daqiqa','Раньше: ручное сопоставление и карта, мин','Before: manual matching and map, minutes')),numIn('with',t('Ochiq Mahalla bilan, daqiqa','С Ochiq Mahalla, мин','With Ochiq Mahalla, minutes'))),
+  h('div',{class:'om-pilot-m'},M2.map(([a,b])=>h('div',null,h('strong',null,b),h('span',null,a)))),
+  h('button',{type:'button',class:'om-btn',onclick:report},t('Pilot hisoboti (CSV)','Отчёт о пилоте (CSV)','Pilot report (CSV)')));
 }
 async function pjDrawMap(R){
  const el=document.getElementById('pjMap');if(!el)return;
