@@ -97,7 +97,7 @@ def record(request, response):
         pass
 
 
-TOPICS = {'analysis', 'data', 'report', 'error', 'partnership', 'other'}
+TOPICS = {'analysis', 'data', 'report', 'error', 'partnership', 'pilot', 'other'}
 _recent = {}
 
 

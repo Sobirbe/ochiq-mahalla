@@ -38,10 +38,11 @@ function slCompute(){
   beyond:sh==null||kids==null?null:Math.round(kids*(100-sh)/100)}});
  const notAssessed=rows.filter(r=>r.st!==2||r.share==null||r.kids==null),small=rows.filter(r=>!notAssessed.includes(r)&&r.kids<S.min);
  const pool=rows.filter(r=>!notAssessed.includes(r)&&!small.includes(r));
- const byShare=pool.slice().sort((a,b)=>a.share-b.share||b.beyond-a.beyond),byCount=pool.slice().sort((a,b)=>b.beyond-a.beyond||a.share-b.share);
+ // Ties: the lower mahalla ID first, so the order never depends on the browser's sort.
+ const byShare=pool.slice().sort((a,b)=>a.share-b.share||b.beyond-a.beyond||a.id-b.id),byCount=pool.slice().sort((a,b)=>b.beyond-a.beyond||a.share-b.share||a.id-b.id);
  const rankShare=new Map(byShare.map((r,k)=>[r.id,k+1]));
  const A=byShare.slice(0,S.n),B=byCount.slice(0,S.n),inA=new Set(A.map(r=>r.id)),inB=new Set(B.map(r=>r.id));
- return {rows,pool,notAssessed,small,A,B,inA,inB,rankShare,both:A.filter(r=>inB.has(r.id)).length};
+ return {rows,pool,notAssessed,small,A,B,inA,inB,rankShare,order:S.o==='share'?byShare:byCount,both:A.filter(r=>inB.has(r.id)).length};
 }
 function slReason(r,R){
  const S=SL_STATE,pct=Math.max(1,Math.round(100*R.rankShare.get(r.id)/R.pool.length));
@@ -56,9 +57,9 @@ function slCsv(R){
  const esc=x=>{const s=x==null?'':String(x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
  const head=[['# Ochiq Mahalla shortlist'],['# Territory',territoryLabel(S.r,S.dd,true)],['# Walking distance km',S.d],['# Visits',S.n],['# Priority',S.o==='share'?'lowest share within reach':'most children beyond reach'],['# Minimum children aged 7-13',S.min],
   ['# Data release',SL.release],['# Boundaries',SL.boundary+' (pre-2025 mahalla boundaries)'],['# Children 7-13',SL.sources.children],['# Access',SL.sources.access],['# Link',location.href],
-  ['# Screening for field visits only: it does not establish need for funding.'],[]];
- const cols=['rank','mahalla_id','mahalla','district','region','children_7_13_est','share_within_km_pct','children_beyond_est','mean_route_m','schools_inside','also_on_other_list','reason'];
- const body=list.map((r,k)=>[k+1,r.id,r.name,dName(r.dist),M.regions[dReg(r.dist)],r.kids,r.share,r.beyond,r.route,r.inside,other.has(r.id)?'yes':'no',slReason(r,R)]);
+  ['# Screening for field visits only: it does not establish need for funding.'],['# Ties: lower mahalla ID first. Rows follow the reviewed order; model_rank is the unreviewed position.'],[]];
+ const cols=['rank','mahalla_id','mahalla','district','region','children_7_13_est','share_within_km_pct','children_beyond_est','mean_route_m','schools_inside','also_on_other_list','reason','model_rank','review'];
+ const body=list.map((r,k)=>[k+1,r.id,r.name,dName(r.dist),M.regions[dReg(r.dist)],r.kids,r.share,r.beyond,r.route,r.inside,other.has(r.id)?'yes':'no',slReason(r,R),r.mrank||k+1,r.act==='repl'?'replaces '+r.forId+': '+r.why:r.why||'']);
  const na=R.notAssessed.map(r=>['','',r.name,dName(r.dist),M.regions[dReg(r.dist)],r.kids,'','','','','','not assessed: '+(r.st===1?'routing covers under 80% of children':'no estimate')]);
  const text=[...head,cols,...body,[],['# Not assessed'],...na].map(r=>r.map(esc).join(',')).join('\n');
  const a=h('a',{href:URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv'})),download:'ochiq-mahalla-shortlist.csv'});document.body.append(a);a.click();a.remove();
@@ -95,15 +96,18 @@ function renderShortlist(){
   h('h1',null,t('Maktab uzoqligi: dala tekshiruvi uchun mahallalarni saralash','Доступ к школам: отбор махаллей для полевой оценки','School access: shortlist mahallas for a field assessment')),
   h('p',{class:'om-lead'},t('Hududlar va tashriflar sonini tanlang. Sayt maktabga piyoda masofa bo‘yicha nomzod mahallalarni ikki mezon asosida saralaydi, har biri nega tanlanganini ko‘rsatadi va baholab bo‘lmaydigan joylarni alohida qayd etadi.','Выберите регионы и число выездов. Сайт ранжирует махалли-кандидаты по пешей доступности школ по двум критериям, объясняет причину отбора каждой и отдельно отмечает места, которые нельзя оценить.','Choose regions and the number of visits. The site ranks candidate mahallas on walking access to school by two criteria, explains why each one qualified, and lists separately the places that cannot be assessed.')));
  if(!S.r.length){app.replaceChildren(hero,form,h('p',{class:'om-sl-empty'},t('Boshlash uchun kamida bitta hududni tanlang.','Чтобы начать, выберите хотя бы один регион.','Choose at least one region to start.')),slCaveats());return}
- const R=slCompute(),primary=S.o==='share'?R.A:R.B,alt=S.o==='share'?R.B:R.A,altSet=S.o==='share'?R.inB:R.inA;
+ const R=slCompute(),P=env.P&&env.P.school({R,S,SL,rerender:renderShortlist});
+ // Reviewer decisions (pilot.js) give the order shown in the table, map, CSV and field-visit pack.
+ if(P){R[S.o==='share'?'A':'B']=P.rows;R[S.o==='share'?'inA':'inB']=new Set(P.rows.map(r=>r.id))}
+ const primary=S.o==='share'?R.A:R.B,alt=S.o==='share'?R.B:R.A,altSet=S.o==='share'?R.inB:R.inA;
  const objName=o=>o==='share'?t(`${S.d} km masofadagi bolalar ulushi eng past`,`наименьшая доля детей в пределах ${S.d} км`,`lowest share of children within ${S.d} km`):t(`${S.d} km dan uzoqda yashaydigan bolalar eng ko‘p`,`больше всего детей дальше ${S.d} км`,`most children beyond ${S.d} km`);
  const table=(list,mark)=>h('div',{class:'om-scroll'},h('table',{class:'om-table om-sl-table'},
   h('thead',null,h('tr',null,['#',t('Mahalla','Махалля','Mahalla'),t(`${S.d} km masofada`,`в пределах ${S.d} км`,`Within ${S.d} km`),t('7–13 yoshli bolalar (taxminan)','Дети 7–13 (оц.)','Children 7–13 (est.)'),t(`${S.d} km dan uzoqda (taxminan)`,`Дальше ${S.d} км (оц.)`,`Beyond ${S.d} km (est.)`),t('Mahalla ichidagi maktablar','Школ внутри','Schools inside'),t('Nega tanlandi','Почему отобрана','Why selected')].map(x=>h('th',{scope:'col'},x)))),
-  h('tbody',null,list.map((r,k)=>h('tr',{class:mark&&mark.has(r.id)?'is-both':''},h('td',null,String(k+1)),
+  h('tbody',null,list.map((r,k)=>h('tr',{class:mark&&mark.has(r.id)?'is-both':''},h('td',null,String(k+1),r.mrank&&r.mrank!==k+1?h('small',null,t('model: ','модель: ','model: ')+r.mrank):null),
    h('td',null,h('a',{href:'/mahalla/'+r.id+'?lang='+lang+'#tab=schools'},r.name),h('small',null,dName(r.dist)+' · '+M.regions[dReg(r.dist)]),mark&&mark.has(r.id)?h('span',{class:'om-sl-both'},t('ikkala ro‘yxatda','в обоих списках','on both lists')):null),
    h('td',null,num(r.share,0)+'%'),h('td',null,num(r.kids,0)),h('td',null,h('strong',null,num(r.beyond,0))),h('td',null,r.inside==null?'—':String(r.inside)),h('td',{class:'om-sl-why'},slReason(r,R)))))));
  const onlyP=primary.filter(r=>!altSet.has(r.id)).length;
- app.replaceChildren(hero,form,territoryHead(S.r,S.dd),
+ app.replaceChildren(hero,form,territoryHead(S.r,S.dd),P&&P.header||'',P&&P.short||'',
   h('section',{class:'om-stats'},
    h('div',{class:'om-stat'},h('strong',null,num(R.rows.length,0)),h('span',null,t('ta mahalla tanlangan hududlarda','махаллей в выбранных регионах','mahallas in the selected regions'))),
    h('div',{class:'om-stat'},h('strong',null,num(R.pool.length,0)),h('span',null,t('tasi baholandi va saralandi','оценены и ранжированы','assessed and ranked'))),
@@ -115,10 +119,10 @@ function renderShortlist(){
    h('p',{class:'om-fine'},t('Kichik mahallada ulush eng past bo‘lishi, katta mahallada esa uzoqda yashaydigan bolalar ko‘proq bo‘lishi mumkin. Qaysi mezon muhimroq ekanini hamkorlar bilan kelishib oling.','Маленькая махалля может иметь самую низкую долю, а в большой — больше детей далеко от школы. Согласуйте приоритет с партнёрами.','A small mahalla can have the lowest share while a larger one has more children facing long walks. Agree the priority with counterparts.'))),
   h('section',{class:'om-panel'},h('div',{class:'om-sl-head'},h('h2',null,t(`Saralangan ro‘yxat: ${objName(S.o)}`,`Список: ${objName(S.o)}`,`Shortlist: ${objName(S.o)}`)),
     h('div',{class:'om-sl-actions'},h('button',{type:'button',class:'om-btn om-btn-primary',onclick:()=>slCsv(R)},t('CSV yuklab olish','Скачать CSV','Download CSV')),
-     h('button',{type:'button',class:'om-btn',onclick:async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent=t('Havola nusxalandi','Ссылка скопирована','Link copied')}catch{}}},t('Havolani nusxalash','Копировать ссылку','Copy link')))),
+     h('button',{type:'button',class:'om-btn',onclick:async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent=t('Havola nusxalandi','Ссылка скопирована','Link copied')}catch{}}},t('Havolani nusxalash','Копировать ссылку','Copy link')),P&&P.packBtn||'')),
    h('div',{id:'slMap',class:'om-sl-map',role:'img','aria-label':t('Saralangan mahallalar xaritasi','Карта отобранных махаллей','Map of shortlisted mahallas')}),
    h('p',{class:'om-sl-legend'},h('i',{style:'background:#0F5A4A'}),t('ikkala ro‘yxatda ','в обоих списках ','on both lists '),h('i',{style:'background:#D97706'}),t('faqat shu ro‘yxatda ','только в этом списке ','this list only '),h('i',{style:'background:#8A9A93'}),t('faqat muqobil ro‘yxatda','только в альтернативном','alternative list only')),
-   table(primary,altSet)),
+   table(primary,altSet)),P&&P.review||'',
   h('details',{class:'om-panel om-sl-alt'},h('summary',null,t(`Muqobil ro‘yxat: ${objName(S.o==='share'?'count':'share')}`,`Альтернативный список: ${objName(S.o==='share'?'count':'share')}`,`Alternative list: ${objName(S.o==='share'?'count':'share')}`)),table(alt,S.o==='share'?R.inA:R.inB)),
   h('details',{class:'om-panel om-sl-alt'},h('summary',null,t(`Baholab bo‘lmagan mahallalar (${R.notAssessed.length})`,`Махалли без оценки (${R.notAssessed.length})`,`Mahallas that could not be assessed (${R.notAssessed.length})`)),
    h('p',{class:'om-fine'},t('Bu ehtiyoj yo‘q degani emas: piyoda yo‘llar yoki bolalarning joylashuvi xaritada yetarlicha aks etmagan. Bu joylarni borib ko‘rish yoki boshqa manbalar bilan baholash kerak.','Это не означает отсутствия потребности: пешеходная сеть или размещение детей недостаточно картированы. Их нужно проверить на месте или оценить по другим источникам.','This does not mean there is no need: the walking network or where children live is not mapped well enough. These places need checking on the ground or another source.')),
