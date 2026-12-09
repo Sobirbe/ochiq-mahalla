@@ -152,7 +152,7 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 30_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 30_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))
@@ -219,6 +219,12 @@ assert all(r[6] is None or 0 <= r[6] <= 100 for r in _sl['rows'])
 print('shortlist ok')
 assert client.get('/loyiham').status_code == 200 and b'data-page="project"' in client.get('/loyiham').data
 print('project page ok')
+for _p, _pg in (('/hamkorlik', 'pilot'), ('/tibbiyot-tekshiruv', 'healthcheck')):
+    assert client.get(_p).status_code == 200 and f'data-page="{_pg}"'.encode() in client.get(_p).data, _p
+_hc = json.loads(Path('web/atlas/health_check.json').read_text())
+assert len(_hc['rows']) == len(json.loads(Path('web/health-points.json').read_text())) and len(_hc['coverage']) == 205
+assert sum(1 for r in _hc['rows'] if r[8]) > 3000
+print('pilot pages ok')
 assert client.get('/qollanma').status_code == 200 and b'data-page="guide"' in client.get('/qollanma').data
 print('guide page ok')
 _c = json.loads(Path('web/atlas/centres.json').read_text())
