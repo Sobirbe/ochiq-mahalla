@@ -177,21 +177,50 @@ function schoolsTab(){
    h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,t('Eng yaqin maktablar','Ближайшие школы','Nearest schools'))),
     ns?h('ul',{class:'om-near'},ns.near.map(li)):h('p',{class:'om-loading'},'…'),
     h('p',{class:'om-legend'},t('Masofa — mahalla markazidan to‘g‘ri chiziq bo‘yicha. Piyoda yo‘l bo‘yicha ko‘rsatkich yuqorida.','Расстояние — по прямой от центра махалли. Показатель по пешему маршруту — выше.','Distance is a straight line from the mahalla centre; the walking-route figures are above.')))),
-  h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,t('Xaritada','На карте','On the map'))),h('div',{id:'omSchoolMap',class:'om-schoolmap'}),
-   h('p',{class:'om-legend'},h('span',{class:'om-dot-in'}),t(' mahalla ichidagi maktab · ',' школа в махалле · ',' school in the mahalla · '),h('span',{class:'om-dot-near'}),t(' yaqin atrofdagi maktab',' школа поблизости',' nearby school'))),
+  h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,t('Xaritada','На карте','On the map'))),h('div',{id:'omSchoolMap',class:'om-schoolmap'}),h('p',{id:'omRouteNote',class:'om-legend om-route-note',role:'status','aria-live':'polite'}),
+   h('p',{class:'om-legend'},OMGlyph.icon('school','#C62828'),t(' mahalla ichidagi maktab · ',' школа в махалле · ',' school in the mahalla · '),OMGlyph.icon('school','#E0726E'),t(' yaqin atrofdagi maktab · ',' школа поблизости · ',' nearby school · '),h('span',{class:'om-route-key'}),t(' piyoda yo‘l (bosing — boshqa maktabgacha)',' пеший маршрут (нажмите на школу — маршрут к ней)',' walking route (click a school to route to it)'))),
   h('p',{class:'om-legend'},t(`Manba: Giga maktablar ro‘yxati (UNICEF–XEI), ${num(SCH.pts.length,0)} ta davlat umumta’lim maktabi: ${num(SCH.types[0],0)} ta umumiy o‘rta, ${num(SCH.types[1],0)} ta ixtisoslashtirilgan, ${num(SCH.types[2],0)} ta maktab-internat. Xususiy maktablar ro‘yxatga kirmagan.`,`Источник: реестр школ Giga (ЮНИСЕФ–МСЭ), ${num(SCH.pts.length,0)} государственных общеобразовательных школ: ${num(SCH.types[0],0)} общих, ${num(SCH.types[1],0)} специализированных, ${num(SCH.types[2],0)} интернатов. Частные школы в реестр не входят.`,`Source: the Giga school register (UNICEF–ITU), ${num(SCH.pts.length,0)} public schools: ${num(SCH.types[0],0)} general secondary, ${num(SCH.types[1],0)} specialised, ${num(SCH.types[2],0)} boarding. Private schools are not included.`),' ',
    h('a',{href:'/maktablar?lang='+lang},t('Maktablar sahifasi →','Страница «Школы» →','Schools page →')))];
 }
 function drawSchoolMap(){
  const el=document.getElementById('omSchoolMap');if(!el||!el.isConnected||!geometry||!SCH||SCH.error||!window.L)return;
- if(schoolMap){try{schoolMap.remove()}catch{}schoolMap=null}
+ if(schoolMap){try{schoolMap.remove()}catch{}schoolMap=null;routeLayer=null}
  const ns=nearSchools(),poly=L.geoJSON(geometry,{style:{color:'#A3213D',weight:3,fillColor:'#A3213D',fillOpacity:.08}}),b=poly.getBounds();
  if(ns)for(const x of [...ns.inside,...ns.near])b.extend([x.p[1],x.p[0]]);
  schoolMap=L.map(el,{scrollWheelZoom:false});schoolMap.fitBounds(b,{padding:[18,18],maxZoom:16});  // a view first, then the layers
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap · Giga'}).addTo(schoolMap);
  poly.addTo(schoolMap);
- if(ns)for(const x of [...ns.inside,...ns.near])L.circleMarker([x.p[1],x.p[0]],{radius:x.inside?8:6,color:'#fff',weight:2,fillColor:x.inside?'#0F3B33':'#1B64BE',fillOpacity:1}).addTo(schoolMap).bindTooltip(x.p[2]!=null?'№'+x.p[2]:schoolLabel(x.p),{permanent:true,direction:'top',offset:[0,-6],className:'om-schtag'}).on('mouseover',function(){this.setTooltipContent(schoolLabel(x.p)+' · '+num(x.d,1)+' km')}).on('mouseout',function(){this.setTooltipContent(x.p[2]!=null?'№'+x.p[2]:schoolLabel(x.p))});
+ if(ns){const cv=L.canvas({padding:.3,pane:'markerPane'});for(const x of [...ns.inside,...ns.near])OMGlyph.marker([x.p[1],x.p[0]],{renderer:cv,glyph:'school',size:x.inside?11:9,fillColor:x.inside?'#C62828':'#E0726E'}).addTo(schoolMap).bindTooltip(x.p[2]!=null?'№'+x.p[2]:schoolLabel(x.p),{permanent:true,direction:'top',offset:[0,-10],className:'om-schtag'}).on('mouseover',function(){this.setTooltipContent(schoolLabel(x.p)+' · '+num(x.d,1)+' km')}).on('mouseout',function(){this.setTooltipContent(x.p[2]!=null?'№'+x.p[2]:schoolLabel(x.p))}).on('click',()=>drawRoutes([x]));
+  drawRoutes([...ns.inside,...ns.near].sort((a,b)=>a.d-b.d).slice(0,3))}
 }
+// Walking routes on the OpenStreetMap road and path network, from the mahalla centre to the nearest schools.
+// Asked from the visitor's browser of the FOSSGIS routing service (routing.openstreetmap.de, foot profile);
+// only the two public points are sent. The route illustrates the walk; the indicator above is the model's average
+// over where children live, so the two can differ.
+const ROUTES={};let routeLayer=null,routeSeq=0;
+async function walkRoute(c,p){const k=c.map(x=>x.toFixed(5)).join(',')+';'+p[0].toFixed(5)+','+p[1].toFixed(5);
+ if(ROUTES[k])return ROUTES[k];
+ try{const s=sessionStorage.getItem('om-rt:'+k);if(s)return ROUTES[k]=JSON.parse(s)}catch{}
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
+ try{const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${k}?overview=full&geometries=geojson`,{signal:ctl.signal});
+  const j=await r.json();if(j.code!=='Ok'||!j.routes||!j.routes[0])return null;
+  const o={km:j.routes[0].distance/1000,min:j.routes[0].duration/60,line:j.routes[0].geometry.coordinates.map(([x,y])=>[+y.toFixed(5),+x.toFixed(5)])};
+  try{sessionStorage.setItem('om-rt:'+k,JSON.stringify(o))}catch{}return ROUTES[k]=o}
+ catch{return null}finally{clearTimeout(tm)}}
+async function drawRoutes(targets){
+ const ns=nearSchools(),note=document.getElementById('omRouteNote');if(!ns||!schoolMap||!note)return;
+ const seq=++routeSeq,map=schoolMap;note.textContent=t('Piyoda yo‘l hisoblanmoqda…','Строим пеший маршрут…','Finding walking routes…');
+ const res=[];for(const x of targets){const r=await walkRoute(ns.c,x.p);if(seq!==routeSeq||map!==schoolMap)return;if(r)res.push([x,r])}
+ if(routeLayer)routeLayer.remove();routeLayer=L.layerGroup().addTo(map);
+ if(!res.length){note.textContent=t('Piyoda yo‘lni hozir chizib bo‘lmadi (yo‘nalish xizmati javob bermadi). Masofalar ro‘yxatda.','Сейчас не удалось построить маршрут (сервис маршрутов не ответил). Расстояния — в списке.','The walking route could not be drawn right now (the routing service did not answer). Distances are in the list.');return}
+ L.circleMarker([ns.c[1],ns.c[0]],{radius:6,color:'#fff',weight:2,fillColor:'#1C2526',fillOpacity:1,pane:'markerPane'}).bindTooltip(t('Mahalla markazi','Центр махалли','Mahalla centre')).addTo(routeLayer);
+ res.forEach(([x,r],i)=>{L.polyline(r.line,{color:'#fff',weight:i?6:8,opacity:.9}).addTo(routeLayer);
+  L.polyline(r.line,{color:'#1C2526',weight:i?3:4.5,opacity:i?.55:.95,dashArray:i?'6 6':null}).bindTooltip(schoolLabel(x.p)+' · '+num(r.km,1)+' km · ~'+Math.round(r.min)+t(' daq. piyoda',' мин пешком',' min on foot'),{sticky:true}).addTo(routeLayer)});
+ const [x0,r0]=res[0];
+ note.replaceChildren(h('strong',null,schoolLabel(x0.p)+': '+num(r0.km,1)+' km '+t('piyoda yo‘l bo‘yicha','по пешему маршруту','by the walking route')+' (~'+Math.round(r0.min)+t(' daqiqa',' мин',' min')+')'),
+  '; '+t(`to‘g‘ri chiziqda ${num(x0.d,1)} km.`,`по прямой ${num(x0.d,1)} км.`,`${num(x0.d,1)} km in a straight line.`),
+  res.length>1?' '+res.slice(1).map(([x,r])=>schoolLabel(x.p)+': '+num(r.km,1)+' km').join(' · ')+'.':'',
+  h('br'),h('small',null,t('Yo‘l mahalla markazidan OpenStreetMap yo‘l va so‘qmoqlari bo‘yicha (FOSSGIS yo‘nalish xizmati). Yuqoridagi ko‘rsatkich bolalar yashaydigan joylar bo‘yicha o‘rtacha, shuning uchun farq qilishi mumkin.','Маршрут от центра махалли по дорогам и тропам OpenStreetMap (сервис маршрутов FOSSGIS). Показатель выше — среднее по местам проживания детей, поэтому может отличаться.','Route from the mahalla centre along OpenStreetMap roads and paths (FOSSGIS routing service). The indicator above averages over where children live, so it can differ.')))}
 const yrs=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 // Population series r.wp, 2015-2035: official SIAT district totals to 1 January 2026, UN WPP 2024-based
 // projection after; allocated to mahallas (SIAT publishes no mahalla population).

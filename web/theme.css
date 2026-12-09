@@ -189,3 +189,4 @@ main:focus{outline:0}
 .om-report .om-fine{font-size:12px;color:var(--muted);margin:6px 0 0}
 @media(max-width:560px){.om-report-who{grid-template-columns:1fr}}
 .om-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.om-glyph{display:inline-block;vertical-align:-4px;margin-right:2px}

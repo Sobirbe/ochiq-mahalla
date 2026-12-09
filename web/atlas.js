@@ -212,7 +212,7 @@ async function points(kind){if(PTS[kind])return PTS[kind];
  if(kind==='school'){const s=await get('/assets/atlas/schools.json');const T=[['umumiy o‘rta','общеобразовательная','general secondary'],['ixtisoslashtirilgan','специализированная','specialised'],['maktab-internat','школа-интернат','boarding']];
   const generic=n=>/^\s*\d*[-\s]*(?:sonli|сонли)?\s*(?:umumiy\s*o.rta\s*ta.lim\s*maktabi|умумий\s*ўрта\s*таълим\s*мактаби|o.rta\s*umumiy\s*ta.lim\s*maktabi)?\s*$|^\d+(?:-[A-Z]+)?,[^,]+,[^,]+$/i.test(n);
   return PTS.school=s.pts.map(p=>{const head=(p[2]!=null?t(`${p[2]}-son maktab`,`Школа № ${p[2]}`,`School No. ${p[2]}`):t('Maktab','Школа','School'))+' · '+pick(T[p[3]]);
-   return [p[1],p[0],head+(generic(p[5])?'':'\n'+p[5])+'\nGiga',p[3]?'#C2410C':'#0F5A4A',p[2]!=null?'№'+p[2]:shortName(p[5])]})}
+   return [p[1],p[0],head+(generic(p[5])?'':'\n'+p[5])+'\nGiga',p[3]?'#7F1D1D':'#C62828',p[2]!=null?'№'+p[2]:shortName(p[5])]})}
  return []}
 function shortName(n){n=String(n||'').replace(/\s+/g,' ').trim();return n.length>26?n.slice(0,25)+'…':n}
 // Labels above facility points (school numbers, facility names) once zoomed in far enough to read them.
@@ -234,7 +234,7 @@ async function syncPoints(){
  if(kind!==ptKind&&ptLayer){ptLayer.remove();ptLayer=null;syncLabels()}
  ptKind=kind;if(!kind||ptLayer)return;
  try{const pts=await points(kind);if(ptsKind()!==kind||ptLayer)return;
-  const r=L.canvas({padding:.3});ptLayer=L.layerGroup(pts.map(p=>L.circleMarker([p[0],p[1]],{renderer:r,radius:kind==='school'?4:4,weight:1.2,color:'#fff',fillColor:p[3],fillOpacity:1}).bindTooltip(ptTip(p[2]),{direction:'top',offset:[0,-4]}))).addTo(map);syncLabels()}catch(err){console.warn(err)}}
+  const r=L.canvas({padding:.3});ptLayer=L.layerGroup(pts.map(p=>OMGlyph.marker([p[0],p[1]],{renderer:r,glyph:kind==='school'?'school':'kg',fillColor:p[3]}).bindTooltip(ptTip(p[2]),{direction:'top',offset:[0,-4]}))).addTo(map);syncLabels()}catch(err){console.warn(err)}}
 function refresh(){classify();choro.draw();renderLegend();renderDetail();setState();syncPoints()}
 
 const healthTypes={
@@ -273,14 +273,14 @@ async function syncHealth(){
   const data=await healthData;
   if(ticket!==healthRequest)return;
   const rows=data.filter(row=>healthFilter==='all'||row[2]===healthFilter||row[6]===healthFilter);
-  healthMarkers=L.layerGroup().addTo(map);healthShown=[];
+  healthMarkers=L.layerGroup().addTo(map);healthShown=[];const hr=L.canvas({padding:.3});
   for(const [lat,lon,type,name,speciality,key] of rows){
    const osmType={n:'node',w:'way',r:'relation'}[key[0]];
    const popup=h('div',null,h('strong',null,name||pick(healthTypes[type])),h('div',null,pick(healthTypes[type])),
     speciality?h('div',null,speciality.replace(/_/g,' ')):null,
     h('a',{href:'https://www.openstreetmap.org/'+osmType+'/'+key.slice(1),target:'_blank',rel:'noopener'},'OpenStreetMap'));
    const col=type==='hospital'?'#B42318':'#1B64BE';
-   L.circleMarker([lat,lon],{radius:5,color:'#fff',weight:1,fillColor:col,fillOpacity:.95,bubblingMouseEvents:false}).bindPopup(popup)
+   OMGlyph.marker([lat,lon],{renderer:hr,glyph:'health',dot:5,fillColor:col,bubblingMouseEvents:false}).bindPopup(popup)
     .bindTooltip(ptTip((name||pick(healthTypes[type]))+'\n'+pick(healthTypes[type])+(speciality?' · '+speciality.replace(/_/g,' '):'')),{direction:'top',offset:[0,-4]}).addTo(healthMarkers);
    healthShown.push([lat,lon,shortName(name||pick(healthTypes[type])),col]);
   }
@@ -392,8 +392,9 @@ function renderLegend(){
    h('div',{class:'om-mode',role:'group'},['value','change'].map(m=>h('button',{type:'button','aria-pressed':String(mode===m),onclick:()=>{mode=m;if(m==='change'&&year===0)year=yrs.length-1;refresh()}},m==='value'?t('Qiymat','Значение','Value'):t(`${yrs[0]}-yildan o‘zgarish`,`Изменение с ${yrs[0]}`,`Change since ${yrs[0]}`))))));
   if(proj)parts.push(h('p',{class:'om-proj'},t('2027–2035: prognoz, kuzatuv natijasi emas','2027–2035: прогноз, не наблюдение','2027–2035: projection, not observation')));
  }
- if(ptsKind()==='school')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg',style:'background:#0F5A4A'}),t(' Maktablar (Giga, 10 438 ta davlat maktabi; to‘q sariq — ixtisoslashtirilgan maktablar va internatlar)',' Школы (Giga, 10 438 государственных школ; оранжевые — специализированные и интернаты)',' Schools (Giga, 10,438 public schools; orange: specialised and boarding)')));
- if(ptsKind()==='kg')parts.push(h('p',{class:'om-legend-pts'},h('span',{class:'om-dot-kg'}),t('Bog‘chalar (OpenStreetMap: 2 223 ta, mamlakatda esa ~37 ming — xarita to‘liq emas)','Детские сады (OpenStreetMap: 2 223, в стране ~37 тыс. — карта неполная)','Kindergartens (OpenStreetMap: 2,223 of ~37,000 nationwide — map incomplete)'),info('kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'))));
+ if(healthFilter)parts.push(h('p',{class:'om-legend-pts'},OMGlyph.icon('health','#1B64BE'),t(' poliklinika, oilaviy tibbiyot, klinika  ',' поликлиника, семейная медицина, клиника  ',' polyclinic, family medicine, clinic  '),OMGlyph.icon('health','#B42318'),t(' kasalxona',' больница',' hospital')));
+ if(ptsKind()==='school')parts.push(h('p',{class:'om-legend-pts'},OMGlyph.icon('school','#C62828'),OMGlyph.icon('school','#7F1D1D'),t(' Maktablar (Giga, 10 438 ta davlat maktabi; to‘q qizil — ixtisoslashtirilgan maktablar va internatlar). Belgilar yaqinlashtirilganda ko‘rinadi.',' Школы (Giga, 10 438 государственных школ; тёмно-красные — специализированные и интернаты). Значки видны при приближении.',' Schools (Giga, 10,438 public schools; dark red: specialised and boarding). Symbols appear when you zoom in.')));
+ if(ptsKind()==='kg')parts.push(h('p',{class:'om-legend-pts'},OMGlyph.icon('kg','#6a4ce2'),t(' Bog‘chalar (OpenStreetMap: 2 223 ta, mamlakatda esa ~37 ming — xarita to‘liq emas)',' Детские сады (OpenStreetMap: 2 223, в стране ~37 тыс. — карта неполная)',' Kindergartens (OpenStreetMap: 2,223 of ~37,000 nationwide — map incomplete)'),info('kg_points',t('Xaritadagi bog‘chalar','Детские сады на карте','Mapped kindergartens'))));
  if(lay.svc)parts.push(h('p',{class:'om-proj'},t('Kulrang: baho yo‘q yoki yo‘l aholining 80 foizidan kamrog‘i uchun topilgan. 0% — model natijasi, muassasa yo‘qligining isboti emas.','Серый: нет оценки или охват маршрутами ниже 80%. 0% — модельный результат, а не доказательство отсутствия учреждения.','Grey: no estimate, or routing coverage below 80%. 0% is a modelled result, not proof that no facility exists.')));
  parts.push(h('p',{class:'om-legend-src'},badge(lay.kind),' ',Array.isArray(lay.source)?pick(lay.source):lay.source||''));
  els.legend.replaceChildren(...parts);
