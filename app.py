@@ -325,6 +325,10 @@ PAGE_META = {
                 'Loyiha obyektlari ro‘yxatini yuklang: sayt ularni mahallalarga bog‘laydi, qamrovni va maktab uzoq, ammo portfelda loyiha yo‘q mahallalarni ko‘rsatadi. Fayl brauzeringizdan tashqariga chiqmaydi.'),
     'shortlist': ('Maktabga yetib borish: dala tekshiruvi uchun saralash · Ochiq Mahalla',
                   'Hududlar va tashriflar sonini tanlang: maktabga piyoda yo‘l bo‘yicha nomzod mahallalar, ular nega tanlangani, ikki mezon bo‘yicha solishtirish va baholab bo‘lmaydigan joylar.'),
+    'pilot': ('Tuman bo‘yicha dala baholashini rejalashtirish · Ochiq Mahalla',
+              'Xalqaro tashkilotlar uchun: tumanni tanlang, mavjud ma’lumotlarni ko‘rib chiqing va dala jamoangiz mahalliy hamkorlar bilan tekshiradigan qisqa ro‘yxat tayyorlang.'),
+    'healthcheck': ('Birlamchi tibbiyot muassasalarini tekshirish · Ochiq Mahalla',
+                    'Tuman bo‘yicha xaritadagi oilaviy poliklinikalar, oilaviy shifokor punktlari va QVPlar, tekshirilishi kerak bo‘lgan yozuvlar va rasmiy son bilan solishtirish.'),
     'home': ('Ochiq Mahalla — O‘zbekiston mahallalari bo‘yicha ochiq ma’lumotlar platformasi',
              'Har bir mahalla bo‘yicha aholi, iqlim, atrof-muhit, tabiiy xavflar va ijtimoiy xizmatlar ko‘rsatkichlari — manbasi va hisoblash usuli bilan.'),
     'kids': ('Maktabgacha ta’lim: o‘rinlar yetishmovchiligi · Ochiq Mahalla',
@@ -367,6 +371,14 @@ def project_page():
 def shortlist_page():
     return insight_page('shortlist')
 
+@app.get('/hamkorlik')
+def pilot_page():
+    return insight_page('pilot')
+
+@app.get('/tibbiyot-tekshiruv')
+def health_check_page():
+    return insight_page('healthcheck')
+
 @app.get('/bogchalar')
 def kids_page():
     return insight_page('kids')
@@ -407,7 +419,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/saralash', '/loyiham', '/qollanma', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/saralash', '/loyiham', '/hamkorlik', '/tibbiyot-tekshiruv', '/qollanma', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]
