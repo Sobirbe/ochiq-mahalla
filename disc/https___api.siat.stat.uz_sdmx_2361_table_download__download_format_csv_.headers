@@ -1,0 +1,15 @@
+HTTP/2 200 
+server: nginx
+date: Thu, 10 Dec 2026 05:30:44 GMT
+content-type: application/json
+content-length: 434
+vary: Accept, Accept-Language, Origin, Cookie
+allow: GET, HEAD, OPTIONS
+x-frame-options: DENY
+content-language: uz
+x-request-id: 69980249-084d-44e5-8dd6-16a74121d7df
+strict-transport-security: max-age=15768000; includeSubDomains; preload
+x-content-type-options: nosniff
+referrer-policy: same-origin
+cross-origin-opener-policy: same-origin
+

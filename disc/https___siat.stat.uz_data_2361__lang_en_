@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Import volume (by regions, annual) — SIAT | stat.uz</title>
+  <meta name="description" content="Import volume (by regions, annual)">
+  <link rel="canonical" href="https://siat.stat.uz/data/2361/">
+  <link rel="alternate" hreflang="uz" href="https://siat.stat.uz/data/2361/?lang=uz">
+  <link rel="alternate" hreflang="en" href="https://siat.stat.uz/data/2361/?lang=en">
+  <link rel="alternate" hreflang="ru" href="https://siat.stat.uz/data/2361/?lang=ru">
+  <link rel="alternate" hreflang="uz-Cyrl" href="https://siat.stat.uz/data/2361/?lang=uzc">
+  <link rel="alternate" hreflang="x-default" href="https://siat.stat.uz/data/2361/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SIAT — stat.uz">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uz_UZ">
+  <meta property="og:title" content="Import volume (by regions, annual)">
+  <meta property="og:description" content="Import volume (by regions, annual)">
+  <meta property="og:url" content="https://siat.stat.uz/data/2361/">
+  <meta property="og:image" content="https://siat.stat.uz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Import volume (by regions, annual)">
+  <meta name="twitter:description" content="Import volume (by regions, annual)">
+  <meta name="twitter:image" content="https://siat.stat.uz/og-image.png">
+
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Import volume (by regions, annual)", "description": "Import volume (by regions, annual)", "url": "https://siat.stat.uz/data/2361/", "identifier": "1.08.03.0001", "inLanguage": ["uz", "en", "ru", "uzc"], "isAccessibleForFree": true, "creator": {"@type": "GovernmentOrganization", "name": "Oʻzbekiston Respublikasi Statistika agentligi", "url": "https://stat.uz"}, "publisher": {"@type": "GovernmentOrganization", "name": "Oʻzbekiston Respublikasi Statistika agentligi", "url": "https://stat.uz"}, "license": "https://creativecommons.org/licenses/by/4.0/", "spatialCoverage": {"@type": "Place", "name": "Uzbekistan"}, "temporalCoverage": "2010/2025", "dateModified": "2026-07-15", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=json"}, {"@type": "DataDownload", "encodingFormat": "application/xml", "contentUrl": "http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=xml"}, {"@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "contentUrl": "http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=xlsx"}, {"@type": "DataDownload", "encodingFormat": "application/pdf", "contentUrl": "http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=pdf"}]}</script>
+
+  <style>
+    body { font-family: system-ui, "Segoe UI", Roboto, sans-serif; line-height: 1.5;
+           color: #1a1a1a; max-width: 1100px; margin: 0 auto; padding: 24px; }
+    a { color: #0071bc; }
+    nav { font-size: 14px; margin-bottom: 16px; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    .meta-line { color: #555; font-size: 14px; margin-bottom: 20px; }
+    .langs a { margin-right: 8px; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; }
+    caption { text-align: left; font-weight: 600; padding: 8px 0; }
+    th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: right; }
+    th[scope="row"], thead th:first-child { text-align: left; }
+    thead th { background: #f4f7fa; position: sticky; top: 0; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    .table-wrap { overflow-x: auto; }
+    section { margin: 28px 0; }
+    h2 { font-size: 18px; border-bottom: 2px solid #eee; padding-bottom: 6px; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+    dt { font-weight: 600; color: #444; }
+    .downloads a { display: inline-block; margin: 0 8px 8px 0; padding: 6px 14px;
+                   border: 1px solid #0071bc; border-radius: 6px; text-decoration: none; }
+    .tags span { display: inline-block; background: #eef4fa; border-radius: 4px;
+                 padding: 2px 8px; margin: 0 6px 6px 0; font-size: 13px; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #eee;
+             color: #777; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="https://siat.stat.uz/data/">All indicators</a>
+    <span class="langs" style="float:right">
+      <a href="?lang=uz">UZ</a><a href="?lang=en">EN</a><a href="?lang=ru">RU</a><a href="?lang=uzc">UZC</a>
+    </span>
+  </nav>
+
+  <header>
+    <h1>Import volume (by regions, annual)</h1>
+    <p class="meta-line">
+      Code: 1.08.03.0001
+       · Updated: 2026-07-15
+    </p>
+  </header>
+
+  
+
+  <section>
+    
+    <div class="table-wrap">
+      <table>
+        <caption>Import volume (by regions, annual)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Category / Region</th>
+            <th scope="col">2010</th><th scope="col">2011</th><th scope="col">2012</th><th scope="col">2013</th><th scope="col">2014</th><th scope="col">2015</th><th scope="col">2016</th><th scope="col">2017</th><th scope="col">2018</th><th scope="col">2019</th><th scope="col">2020</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <th scope="row">Republic of Uzbekistan</th>
+            <td>9175,8</td><td>11344,6</td><td>12816,5</td><td>13946,9</td><td>13984,3</td><td>12416,6</td><td>12137,6</td><td>14012,4</td><td>19439,3</td><td>24292,3</td><td>21153,8</td><td>25507,7</td><td>30767,8</td><td>38659,1</td><td>39968,3</td><td>48515,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Republic of Karakalpakstan</th>
+            <td>28,0</td><td>52,2</td><td>126,3</td><td>119,2</td><td>211,4</td><td>190,7</td><td>200,1</td><td>178,7</td><td>284,2</td><td>268,9</td><td>176,3</td><td>233,0</td><td>246,5</td><td>208,7</td><td>265,6</td><td>375,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Nukus city</th>
+            <td>12,2</td><td>19,7</td><td>36,0</td><td>25,4</td><td>88,1</td><td>112,1</td><td>70,1</td><td>97,5</td><td>116,9</td><td>117,1</td><td>81,7</td><td>111,9</td><td>106,9</td><td>89,4</td><td>135,5</td><td>123,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Amudarya district</th>
+            <td>0,4</td><td>2,4</td><td>31,3</td><td>16,9</td><td>1,7</td><td>1,1</td><td>1,2</td><td>1,3</td><td>11,0</td><td>2,1</td><td>2,2</td><td>1,3</td><td>1,8</td><td>3,8</td><td>1,6</td><td>3,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Beruniy  district</th>
+            <td>1,4</td><td>1,3</td><td>8,8</td><td>6,9</td><td>2,3</td><td>0,7</td><td>1,1</td><td>2,2</td><td>5,1</td><td>7,5</td><td>4,6</td><td>10,9</td><td>6,8</td><td>4,0</td><td>4,7</td><td>9,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bozatau district</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,3</td><td>2,3</td><td>0,1</td><td>0,1</td><td>0,2</td><td>0,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Karauzak district</th>
+            <td>0,3</td><td>0,1</td><td>0,4</td><td>1,1</td><td>0,4</td><td>14,7</td><td>5,9</td><td>0,8</td><td>9,9</td><td>10,3</td><td>4,4</td><td>15,4</td><td>40,9</td><td>6,5</td><td>1,6</td><td>15,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kegeyli district</th>
+            <td>0,1</td><td>0,3</td><td>0,0</td><td>0,2</td><td>0,2</td><td>0,1</td><td>1,3</td><td>2,6</td><td>4,4</td><td>3,1</td><td>1,7</td><td>1,4</td><td>2,0</td><td>2,1</td><td>3,2</td><td>6,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kungrad district</th>
+            <td>0,2</td><td>0,2</td><td>0,4</td><td>12,9</td><td>68,9</td><td>41,9</td><td>9,2</td><td>5,7</td><td>23,3</td><td>26,1</td><td>8,0</td><td>6,4</td><td>9,5</td><td>8,3</td><td>24,2</td><td>58,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kanlykul district</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,4</td><td>0,2</td><td>0,0</td><td>1,1</td><td>22,8</td><td>3,9</td><td>1,5</td><td>1,6</td><td>1,3</td><td>2,2</td><td>3,3</td><td>2,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Muynak district</th>
+            <td>0,0</td><td>0,0</td><td>0,1</td><td>0,6</td><td>9,4</td><td>0,1</td><td>80,8</td><td>2,3</td><td>1,2</td><td>6,7</td><td>20,2</td><td>25,7</td><td>24,6</td><td>24,8</td><td>3,4</td><td>7,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Nukus district</th>
+            <td>0,1</td><td>1,1</td><td>0,8</td><td>0,1</td><td>0,3</td><td>2,9</td><td>4,5</td><td>6,1</td><td>4,0</td><td>5,9</td><td>1,6</td><td>2,4</td><td>1,3</td><td>3,2</td><td>32,7</td><td>19,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Takhiatash district</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,1</td><td>6,9</td><td>13,6</td><td>20,2</td><td>14,4</td><td>13,0</td><td>14,4</td><td>9,6</td><td>9,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Takhtakupyr district</th>
+            <td>0,1</td><td>0,0</td><td>0,0</td><td>0,1</td><td>0,0</td><td>0,1</td><td>0,3</td><td>1,0</td><td>0,8</td><td>0,7</td><td>0,8</td><td>0,8</td><td>0,1</td><td>0,2</td><td>1,6</td><td>2,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Turtkul district</th>
+            <td>0,0</td><td>3,3</td><td>1,1</td><td>1,8</td><td>3,1</td><td>2,0</td><td>3,0</td><td>2,4</td><td>30,0</td><td>20,8</td><td>15,4</td><td>19,8</td><td>27,2</td><td>30,0</td><td>29,2</td><td>28,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khojeyli district</th>
+            <td>0,5</td><td>2,8</td><td>3,7</td><td>0,8</td><td>1,1</td><td>2,2</td><td>0,7</td><td>2,3</td><td>6,3</td><td>7,8</td><td>2,5</td><td>7,8</td><td>4,4</td><td>10,5</td><td>6,8</td><td>6,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Chimbay district</th>
+            <td>2,1</td><td>4,0</td><td>3,2</td><td>0,8</td><td>0,5</td><td>0,7</td><td>0,3</td><td>0,5</td><td>4,6</td><td>6,6</td><td>2,8</td><td>2,5</td><td>4,6</td><td>6,9</td><td>3,1</td><td>3,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Shumanai district</th>
+            <td>0,0</td><td>0,0</td><td>0,2</td><td>0,0</td><td>0,2</td><td>0,0</td><td>0,0</td><td>1,5</td><td>14,1</td><td>5,7</td><td>0,6</td><td>0,9</td><td>0,03</td><td>0,1</td><td>0,5</td><td>1,18</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Ellikkala district</th>
+            <td>0,2</td><td>0,1</td><td>0,4</td><td>0,3</td><td>0,6</td><td>0,2</td><td>0,8</td><td>4,1</td><td>10,1</td><td>13,5</td><td>4,8</td><td>6,4</td><td>2,0</td><td>2,1</td><td>4,2</td><td>2,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Andijan region</th>
+            <td>1459,2</td><td>1485,6</td><td>2004,5</td><td>2003,3</td><td>1799,7</td><td>1358,1</td><td>836,6</td><td>1198,1</td><td>1819,4</td><td>2033,2</td><td>2211,3</td><td>2186,5</td><td>3036,0</td><td>3883,3</td><td>2991,1</td><td>3002,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Andijan city</th>
+            <td>181,8</td><td>216,3</td><td>303,0</td><td>295,9</td><td>256,1</td><td>199,1</td><td>132,8</td><td>203,3</td><td>298,3</td><td>327,0</td><td>317,6</td><td>270,4</td><td>505,0</td><td>618,8</td><td>497,2</td><td>531,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khanabadcity</th>
+            <td>42,6</td><td>40,3</td><td>53,8</td><td>65,2</td><td>53,5</td><td>32,9</td><td>19,1</td><td>27,3</td><td>42,8</td><td>47,9</td><td>45,5</td><td>39,8</td><td>47,9</td><td>89,1</td><td>66,6</td><td>68,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Altynkul  district</th>
+            <td>1,0</td><td>1,2</td><td>3,0</td><td>4,0</td><td>5,9</td><td>6,0</td><td>12,9</td><td>11,1</td><td>11,0</td><td>17,4</td><td>16,5</td><td>13,1</td><td>7,7</td><td>25,0</td><td>29,2</td><td>31,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Andijan district</th>
+            <td>9,5</td><td>9,8</td><td>13,1</td><td>7,7</td><td>8,4</td><td>6,1</td><td>9,5</td><td>24,8</td><td>26,8</td><td>28,2</td><td>35,2</td><td>43,7</td><td>53,2</td><td>61,3</td><td>43,8</td><td>63,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Balykchi district</th>
+            <td>1,4</td><td>1,9</td><td>1,1</td><td>2,4</td><td>0,5</td><td>16,8</td><td>5,6</td><td>4,3</td><td>8,2</td><td>2,7</td><td>2,3</td><td>6,4</td><td>10,1</td><td>3,5</td><td>4,1</td><td>50,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bustan district</th>
+            <td>0,0</td><td>0,3</td><td>0,0</td><td>0,0</td><td>4,0</td><td>0,4</td><td>0,2</td><td>2,7</td><td>13,5</td><td>2,3</td><td>3,8</td><td>2,7</td><td>3,1</td><td>3,4</td><td>3,2</td><td>2,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bulakbashi district</th>
+            <td>0,4</td><td>0,1</td><td>0,1</td><td>0,0</td><td>1,2</td><td>0,3</td><td>0,0</td><td>1,7</td><td>3,1</td><td>7,8</td><td>4,9</td><td>7,5</td><td>9,4</td><td>180,0</td><td>76,5</td><td>20,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Jalаquduk district</th>
+            <td>0,8</td><td>0,6</td><td>1,2</td><td>1,3</td><td>1,5</td><td>1,0</td><td>2,7</td><td>3,9</td><td>6,4</td><td>6,2</td><td>7,4</td><td>8,2</td><td>8,1</td><td>7,9</td><td>19,8</td><td>10,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Izbaskan district</th>
+            <td>5,4</td><td>2,7</td><td>8,3</td><td>0,8</td><td>0,2</td><td>0,2</td><td>1,3</td><td>1,3</td><td>13,1</td><td>3,3</td><td>4,0</td><td>4,1</td><td>8,7</td><td>10,7</td><td>10,4</td><td>26,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Ulugnor district</th>
+            <td>0,0</td><td>1,2</td><td>0,0</td><td>1,3</td><td>2,7</td><td>0,0</td><td>0,7</td><td>2,0</td><td>12,2</td><td>6,7</td><td>8,5</td><td>10,5</td><td>8,3</td><td>2,3</td><td>6,6</td><td>17,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kurgantepa district</th>
+            <td>0,3</td><td>2,6</td><td>0,7</td><td>2,1</td><td>6,5</td><td>8,1</td><td>4,4</td><td>8,7</td><td>36,1</td><td>55,8</td><td>29,2</td><td>20,6</td><td>30,9</td><td>20,5</td><td>9,5</td><td>14,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Asaka district</th>
+            <td>1199,1</td><td>1180,6</td><td>1597,0</td><td>1570,3</td><td>1409,4</td><td>1069,0</td><td>623,7</td><td>861,2</td><td>1303,3</td><td>1466,9</td><td>1636,7</td><td>1667,3</td><td>2234,4</td><td>2722,8</td><td>1996,1</td><td>1884,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Markhamat district</th>
+            <td>1,1</td><td>1,1</td><td>3,8</td><td>5,5</td><td>5,5</td><td>1,0</td><td>0,3</td><td>2,5</td><td>2,0</td><td>7,3</td><td>4,9</td><td>9,7</td><td>9,0</td><td>18,5</td><td>10,9</td><td>17,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Shakhrikhan district</th>
+            <td>9,2</td><td>12,7</td><td>5,9</td><td>21,9</td><td>21,4</td><td>8,8</td><td>9,7</td><td>15,2</td><td>25,9</td><td>29,7</td><td>20,3</td><td>35,5</td><td>42,0</td><td>54,5</td><td>190,5</td><td>211,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Pakhtaabad district</th>
+            <td>1,4</td><td>0,4</td><td>0,4</td><td>0,0</td><td>1,1</td><td>1,1</td><td>0,2</td><td>0,6</td><td>1,8</td><td>4,5</td><td>8,1</td><td>7,3</td><td>8,4</td><td>8,4</td><td>7,6</td><td>6,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khojaabad district</th>
+            <td>2,3</td><td>6,8</td><td>3,9</td><td>4,0</td><td>5,3</td><td>2,5</td><td>5,4</td><td>18,3</td><td>14,6</td><td>19,4</td><td>66,3</td><td>36,5</td><td>49,8</td><td>56,6</td><td>19,2</td><td>33,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bukhara region</th>
+            <td>413,7</td><td>591,9</td><td>536,7</td><td>696,8</td><td>689,8</td><td>601,3</td><td>453,6</td><td>676,2</td><td>724,2</td><td>993,6</td><td>600,1</td><td>868,8</td><td>918,2</td><td>910,9</td><td>1012,9</td><td>1297,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bukhara city</th>
+            <td>37,7</td><td>37,7</td><td>34,6</td><td>39,0</td><td>38,3</td><td>29,8</td><td>33,4</td><td>33,8</td><td>98,4</td><td>129,8</td><td>99,0</td><td>106,7</td><td>139,2</td><td>232,3</td><td>204,3</td><td>254,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kagan city</th>
+            <td>2,6</td><td>1,6</td><td>4,3</td><td>4,5</td><td>4,8</td><td>3,6</td><td>2,7</td><td>2,6</td><td>6,8</td><td>20,5</td><td>15,0</td><td>26,6</td><td>22,8</td><td>31,7</td><td>22,8</td><td>40,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Alat district</th>
+            <td>6,8</td><td>0,5</td><td>3,1</td><td>8,7</td><td>16,1</td><td>6,0</td><td>2,1</td><td>1,5</td><td>10,6</td><td>9,3</td><td>7,0</td><td>6,7</td><td>2,7</td><td>4,2</td><td>6,3</td><td>10,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bukhara district</th>
+            <td>4,2</td><td>3,5</td><td>3,4</td><td>5,6</td><td>12,9</td><td>3,2</td><td>5,3</td><td>5,7</td><td>13,9</td><td>32,7</td><td>31,8</td><td>61,7</td><td>69,4</td><td>37,1</td><td>96,6</td><td>47,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Vobkent district</th>
+            <td>1,2</td><td>3,7</td><td>2,0</td><td>3,7</td><td>0,5</td><td>15,3</td><td>3,0</td><td>3,4</td><td>7,0</td><td>29,1</td><td>7,4</td><td>17,2</td><td>19,2</td><td>15,5</td><td>15,0</td><td>17,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Gijduvan district</th>
+            <td>1,4</td><td>0,7</td><td>1,5</td><td>3,9</td><td>2,5</td><td>9,0</td><td>3,9</td><td>5,9</td><td>43,2</td><td>28,2</td><td>29,2</td><td>29,4</td><td>39,2</td><td>36,6</td><td>23,4</td><td>26,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kagan district</th>
+            <td>26,8</td><td>15,1</td><td>21,4</td><td>26,7</td><td>25,1</td><td>17,2</td><td>12,5</td><td>20,9</td><td>28,8</td><td>58,9</td><td>41,1</td><td>49,1</td><td>80,4</td><td>73,2</td><td>47,3</td><td>68,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Karakul district</th>
+            <td>4,8</td><td>7,7</td><td>0,4</td><td>1,5</td><td>0,2</td><td>0,7</td><td>1,4</td><td>3,5</td><td>14,1</td><td>19,7</td><td>6,3</td><td>7,8</td><td>22,9</td><td>13,3</td><td>28,7</td><td>132,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Qorovulbozor district</th>
+            <td>308,1</td><td>493,4</td><td>443,4</td><td>560,0</td><td>543,2</td><td>488,9</td><td>360,1</td><td>550,6</td><td>401,5</td><td>481,4</td><td>254,3</td><td>274,3</td><td>414,6</td><td>335,9</td><td>467,9</td><td>470,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Peshkun district</th>
+            <td>1,2</td><td>1,6</td><td>1,0</td><td>1,9</td><td>2,6</td><td>3,9</td><td>2,8</td><td>6,0</td><td>21,1</td><td>47,3</td><td>27,9</td><td>38,6</td><td>49,8</td><td>62,2</td><td>62,9</td><td>99,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Romitan district</th>
+            <td>2,2</td><td>3,3</td><td>6,3</td><td>4,0</td><td>15,8</td><td>12,0</td><td>4,1</td><td>6,0</td><td>36,8</td><td>66,8</td><td>30,3</td><td>88,2</td><td>21,3</td><td>16,1</td><td>16,7</td><td>16,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Jondor  district</th>
+            <td>1,9</td><td>2,3</td><td>2,4</td><td>2,1</td><td>1,4</td><td>1,4</td><td>4,1</td><td>3,9</td><td>14,3</td><td>25,2</td><td>28,0</td><td>31,3</td><td>21,2</td><td>45,8</td><td>16,0</td><td>11,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Shafirkan district</th>
+            <td>1,2</td><td>0,9</td><td>0,4</td><td>2,0</td><td>3,2</td><td>1,8</td><td>0,6</td><td>2,3</td><td>14,3</td><td>12,9</td><td>17,5</td><td>30,6</td><td>15,6</td><td>7,0</td><td>4,9</td><td>5,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Jizzakh region</th>
+            <td>37,3</td><td>84,8</td><td>62,7</td><td>142,3</td><td>65,5</td><td>68,4</td><td>73,4</td><td>118,7</td><td>260,0</td><td>388,6</td><td>692,5</td><td>335,7</td><td>488,5</td><td>1256,6</td><td>1817,9</td><td>1661,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Jizzakh city</th>
+            <td>18,3</td><td>28,0</td><td>39,2</td><td>102,9</td><td>44,4</td><td>52,6</td><td>46,7</td><td>80,3</td><td>97,2</td><td>123,3</td><td>74,2</td><td>70,9</td><td>126,4</td><td>496,5</td><td>716,9</td><td>653,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Arnasay district</th>
+            <td>2,8</td><td>5,3</td><td>0,0</td><td>14,9</td><td>1,5</td><td>1,9</td><td>0,6</td><td>0,0</td><td>3,3</td><td>5,7</td><td>3,9</td><td>8,6</td><td>11,0</td><td>5,2</td><td>14,9</td><td>12,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bakhmal district</th>
+            <td>3,6</td><td>7,8</td><td>4,5</td><td>2,7</td><td>1,8</td><td>2,3</td><td>2,2</td><td>1,2</td><td>6,3</td><td>3,5</td><td>3,8</td><td>11,4</td><td>4,0</td><td>5,3</td><td>19,9</td><td>7,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Gallaaral district</th>
+            <td>0,4</td><td>5,3</td><td>1,1</td><td>1,9</td><td>3,2</td><td>2,4</td><td>3,3</td><td>4,1</td><td>12,6</td><td>10,5</td><td>6,8</td><td>98,4</td><td>182,1</td><td>485,6</td><td>758,6</td><td>687,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Sharof Rashidov  district</th>
+            <td>2,0</td><td>3,1</td><td>1,1</td><td>2,8</td><td>3,8</td><td>1,6</td><td>0,5</td><td>3,8</td><td>26,7</td><td>25,5</td><td>23,2</td><td>10,9</td><td>12,1</td><td>14,1</td><td>30,8</td><td>51,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Dustlik district</th>
+            <td>1,5</td><td>1,2</td><td>0,5</td><td>1,1</td><td>0,8</td><td>0,0</td><td>1,3</td><td>0,7</td><td>7,4</td><td>19,7</td><td>1,9</td><td>3,3</td><td>6,0</td><td>1,1</td><td>3,4</td><td>2,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Zomin district</th>
+            <td>0,6</td><td>0,9</td><td>0,5</td><td>1,6</td><td>1,7</td><td>4,8</td><td>3,5</td><td>14,6</td><td>32,9</td><td>40,1</td><td>38,1</td><td>40,7</td><td>28,4</td><td>18,6</td><td>19,8</td><td>23,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Zarbdar district</th>
+            <td>0,1</td><td>21,6</td><td>9,0</td><td>0,0</td><td>0,0</td><td>0,2</td><td>0,0</td><td>1,0</td><td>21,6</td><td>6,4</td><td>7,2</td><td>4,3</td><td>6,9</td><td>4,9</td><td>5,0</td><td>11,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Mirzachul district</th>
+            <td>0,6</td><td>1,3</td><td>1,1</td><td>7,9</td><td>0,0</td><td>0,1</td><td>0,0</td><td>0,1</td><td>2,5</td><td>18,9</td><td>4,5</td><td>3,2</td><td>1,0</td><td>1,6</td><td>4,1</td><td>0,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Zafarabad district</th>
+            <td>0,0</td><td>0,1</td><td>2,4</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,2</td><td>0,2</td><td>0,7</td><td>19,6</td><td>82,9</td><td>8,0</td><td>7,1</td><td>4,9</td><td>5,0</td><td>10,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Pakhtakor district</th>
+            <td>2,5</td><td>0,8</td><td>0,8</td><td>2,9</td><td>4,7</td><td>1,4</td><td>1,4</td><td>1,8</td><td>15,2</td><td>22,6</td><td>15,9</td><td>5,8</td><td>4,7</td><td>5,5</td><td>19,0</td><td>8,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Farish district</th>
+            <td>3,7</td><td>8,0</td><td>0,9</td><td>0,8</td><td>3,0</td><td>0,9</td><td>13,1</td><td>9,6</td><td>15,2</td><td>87,7</td><td>426,5</td><td>64,4</td><td>98,1</td><td>212,6</td><td>220,2</td><td>183,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yangiabad district</th>
+            <td>0,0</td><td>0,2</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,3</td><td>0,8</td><td>18,4</td><td>3,4</td><td>0,6</td><td>2,4</td><td>0,8</td><td>0,3</td><td>0,3</td><td>0,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kashkadarya region</th>
+            <td>148,8</td><td>118,4</td><td>407,7</td><td>430,2</td><td>309,4</td><td>468,0</td><td>525,1</td><td>370,6</td><td>495,0</td><td>458,7</td><td>346,8</td><td>295,7</td><td>244,3</td><td>310,1</td><td>720,8</td><td>751,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Karshi city</th>
+            <td>25,7</td><td>16,5</td><td>132,0</td><td>251,3</td><td>119,7</td><td>105,5</td><td>61,3</td><td>48,9</td><td>51,9</td><td>78,8</td><td>37,9</td><td>38,3</td><td>52,3</td><td>167,7</td><td>71,6</td><td>229,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Shakhrisabz city</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>9,6</td><td>10,9</td><td>20,6</td><td>6,1</td><td>5,3</td><td>8,4</td><td>3,7</td><td>7,0</td><td>15,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kukdala district</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>1,2</td><td>2,0</td><td>2,1</td><td>12,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Gissar district</th>
+            <td>17,8</td><td>18,8</td><td>50,3</td><td>65,6</td><td>66,4</td><td>191,1</td><td>77,9</td><td>53,3</td><td>46,0</td><td>19,3</td><td>36,7</td><td>16,6</td><td>16,9</td><td>23,3</td><td>50,4</td><td>31,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Dehkanabad district</th>
+            <td>24,3</td><td>12,6</td><td>25,5</td><td>5,8</td><td>6,1</td><td>4,8</td><td>5,3</td><td>69,3</td><td>3,3</td><td>14,6</td><td>12,6</td><td>14,8</td><td>11,1</td><td>9,8</td><td>19,0</td><td>7,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kamashi district</th>
+            <td>0,3</td><td>1,5</td><td>0,5</td><td>0,9</td><td>0,3</td><td>0,6</td><td>2,9</td><td>1,3</td><td>7,6</td><td>7,5</td><td>22,6</td><td>3,4</td><td>3,8</td><td>5,9</td><td>1,3</td><td>3,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Karshi district</th>
+            <td>1,6</td><td>2,3</td><td>6,2</td><td>6,5</td><td>7,2</td><td>4,7</td><td>29,7</td><td>66,5</td><td>10,7</td><td>73,4</td><td>24,6</td><td>52,5</td><td>31,6</td><td>12,7</td><td>26,3</td><td>30,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kasan district</th>
+            <td>3,0</td><td>4,6</td><td>1,2</td><td>0,9</td><td>1,5</td><td>3,5</td><td>2,3</td><td>4,1</td><td>9,8</td><td>7,1</td><td>4,4</td><td>11,1</td><td>17,3</td><td>4,1</td><td>10,5</td><td>47,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kitab district</th>
+            <td>0,6</td><td>3,4</td><td>2,2</td><td>3,4</td><td>1,6</td><td>2,0</td><td>5,9</td><td>4,6</td><td>22,1</td><td>10,8</td><td>29,4</td><td>39,9</td><td>40,2</td><td>20,9</td><td>21,1</td><td>16,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Mirishkor district</th>
+            <td>0,2</td><td>0,0</td><td>0,1</td><td>0,0</td><td>0,1</td><td>0,0</td><td>1,2</td><td>2,0</td><td>0,7</td><td>15,5</td><td>2,3</td><td>44,3</td><td>3,6</td><td>3,5</td><td>0,6</td><td>1,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Mubarek district</th>
+            <td>11,0</td><td>50,4</td><td>149,9</td><td>71,4</td><td>92,5</td><td>116,1</td><td>158,9</td><td>46,3</td><td>22,6</td><td>57,7</td><td>55,4</td><td>4,4</td><td>2,7</td><td>2,2</td><td>0,5</td><td>7,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Nishon district</th>
+            <td>6,3</td><td>1,8</td><td>33,1</td><td>11,0</td><td>6,2</td><td>30,2</td><td>6,1</td><td>0,1</td><td>4,6</td><td>7,7</td><td>8,4</td><td>9,1</td><td>15,6</td><td>25,7</td><td>446,1</td><td>182,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kasbi district</th>
+            <td>0,0</td><td>0,0</td><td>0,4</td><td>0,1</td><td>0,0</td><td>0,2</td><td>0,0</td><td>0,9</td><td>0,4</td><td>82,6</td><td>63,5</td><td>34,7</td><td>22,5</td><td>13,9</td><td>27,7</td><td>61,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Chirakchi district</th>
+            <td>0,8</td><td>1,3</td><td>0,8</td><td>1,7</td><td>2,1</td><td>3,4</td><td>7,3</td><td>3,8</td><td>4,6</td><td>11,3</td><td>7,3</td><td>5,0</td><td>2,9</td><td>1,3</td><td>0,6</td><td>3,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Shakhrisabz district</th>
+            <td>3,6</td><td>3,5</td><td>3,5</td><td>2,7</td><td>3,4</td><td>3,6</td><td>2,9</td><td>0,9</td><td>3,5</td><td>3,3</td><td>6,7</td><td>4,9</td><td>3,5</td><td>2,2</td><td>18,7</td><td>4,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yakkabag district</th>
+            <td>0,3</td><td>0,5</td><td>0,9</td><td>0,5</td><td>1,1</td><td>0,6</td><td>3,0</td><td>4,6</td><td>10,4</td><td>6,4</td><td>7,9</td><td>8,1</td><td>10,5</td><td>11,2</td><td>17,2</td><td>6,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Navoi region</th>
+            <td>372,6</td><td>391,1</td><td>559,8</td><td>623,0</td><td>549,9</td><td>361,0</td><td>348,0</td><td>466,4</td><td>1286,0</td><td>1472,5</td><td>885,8</td><td>659,9</td><td>649,4</td><td>679,8</td><td>483,3</td><td>963,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Navoi city</th>
+            <td>338,4</td><td>368,6</td><td>359,7</td><td>402,0</td><td>470,6</td><td>306,6</td><td>311,1</td><td>338,2</td><td>517,3</td><td>575,8</td><td>484,0</td><td>361,2</td><td>253,0</td><td>317,4</td><td>161,6</td><td>270,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Zarafshan city</th>
+            <td>7,7</td><td>0,6</td><td>0,9</td><td>0,1</td><td>0,8</td><td>0,3</td><td>1,4</td><td>2,6</td><td>5,1</td><td>10,1</td><td>70,9</td><td>10,7</td><td>12,4</td><td>10,5</td><td>14,7</td><td>5,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Gazgan city</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,1</td><td>4,1</td><td>0,6</td><td>2,9</td><td>0,9</td><td>0,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kanimekh district</th>
+            <td>0,8</td><td>1,4</td><td>0,5</td><td>0,3</td><td>0,2</td><td>0,2</td><td>0,1</td><td>0,0</td><td>18,5</td><td>2,1</td><td>5,2</td><td>1,7</td><td>0,4</td><td>4,6</td><td>5,4</td><td>2,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kyzyltepa district</th>
+            <td>2,6</td><td>2,1</td><td>3,6</td><td>3,6</td><td>4,0</td><td>1,7</td><td>1,8</td><td>6,9</td><td>18,0</td><td>18,1</td><td>17,4</td><td>11,9</td><td>28,2</td><td>22,4</td><td>16,4</td><td>21,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Navbahor district</th>
+            <td>0,8</td><td>0,5</td><td>0,6</td><td>0,6</td><td>2,0</td><td>1,1</td><td>0,2</td><td>4,1</td><td>9,5</td><td>8,1</td><td>14,1</td><td>7,7</td><td>13,9</td><td>18,3</td><td>13,7</td><td>8,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Karmana district</th>
+            <td>18,4</td><td>15,4</td><td>190,4</td><td>183,4</td><td>65,2</td><td>50,8</td><td>29,8</td><td>62,0</td><td>121,3</td><td>130,0</td><td>244,1</td><td>231,7</td><td>317,0</td><td>278,3</td><td>253,2</td><td>148,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Nurota district</th>
+            <td>0,0</td><td>0,0</td><td>1,1</td><td>0,3</td><td>0,0</td><td>0,0</td><td>0,0</td><td>1,3</td><td>2,4</td><td>9,0</td><td>9,1</td><td>2,5</td><td>2,4</td><td>3,3</td><td>2,2</td><td>50,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Tomdy district</th>
+            <td>0,1</td><td>0,1</td><td>0,1</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,1</td><td>0,9</td><td>0,6</td><td>1,7</td><td>4,2</td><td>1,8</td><td>0,9</td><td>4,2</td><td>54,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Uchkuduk district</th>
+            <td>0,2</td><td>0,1</td><td>0,1</td><td>0,0</td><td>0,1</td><td>0,0</td><td>0,0</td><td>0,0</td><td>1,2</td><td>3,0</td><td>3,6</td><td>5,1</td><td>15,0</td><td>9,7</td><td>3,6</td><td>2,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khatyrchi district</th>
+            <td>0,2</td><td>0,2</td><td>0,1</td><td>0,2</td><td>0,2</td><td>0,1</td><td>0,0</td><td>1,2</td><td>5,6</td><td>26,5</td><td>7,7</td><td>9,8</td><td>4,4</td><td>11,6</td><td>7,2</td><td>11,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Namangan region</th>
+            <td>145,6</td><td>123,1</td><td>143,9</td><td>168,4</td><td>193,3</td><td>161,1</td><td>322,9</td><td>377,0</td><td>955,1</td><td>630,5</td><td>493,4</td><td>594,8</td><td>695,2</td><td>828,6</td><td>755,9</td><td>1082,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Namangan city</th>
+            <td>66,1</td><td>86,8</td><td>103,3</td><td>93,1</td><td>104,0</td><td>88,1</td><td>75,5</td><td>90,9</td><td>214,0</td><td>257,6</td><td>213,2</td><td>252,2</td><td>296,0</td><td>420,3</td><td>390,3</td><td>411,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Mingbulak district</th>
+            <td>0,1</td><td>0,6</td><td>0,0</td><td>0,0</td><td>0,1</td><td>0,0</td><td>0,3</td><td>2,0</td><td>1,4</td><td>3,2</td><td>19,1</td><td>25,1</td><td>8,2</td><td>10,8</td><td>4,5</td><td>11,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kasansay district</th>
+            <td>0,7</td><td>1,0</td><td>1,0</td><td>4,8</td><td>2,0</td><td>2,3</td><td>3,1</td><td>6,4</td><td>22,8</td><td>40,5</td><td>29,6</td><td>42,2</td><td>49,9</td><td>32,9</td><td>24,9</td><td>40,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Namangan district</th>
+            <td>7,2</td><td>8,6</td><td>9,6</td><td>21,3</td><td>29,3</td><td>29,8</td><td>30,4</td><td>41,8</td><td>58,3</td><td>41,4</td><td>46,1</td><td>33,2</td><td>39,0</td><td>36,4</td><td>31,1</td><td>28,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Naryn district</th>
+            <td>0,2</td><td>0,5</td><td>0,1</td><td>1,3</td><td>1,1</td><td>0,2</td><td>2,4</td><td>0,5</td><td>9,3</td><td>34,5</td><td>33,5</td><td>39,7</td><td>39,3</td><td>59,4</td><td>28,5</td><td>29,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Pop district</th>
+            <td>1,5</td><td>4,3</td><td>2,3</td><td>2,4</td><td>1,6</td><td>0,8</td><td>0,5</td><td>10,8</td><td>12,3</td><td>33,1</td><td>23,3</td><td>18,6</td><td>23,6</td><td>20,4</td><td>29,5</td><td>109,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Turakurgan district</th>
+            <td>3,8</td><td>0,9</td><td>3,6</td><td>4,9</td><td>16,3</td><td>8,4</td><td>12,6</td><td>124,6</td><td>82,7</td><td>37,2</td><td>23,2</td><td>23,6</td><td>41,8</td><td>62,1</td><td>45,3</td><td>69,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Uychi district</th>
+            <td>1,6</td><td>2,7</td><td>5,5</td><td>12,5</td><td>7,1</td><td>13,3</td><td>14,1</td><td>12,1</td><td>30,4</td><td>40,5</td><td>22,7</td><td>43,3</td><td>50,0</td><td>49,2</td><td>37,3</td><td>81,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Uchkurgan district</th>
+            <td>1,6</td><td>1,9</td><td>3,9</td><td>0,8</td><td>3,2</td><td>5,9</td><td>115,9</td><td>23,3</td><td>38,6</td><td>9,6</td><td>4,8</td><td>8,7</td><td>13,9</td><td>12,1</td><td>7,9</td><td>11,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Chartak district</th>
+            <td>1,3</td><td>1,4</td><td>2,2</td><td>2,0</td><td>2,1</td><td>1,3</td><td>34,3</td><td>4,4</td><td>7,0</td><td>11,4</td><td>9,3</td><td>29,1</td><td>50,7</td><td>55,6</td><td>67,6</td><td>161,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Chust district</th>
+            <td>50,0</td><td>5,7</td><td>4,2</td><td>6,4</td><td>8,3</td><td>4,2</td><td>3,6</td><td>3,8</td><td>13,5</td><td>20,0</td><td>39,2</td><td>41,9</td><td>59,0</td><td>48,0</td><td>71,5</td><td>98,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yangikurgan district</th>
+            <td>5,2</td><td>3,2</td><td>0,4</td><td>1,2</td><td>1,1</td><td>4,4</td><td>25,1</td><td>9,4</td><td>9,9</td><td>22,4</td><td>19,6</td><td>33,4</td><td>23,6</td><td>21,3</td><td>17,3</td><td>14,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Samarkand region</th>
+            <td>343,1</td><td>419,4</td><td>549,0</td><td>711,7</td><td>774,2</td><td>677,9</td><td>726,1</td><td>841,7</td><td>1304,9</td><td>1351,4</td><td>1156,4</td><td>1388,8</td><td>1729,0</td><td>2125,6</td><td>2158,3</td><td>2991,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Samarkand city</th>
+            <td>189,0</td><td>234,1</td><td>246,2</td><td>294,2</td><td>336,7</td><td>349,2</td><td>324,4</td><td>316,9</td><td>507,7</td><td>513,7</td><td>586,4</td><td>757,4</td><td>971,4</td><td>1251,2</td><td>1330,7</td><td>1696,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kattaqo&#x27;rg&#x27;on city</th>
+            <td>4,5</td><td>0,5</td><td>0,9</td><td>0,6</td><td>2,9</td><td>0,3</td><td>0,8</td><td>6,7</td><td>9,7</td><td>7,7</td><td>11,0</td><td>16,1</td><td>11,1</td><td>16,8</td><td>19,5</td><td>25,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Akdarya district</th>
+            <td>3,1</td><td>7,9</td><td>3,8</td><td>2,7</td><td>6,1</td><td>7,8</td><td>9,7</td><td>28,6</td><td>38,3</td><td>33,0</td><td>22,2</td><td>23,9</td><td>20,1</td><td>22,6</td><td>25,5</td><td>32,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bulungur district</th>
+            <td>0,9</td><td>2,9</td><td>4,4</td><td>7,0</td><td>13,3</td><td>8,2</td><td>12,8</td><td>21,5</td><td>25,5</td><td>15,3</td><td>9,7</td><td>10,8</td><td>6,7</td><td>9,0</td><td>25,2</td><td>38,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Jomboy district</th>
+            <td>10,6</td><td>5,7</td><td>110,2</td><td>164,2</td><td>167,7</td><td>94,6</td><td>121,5</td><td>166,8</td><td>216,0</td><td>190,9</td><td>106,1</td><td>154,8</td><td>191,5</td><td>150,5</td><td>188,2</td><td>260,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Ishtykhan district</th>
+            <td>1,3</td><td>2,1</td><td>1,3</td><td>4,6</td><td>9,6</td><td>1,5</td><td>1,9</td><td>0,3</td><td>15,6</td><td>17,8</td><td>5,4</td><td>8,0</td><td>9,0</td><td>5,6</td><td>6,8</td><td>13,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kattakurgan district</th>
+            <td>2,6</td><td>2,1</td><td>3,5</td><td>4,0</td><td>5,6</td><td>5,9</td><td>3,5</td><td>10,3</td><td>5,6</td><td>82,1</td><td>24,0</td><td>8,2</td><td>24,5</td><td>148,1</td><td>24,5</td><td>14,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Koshrabad district</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,4</td><td>0,4</td><td>5,3</td><td>0,8</td><td>0,8</td><td>2,5</td><td>2,0</td><td>4,7</td><td>4,3</td><td>18,3</td><td>16,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Narpai district</th>
+            <td>1,2</td><td>2,4</td><td>4,4</td><td>1,2</td><td>2,1</td><td>6,9</td><td>1,6</td><td>0,2</td><td>3,4</td><td>20,2</td><td>10,3</td><td>6,2</td><td>5,7</td><td>21,6</td><td>17,3</td><td>22,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Payaryk district</th>
+            <td>0,9</td><td>0,4</td><td>1,6</td><td>3,2</td><td>0,7</td><td>0,6</td><td>0,7</td><td>4,2</td><td>6,9</td><td>11,3</td><td>6,1</td><td>5,1</td><td>4,7</td><td>6,9</td><td>5,8</td><td>24,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Pastdargom district</th>
+            <td>11,6</td><td>11,7</td><td>16,5</td><td>14,4</td><td>12,2</td><td>12,4</td><td>16,2</td><td>16,9</td><td>43,9</td><td>51,8</td><td>33,5</td><td>35,9</td><td>58,0</td><td>53,1</td><td>53,5</td><td>70,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Pakhtachi district</th>
+            <td>1,5</td><td>0,1</td><td>0,0</td><td>0,0</td><td>0,3</td><td>0,7</td><td>3,1</td><td>9,1</td><td>23,2</td><td>10,6</td><td>19,6</td><td>5,6</td><td>5,2</td><td>4,0</td><td>4,9</td><td>4,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Samarkand district</th>
+            <td>22,0</td><td>26,0</td><td>34,8</td><td>40,3</td><td>58,9</td><td>54,7</td><td>62,8</td><td>77,9</td><td>125,2</td><td>127,4</td><td>84,6</td><td>123,3</td><td>122,7</td><td>131,7</td><td>125,8</td><td>194,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Nurabad district</th>
+            <td>29,4</td><td>46,8</td><td>20,2</td><td>20,2</td><td>21,7</td><td>15,8</td><td>16,9</td><td>26,3</td><td>39,0</td><td>40,7</td><td>34,9</td><td>29,9</td><td>19,2</td><td>24,7</td><td>24,6</td><td>57,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Urgut district</th>
+            <td>18,6</td><td>22,8</td><td>34,5</td><td>54,6</td><td>42,5</td><td>50,0</td><td>38,9</td><td>66,3</td><td>97,8</td><td>129,1</td><td>101,7</td><td>94,2</td><td>130,0</td><td>152,3</td><td>178,8</td><td>200,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Tailak district</th>
+            <td>27,9</td><td>22,1</td><td>44,4</td><td>53,9</td><td>63,6</td><td>59,0</td><td>89,1</td><td>69,3</td><td>145,6</td><td>93,9</td><td>85,5</td><td>105,2</td><td>144,4</td><td>123,0</td><td>108,9</td><td>134,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Surkhandarya region</th>
+            <td>30,3</td><td>83,5</td><td>72,0</td><td>123,8</td><td>46,2</td><td>50,9</td><td>122,5</td><td>217,2</td><td>397,3</td><td>321,7</td><td>203,4</td><td>207,3</td><td>145,2</td><td>107,6</td><td>152,2</td><td>303,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Termiz  city</th>
+            <td>10,6</td><td>22,0</td><td>18,5</td><td>19,7</td><td>22,8</td><td>18,9</td><td>13,1</td><td>33,3</td><td>62,5</td><td>98,0</td><td>30,6</td><td>39,9</td><td>35,0</td><td>29,4</td><td>26,9</td><td>57,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Altynsay district</th>
+            <td>0,5</td><td>1,3</td><td>0,1</td><td>0,7</td><td>0,3</td><td>0,8</td><td>25,0</td><td>3,1</td><td>6,5</td><td>12,8</td><td>2,7</td><td>4,8</td><td>2,9</td><td>2,3</td><td>5,8</td><td>22,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Angor district</th>
+            <td>0,0</td><td>0,3</td><td>0,0</td><td>0,5</td><td>0,3</td><td>2,3</td><td>3,0</td><td>11,2</td><td>15,0</td><td>9,8</td><td>5,3</td><td>2,9</td><td>1,5</td><td>10,9</td><td>33,0</td><td>20,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bandykhan district</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>26,8</td><td>1,1</td><td>0,9</td><td>0,0</td><td>11,8</td><td>1,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Baysun district</th>
+            <td>0,3</td><td>0,2</td><td>0,3</td><td>0,4</td><td>0,7</td><td>0,1</td><td>0,8</td><td>1,9</td><td>11,4</td><td>8,5</td><td>3,4</td><td>2,3</td><td>1,5</td><td>1,0</td><td>2,3</td><td>2,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Muzrabad district</th>
+            <td>0,4</td><td>0,3</td><td>0,1</td><td>0,0</td><td>0,2</td><td>0,0</td><td>1,2</td><td>2,8</td><td>22,6</td><td>5,8</td><td>20,7</td><td>29,6</td><td>1,3</td><td>3,1</td><td>2,5</td><td>10,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Denau district</th>
+            <td>0,3</td><td>2,5</td><td>3,4</td><td>4,3</td><td>1,7</td><td>4,0</td><td>1,6</td><td>25,9</td><td>50,8</td><td>60,0</td><td>31,3</td><td>14,6</td><td>21,7</td><td>25,1</td><td>11,9</td><td>29,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Jarkurgan district</th>
+            <td>1,3</td><td>2,3</td><td>2,1</td><td>21,3</td><td>11,9</td><td>12,2</td><td>16,6</td><td>13,0</td><td>31,8</td><td>21,4</td><td>12,9</td><td>8,0</td><td>8,0</td><td>6,4</td><td>2,2</td><td>10,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kumkurgan district</th>
+            <td>0,6</td><td>1,0</td><td>0,3</td><td>0,1</td><td>1,1</td><td>0,2</td><td>0,2</td><td>3,0</td><td>6,3</td><td>4,1</td><td>2,5</td><td>4,4</td><td>1,7</td><td>1,0</td><td>11,8</td><td>25,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kizirik district</th>
+            <td>0,8</td><td>0,3</td><td>0,2</td><td>0,1</td><td>0,0</td><td>0,1</td><td>0,3</td><td>19,6</td><td>39,6</td><td>9,3</td><td>16,8</td><td>15,7</td><td>6,4</td><td>1,5</td><td>0,7</td><td>5,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Sariosia district</th>
+            <td>6,7</td><td>15,7</td><td>3,3</td><td>6,1</td><td>1,6</td><td>8,1</td><td>26,9</td><td>18,8</td><td>46,3</td><td>39,2</td><td>12,4</td><td>14,2</td><td>36,7</td><td>5,0</td><td>12,8</td><td>9,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Termiz district</th>
+            <td>8,2</td><td>35,6</td><td>40,7</td><td>52,4</td><td>3,7</td><td>1,5</td><td>23,5</td><td>55,0</td><td>24,7</td><td>24,5</td><td>13,7</td><td>34,9</td><td>11,7</td><td>9,2</td><td>25,1</td><td>57,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Uzun district</th>
+            <td>0,0</td><td>0,4</td><td>0,1</td><td>0,3</td><td>0,1</td><td>0,7</td><td>0,5</td><td>5,7</td><td>11,6</td><td>3,3</td><td>2,8</td><td>1,5</td><td>8,5</td><td>8,2</td><td>2,7</td><td>14,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Sherabad district</th>
+            <td>0,0</td><td>0,3</td><td>0,7</td><td>0,6</td><td>0,6</td><td>0,2</td><td>8,6</td><td>15,2</td><td>52,1</td><td>18,0</td><td>15,4</td><td>2,5</td><td>2,7</td><td>3,2</td><td>1,4</td><td>10,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Shurchi district</th>
+            <td>0,0</td><td>0,7</td><td>1,6</td><td>2,9</td><td>0,1</td><td>1,8</td><td>0,8</td><td>7,9</td><td>11,0</td><td>6,3</td><td>4,0</td><td>5,6</td><td>4,7</td><td>1,2</td><td>1,2</td><td>7,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Syrdarya region</th>
+            <td>101,2</td><td>74,1</td><td>136,9</td><td>127,6</td><td>226,9</td><td>134,6</td><td>138,2</td><td>144,6</td><td>172,3</td><td>439,0</td><td>433,0</td><td>433,2</td><td>486,0</td><td>527,2</td><td>395,5</td><td>678,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Gulistan city</th>
+            <td>20,3</td><td>29,2</td><td>52,4</td><td>34,4</td><td>84,7</td><td>46,3</td><td>44,9</td><td>35,8</td><td>31,2</td><td>61,7</td><td>52,7</td><td>57,6</td><td>56,5</td><td>45,8</td><td>44,2</td><td>47,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Shirin city</th>
+            <td>3,1</td><td>0,0</td><td>4,5</td><td>3,8</td><td>40,2</td><td>13,7</td><td>2,1</td><td>0,6</td><td>7,6</td><td>68,5</td><td>55,6</td><td>77,0</td><td>9,8</td><td>11,2</td><td>0,9</td><td>28,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yangier city</th>
+            <td>0,8</td><td>0,6</td><td>1,4</td><td>2,4</td><td>0,7</td><td>19,8</td><td>0,6</td><td>0,9</td><td>6,1</td><td>29,9</td><td>65,7</td><td>95,5</td><td>128,7</td><td>101,9</td><td>88,2</td><td>99,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Akaltyn  district</th>
+            <td>0,0</td><td>0,1</td><td>0,0</td><td>0,1</td><td>2,4</td><td>1,2</td><td>0,2</td><td>1,0</td><td>0,9</td><td>4,3</td><td>11,9</td><td>4,8</td><td>3,0</td><td>3,7</td><td>8,5</td><td>2,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bayaut district</th>
+            <td>0,4</td><td>1,5</td><td>1,3</td><td>0,6</td><td>2,1</td><td>1,2</td><td>0,7</td><td>0,7</td><td>4,1</td><td>8,1</td><td>8,3</td><td>13,4</td><td>34,5</td><td>42,1</td><td>36,5</td><td>37,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Saykhunabad district</th>
+            <td>0,0</td><td>0,1</td><td>1,0</td><td>0,5</td><td>1,0</td><td>1,8</td><td>0,6</td><td>0,5</td><td>2,9</td><td>14,8</td><td>22,1</td><td>41,3</td><td>23,1</td><td>17,5</td><td>15,7</td><td>38,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Gulistan district</th>
+            <td>0,5</td><td>0,2</td><td>0,5</td><td>0,3</td><td>0,3</td><td>0,3</td><td>0,0</td><td>8,4</td><td>1,5</td><td>20,5</td><td>4,7</td><td>2,6</td><td>1,7</td><td>2,3</td><td>5,9</td><td>60,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Sardoba district</th>
+            <td>0,0</td><td>0,5</td><td>0,2</td><td>0,4</td><td>0,0</td><td>0,0</td><td>0,9</td><td>0,1</td><td>0,8</td><td>0,8</td><td>2,8</td><td>3,7</td><td>6,7</td><td>10,0</td><td>5,3</td><td>51,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Mirzaabad district</th>
+            <td>3,4</td><td>6,0</td><td>29,2</td><td>19,6</td><td>41,8</td><td>3,7</td><td>7,4</td><td>17,2</td><td>16,3</td><td>53,7</td><td>40,7</td><td>8,3</td><td>12,3</td><td>33,3</td><td>14,7</td><td>33,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Syrdarya district</th>
+            <td>37,8</td><td>31,9</td><td>43,6</td><td>60,5</td><td>52,3</td><td>46,0</td><td>77,6</td><td>74,0</td><td>90,2</td><td>163,8</td><td>139,6</td><td>118,4</td><td>199,3</td><td>232,4</td><td>163,5</td><td>266,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khovos district</th>
+            <td>0,7</td><td>2,2</td><td>2,1</td><td>0,6</td><td>0,2</td><td>0,1</td><td>0,8</td><td>2,6</td><td>9,3</td><td>10,5</td><td>17,3</td><td>10,3</td><td>10,5</td><td>27,2</td><td>11,9</td><td>11,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Tashkent region</th>
+            <td>1145,5</td><td>1411,2</td><td>1215,6</td><td>1655,9</td><td>1948,6</td><td>1457,7</td><td>1916,8</td><td>1801,6</td><td>2325,9</td><td>2965,3</td><td>2818,1</td><td>3300,2</td><td>3542,1</td><td>3897,9</td><td>3978,2</td><td>5959,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Nurafshan city</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>4,5</td><td>8,1</td><td>23,1</td><td>25,6</td><td>38,2</td><td>36,1</td><td>49,0</td><td>82,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Almalyk city</th>
+            <td>277,2</td><td>280,9</td><td>172,8</td><td>173,6</td><td>250,4</td><td>181,6</td><td>316,4</td><td>354,0</td><td>633,8</td><td>658,7</td><td>634,0</td><td>817,0</td><td>573,7</td><td>526,7</td><td>678,7</td><td>990,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Angren city</th>
+            <td>4,0</td><td>60,2</td><td>53,3</td><td>149,9</td><td>58,2</td><td>119,5</td><td>223,1</td><td>111,8</td><td>117,2</td><td>188,0</td><td>248,6</td><td>170,3</td><td>184,2</td><td>255,9</td><td>241,1</td><td>344,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bekabad city</th>
+            <td>194,7</td><td>178,7</td><td>146,6</td><td>144,5</td><td>103,8</td><td>124,0</td><td>102,2</td><td>138,2</td><td>324,6</td><td>281,9</td><td>212,1</td><td>258,8</td><td>253,3</td><td>294,4</td><td>137,9</td><td>51,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Chirchik city</th>
+            <td>57,1</td><td>74,1</td><td>84,0</td><td>53,8</td><td>51,9</td><td>63,4</td><td>39,9</td><td>84,8</td><td>89,2</td><td>118,4</td><td>96,1</td><td>113,4</td><td>208,6</td><td>292,7</td><td>428,4</td><td>499,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Akhangaran city</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>7,8</td><td>253,0</td><td>266,0</td><td>252,3</td><td>234,0</td><td>275,4</td><td>348,6</td><td>204,5</td><td>328,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yangiyul city</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>12,9</td><td>16,5</td><td>26,8</td><td>24,0</td><td>51,2</td><td>80,4</td><td>85,8</td><td>79,8</td><td>62,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Akkurgan district</th>
+            <td>1,1</td><td>2,5</td><td>11,7</td><td>6,0</td><td>1,6</td><td>6,6</td><td>0,6</td><td>9,1</td><td>5,9</td><td>12,2</td><td>6,0</td><td>6,8</td><td>1,5</td><td>2,5</td><td>4,8</td><td>15,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Akhangaran district</th>
+            <td>47,1</td><td>81,8</td><td>53,4</td><td>82,6</td><td>137,2</td><td>202,4</td><td>211,8</td><td>167,4</td><td>33,0</td><td>133,7</td><td>83,9</td><td>252,0</td><td>385,7</td><td>452,5</td><td>315,4</td><td>303,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bekabad district</th>
+            <td>0,0</td><td>0,0</td><td>0,1</td><td>0,7</td><td>0,6</td><td>0,4</td><td>2,5</td><td>2,1</td><td>1,0</td><td>2,8</td><td>2,8</td><td>3,3</td><td>4,9</td><td>2,9</td><td>4,2</td><td>6,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bostanlyk district</th>
+            <td>12,1</td><td>8,5</td><td>14,5</td><td>28,8</td><td>36,0</td><td>45,6</td><td>21,8</td><td>18,0</td><td>56,8</td><td>118,8</td><td>108,9</td><td>122,4</td><td>107,9</td><td>80,9</td><td>90,3</td><td>154,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Buka district</th>
+            <td>0,1</td><td>0,4</td><td>1,2</td><td>0,2</td><td>0,3</td><td>0,3</td><td>1,3</td><td>7,6</td><td>2,6</td><td>7,3</td><td>9,7</td><td>3,5</td><td>5,5</td><td>19,6</td><td>2,9</td><td>110,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kuyichirchik district</th>
+            <td>1,8</td><td>3,5</td><td>3,0</td><td>1,6</td><td>0,6</td><td>1,1</td><td>1,7</td><td>2,6</td><td>9,9</td><td>70,1</td><td>23,5</td><td>26,0</td><td>70,0</td><td>45,4</td><td>26,8</td><td>40,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Zangiata district</th>
+            <td>138,1</td><td>131,1</td><td>154,1</td><td>316,8</td><td>431,6</td><td>292,9</td><td>175,0</td><td>215,5</td><td>351,8</td><td>458,2</td><td>491,2</td><td>572,3</td><td>464,4</td><td>523,4</td><td>613,1</td><td>902,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yukorichirchik district</th>
+            <td>17,0</td><td>81,9</td><td>12,0</td><td>17,1</td><td>28,4</td><td>26,5</td><td>21,8</td><td>40,0</td><td>80,4</td><td>91,7</td><td>88,3</td><td>69,0</td><td>110,3</td><td>109,4</td><td>112,3</td><td>354,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kibray district</th>
+            <td>109,6</td><td>125,2</td><td>195,9</td><td>186,8</td><td>174,0</td><td>180,8</td><td>166,1</td><td>115,0</td><td>115,9</td><td>201,6</td><td>195,9</td><td>201,2</td><td>282,0</td><td>286,7</td><td>395,2</td><td>467,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Parkent district</th>
+            <td>8,7</td><td>11,1</td><td>8,6</td><td>9,8</td><td>40,1</td><td>5,9</td><td>9,2</td><td>8,9</td><td>25,1</td><td>39,7</td><td>17,5</td><td>27,0</td><td>22,7</td><td>16,9</td><td>14,9</td><td>28,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Piskent district</th>
+            <td>2,2</td><td>0,6</td><td>0,5</td><td>1,6</td><td>53,3</td><td>1,2</td><td>8,7</td><td>11,0</td><td>14,3</td><td>20,6</td><td>20,2</td><td>22,9</td><td>12,3</td><td>28,8</td><td>70,0</td><td>118,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Urtachirchik district</th>
+            <td>54,7</td><td>57,3</td><td>47,3</td><td>90,7</td><td>63,0</td><td>19,7</td><td>15,9</td><td>25,0</td><td>24,1</td><td>33,1</td><td>37,0</td><td>30,8</td><td>49,7</td><td>70,3</td><td>58,1</td><td>71,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Chinaz district</th>
+            <td>9,4</td><td>20,4</td><td>4,9</td><td>3,8</td><td>3,8</td><td>4,3</td><td>8,1</td><td>13,7</td><td>22,7</td><td>23,8</td><td>23,0</td><td>25,3</td><td>36,3</td><td>35,8</td><td>85,8</td><td>93,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yangiyul district</th>
+            <td>28,5</td><td>29,7</td><td>25,7</td><td>45,9</td><td>163,9</td><td>68,9</td><td>132,7</td><td>41,6</td><td>49,6</td><td>60,7</td><td>53,1</td><td>58,9</td><td>88,2</td><td>131,2</td><td>128,4</td><td>93,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Tashkent district</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>33,7</td><td>80,1</td><td>142,3</td><td>160,0</td><td>198,8</td><td>286,8</td><td>250,4</td><td>236,1</td><td>294,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Fergana region</th>
+            <td>501,9</td><td>658,8</td><td>591,5</td><td>633,7</td><td>525,5</td><td>786,1</td><td>478,0</td><td>435,4</td><td>869,3</td><td>843,4</td><td>907,0</td><td>1034,3</td><td>1234,6</td><td>1295,3</td><td>1335,2</td><td>1660,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Fergana city</th>
+            <td>348,6</td><td>483,2</td><td>418,3</td><td>378,6</td><td>236,8</td><td>209,2</td><td>210,1</td><td>186,5</td><td>388,1</td><td>195,4</td><td>248,1</td><td>242,7</td><td>308,7</td><td>223,1</td><td>308,8</td><td>263,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kokand city</th>
+            <td>29,8</td><td>56,7</td><td>33,7</td><td>71,6</td><td>56,9</td><td>40,9</td><td>105,4</td><td>92,1</td><td>141,3</td><td>145,3</td><td>155,4</td><td>211,9</td><td>240,2</td><td>312,1</td><td>315,6</td><td>356,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kuvasay city</th>
+            <td>35,1</td><td>32,4</td><td>17,8</td><td>17,4</td><td>39,0</td><td>82,6</td><td>17,0</td><td>39,2</td><td>46,5</td><td>58,5</td><td>71,7</td><td>36,6</td><td>27,3</td><td>45,3</td><td>50,1</td><td>124,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Margilan city</th>
+            <td>2,5</td><td>5,6</td><td>3,4</td><td>4,8</td><td>10,7</td><td>6,4</td><td>5,2</td><td>12,2</td><td>28,0</td><td>81,8</td><td>77,1</td><td>71,3</td><td>103,0</td><td>83,7</td><td>63,6</td><td>59,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Altyaryk district</th>
+            <td>5,7</td><td>2,6</td><td>0,4</td><td>2,9</td><td>8,8</td><td>5,5</td><td>4,3</td><td>7,8</td><td>28,8</td><td>25,5</td><td>25,5</td><td>26,9</td><td>36,7</td><td>47,1</td><td>36,1</td><td>29,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kushtepa district</th>
+            <td>1,0</td><td>0,5</td><td>0,8</td><td>0,4</td><td>0,8</td><td>0,9</td><td>0,2</td><td>1,4</td><td>2,8</td><td>19,1</td><td>30,1</td><td>20,1</td><td>85,0</td><td>23,9</td><td>11,5</td><td>19,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Baghdad district</th>
+            <td>2,1</td><td>2,2</td><td>1,8</td><td>1,7</td><td>8,2</td><td>4,8</td><td>1,1</td><td>2,7</td><td>4,9</td><td>4,5</td><td>8,7</td><td>5,8</td><td>9,7</td><td>16,1</td><td>6,5</td><td>21,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Buvayda district</th>
+            <td>0,4</td><td>1,6</td><td>2,1</td><td>1,7</td><td>1,3</td><td>1,8</td><td>0,8</td><td>7,0</td><td>20,6</td><td>11,0</td><td>4,6</td><td>7,5</td><td>16,0</td><td>24,1</td><td>15,9</td><td>23,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Besharik district</th>
+            <td>15,8</td><td>6,9</td><td>2,9</td><td>1,8</td><td>1,8</td><td>1,8</td><td>22,7</td><td>3,0</td><td>4,5</td><td>30,5</td><td>9,3</td><td>38,1</td><td>43,1</td><td>54,2</td><td>18,5</td><td>15,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kuva district</th>
+            <td>0,2</td><td>0,6</td><td>1,2</td><td>2,0</td><td>20,5</td><td>6,4</td><td>2,6</td><td>12,0</td><td>7,9</td><td>10,8</td><td>13,8</td><td>13,2</td><td>11,3</td><td>10,8</td><td>6,6</td><td>14,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Uchkuprik district</th>
+            <td>3,0</td><td>1,0</td><td>2,6</td><td>3,3</td><td>0,9</td><td>1,0</td><td>2,2</td><td>6,9</td><td>55,3</td><td>102,0</td><td>127,8</td><td>132,7</td><td>167,7</td><td>233,3</td><td>176,2</td><td>257,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Rishtan district</th>
+            <td>1,2</td><td>1,5</td><td>0,5</td><td>5,1</td><td>1,4</td><td>0,4</td><td>0,3</td><td>1,1</td><td>1,5</td><td>6,9</td><td>1,7</td><td>3,1</td><td>8,5</td><td>16,5</td><td>7,1</td><td>4,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Sokh district</th>
+            <td>0,4</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,1</td><td>0,6</td><td>0,8</td><td>4,4</td><td>0,8</td><td>3,0</td><td>5,4</td><td>7,9</td><td>10,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Tashlak district</th>
+            <td>11,7</td><td>12,8</td><td>10,4</td><td>14,0</td><td>13,9</td><td>10,9</td><td>9,7</td><td>9,5</td><td>16,0</td><td>25,5</td><td>19,8</td><td>37,1</td><td>69,4</td><td>74,7</td><td>51,9</td><td>78,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Uzbekistan district</th>
+            <td>1,0</td><td>0,9</td><td>1,8</td><td>1,4</td><td>1,7</td><td>3,4</td><td>19,1</td><td>5,1</td><td>61,2</td><td>37,7</td><td>15,1</td><td>29,3</td><td>23,5</td><td>26,2</td><td>28,4</td><td>46,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Fergana district</th>
+            <td>5,5</td><td>5,9</td><td>5,0</td><td>3,8</td><td>2,4</td><td>5,1</td><td>15,0</td><td>5,5</td><td>17,8</td><td>30,5</td><td>27,1</td><td>25,8</td><td>25,6</td><td>35,9</td><td>29,2</td><td>31,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Dangara district</th>
+            <td>27,2</td><td>22,6</td><td>71,9</td><td>92,3</td><td>76,0</td><td>68,2</td><td>53,7</td><td>24,0</td><td>34,4</td><td>46,5</td><td>35,8</td><td>41,8</td><td>38,0</td><td>51,2</td><td>66,6</td><td>70,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Furkat district</th>
+            <td>0,9</td><td>1,9</td><td>2,2</td><td>0,2</td><td>0,6</td><td>0,2</td><td>0,0</td><td>1,5</td><td>1,2</td><td>3,5</td><td>3,0</td><td>11,6</td><td>16,0</td><td>10,8</td><td>9,8</td><td>21,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yazyavan district</th>
+            <td>2,8</td><td>1,9</td><td>0,6</td><td>0,5</td><td>0,6</td><td>11,1</td><td>0,7</td><td>1,4</td><td>1,5</td><td>7,4</td><td>27,3</td><td>76,2</td><td>1,7</td><td>1,1</td><td>124,7</td><td>198,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khorezm region</th>
+            <td>53,6</td><td>85,3</td><td>92,8</td><td>100,2</td><td>166,1</td><td>100,0</td><td>121,0</td><td>133,3</td><td>170,0</td><td>410,8</td><td>299,7</td><td>286,0</td><td>540,3</td><td>576,9</td><td>525,8</td><td>528,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Urgench city</th>
+            <td>14,6</td><td>14,9</td><td>12,9</td><td>16,6</td><td>20,2</td><td>35,9</td><td>34,9</td><td>36,1</td><td>73,8</td><td>106,5</td><td>75,1</td><td>93,8</td><td>121,2</td><td>150,4</td><td>157,3</td><td>202,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khiva city</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>2,3</td><td>4,2</td><td>9,0</td><td>11,3</td><td>11,5</td><td>16,0</td><td>17,4</td><td>79,8</td><td>93,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bagat district</th>
+            <td>2,9</td><td>6,6</td><td>2,4</td><td>4,2</td><td>5,2</td><td>1,8</td><td>2,0</td><td>3,2</td><td>9,9</td><td>17,5</td><td>18,4</td><td>15,5</td><td>6,0</td><td>25,3</td><td>3,8</td><td>5,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Gurlan district</th>
+            <td>0,3</td><td>0,6</td><td>1,0</td><td>0,2</td><td>0,4</td><td>0,2</td><td>0,2</td><td>1,0</td><td>6,0</td><td>11,6</td><td>15,8</td><td>10,7</td><td>10,7</td><td>8,8</td><td>4,3</td><td>13,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Kushkupyr district</th>
+            <td>0,3</td><td>0,2</td><td>0,7</td><td>1,2</td><td>0,4</td><td>0,3</td><td>1,2</td><td>1,5</td><td>4,6</td><td>8,8</td><td>6,3</td><td>9,1</td><td>7,9</td><td>22,9</td><td>16,2</td><td>7,3</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Urgench district</th>
+            <td>8,9</td><td>17,8</td><td>25,0</td><td>25,9</td><td>27,1</td><td>11,4</td><td>8,0</td><td>11,1</td><td>24,9</td><td>25,1</td><td>22,5</td><td>21,7</td><td>27,0</td><td>31,8</td><td>24,7</td><td>26,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khazarasp district</th>
+            <td>0,9</td><td>0,9</td><td>1,3</td><td>0,5</td><td>2,0</td><td>0,8</td><td>4,7</td><td>7,4</td><td>17,1</td><td>130,5</td><td>13,7</td><td>16,6</td><td>18,1</td><td>25,6</td><td>21,8</td><td>32,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Tuprakkala district</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>86,1</td><td>21,6</td><td>205,7</td><td>190,1</td><td>177,1</td><td>82,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khanka district</th>
+            <td>3,3</td><td>3,8</td><td>4,6</td><td>8,3</td><td>11,5</td><td>4,0</td><td>10,4</td><td>7,2</td><td>10,1</td><td>45,9</td><td>16,6</td><td>14,0</td><td>25,7</td><td>21,7</td><td>11,5</td><td>10,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Khiva district</th>
+            <td>0,9</td><td>0,7</td><td>2,1</td><td>3,0</td><td>4,0</td><td>1,0</td><td>1,1</td><td>2,3</td><td>5,6</td><td>6,1</td><td>4,9</td><td>8,0</td><td>6,9</td><td>12,2</td><td>5,9</td><td>9,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Shavat district</th>
+            <td>1,0</td><td>14,8</td><td>10,6</td><td>5,2</td><td>55,9</td><td>29,3</td><td>39,2</td><td>42,7</td><td>7,0</td><td>22,1</td><td>11,4</td><td>10,4</td><td>36,5</td><td>31,3</td><td>13,7</td><td>13,8</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yangiaryk district</th>
+            <td>0,2</td><td>0,1</td><td>0,5</td><td>1,5</td><td>1,2</td><td>0,6</td><td>0,8</td><td>1,0</td><td>5,6</td><td>18,3</td><td>11,5</td><td>46,5</td><td>55,2</td><td>27,2</td><td>7,3</td><td>8,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yangibazar district</th>
+            <td>0,2</td><td>0,0</td><td>0,7</td><td>0,1</td><td>0,9</td><td>0,1</td><td>0,1</td><td>0,0</td><td>1,0</td><td>9,4</td><td>6,0</td><td>6,5</td><td>3,2</td><td>12,2</td><td>2,4</td><td>1,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Tashkent city</th>
+            <td>4321,9</td><td>5695,5</td><td>6200,9</td><td>6410,9</td><td>6219,3</td><td>5667,6</td><td>5552,6</td><td>5728,8</td><td>6896,1</td><td>10041,9</td><td>9436,9</td><td>12735,7</td><td>14939,7</td><td>19735,4</td><td>20571,9</td><td>24773,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Uchtepa district</th>
+            <td>140,9</td><td>129,1</td><td>232,3</td><td>146,0</td><td>134,0</td><td>117,9</td><td>178,8</td><td>189,3</td><td>312,5</td><td>417,7</td><td>528,9</td><td>567,3</td><td>553,5</td><td>651,4</td><td>474,3</td><td>543,4</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Bektemir district</th>
+            <td>74,7</td><td>85,7</td><td>134,1</td><td>164,2</td><td>100,2</td><td>129,2</td><td>211,5</td><td>141,0</td><td>244,4</td><td>282,4</td><td>182,6</td><td>326,3</td><td>454,6</td><td>631,1</td><td>938,5</td><td>1175,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yunusabad district</th>
+            <td>458,3</td><td>620,3</td><td>813,3</td><td>1061,2</td><td>837,7</td><td>928,0</td><td>878,7</td><td>727,9</td><td>638,5</td><td>1552,0</td><td>1313,2</td><td>1508,9</td><td>1816,2</td><td>2266,7</td><td>2502,6</td><td>2639,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Mirzo Ulugbek district</th>
+            <td>418,5</td><td>625,7</td><td>560,8</td><td>540,4</td><td>591,3</td><td>516,0</td><td>410,0</td><td>525,6</td><td>855,7</td><td>927,8</td><td>752,4</td><td>825,8</td><td>883,1</td><td>1865,2</td><td>2858,6</td><td>3774,7</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Mirabad district</th>
+            <td>1011,6</td><td>1671,8</td><td>1425,7</td><td>1396,7</td><td>1376,7</td><td>1191,7</td><td>1252,7</td><td>949,9</td><td>1296,4</td><td>2030,8</td><td>1506,5</td><td>2144,8</td><td>2613,0</td><td>3371,0</td><td>2969,8</td><td>3255,5</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Shaykhantakhur district</th>
+            <td>472,8</td><td>497,1</td><td>675,1</td><td>563,4</td><td>500,7</td><td>457,8</td><td>431,0</td><td>508,9</td><td>750,4</td><td>929,3</td><td>728,9</td><td>981,5</td><td>1021,7</td><td>1563,7</td><td>1592,0</td><td>1893,2</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Almazar district</th>
+            <td>275,6</td><td>238,9</td><td>232,2</td><td>327,4</td><td>419,2</td><td>419,4</td><td>425,0</td><td>464,2</td><td>656,5</td><td>834,4</td><td>817,5</td><td>1148,3</td><td>1350,7</td><td>1500,4</td><td>1475,3</td><td>2162,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Sergeli district</th>
+            <td>258,0</td><td>261,9</td><td>230,5</td><td>228,4</td><td>284,5</td><td>367,6</td><td>241,0</td><td>263,6</td><td>352,2</td><td>559,1</td><td>588,2</td><td>627,0</td><td>1164,5</td><td>1709,6</td><td>1416,4</td><td>1679,1</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yakkasaray district</th>
+            <td>295,4</td><td>475,4</td><td>584,7</td><td>514,2</td><td>605,7</td><td>429,0</td><td>448,9</td><td>488,3</td><td>517,5</td><td>742,8</td><td>743,4</td><td>1216,0</td><td>1669,9</td><td>1706,6</td><td>2000,0</td><td>2179,6</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yashnabad district</th>
+            <td>281,2</td><td>267,3</td><td>482,5</td><td>458,0</td><td>553,1</td><td>498,6</td><td>367,5</td><td>574,8</td><td>646,5</td><td>788,0</td><td>1112,2</td><td>1584,8</td><td>1312,6</td><td>1582,7</td><td>1531,3</td><td>2060,0</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Yangikhayot district</th>
+            <td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>0,0</td><td>131,3</td><td>200,3</td><td>498,1</td><td>585,1</td><td>779,9</td>
+          </tr>
+          
+          <tr>
+            <th scope="row">Chilanzar district</th>
+            <td>579,5</td><td>680,8</td><td>714,8</td><td>746,2</td><td>718,6</td><td>581,3</td><td>635,9</td><td>808,2</td><td>619,6</td><td>874,0</td><td>867,0</td><td>1569,5</td><td>1890,4</td><td>2387,9</td><td>2225,8</td><td>2311,4</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
+  </section>
+
+  
+  <section class="downloads">
+    <h2>Download</h2>
+    <a href="http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=csv" rel="nofollow">CSV</a><a href="http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=json" rel="nofollow">JSON</a><a href="http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=xml" rel="nofollow">XML</a><a href="http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=xlsx" rel="nofollow">XLSX</a><a href="http://api.siat.stat.uz/sdmx/2361/table/download/?download_format=pdf" rel="nofollow">PDF</a>
+  </section>
+  
+
+  
+  <section>
+    <h2>Metadata</h2>
+    <dl>
+      <dt>Indicator name</dt><dd>Import indicator by region-volume</dd><dt>Periodicity</dt><dd>annually</dd><dt>Unit of measurement</dt><dd>million USD</dd><dt>Classifiers</dt><dd>Departmental classifier Designation system for administrative-territorial entities of the Republic of Uzbekistan</dd><dt>Calculation methodology</dt><dd>https://lib.stat.uz/ru/features-3/vneshneekonomicheskaya-deyatelnost-i-torgovlya/626-09032022</dd><dt>Official statistics preparer</dt><dd>National Statistics Committee of the Republic of Uzbekistan</dd><dt>Name of department</dt><dd>Investment, Foreign Trade and Construction Statistics Department</dd><dt>Responsible officer name</dt><dd>B. Rustambayev</dd><dt>For communication</dt><dd>99871 203 80 00</dd><dt>Email</dt><dd>trade@stat.uz</dd><dt>Source</dt><dd>&quot;Database (monthly), formed by the State Customs Committee on the basis of customs cargo declarations, containing (monthly) information on precious metals exported by the Central Bank, Export-import based on state statistical reporting volume of services (monthly) 12-korxona monthly, 1-kb TIF annually, The export-import volumes of tourist services are formed on the basis of state statistical observations (selective observation (questionnaire) is carried out among tourists once every two years). Statistical observation data on goods imported and exported by individuals (except fruits and vegetables) without filling out a declaration (tracked twice a year, and then evaluated monthly)&quot;</dd><dt>Note</dt><dd>Final information for 2010-2024</dd><dt>Calculation methodology (briefly)</dt><dd>5</dd>
+    </dl>
+  </section>
+  
+
+  <footer>
+    <p>
+      Manba: <a href="https://stat.uz">Oʻzbekiston Respublikasi Statistika agentligi</a> ·
+      Litsenziya: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>
+    </p>
+  </footer>
+</body>
+</html>

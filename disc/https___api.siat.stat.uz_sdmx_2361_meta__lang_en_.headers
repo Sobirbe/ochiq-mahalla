@@ -1,0 +1,14 @@
+HTTP/2 404 
+server: nginx
+date: Thu, 10 Dec 2026 05:30:47 GMT
+content-type: text/html; charset=utf-8
+content-length: 179
+x-frame-options: DENY
+vary: Accept-Language, Origin, Cookie
+content-language: uz
+x-request-id: ebf897d4-5d3e-4dab-97b6-53b5c58da08f
+strict-transport-security: max-age=15768000; includeSubDomains; preload
+x-content-type-options: nosniff
+referrer-policy: same-origin
+cross-origin-opener-policy: same-origin
+
