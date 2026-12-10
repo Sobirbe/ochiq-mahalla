@@ -1,0 +1,252 @@
+{
+ "id": 40783,
+ "initiative_id": "4e79d927-7bb1-4037-8683-0759093ee552",
+ "public_id": "055497607014",
+ "invest_object_id": "2603272650312011",
+ "created_at": "2026-09-07T19:04:23.391186+05:00",
+ "updated_at": "2026-09-07T19:04:23.391186+05:00",
+ "invest_object": {
+  "data": {
+   "builderContracts": [
+    {
+     "buyerTin": null,
+     "contractBeginDate": "2026-11-17",
+     "contractEndDate": "2026-12-31",
+     "contractId": 57357191,
+     "contractNumber": "301670",
+     "contractRegDate": "2026-11-17",
+     "contractSumma": 1542198872.3,
+     "contractType": 18,
+     "genId": 253260,
+     "lotNumber": "26411012301670",
+     "requestId": 2057415,
+     "responseId": 0,
+     "status": 2,
+     "tovarCodes": [],
+     "vendorTin": "302907474",
+     "version": "0"
+    }
+   ],
+   "builderDetails": [
+    {
+     "address": "NAFIS 2-TOR",
+     "basisDate": "2026-11-13",
+     "basisNumber": "301670",
+     "detectionType": "TENDER",
+     "facturaCompletedAmount": 0,
+     "kaznaContractAmount": 1542198872.3,
+     "kaznaPaymentAmount": 539197243.9,
+     "lotNumbers": [
+      "26411012301670"
+     ],
+     "name": "\"QIBRAY ELIT QURILISH\" MCHJ",
+     "tin": "302907474"
+    }
+   ],
+   "builderInvoices": [],
+   "builderPayments": [
+    {
+     "action": 4,
+     "avans": "Y",
+     "buyerTin": "304943564",
+     "contractId": 57357191,
+     "contractLegalId": 1400479312,
+     "docDate": "2026-11-19",
+     "docNumb": "2752405417",
+     "lotNumber": "26411012301670",
+     "oper": "33*-102",
+     "operDate": "2026-11-19",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657045203118046~304943564~ГУП СЛУЖБА ЗАКАЗЧИКА ПО РЕГИОНАЛЬНЫМ ДОРОГАМ ТАШКЕНТСКОЙ ОБЛАСТИ~17.11.2026 йил 301670-сонди шарт-га асосан олдиндан 15% тулов.ККС12%.  Toshkent tumani Zarbdor MFY hud-gi Mustaqillik ko`chasi 600 m,Mustaqillik 1- 500m,Mustaqillik 2- 300 m, Jiyda guli -700m, Chinor 1- 300m, Zax-ariq 1- 150m,Zax-ariq 2- 150m, Zax-ariq 3-191m  Ilgor-2  161; Ст.  42.33100-231329830.85",
+     "requestId": 0,
+     "responseId": 304424504,
+     "status": null,
+     "sumPay": 231329830.85,
+     "vendorTin": "302907474"
+    },
+    {
+     "action": 4,
+     "avans": "Y",
+     "buyerTin": "304943564",
+     "contractId": 57357191,
+     "contractLegalId": 1400479435,
+     "docDate": "2026-11-19",
+     "docNumb": "2752405416",
+     "lotNumber": "26411012301670",
+     "oper": "33*-102",
+     "operDate": "2026-11-19",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657045203118046~304943564~ГУП СЛУЖБА ЗАКАЗЧИКА ПО РЕГИОНАЛЬНЫМ ДОРОГАМ ТАШКЕНТСКОЙ ОБЛАСТИ~17.11.2026 йил 301670-сонди шарт-га асосан олдиндан 15% тулов.ККС12%.  Toshkent tumani Zarbdor MFY hud-gi Mustaqillik ko`chasi 600 m,Mustaqillik 1- 500m,Mustaqillik 2- 300 m, Jiyda guli -700m, Chinor 1- 300m, Zax-ariq 1- 150m,Zax-ariq 2- 150m, Zax-ariq 3-191m  Ilgor-2  161; Ст.  42.33100-231329830.85",
+     "requestId": 0,
+     "responseId": 304424505,
+     "status": null,
+     "sumPay": 231329830.85,
+     "vendorTin": "302907474"
+    }
+   ],
+   "constructionTypeCode": 9,
+   "constructionTypeName": "Жорий таъмирлаш",
+   "customerDetail": {
+    "address": "Bobur ko'chasi 119uy",
+    "name": "\"TOSHKENT VILOYATI MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI\" DM",
+    "tin": "304943564"
+   },
+   "designerContracts": [
+    {
+     "buyerTin": null,
+     "contractBeginDate": "2026-10-07",
+     "contractEndDate": "2026-12-31",
+     "contractId": 56859631,
+     "contractNumber": "290902",
+     "contractRegDate": "2026-10-07",
+     "contractSumma": 25650000,
+     "contractType": 18,
+     "genId": 244189,
+     "lotNumber": "26411012290902",
+     "requestId": 2003993,
+     "responseId": 0,
+     "status": 2,
+     "tovarCodes": [],
+     "vendorTin": "306625277",
+     "version": "0"
+    }
+   ],
+   "designerDetails": [
+    {
+     "address": "ЧИГАТАЙ-АКТЕПА, LOYIHACHI",
+     "basisDate": "2026-10-05",
+     "basisNumber": "290902",
+     "detectionType": "TENDER",
+     "facturaCompletedAmount": 0,
+     "kaznaContractAmount": 25650000,
+     "kaznaPaymentAmount": 539197243.9,
+     "lotNumbers": [
+      "26411012290902"
+     ],
+     "name": "\"YO'L LOYIHA\" MCHJ",
+     "tin": "306625277"
+    }
+   ],
+   "designerInvoices": [
+    {
+     "buyerName": "\"TOSHKENT VILOYATI MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI\" DM",
+     "buyerTin": "304943564",
+     "buyerVatRegCode": null,
+     "buyerVatRegStatus": null,
+     "catalogCode": null,
+     "catalogName": null,
+     "contractDate": "2026-10-07",
+     "contractNo": "290902",
+     "deliverySum": 24198113.21,
+     "deliverySumWithVat": 25650000,
+     "facturaCreatedDate": "2026-11-12T16:41:04.685",
+     "facturaDate": "2026-11-12",
+     "facturaId": "6af5ec18bf18b325c9e2ce2a",
+     "facturaNo": "50/2026",
+     "facturaType": 0,
+     "lotNumber": "SHAFFOF-26411012290902",
+     "measureId": null,
+     "productCount": null,
+     "sellerName": "\"YO'L LOYIHA\" MCHJ",
+     "sellerTin": "306625277",
+     "sellerVatRegCode": "327040179255",
+     "sellerVatRegStatus": 20,
+     "singleSidedType": 0,
+     "stateId": 30,
+     "summa": null,
+     "vatRate": null,
+     "vatSum": 1451886.79
+    }
+   ],
+   "designerPayments": [
+    {
+     "action": 4,
+     "avans": "N",
+     "buyerTin": "304943564",
+     "contractId": 56859631,
+     "contractLegalId": 1398269175,
+     "docDate": "2026-11-16",
+     "docNumb": "2752405339",
+     "lotNumber": "26411012290902",
+     "oper": "33*-102",
+     "operDate": "2026-11-16",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657045203118046~304943564~ГУП СЛУЖБА ЗАКАЗЧИКА ПО РЕГИОНАЛЬНЫМ ДОРОГАМ ТАШКЕНТСКОЙ ОБЛАСТИ~07.10.2026 йил 290902 - сон шарт-га, 12.11.2026 йил 50/2026 сон факт. ас-н 85 % тулов,ККС 12 %. Toshkent tumani Zarbdor MFY hududidagi Mustaqillik ko`chasi ,Mustaqillik 1,Mustaqillik 2, Jiyda guli , Chinor 1, Zax-ariq 1,Zax-ariq 2 , Zax-ariq 3- 191m  Ilgor-2 kochasi 161 лойха смета хужжат/ни ишлаб чикиш.; Ст.  42.39000-21802500.00",
+     "requestId": 0,
+     "responseId": 304161355,
+     "status": null,
+     "sumPay": 21802500,
+     "vendorTin": "306625277"
+    },
+    {
+     "action": 4,
+     "avans": "Y",
+     "buyerTin": "304943564",
+     "contractId": 56859631,
+     "contractLegalId": 1375733548,
+     "docDate": "2026-10-09",
+     "docNumb": "2752404351",
+     "lotNumber": "26411012290902",
+     "oper": "33*-102",
+     "operDate": "2026-10-09",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657045203118046~304943564~ГУП СЛУЖБА ЗАКАЗЧИКА ПО РЕГИОНАЛЬНЫМ ДОРОГАМ ТАШКЕНТСКОЙ ОБЛАСТИ~07.10.2026 йил 290902 - сон шарт-га асосан олдин. 15 % тулов,ККС 12 %. Toshkent tumani Zarbdor MFY hududidagi Mustaqillik ko`chasi 600 m,Mustaqillik 1- 500m,Mustaqillik 2-300 m, Jiyda guli -700m, Chinor 1-300m, Zax-ariq 1- 150m,Zax-ariq 2- 150m, Zax-ariq 3- 191m  Ilgor-2 kochasi 161 лойха смета хужжат/ни ишлаб чикиш.; Ст.  42.39000-3847500.00",
+     "requestId": 0,
+     "responseId": 301624578,
+     "status": null,
+     "sumPay": 3847500,
+     "vendorTin": "306625277"
+    }
+   ],
+   "districtName": "Тошкент тумани",
+   "districtSoatoCode": "1727265",
+   "funding": {
+    "clearlyPlannedTotalFunding": 0,
+    "completedManuallyCurrentTotalFunding": 0,
+    "completedOnlineCurrentTotalFunding": 67851000,
+    "completedOnlineTotalFunding": 72747600,
+    "distributedManuallyCurrentTotalFunding": 1647540000,
+    "paidManuallyCurrentTotalFunding": 0,
+    "paidOnlineCurrentTotalFunding": 539197243.9,
+    "paidOnlineTotalFunding": 539197243,
+    "plannedTotalFunding": 0
+   },
+   "fundingSourceName": "Маҳаллий бюджет",
+   "id": 142370,
+   "implementationPeriod": "2026 - 2026",
+   "link": {
+    "commissioningDeedLink": null,
+    "commissioningDeedPath": null,
+    "masterPlanLink": null,
+    "masterPlanPath": null,
+    "projectAssignmentLink": null,
+    "projectAssignmentPath": null,
+    "stateExpertiseConclusionLink": null,
+    "stateExpertiseConclusionPath": null
+   },
+   "networkCode": 12,
+   "networkName": "Автомобиль йўллари, кўприклар ва йўл ўтказгичлар",
+   "objectCode": "2603272650312011",
+   "objectName": "Zarbdor MFY hududidagi Mustaqillik ko'chasi 600 m,Mustaqillik 1-ko'chasi 500m,Mustaqillik 2-ko'chasi 300 m, Jiyda guli ko'chasi-700m, Chinor 1-kochasi 300m, Zax-ariq 1-ko'chasi 150m,Zax-ariq 2-ko'chasi 150m, Zax-ariq 3-ko'chasi 191m  Ilg`or-2 ko`chasi 161",
+   "periodicityCode": 1,
+   "periodicityName": "Янгидан бошланувчи",
+   "regionName": "Тошкент вилояти",
+   "regionSoatoCode": "1727",
+   "sphereCode": 3,
+   "sphereName": "Йўл-транспорт инфратузилмаси",
+   "statusName": "Қурилиш жараёнида ",
+   "totalCost": 1542198872.3
+  },
+  "success": true
+ },
+ "invest_updated_at": "2026-12-10T05:02:52.052232+05:00",
+ "final_value": null,
+ "deed_file_link": null,
+ "date_put_into_use": null,
+ "images": null,
+ "received_org": null
+}

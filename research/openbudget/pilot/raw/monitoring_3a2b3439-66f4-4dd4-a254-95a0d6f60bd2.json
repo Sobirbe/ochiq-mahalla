@@ -1,0 +1,49 @@
+{
+ "count": 2,
+ "monitorings": [
+  {
+   "id": 47300,
+   "initiative_id": "3a2b3439-66f4-4dd4-a254-95a0d6f60bd2",
+   "comment": "Loyiha ishlari olib borilmoqda",
+   "images": [
+    "fd056ca3af233f99f89ec4494bd3b6e1",
+    "f85d9a7167b2dc46fef243ff3daf5489"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Раҳбаробод",
+   "latitude": 41.4057625,
+   "longitude": 69.2867338,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha ishlari olib borilmoqda",
+   "expected_completion": "2026.12.10",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Loyiha ishlari olib borilmoqda",
+   "created_at": "2026-11-04T09:27:22.965368+05:00",
+   "updated_at": "2026-11-04T09:27:22.965368+05:00"
+  },
+  {
+   "id": 44991,
+   "initiative_id": "3a2b3439-66f4-4dd4-a254-95a0d6f60bd2",
+   "comment": "Loyiha ishlari olib borilmoqda",
+   "images": [
+    "ff9a22f141caa8b3fd7d8dd6ce6a9b7e",
+    "f929d1002131bc3efb7ee9592634c014"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Раҳбаробод",
+   "latitude": 41.4076545,
+   "longitude": 69.2882124,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha ishlari olib borilmoqda",
+   "expected_completion": "2026.11.14",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Loyiha ishlari olib borilmoqda",
+   "created_at": "2026-10-09T18:08:10.58161+05:00",
+   "updated_at": "2026-10-09T18:08:10.58161+05:00"
+  }
+ ]
+}

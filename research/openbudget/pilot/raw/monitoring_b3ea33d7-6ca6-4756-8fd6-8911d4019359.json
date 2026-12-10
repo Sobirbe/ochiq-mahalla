@@ -1,0 +1,142 @@
+{
+ "count": 6,
+ "monitorings": [
+  {
+   "id": 40626,
+   "initiative_id": "b3ea33d7-6ca6-4756-8fd6-8911d4019359",
+   "comment": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "fbc82238335f74b4f90f4f4a15e15132",
+    "fb7cd9fd7dc5312afbabe4f006376c4a"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Зах-ариқ",
+   "latitude": 41.3802741,
+   "longitude": 69.1676314,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.09.24",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-09-09T12:22:50.582036+05:00",
+   "updated_at": "2026-09-09T12:22:50.582036+05:00"
+  },
+  {
+   "id": 38167,
+   "initiative_id": "b3ea33d7-6ca6-4756-8fd6-8911d4019359",
+   "comment": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "fcb5a29b1c2733a4fbb424cc0660361f",
+    "f970a542ec80ae9dfbe2536c1590a2bd"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Зах-ариқ",
+   "latitude": 41.38093214057863,
+   "longitude": 69.16712324315328,
+   "address_title": "",
+   "construction_status": "DOCUMENTING",
+   "current_work": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.08.30",
+   "issues_found": "Aniqlangan muammo yoq",
+   "not_started_reason": "",
+   "created_at": "2026-08-07T13:19:00.039645+05:00",
+   "updated_at": "2026-08-07T13:19:00.039645+05:00"
+  },
+  {
+   "id": 36252,
+   "initiative_id": "b3ea33d7-6ca6-4756-8fd6-8911d4019359",
+   "comment": "hozirda aniqlangan muamo va kamchiliklar mavjud emas",
+   "images": [
+    "f99f9f225ebd415afa1f373b45360e7b",
+    "feb6860a3bb0faebfcd1ad43ee0fd65e",
+    "fb55672d58a806c8ffc3b57bde6afd3f",
+    "fe14daf3e5203363fdf62edfd9d26ed0"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Зах-ариқ",
+   "latitude": 41.3807867,
+   "longitude": 69.1672797,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026yil avgust oylari",
+   "issues_found": "hozirda aniqlangan muamo va kamchiliklar mavjud emas",
+   "not_started_reason": "",
+   "created_at": "2026-07-08T12:29:09.451234+05:00",
+   "updated_at": "2026-07-08T12:29:09.451234+05:00"
+  },
+  {
+   "id": 32849,
+   "initiative_id": "b3ea33d7-6ca6-4756-8fd6-8911d4019359",
+   "comment": "1.Loyiha smeta ishlari qilingan\n2.Qurilish ishlari boshlangan 90%asfalt ishlari qilingan",
+   "images": [
+    "f97cb3d3151db8e8ffe58c2bd94fcdfa",
+    "f9510e1e5eeb1521f8828320292f3d3c",
+    "ff25891f3378440dfe8d4838b6962860"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Зах-ариқ",
+   "latitude": 41.38083489671294,
+   "longitude": 69.16669271121604,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "1.Loyiha smeta ishlari qilingan\n2.Qurilish ishlari boshlangan 90%asfalt ishlari qilingan",
+   "expected_completion": "2026-06-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "",
+   "created_at": "2026-06-02T10:41:35.871768+05:00",
+   "updated_at": "2026-06-02T10:41:35.871768+05:00"
+  },
+  {
+   "id": 30179,
+   "initiative_id": "b3ea33d7-6ca6-4756-8fd6-8911d4019359",
+   "comment": "Loyiha smeta ishlari qilinmoqda",
+   "images": [
+    "fd407308c9426cddfb0d40c6f43dd937",
+    "fc2c24cce520c5fefd36e80ac28de5b5",
+    "fc2d9ff7d8135175fedd152a89a5bf4b"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Зах-ариқ",
+   "latitude": 41.380879769818776,
+   "longitude": 69.16902310168156,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Qurilish ishlari boshlanmagan loyiha smeta ishlari qilinmoqda",
+   "expected_completion": "2026-08-30",
+   "issues_found": "muammo aniqlanmadi",
+   "not_started_reason": "Loyiha smeta ishlari qilinmoqda",
+   "created_at": "2026-05-02T13:41:14.087481+05:00",
+   "updated_at": "2026-05-02T13:41:14.087481+05:00"
+  },
+  {
+   "id": 27522,
+   "initiative_id": "b3ea33d7-6ca6-4756-8fd6-8911d4019359",
+   "comment": "1.Qurilish ishlari boshlanmagan",
+   "images": [
+    "f8d8c7a8291e6d8afffb9b2c6127dfbc",
+    "fb5a24dc6aa61199fa3b5bd6e5dbcac0",
+    "fbab80d089098370f9bf20df79448be1"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Зах-ариқ",
+   "latitude": 41.38054664545916,
+   "longitude": 69.16579161368328,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-04-03T10:36:04.792243+05:00",
+   "updated_at": "2026-04-03T10:36:04.792243+05:00"
+  }
+ ]
+}

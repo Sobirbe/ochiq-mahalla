@@ -1,0 +1,252 @@
+{
+ "id": 40775,
+ "initiative_id": "6939eb69-d086-4b40-84cc-ba0f4e85c4fe",
+ "public_id": "055499971014",
+ "invest_object_id": "2603272650312008",
+ "created_at": "2026-09-07T17:56:57.915172+05:00",
+ "updated_at": "2026-09-07T17:56:57.915172+05:00",
+ "invest_object": {
+  "data": {
+   "builderContracts": [
+    {
+     "buyerTin": null,
+     "contractBeginDate": "2026-11-18",
+     "contractEndDate": "2026-12-31",
+     "contractId": 57356959,
+     "contractNumber": "301833",
+     "contractRegDate": "2026-11-18",
+     "contractSumma": 1543190431,
+     "contractType": 18,
+     "genId": 253244,
+     "lotNumber": "26411012301833",
+     "requestId": 2058824,
+     "responseId": 0,
+     "status": 2,
+     "tovarCodes": [],
+     "vendorTin": "306621274",
+     "version": "0"
+    }
+   ],
+   "builderDetails": [
+    {
+     "address": "M.RIYOZIY KO'CHASI, 15-UY, 53-XONADON",
+     "basisDate": "2026-11-16",
+     "basisNumber": "301833",
+     "detectionType": "TENDER",
+     "facturaCompletedAmount": 0,
+     "kaznaContractAmount": 1543190431,
+     "kaznaPaymentAmount": 538571016.9,
+     "lotNumbers": [
+      "26411012301833"
+     ],
+     "name": "\"ORIGINAL INFRAX\" MCHJ",
+     "tin": "306621274"
+    }
+   ],
+   "builderInvoices": [],
+   "builderPayments": [
+    {
+     "action": 4,
+     "avans": "Y",
+     "buyerTin": "304943564",
+     "contractId": 57356959,
+     "contractLegalId": 1400479493,
+     "docDate": "2026-11-19",
+     "docNumb": "2752405418",
+     "lotNumber": "26411012301833",
+     "oper": "33*-102",
+     "operDate": "2026-11-19",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657045203118047~304943564~ГУП СЛУЖБА ЗАКАЗЧИКА ПО РЕГИОНАЛЬНЫМ ДОРОГАМ ТАШКЕНТСКОЙ ОБЛАСТИ~18.11.2026 йил 301833-сонди шарт-га асосан олд-н 15% тулов.ККС12%.  Toshkent tumani Shamsiobod MFY G`ofur G`ulom kuchasi  600 m, Marxabo 251 m, mardanavor 200 m, Beshikchilar 5-berk 600 m Beshikchilar 450, Beshikchilar 4 berk  300 m, Shifobaxsh suvlar ichki 200 m, Shamsiobod  450 m qismini as; Ст.  42.33100-231478564.65",
+     "requestId": 0,
+     "responseId": 304424502,
+     "status": null,
+     "sumPay": 231478564.65,
+     "vendorTin": "306621274"
+    },
+    {
+     "action": 4,
+     "avans": "Y",
+     "buyerTin": "304943564",
+     "contractId": 57356959,
+     "contractLegalId": 1400479468,
+     "docDate": "2026-11-19",
+     "docNumb": "2752405419",
+     "lotNumber": "26411012301833",
+     "oper": "33*-102",
+     "operDate": "2026-11-19",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657045203118047~304943564~ГУП СЛУЖБА ЗАКАЗЧИКА ПО РЕГИОНАЛЬНЫМ ДОРОГАМ ТАШКЕНТСКОЙ ОБЛАСТИ~18.11.2026 йил 301833-сонди шарт-га асосан олд-н 15% тулов.ККС12%.  Toshkent tumani Shamsiobod MFY G`ofur G`ulom kuchasi  600 m, Marxabo 251 m, mardanavor 200 m, Beshikchilar 5-berk 600 m Beshikchilar 450, Beshikchilar 4 berk  300 m, Shifobaxsh suvlar ichki 200 m, Shamsiobod  450 m qismini as; Ст.  42.33100-231478564.65",
+     "requestId": 0,
+     "responseId": 304424499,
+     "status": null,
+     "sumPay": 231478564.65,
+     "vendorTin": "306621274"
+    }
+   ],
+   "constructionTypeCode": 9,
+   "constructionTypeName": "Жорий таъмирлаш",
+   "customerDetail": {
+    "address": "Bobur ko'chasi 119uy",
+    "name": "\"TOSHKENT VILOYATI MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI\" DM",
+    "tin": "304943564"
+   },
+   "designerContracts": [
+    {
+     "buyerTin": null,
+     "contractBeginDate": "2026-10-07",
+     "contractEndDate": "2026-12-31",
+     "contractId": 56859749,
+     "contractNumber": "290903",
+     "contractRegDate": "2026-10-07",
+     "contractSumma": 25650000,
+     "contractType": 18,
+     "genId": 244190,
+     "lotNumber": "26411012290903",
+     "requestId": 2004027,
+     "responseId": 0,
+     "status": 2,
+     "tovarCodes": [],
+     "vendorTin": "306625277",
+     "version": "0"
+    }
+   ],
+   "designerDetails": [
+    {
+     "address": "ЧИГАТАЙ-АКТЕПА, LOYIHACHI",
+     "basisDate": "2026-10-05",
+     "basisNumber": "290903",
+     "detectionType": "TENDER",
+     "facturaCompletedAmount": 0,
+     "kaznaContractAmount": 25650000,
+     "kaznaPaymentAmount": 538571016.9,
+     "lotNumbers": [
+      "26411012290903"
+     ],
+     "name": "\"YO'L LOYIHA\" MCHJ",
+     "tin": "306625277"
+    }
+   ],
+   "designerInvoices": [
+    {
+     "buyerName": "\"TOSHKENT VILOYATI MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI\" DM",
+     "buyerTin": "304943564",
+     "buyerVatRegCode": null,
+     "buyerVatRegStatus": null,
+     "catalogCode": null,
+     "catalogName": null,
+     "contractDate": "2026-10-07",
+     "contractNo": "290903",
+     "deliverySum": 24198113.21,
+     "deliverySumWithVat": 25650000,
+     "facturaCreatedDate": "2026-11-12T16:39:31.16",
+     "facturaDate": "2026-11-12",
+     "facturaId": "6af5ebb58e50ace8cc1d49e0",
+     "facturaNo": "49/2026",
+     "facturaType": 0,
+     "lotNumber": "SHAFFOF-26411012290903",
+     "measureId": null,
+     "productCount": null,
+     "sellerName": "\"YO'L LOYIHA\" MCHJ",
+     "sellerTin": "306625277",
+     "sellerVatRegCode": "327040179255",
+     "sellerVatRegStatus": 20,
+     "singleSidedType": 0,
+     "stateId": 30,
+     "summa": null,
+     "vatRate": null,
+     "vatSum": 1451886.79
+    }
+   ],
+   "designerPayments": [
+    {
+     "action": 4,
+     "avans": "N",
+     "buyerTin": "304943564",
+     "contractId": 56859749,
+     "contractLegalId": 1398269272,
+     "docDate": "2026-11-16",
+     "docNumb": "2752405337",
+     "lotNumber": "26411012290903",
+     "oper": "33*-102",
+     "operDate": "2026-11-16",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657045203118047~304943564~ГУП СЛУЖБА ЗАКАЗЧИКА ПО РЕГИОНАЛЬНЫМ ДОРОГАМ ТАШКЕНТСКОЙ ОБЛАСТИ~07.10.2026 йил 290903 - сон шарт-га, 12.11.2026 йил 49/2026 сон факт. ас-н 85 % тул,ККС 12 %. Toshkent tum Shamsiobod MFY G`ofur G`ulom kucha , Marxabo , mardanavor , Beshikchilar 5-berk , Beshikchilar, Beshikchilar 4 berk , Shifobaxsh suvlar ichki kuchasi , Shamsiobod kuchasi 450 m qismini as. лойха смета хужжат/ни ишлаб чикиш.; Ст.  42.39000-21802500.00",
+     "requestId": 0,
+     "responseId": 304161356,
+     "status": null,
+     "sumPay": 21802500,
+     "vendorTin": "306625277"
+    },
+    {
+     "action": 4,
+     "avans": "Y",
+     "buyerTin": "304943564",
+     "contractId": 56859749,
+     "contractLegalId": 1375733553,
+     "docDate": "2026-10-09",
+     "docNumb": "2752404352",
+     "lotNumber": "26411012290903",
+     "oper": "33*-102",
+     "operDate": "2026-10-09",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657045203118047~304943564~ГУП СЛУЖБА ЗАКАЗЧИКА ПО РЕГИОНАЛЬНЫМ ДОРОГАМ ТАШКЕНТСКОЙ ОБЛАСТИ~07.10.2026 йил 290903 - сон шарт-га асосан олдин. 15 % тулов,ККС 12 %. Toshkent tumani Shamsiobod MFY G`ofur G`ulom kuchasi 600 m, Marxabo 251 m, mardanavor 200 m, Beshikchilar 5-berk 600 m, Beshikchilar  450, Beshikchilar 4 berk 300 m, Shifobaxsh suvlar ichki kuchasi 200 m, Shamsiobod kuchasi 450 m qismini as. лойха смета хужжат/ни ишлаб чики; Ст.  42.39000-3847500.00",
+     "requestId": 0,
+     "responseId": 301624577,
+     "status": null,
+     "sumPay": 3847500,
+     "vendorTin": "306625277"
+    }
+   ],
+   "districtName": "Тошкент тумани",
+   "districtSoatoCode": "1727265",
+   "funding": {
+    "clearlyPlannedTotalFunding": 0,
+    "completedManuallyCurrentTotalFunding": 0,
+    "completedOnlineCurrentTotalFunding": 67851000,
+    "completedOnlineTotalFunding": 72776600,
+    "distributedManuallyCurrentTotalFunding": 1647540000,
+    "paidManuallyCurrentTotalFunding": 0,
+    "paidOnlineCurrentTotalFunding": 538571016.9,
+    "paidOnlineTotalFunding": 538571016,
+    "plannedTotalFunding": 0
+   },
+   "fundingSourceName": "Маҳаллий бюджет",
+   "id": 142362,
+   "implementationPeriod": "2026 - 2026",
+   "link": {
+    "commissioningDeedLink": null,
+    "commissioningDeedPath": null,
+    "masterPlanLink": null,
+    "masterPlanPath": null,
+    "projectAssignmentLink": null,
+    "projectAssignmentPath": null,
+    "stateExpertiseConclusionLink": null,
+    "stateExpertiseConclusionPath": null
+   },
+   "networkCode": 12,
+   "networkName": "Автомобиль йўллари, кўприклар ва йўл ўтказгичлар",
+   "objectCode": "2603272650312008",
+   "objectName": "Шамсиобод МФЙ Ғофур Ғулом кучаси 600 метр, Мархабо кўчаси 251 метр, mardanavor 200 metr, Бешикчилар 5-берк кучаси 600 метр Бешикчилар кучаси 450, Бешикчилар 4 берк кучаси 300 метр, Шифобахш сувлар ички кучаси 200 метр, Шамсиобод кучаси 450 метр қисмини ас",
+   "periodicityCode": 1,
+   "periodicityName": "Янгидан бошланувчи",
+   "regionName": "Тошкент вилояти",
+   "regionSoatoCode": "1727",
+   "sphereCode": 3,
+   "sphereName": "Йўл-транспорт инфратузилмаси",
+   "statusName": "Қурилиш жараёнида ",
+   "totalCost": 1543190431
+  },
+  "success": true
+ },
+ "invest_updated_at": "2026-12-10T11:59:42.799189+05:00",
+ "final_value": null,
+ "deed_file_link": null,
+ "date_put_into_use": null,
+ "images": null,
+ "received_org": null
+}

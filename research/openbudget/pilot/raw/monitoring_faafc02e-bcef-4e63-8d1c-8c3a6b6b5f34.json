@@ -1,0 +1,51 @@
+{
+ "count": 2,
+ "monitorings": [
+  {
+   "id": 1143,
+   "initiative_id": "faafc02e-bcef-4e63-8d1c-8c3a6b6b5f34",
+   "comment": "Bunyodkor MFY obyekti\n\n1. Ushbu obyektda asfalt qilish ishlari to'liq yakunlangan.\n2. Qabul qilish-topshirish dalolatnomasi rasmiylashtirilgan.\n3. Hozirda Avto yo'l inspeksiyasi nazoratida turibdi.\n",
+   "images": [
+    "ff51d5cccd21e5d0fe0a25652175ca6d",
+    "fbac73d4724e6508fa2358e6144edc37",
+    "f84df6e835fc61b2fc6843a57c15ef41"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Бунёдкор",
+   "latitude": 41.37312205097119,
+   "longitude": 69.17952193285929,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-04-04T10:40:21.86494+05:00",
+   "updated_at": "2025-04-04T10:40:21.86494+05:00"
+  },
+  {
+   "id": 269,
+   "initiative_id": "faafc02e-bcef-4e63-8d1c-8c3a6b6b5f34",
+   "comment": "Asfalt qilish ishlari yakunlangan. Dalolatnoma rasmiylashtirilmoqda.",
+   "images": [
+    "fa5f55f63aede7d3fc235e7477019646",
+    "fef3e04c007bde48feca5444edb79945",
+    "f98d84b6193fe31bfdd3a382c863e4bf"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Бунёдкор",
+   "latitude": 41.373656,
+   "longitude": 69.1797871,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-03-07T12:10:46.175475+05:00",
+   "updated_at": "2025-03-07T12:10:46.175475+05:00"
+  }
+ ]
+}

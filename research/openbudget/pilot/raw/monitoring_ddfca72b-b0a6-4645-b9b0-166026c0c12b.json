@@ -1,0 +1,192 @@
+{
+ "count": 8,
+ "monitorings": [
+  {
+   "id": 17858,
+   "initiative_id": "ddfca72b-b0a6-4645-b9b0-166026c0c12b",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fde3d077ddcab630fffeefd04f463686",
+    "fe138c5ad05b1088faa2761b864f80f1",
+    "ffaa0844c518d899fe4fbb8ad6eaa113"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чувалачи",
+   "latitude": 41.4462693,
+   "longitude": 69.2556836,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-07T10:44:44.351653+05:00",
+   "updated_at": "2025-11-07T10:44:44.351653+05:00"
+  },
+  {
+   "id": 14830,
+   "initiative_id": "ddfca72b-b0a6-4645-b9b0-166026c0c12b",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib\nborilmoqda",
+   "images": [
+    "fc415ff334b365f9fb42bcd9bdb30ff3",
+    "fa4afc82083f5b57fe6f6190e0e0e7f9",
+    "f86764580dd4e8dbf817b42c5b284ef8",
+    "f96a3fa944442612fc3c31e01d33ded4"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чувалачи",
+   "latitude": 41.4463198,
+   "longitude": 69.2559702,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-07T11:17:31.565864+05:00",
+   "updated_at": "2025-10-07T11:17:31.565864+05:00"
+  },
+  {
+   "id": 13128,
+   "initiative_id": "ddfca72b-b0a6-4645-b9b0-166026c0c12b",
+   "comment": "1. Qurilish ishlari tugallangan \n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fe983b76c2fce947fb985b2b9b7cb71c",
+    "fcc8a8a19c7478e7fce1b3c7bc3b945f",
+    "fbb5d76daa9ada84fb2e3eab889a3eba"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чувалачи",
+   "latitude": 41.4462351,
+   "longitude": 69.2557233,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-09-08T12:42:33.412418+05:00",
+   "updated_at": "2025-09-08T12:42:33.412418+05:00"
+  },
+  {
+   "id": 11350,
+   "initiative_id": "ddfca72b-b0a6-4645-b9b0-166026c0c12b",
+   "comment": "1. Qurilish ishlari hali jarayoni ketmoqda hozirda pardozlash ishlari olib borilmoqda, eshiklar o’rnatilgan\n2. Loyiha-smeta ishlari tugallangan\n3. Ekspertiza xulosasi olingan",
+   "images": [
+    "fcdb183229e1d9c5faf7e317ffb744eb",
+    "fc7c2cb9047eb388f8beedf3248203e2",
+    "fc300826d24c6278fa50e079a975219c",
+    "fd7ff6576b051b83f973549037188f3c"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чувалачи",
+   "latitude": 41.4464199122499,
+   "longitude": 69.25564560938679,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-08-08T09:10:52.729894+05:00",
+   "updated_at": "2025-08-08T09:10:52.729894+05:00"
+  },
+  {
+   "id": 9168,
+   "initiative_id": "ddfca72b-b0a6-4645-b9b0-166026c0c12b",
+   "comment": "1. Qurilish ishlari boshlangan hozirda ichki fasad ishlari pardozlash jarayonida\n2. Loyiha-smeta ishlari tugallangan\n3. Ekspertiza xulosasi olingan ",
+   "images": [
+    "fdac34a2cbeab6d5fcf2f03aa3ece621",
+    "f9eef4784438dd97f998fb21adfa3de0",
+    "fb951adc68b93586fb0d8e437e761487",
+    "fa252fea58c38061fffd5b7dc1e3f192"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чувалачи",
+   "latitude": 41.4465823309386,
+   "longitude": 69.25554377328992,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-07-08T13:04:56.641651+05:00",
+   "updated_at": "2025-07-08T13:04:56.641651+05:00"
+  },
+  {
+   "id": 6780,
+   "initiative_id": "ddfca72b-b0a6-4645-b9b0-166026c0c12b",
+   "comment": "1. Qurilish ishlari hali boshlanmagan.\n2. Loyihachi tashkilot aniqlangan.\n3. Hozirda loyiha-smeta ishlari olib borilmoqda",
+   "images": [
+    "fd2d0593a8063cebfbea8b0af7746d4c",
+    "fe540f823ce37e9dfdd34c507b1adfeb",
+    "ffc1a58bd3123248fd6b2b0c27b20a06"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чувалачи",
+   "latitude": 41.4465157,
+   "longitude": 69.2552831,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-06-03T16:59:29.95365+05:00",
+   "updated_at": "2025-06-03T16:59:29.95365+05:00"
+  },
+  {
+   "id": 5155,
+   "initiative_id": "ddfca72b-b0a6-4645-b9b0-166026c0c12b",
+   "comment": "1. Qurilish ishlari hali boshlanmagan.\n2. Loyihachi tashkilot aniqlash bo'yicha e'londa turibdi.",
+   "images": [
+    "fc923ea74c0a6d3fff855710fe4f9d63",
+    "fc38df3c8309f8f6fad04ff675513fd4",
+    "f97bf636e8be2ab1fdf98dd1a2a77a1d"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чувалачи",
+   "latitude": 41.4452481,
+   "longitude": 69.2562248,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-05-12T17:34:25.803828+05:00",
+   "updated_at": "2025-05-12T17:34:25.803828+05:00"
+  },
+  {
+   "id": 3398,
+   "initiative_id": "ddfca72b-b0a6-4645-b9b0-166026c0c12b",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali boshlanmagan. Hozirda loyihachi tashkilot aniqlash bo'yicha tenderga berilgan.",
+   "images": [
+    "fe894bf6f16bca96f9081fb9966a7f90",
+    "f975e87dbb4d3251fe1b2be00a468c76",
+    "fd97a02614dc5df4fc0cfb3957a31c6b"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чувалачи",
+   "latitude": 41.4464889,
+   "longitude": 69.2553654,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-04-22T16:48:43.327749+05:00",
+   "updated_at": "2025-04-22T16:48:43.327749+05:00"
+  }
+ ]
+}

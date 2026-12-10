@@ -1,0 +1,185 @@
+{
+ "count": 8,
+ "monitorings": [
+  {
+   "id": 47070,
+   "initiative_id": "82fe2512-7aae-4ecf-926a-267166ce68cd",
+   "comment": "Joriy ishlar 90% yakunlangan,",
+   "images": [
+    "fbe2953baea41aaafe6e4bf8fd78651a",
+    "f9dc06092edcd788fbba24c81b261c68"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Янги ҳаёт",
+   "latitude": 41.3557104,
+   "longitude": 69.130653,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Joriy ishlar 90% yakunlangan,",
+   "expected_completion": "2026.11.20",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-11-03T12:31:08.429266+05:00",
+   "updated_at": "2026-11-03T12:31:08.429266+05:00"
+  },
+  {
+   "id": 44607,
+   "initiative_id": "82fe2512-7aae-4ecf-926a-267166ce68cd",
+   "comment": "Quruvchilar aniqlanib qurilish jarayonida",
+   "images": [
+    "f94be4cc88873addffb5ab90f4fc07a4",
+    "fa667e75b785b07ff86833b88bf2df84",
+    "f9068d2efd84adf4ffb54b89f3c53ad2"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Янги ҳаёт",
+   "latitude": 41.3558495,
+   "longitude": 69.1307064,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "Quruvchilar aniqlanib qurilish jarayonida",
+   "expected_completion": "2026.10.30",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-10-08T15:44:59.997972+05:00",
+   "updated_at": "2026-10-08T15:44:59.997972+05:00"
+  },
+  {
+   "id": 40662,
+   "initiative_id": "82fe2512-7aae-4ecf-926a-267166ce68cd",
+   "comment": "Tamirlash jarayonida",
+   "images": [
+    "fbc9418f0cf39e94ff22bb4fd6cf7717",
+    "fdb5c23c685b32eafbb2893da40b3765"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Янги ҳаёт",
+   "latitude": 41.3559276,
+   "longitude": 69.1301328,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "Tamirlash jarayonida",
+   "expected_completion": "2026.10.10",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-09-09T13:42:59.733071+05:00",
+   "updated_at": "2026-09-09T13:42:59.733071+05:00"
+  },
+  {
+   "id": 38173,
+   "initiative_id": "82fe2512-7aae-4ecf-926a-267166ce68cd",
+   "comment": "Hozirda quruvchi tomonidan ishlar boshlangan",
+   "images": [
+    "f91904fb787be0e3fce2335a483bab3d",
+    "f87ac47f3c13ab4efb000845bf9b674d"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Янги ҳаёт",
+   "latitude": 41.356107079437,
+   "longitude": 69.13018166313252,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "Hozirda quruvchi tomonidan ishlar boshlangan",
+   "expected_completion": "2026.08.07",
+   "issues_found": "Aniqlangan muammo mavjud emas",
+   "not_started_reason": "Hozirda quruvchi tomonidan ishlar boshlangan",
+   "created_at": "2026-08-07T14:35:20.024534+05:00",
+   "updated_at": "2026-08-07T14:35:20.024534+05:00"
+  },
+  {
+   "id": 36255,
+   "initiative_id": "82fe2512-7aae-4ecf-926a-267166ce68cd",
+   "comment": "Hozirda holat yuzasidan muammolar mavjud emas",
+   "images": [
+    "fd7b07cdc5eca03cfdca12537f0a0e3c",
+    "fbffea3688359ac3f994a0500cc95180",
+    "fe9ac316e96c1600ff35d9ccc0a87160"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Янги ҳаёт",
+   "latitude": 41.35643915768762,
+   "longitude": 69.13081426474054,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "Loyihachi aniqlangan hozirda loyiha smeta ishlari qilinmoqda",
+   "expected_completion": "2026 yil ",
+   "issues_found": "Hozirda holat yuzasidan muammolar mavjud emas",
+   "not_started_reason": "Loyihachi aniqlangan hozirda loyiha smeta ishlari qilinmoqda",
+   "created_at": "2026-07-08T12:43:46.235248+05:00",
+   "updated_at": "2026-07-08T12:43:46.235248+05:00"
+  },
+  {
+   "id": 32922,
+   "initiative_id": "82fe2512-7aae-4ecf-926a-267166ce68cd",
+   "comment": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlari qilinmoqda",
+   "images": [
+    "f8cfaecf0e3725aaf815dc6a2972791a",
+    "fe24802721cd0d55fd4cde4ff8927a22"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Янги ҳаёт",
+   "latitude": 41.356060221619515,
+   "longitude": 69.13045577949578,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlari qilinmoqda",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "Loyiha smeta qilinmoqda",
+   "created_at": "2026-06-02T12:04:54.792161+05:00",
+   "updated_at": "2026-06-02T12:04:54.792161+05:00"
+  },
+  {
+   "id": 30203,
+   "initiative_id": "82fe2512-7aae-4ecf-926a-267166ce68cd",
+   "comment": "Loyiha smeta qilish jarayonida",
+   "images": [
+    "f9f3b67e31c25d37fa3d5f13e23d2541",
+    "fcec8d109a2ddd60fff5e52ad01fe400",
+    "fb18fb9b339d06b2fb63a75de4bbec83"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Янги ҳаёт",
+   "latitude": 41.35604063521522,
+   "longitude": 69.13013170162994,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Qurilish ishlari boshlanmagan",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Muammo yòq",
+   "not_started_reason": "Loyiha smeta qilish jarayonida",
+   "created_at": "2026-05-02T14:52:35.883761+05:00",
+   "updated_at": "2026-05-02T14:52:35.883761+05:00"
+  },
+  {
+   "id": 27564,
+   "initiative_id": "82fe2512-7aae-4ecf-926a-267166ce68cd",
+   "comment": "1.Qurilish ishlari boshlanmagan",
+   "images": [
+    "ff50a74168f9df9efae88d7ab660c7ad",
+    "fbde19054474abaaf86454b9b822a05e",
+    "f9c028bb16360ff0fd5ae805719d93c6"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Янги ҳаёт",
+   "latitude": 41.35579521116951,
+   "longitude": 69.13027424932893,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-04-03T11:37:58.152056+05:00",
+   "updated_at": "2026-04-03T11:37:58.152056+05:00"
+  }
+ ]
+}

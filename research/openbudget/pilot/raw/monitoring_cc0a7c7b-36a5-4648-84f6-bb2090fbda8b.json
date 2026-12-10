@@ -1,0 +1,28 @@
+{
+ "count": 1,
+ "monitorings": [
+  {
+   "id": 8459,
+   "initiative_id": "cc0a7c7b-36a5-4648-84f6-bb2090fbda8b",
+   "comment": "1. Asfalt ishlari to'liq yakunlangan\n2. Qabul-qilish va topshirish dalolatnomasi rasmiylashtirilgan va yuklangan\n3. Ushbu obyekt foydalanishga topshirilgan",
+   "images": [
+    "fef3ee02b4842ee4feddede4a806d17b",
+    "fd75ea54b76b8450fd1bcfdeb65b1e36",
+    "ff31636a09e54e5efcbe88ab45713817"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қорасарой",
+   "latitude": 41.4098683,
+   "longitude": 69.23271,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-06-27T10:48:48.725552+05:00",
+   "updated_at": "2025-06-27T10:48:48.725552+05:00"
+  }
+ ]
+}

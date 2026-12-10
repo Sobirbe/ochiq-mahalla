@@ -1,0 +1,72 @@
+{
+ "count": 3,
+ "monitorings": [
+  {
+   "id": 50415,
+   "initiative_id": "c54c2628-794a-4911-bdde-ae054940e781",
+   "comment": "Ishlar davom etmoqda",
+   "images": [
+    "fb8beb4be65dc2bdff3f4e273b539e21",
+    "ffcb097d43dbc08afb87e890d7a07c54"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Нурҳаёт",
+   "latitude": 41.4097375,
+   "longitude": 69.1777141,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "Ishlar davom etmoqda",
+   "expected_completion": "2026.12.30",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-12-02T12:49:17.550926+05:00",
+   "updated_at": "2026-12-02T12:49:17.550926+05:00"
+  },
+  {
+   "id": 47158,
+   "initiative_id": "c54c2628-794a-4911-bdde-ae054940e781",
+   "comment": "Loyiha ishlari olib borilmoqda",
+   "images": [
+    "fe13a4ab34141167f98410304928d4c2",
+    "fb40e0f39c1b678cfe57a15fda186ec3"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Нурҳаёт",
+   "latitude": 41.410567,
+   "longitude": 69.1780082,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha ishlari olib borilmoqda",
+   "expected_completion": "2026.12.25",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Loyiha ishlari olib borilmoqda",
+   "created_at": "2026-11-03T14:53:59.252058+05:00",
+   "updated_at": "2026-11-03T14:53:59.252058+05:00"
+  },
+  {
+   "id": 44587,
+   "initiative_id": "c54c2628-794a-4911-bdde-ae054940e781",
+   "comment": "Loyiha ishlari ketyapti",
+   "images": [
+    "fef15c297d70f39cfb9fe92a2ee65686",
+    "fec7de54d2e4683bfde8b9f3f28dc52c",
+    "ffaa85011b112ae1ff998bb250c52739"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Нурҳаёт",
+   "latitude": 41.409219,
+   "longitude": 69.177581,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha ishlari olib borilmoqda",
+   "expected_completion": "2026.11.24",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Loyiha ishlari olib borilmoqda",
+   "created_at": "2026-10-08T14:58:12.35512+05:00",
+   "updated_at": "2026-10-08T14:58:12.35512+05:00"
+  }
+ ]
+}

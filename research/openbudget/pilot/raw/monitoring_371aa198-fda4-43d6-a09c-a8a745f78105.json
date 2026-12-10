@@ -1,0 +1,148 @@
+{
+ "count": 6,
+ "monitorings": [
+  {
+   "id": 11528,
+   "initiative_id": "371aa198-fda4-43d6-a09c-a8a745f78105",
+   "comment": "1.Oqova suv quvuri yotqiziw ishlari yakunlangan.\n2.Ustidan asfalt qilish ham bajarilgan KNS nasosi o’rnatilingan.\n3.Ushbu obyektda dalolatnoma rasmilashtirish jarayonida turbdi.",
+   "images": [
+    "fe74d215dbba02ceff1a7fb12bf6867c",
+    "f852fc9cd5c12fdffdfbaea7c1a1d83d",
+    "fa6d14ea7e11958ffe096fc112c723cd",
+    "f9820371df138884fe2200a7dd644c42",
+    "f8127743929ce431fa8d1c0e4fdaeb6b"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Дийдор",
+   "latitude": 41.354320314753195,
+   "longitude": 69.14168847593882,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-08-11T09:54:21.470246+05:00",
+   "updated_at": "2025-08-11T09:54:21.470246+05:00"
+  },
+  {
+   "id": 8718,
+   "initiative_id": "371aa198-fda4-43d6-a09c-a8a745f78105",
+   "comment": "1. Oqova suv quvuri yotqizish ishlari yakunlangan.\n2. Ustidan asfalt qilish ham bajarilgan KNS nasosi o'rnatilgan.\n3. Ushbu obyektda dalolatnoma rasmiylashtirish jarayonida turibdi.",
+   "images": [
+    "fe036ef67bd8692efd1be0bd22fcae0d",
+    "fe175266db5f62a2fd3c2f354c2bdeca",
+    "fdb135268aa4287dfcd6b7a7277626bc",
+    "ff3977e5dc681f5dfca8232e968eda80",
+    "faf9b025f3c1c1b9fd7efccd787f923b",
+    "fd5ec10fe38bef05fb06b390968938d1"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Дийдор",
+   "latitude": 41.3542257,
+   "longitude": 69.141609,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-07-02T10:02:30.529612+05:00",
+   "updated_at": "2025-07-02T10:02:30.529612+05:00"
+  },
+  {
+   "id": 6605,
+   "initiative_id": "371aa198-fda4-43d6-a09c-a8a745f78105",
+   "comment": "1. Ushbu obyektda quvur va kolodetslar to'liq o'rnatilgan.\n2. KNS jihozini qo'yishda yer masalasi bo'yicha muammo mavjud edi.\n3. Hozirda tuman Qurilish shtabi joyiga chiqqan holda masala yechim topildi. Tez orada nasos o'rnatish ishlari boshlanadi.",
+   "images": [
+    "fd1da3cebbbb6afefcdb9baa6d12c239",
+    "f90adeaa1c85be84ff9e9b0a75d35104",
+    "ff813ded0f5d3f72fb2f13acd1c37f51"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Дийдор",
+   "latitude": 41.3540336,
+   "longitude": 69.1419669,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-06-03T09:24:47.430117+05:00",
+   "updated_at": "2025-06-03T09:24:47.430117+05:00"
+  },
+  {
+   "id": 5114,
+   "initiative_id": "371aa198-fda4-43d6-a09c-a8a745f78105",
+   "comment": "1. Ushbu obyektda suv quvurlari to'liq yotqizilgan\n2. KNS nasosini o'rnatishda viloyat hokimining yer ajratish to'g'risida qarori kutilmoqda.",
+   "images": [
+    "faaf38aa5d487036fa6ae639672ff80a",
+    "f83ef951100dda90fbe624ff2b33cd07",
+    "ffd1c0200649e20dfa1e2a27ec4b4b9f"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Дийдор",
+   "latitude": 41.3540738,
+   "longitude": 69.1416319,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-05-12T15:54:53.981678+05:00",
+   "updated_at": "2025-05-12T15:54:53.981678+05:00"
+  },
+  {
+   "id": 1097,
+   "initiative_id": "371aa198-fda4-43d6-a09c-a8a745f78105",
+   "comment": "suv quvuri ishlari davom etmoqda. 900m ishlar bajarilgan 400m qolmoqda.",
+   "images": [
+    "ff0ce69a882975b4f92ae34e5c8abfc6",
+    "fd260e1a25f4be79f8352bcb8de2f835",
+    "faa2775e3de341ccfa6c7e299ad031d9"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Дийдор",
+   "latitude": 41.3549916,
+   "longitude": 69.1409949,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-04-03T14:57:45.616658+05:00",
+   "updated_at": "2025-04-03T14:57:45.616658+05:00"
+  },
+  {
+   "id": 265,
+   "initiative_id": "371aa198-fda4-43d6-a09c-a8a745f78105",
+   "comment": "40 foiz ishlar bajarilgan\n",
+   "images": [
+    "fee8da13346eacebf9448924a21fcccd",
+    "fd77343d0b8eef7cf862887d83c34ceb",
+    "fcc41ea511bc8b47fada047a93cf992d"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Дийдор",
+   "latitude": 41.354138,
+   "longitude": 69.1417019,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-03-07T11:54:35.783023+05:00",
+   "updated_at": "2025-03-07T11:54:35.783023+05:00"
+  }
+ ]
+}

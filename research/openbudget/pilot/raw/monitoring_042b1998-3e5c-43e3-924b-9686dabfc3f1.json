@@ -1,0 +1,96 @@
+{
+ "count": 4,
+ "monitorings": [
+  {
+   "id": 23179,
+   "initiative_id": "042b1998-3e5c-43e3-924b-9686dabfc3f1",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "f9326d34f42e8926fc6e858f1b0bca85",
+    "fa12652ce357b1c6fb6dca4982663111",
+    "fa3a899d04ce84abf8e389517245be85"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Кўктерак",
+   "latitude": 41.4161314,
+   "longitude": 69.20142,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-01-08T16:45:04.660487+05:00",
+   "updated_at": "2026-01-08T16:45:04.660487+05:00"
+  },
+  {
+   "id": 20633,
+   "initiative_id": "042b1998-3e5c-43e3-924b-9686dabfc3f1",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\nrasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fe37a49d459e7eb8fbd3fc90fdcbccaf",
+    "fca18b4ce0b3e709fde62dfdbf305702",
+    "fb42c6881079f201f81663a72271d72d"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Кўктерак",
+   "latitude": 41.415317,
+   "longitude": 69.2030422,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-12-05T12:27:16.597828+05:00",
+   "updated_at": "2025-12-05T12:27:16.597828+05:00"
+  },
+  {
+   "id": 17847,
+   "initiative_id": "042b1998-3e5c-43e3-924b-9686dabfc3f1",
+   "comment": "1. Pudratchi tashkilot aniqlangan 2. Asfalt qilish ishlari boshlangan 3. Hozirda ko'chalarda asos ishlari olib borilmoqda",
+   "images": [
+    "fce28af15f682a84f9dd0a9d49c795e9",
+    "f856b75067632b2cfb5dc369647d5023",
+    "fa9551baf688d007fba282b01e945797"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Кўктерак",
+   "latitude": 41.4159503,
+   "longitude": 69.2017221,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-07T10:22:28.421449+05:00",
+   "updated_at": "2025-11-07T10:22:28.421449+05:00"
+  },
+  {
+   "id": 14856,
+   "initiative_id": "042b1998-3e5c-43e3-924b-9686dabfc3f1",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali\nboshlanmagan. Hozirda loyihachi tashkilot\naniqlash bo'yicha tenderga berilgan",
+   "images": [
+    "f9b871f893436deffecab2a58593b0df",
+    "fb39b6d6aa864e49fc8c60eb196afeb7"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Кўктерак",
+   "latitude": 41.4159064,
+   "longitude": 69.2017417,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-07T12:06:13.838145+05:00",
+   "updated_at": "2025-10-07T12:06:13.838145+05:00"
+  }
+ ]
+}

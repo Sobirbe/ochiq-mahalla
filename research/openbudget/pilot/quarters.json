@@ -1,0 +1,635 @@
+{
+ "quarters": [
+  {
+   "id": 6945,
+   "title": "Авлиё ота",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6934,
+   "title": "Айриота",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6927,
+   "title": "Алишер Навоий",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6958,
+   "title": "Аҳиллик",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6962,
+   "title": "Баҳор",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6967,
+   "title": "Беруний",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6976,
+   "title": "Бештерак",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6940,
+   "title": "Боғбон",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6925,
+   "title": "Боғизилол",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6926,
+   "title": "Бунёдкор",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6916,
+   "title": "Гултепа",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6938,
+   "title": "Ғишт кўприк",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6942,
+   "title": "Дархон",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6968,
+   "title": "Дийдор",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6969,
+   "title": "Зарбдор",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6921,
+   "title": "Заргар",
+   "district_id": 197,
+   "financial_status": "BAD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6930,
+   "title": "Зах-ариқ",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6932,
+   "title": "Ибрат",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6948,
+   "title": "Иқбол",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6917,
+   "title": "Истиқбол",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6913,
+   "title": "Калас",
+   "district_id": 197,
+   "financial_status": "BAD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6964,
+   "title": "Кенсой",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6966,
+   "title": "Кўксарой",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6955,
+   "title": "Кўктерак",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6971,
+   "title": "Кўҳинур",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6933,
+   "title": "Қашқарлик",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6928,
+   "title": "Қизғалдоқ",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6959,
+   "title": "Қир-ариқ",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6970,
+   "title": "Қорабўрик",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6960,
+   "title": "Қорасарой",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6975,
+   "title": "Қўш қўнди",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6920,
+   "title": "Мажнунтол",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6911,
+   "title": "Маърифат",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6937,
+   "title": "Мустақиллик",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6923,
+   "title": "Нурҳаёт",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6954,
+   "title": "Ободлик",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6949,
+   "title": "Озодлик",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6943,
+   "title": "Ойдин ҳаёт",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6951,
+   "title": "Оқибат",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6977,
+   "title": "Оқтом",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6974,
+   "title": "Оқтош",
+   "district_id": 197,
+   "financial_status": "BAD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6973,
+   "title": "Олтинтепа",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6944,
+   "title": "Раҳбаробод",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6947,
+   "title": "Сабзавот",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6941,
+   "title": "Сарке",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6939,
+   "title": "Сирғали",
+   "district_id": 197,
+   "financial_status": "BAD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6924,
+   "title": "Соҳибкор",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6957,
+   "title": "Тинчлик",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6946,
+   "title": "Тутзор",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 9493,
+   "title": "Ўрикзор",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6956,
+   "title": "Уч сада",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6910,
+   "title": "Уч чинор",
+   "district_id": 197,
+   "financial_status": "BAD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6931,
+   "title": "Файзобод",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6950,
+   "title": "Хувайдо",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6912,
+   "title": "Ҳалимкўп",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6963,
+   "title": "Ҳасанбой",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6961,
+   "title": "Ҳасанбой гузари",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6922,
+   "title": "Ҳиёбон",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6965,
+   "title": "Чиғатой",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6919,
+   "title": "Чувалачи",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6972,
+   "title": "Шамсиобод",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 6918,
+   "title": "Ширин",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  },
+  {
+   "id": 9494,
+   "title": "Янги ҳаёт",
+   "district_id": 197,
+   "financial_status": "GOOD",
+   "status": "ACTIVE",
+   "additional_quarter": null,
+   "additional_quarter_id": null,
+   "updated_at": "2026-12-07T11:32:45.993893+05:00"
+  }
+ ],
+ "count": 63
+}

@@ -1,0 +1,97 @@
+{
+ "count": 4,
+ "monitorings": [
+  {
+   "id": 23251,
+   "initiative_id": "295299a1-6d49-4d51-890c-61dc55eaf0ab",
+   "comment": "1. Qurilish ishlari bitirilgan\n2.Loyiha-smetasi tugallangan\n3. Ekspertiza hulosasi olingan",
+   "images": [
+    "fa6f3067af520584fd6d4f60f0f37b77",
+    "ffdd407221b3fbf9fd38c93519dd1da9",
+    "ffc595b1db24d237f8baf2a143f6ed84"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Кўҳинур",
+   "latitude": 41.356598921158884,
+   "longitude": 69.11994284956634,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-01-09T12:43:37.022864+05:00",
+   "updated_at": "2026-01-09T12:43:37.022864+05:00"
+  },
+  {
+   "id": 20737,
+   "initiative_id": "295299a1-6d49-4d51-890c-61dc55eaf0ab",
+   "comment": "1. Qurilish ishlari bitirilgan\n2.Loyiha-smetasi tugallangan\n3. Ekspertiza hulosasi olingan",
+   "images": [
+    "fc1fa332efeced8afb039568194688d3",
+    "f99efdab539e458ffb5143820a125b07",
+    "f83cf9986a2964a5f8e40231eea8c03e"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Кўҳинур",
+   "latitude": 41.35661927844814,
+   "longitude": 69.11990458938614,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-12-07T23:07:28.43943+05:00",
+   "updated_at": "2025-12-07T23:07:28.43943+05:00"
+  },
+  {
+   "id": 17745,
+   "initiative_id": "295299a1-6d49-4d51-890c-61dc55eaf0ab",
+   "comment": "1.Qurilish ishlari olib borilmoqda\n2.Loyiha-smetasi tugallangan\n3.Ekspertiza hulosasi olingan",
+   "images": [
+    "fca79e3edf9a64fef915c96648671d3f",
+    "ff9e7add7b73c00dfed298edfbf230f0",
+    "f89ed0c1ad090840f89f6cde756e07e0"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Кўҳинур",
+   "latitude": 41.3565640943512,
+   "longitude": 69.11984922370792,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-06T08:53:36.763548+05:00",
+   "updated_at": "2025-11-06T08:53:36.763548+05:00"
+  },
+  {
+   "id": 15049,
+   "initiative_id": "295299a1-6d49-4d51-890c-61dc55eaf0ab",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali\nboshlanmagan. Hozirda loyihachi tashkilot\naniqlash bo'yicha tenderga berilgan",
+   "images": [
+    "fb1e5befd87f2a95ff8d3fb621544d5e",
+    "f897e5e853efdbeff8ab87dde0fdcfdd",
+    "fddd625260ae7cc5fd01b3cb0a471ea6"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Кўҳинур",
+   "latitude": 41.3565944,
+   "longitude": 69.1200236,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-08T12:35:03.820022+05:00",
+   "updated_at": "2025-10-08T12:35:03.820022+05:00"
+  }
+ ]
+}

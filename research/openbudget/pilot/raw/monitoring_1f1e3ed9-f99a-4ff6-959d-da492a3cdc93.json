@@ -1,0 +1,99 @@
+{
+ "count": 4,
+ "monitorings": [
+  {
+   "id": 23266,
+   "initiative_id": "1f1e3ed9-f99a-4ff6-959d-da492a3cdc93",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fb35df65d85d70f4fa0c06cc577c3dab",
+    "fa5ca42ced6fedf9fd543277c9bf4bd5",
+    "fde8afab5410ba78f85d037d594360ad"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Мажнунтол",
+   "latitude": 41.4297368,
+   "longitude": 69.1794708,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-01-09T14:17:50.529087+05:00",
+   "updated_at": "2026-01-09T14:17:50.529087+05:00"
+  },
+  {
+   "id": 20070,
+   "initiative_id": "1f1e3ed9-f99a-4ff6-959d-da492a3cdc93",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib\nborilmoqda",
+   "images": [
+    "f9097c769f143754f84f74a3ebf384c0",
+    "fbbdc1904910fd49f8eb08094962d0f1",
+    "f8364224398dd08cf81f58116433e428"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Мажнунтол",
+   "latitude": 41.428107181117824,
+   "longitude": 69.17853691222693,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-12-01T12:07:31.037225+05:00",
+   "updated_at": "2025-12-01T12:07:31.037225+05:00"
+  },
+  {
+   "id": 17550,
+   "initiative_id": "1f1e3ed9-f99a-4ff6-959d-da492a3cdc93",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib\nborilmoqda",
+   "images": [
+    "fd2b37f3aa8a17e5f8b17a76e1597b30",
+    "feed90311c6ddecefaae067bacf1423c",
+    "fae7436363e651fafe17882531996afa",
+    "f8f41563fd772cb5fd3e81a7411710ea"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Мажнунтол",
+   "latitude": 41.4278321,
+   "longitude": 69.1786335,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-04T12:05:12.052301+05:00",
+   "updated_at": "2025-11-04T12:05:12.052301+05:00"
+  },
+  {
+   "id": 14994,
+   "initiative_id": "1f1e3ed9-f99a-4ff6-959d-da492a3cdc93",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali\nboshlanmagan. Hozirda loyihachi tashkilot\naniqlash bo'yicha tenderga berilgan",
+   "images": [
+    "fde9b3ff67314b0bfa146e534606a16a",
+    "fde07e4ec46bc57efc370c8cc386aab9",
+    "f80975d486734148fd204603bdc3d2d4",
+    "f8c643185318d522f8dedea49d0072d8"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Мажнунтол",
+   "latitude": 41.4279579,
+   "longitude": 69.1783257,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-08T11:15:36.668545+05:00",
+   "updated_at": "2025-10-08T11:15:36.668545+05:00"
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "count": 6,
+ "monitorings": [
+  {
+   "id": 40589,
+   "initiative_id": "78338152-ebe5-49d5-87eb-6265d2c2596f",
+   "comment": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "fc30a609e0a8ef00fda107dd613c57d3",
+    "fe8dfcf7953f1a8efadeb01928c860a3"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.4146555,
+   "longitude": 69.2174641,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.09.25",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-09-09T11:23:26.277971+05:00",
+   "updated_at": "2026-09-09T11:23:26.277971+05:00"
+  },
+  {
+   "id": 38160,
+   "initiative_id": "78338152-ebe5-49d5-87eb-6265d2c2596f",
+   "comment": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "fdb3b6aa3d85a375fdeeac856199dcc7",
+    "fe71345661719ab5fce7337c79d4a5f3"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.414910722711475,
+   "longitude": 69.21735505371578,
+   "address_title": "",
+   "construction_status": "DOCUMENTING",
+   "current_work": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.08.30",
+   "issues_found": "Aniqlangan muamolar mavjud emas",
+   "not_started_reason": "",
+   "created_at": "2026-08-07T12:46:06.04946+05:00",
+   "updated_at": "2026-08-07T12:46:06.04946+05:00"
+  },
+  {
+   "id": 36367,
+   "initiative_id": "78338152-ebe5-49d5-87eb-6265d2c2596f",
+   "comment": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlari yakunlangan\n3.Quruvchi aniqlangan \n4.Hozirda asfalt qilish ishlari olib borilmoqda",
+   "images": [
+    "fe8dab9936a447c9f925ea5ccdc6b539",
+    "fd1d34efe9dbe360fe66314fd436682b"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.4144808893474,
+   "longitude": 69.21741899823328,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlari yakunlangan\n3.Quruvchi aniqlangan \n4.Hozirda asfalt qilish ishlari olib borilmoqda",
+   "expected_completion": "2026-07-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "",
+   "created_at": "2026-07-09T17:17:22.132858+05:00",
+   "updated_at": "2026-07-09T17:17:22.132858+05:00"
+  },
+  {
+   "id": 32746,
+   "initiative_id": "78338152-ebe5-49d5-87eb-6265d2c2596f",
+   "comment": "1.Loyiha smeta ishlari qilindi.\n2 Ekspertiza ishlari qilindi \n3.Quruvchi aniqlandi hozirda kòchada asfalt qilish uchun tòg’irlash jarayonida",
+   "images": [
+    "fe912216a52cc5defbe01324e59aa8f3",
+    "fbf2a31b0de45c8ffaa929cb3186ec0e",
+    "fbc4b76947e9e1ebf878f027255d5f69"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.414153795807124,
+   "longitude": 69.21748231965981,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "1.Loyiha smeta ishlari qilindi.\n2 Ekspertiza ishlari qilindi \n3.Quruvchi aniqlandi hozirda kòchada asfalt qilish uchun tòg’irlash jarayonida",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "",
+   "created_at": "2026-06-01T18:49:00.077329+05:00",
+   "updated_at": "2026-06-01T18:49:00.077329+05:00"
+  },
+  {
+   "id": 30297,
+   "initiative_id": "78338152-ebe5-49d5-87eb-6265d2c2596f",
+   "comment": "Loyiha smeta ishlari qilinmoqda",
+   "images": [
+    "fe4e38797149cbfafbec466e73ce8eb3",
+    "fa17593e97bd3969f8fc90e3f1ee87f8",
+    "f8e13f341c552629fb836ca1a443b6b4"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.414356914032744,
+   "longitude": 69.21731787053928,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha smeta ishlari qilinmoqda",
+   "expected_completion": "2026-08-30",
+   "issues_found": "muammo yòq",
+   "not_started_reason": "Loyiha smeta ishlari qilinmoqda",
+   "created_at": "2026-05-04T11:46:22.376126+05:00",
+   "updated_at": "2026-05-04T11:46:22.376126+05:00"
+  },
+  {
+   "id": 27421,
+   "initiative_id": "78338152-ebe5-49d5-87eb-6265d2c2596f",
+   "comment": "1.Qurilish ishlari boshlanmagan xisobraqam ochilmagan",
+   "images": [
+    "fd3c5a4b5aec26e6fb8e0004e57dd2a0",
+    "fb6708b63105109bfe0676cfb0c9f6c2",
+    "f8b62b72a4260f5afcea72ac4c99d5f8"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.41430607740902,
+   "longitude": 69.21640996614796,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-04-02T16:24:14.02916+05:00",
+   "updated_at": "2026-04-02T16:24:14.02916+05:00"
+  }
+ ]
+}

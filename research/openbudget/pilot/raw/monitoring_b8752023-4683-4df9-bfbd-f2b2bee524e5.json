@@ -1,0 +1,187 @@
+{
+ "count": 8,
+ "monitorings": [
+  {
+   "id": 47309,
+   "initiative_id": "b8752023-4683-4df9-bfbd-f2b2bee524e5",
+   "comment": "Ishlar 90% tugalllangan elektr simlarini ulash qoldi",
+   "images": [
+    "fe9e21cb43b680abfeffaab856a04dca",
+    "f86f71793ab5cec8fb7c8788c5a770c6"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳасанбой гузари",
+   "latitude": 41.3991929,
+   "longitude": 69.2617229,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Ishlar 90% tugalllangan elektr simlarini ulash qoldi",
+   "expected_completion": "2026.11.20",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-11-04T09:50:56.713712+05:00",
+   "updated_at": "2026-11-04T09:50:56.713712+05:00"
+  },
+  {
+   "id": 44687,
+   "initiative_id": "b8752023-4683-4df9-bfbd-f2b2bee524e5",
+   "comment": "Ishlar tugagan , hujjatlashtirish jarayonida",
+   "images": [
+    "fe3cd0c87ad09337fc9b410501eb2818",
+    "fcb1f92c5a04ba70fe76e8ef28923d4b"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳасанбой гузари",
+   "latitude": 41.3992476,
+   "longitude": 69.2607324,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Ishlar tugagan , hujjatlashtirish jarayonida",
+   "expected_completion": "2026.10.30",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-10-08T18:26:25.140404+05:00",
+   "updated_at": "2026-10-08T18:26:25.140404+05:00"
+  },
+  {
+   "id": 40543,
+   "initiative_id": "b8752023-4683-4df9-bfbd-f2b2bee524e5",
+   "comment": "Hozirgi kunda qurilish ishlari ketmoqda ishkar 75% bitgan.Transfarmatorlarni ulash va kabel torish ishlari qolgan hozirda beton stolbalar ornatish jarayonida",
+   "images": [
+    "ff41906653b57d7afd8e07116268e6cb",
+    "fc7b971d18eccf66f9d2612ce58ba4d6",
+    "f8380311e22e6538fd0a6f4e53cf74ea"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳасанбой гузари",
+   "latitude": 41.39908398975316,
+   "longitude": 69.26105658030872,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "Hozirgi kunda qurilish ishlari ketmoqda ishlar 75% bitgan.Transfarmatorlarni ulash va kabel torish ishlari qolgan hozirda beton stolbalar ornatish jarayonida",
+   "expected_completion": "2026.09.21",
+   "issues_found": "Hozirda aniqlangan muaamolar mavjud emas",
+   "not_started_reason": "",
+   "created_at": "2026-09-09T09:43:38.407134+05:00",
+   "updated_at": "2026-09-09T09:43:38.407134+05:00"
+  },
+  {
+   "id": 38111,
+   "initiative_id": "b8752023-4683-4df9-bfbd-f2b2bee524e5",
+   "comment": "Qurilish ishlari boshlanmagan.",
+   "images": [
+    "f80d34f0b147f10ef9efd121831d77d9",
+    "fb7a1f1d947ec19cff9755ef35d400b3",
+    "f8d257dfc8d1d154f98cd4a04c059cbc"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳасанбой гузари",
+   "latitude": 41.39902164772961,
+   "longitude": 69.26064448417354,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Hozirgi vaqta loyiha exspertizadan chiqqan \nQuruvchi aniqlash uchun tenderga qoyilgan.",
+   "expected_completion": "2026.10.10",
+   "issues_found": "Hozirgi kunda aniqlangan muaamolar mavjud emas",
+   "not_started_reason": "Loyiha exspertizadan 06.07.2026 kun chiqdi quruvchi aniqlash uchun tenderga qoyildi",
+   "created_at": "2026-08-07T10:10:25.182391+05:00",
+   "updated_at": "2026-08-07T10:10:25.182391+05:00"
+  },
+  {
+   "id": 36098,
+   "initiative_id": "b8752023-4683-4df9-bfbd-f2b2bee524e5",
+   "comment": "Loyiha ishlab chiqilgan hozirda loyiha kelishuv ishlari amalga oshirilmoqda\n",
+   "images": [
+    "fca1485794ef9909f8e67b56db132902",
+    "fb370732ec749a82fd9aefc5bc72c804",
+    "fdb01e510e6373cdfe92f6ed56069f27"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳасанбой гузари",
+   "latitude": 41.39863912461687,
+   "longitude": 69.26081939992874,
+   "address_title": "",
+   "construction_status": "DOCUMENTING",
+   "current_work": "Loyiha ishlab chiqilgan hozirda loyiha kelishuv ishlari amalga oshirilmoqda",
+   "expected_completion": "3-4 oy muddatlarda ",
+   "issues_found": "aniqlangan muamma yoq",
+   "not_started_reason": "",
+   "created_at": "2026-07-07T11:12:29.576772+05:00",
+   "updated_at": "2026-07-07T11:12:29.576772+05:00"
+  },
+  {
+   "id": 33457,
+   "initiative_id": "b8752023-4683-4df9-bfbd-f2b2bee524e5",
+   "comment": "1.Loyihachi aniqlandi \n2.Hozirda loyiha smeta ishlari qilinmoqda",
+   "images": [
+    "fea318cef9a5cf4cfedc9fcf0ea969e1",
+    "f8524ec61e479ca0fefdd57864d7e38e",
+    "fae18bd160ca2405fdb863633e85842d"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳасанбой гузари",
+   "latitude": 41.39846623458983,
+   "longitude": 69.26084682860551,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "1.Loyihachi aniqlandi \n2.Hozirda loyiha smeta ishlari qilinmoqda",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "Loyiha smeta ishlari qilinmoqda",
+   "created_at": "2026-06-04T15:06:49.055559+05:00",
+   "updated_at": "2026-06-04T15:06:49.055559+05:00"
+  },
+  {
+   "id": 30314,
+   "initiative_id": "b8752023-4683-4df9-bfbd-f2b2bee524e5",
+   "comment": "Loyiha smeta qilish jarayonida",
+   "images": [
+    "fb58347997fd1f22fd42e319f6884c39",
+    "fee5ef5ad9483e82fccad2cc8a2a69c0",
+    "fe54b9addbe4556dfdf75e08002fcb72"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳасанбой гузари",
+   "latitude": 41.39905572381499,
+   "longitude": 69.26080046824441,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha smeta ishlari qilinmoqda",
+   "expected_completion": "2026-08-30",
+   "issues_found": "muammo yòq",
+   "not_started_reason": "Loyiha smeta qilish jarayonida",
+   "created_at": "2026-05-04T12:35:43.02071+05:00",
+   "updated_at": "2026-05-04T12:35:43.02071+05:00"
+  },
+  {
+   "id": 27404,
+   "initiative_id": "b8752023-4683-4df9-bfbd-f2b2bee524e5",
+   "comment": "1.Qurilish ishlari boshlanmagan xisobraqam ochilmagan",
+   "images": [
+    "f84aedac530b4236fe65a97e87e20b94",
+    "fa599e44c2214c16feb3d7f3c4164691",
+    "f9a26eeceb61f8bffa4175d55f8e3491"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳасанбой гузари",
+   "latitude": 41.39839892646343,
+   "longitude": 69.26088260038696,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-04-02T15:59:41.302593+05:00",
+   "updated_at": "2026-04-02T15:59:41.302593+05:00"
+  }
+ ]
+}

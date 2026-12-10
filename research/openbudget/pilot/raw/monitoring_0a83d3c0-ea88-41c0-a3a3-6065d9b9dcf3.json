@@ -1,0 +1,74 @@
+{
+ "count": 3,
+ "monitorings": [
+  {
+   "id": 5126,
+   "initiative_id": "0a83d3c0-ea88-41c0-a3a3-6065d9b9dcf3",
+   "comment": "1. Asfalt qilish ishlari to'liq yakunlangan.\n2. Qabul qilish-topshirish dalolatnomasi rasmiylashtirilgan.\n3. Hozirda yo'l inspeksiyasi dalolatnomaga qo' qo'yish jarayonida turibdi.",
+   "images": [
+    "ff21b0b01df41aa0fb74100380e7ed8f",
+    "fe2e86dc5b528940f94259d0e87fd855",
+    "f912a25cb79f3713fc7bd41fb9c616e9"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Озодлик",
+   "latitude": 41.4021009,
+   "longitude": 69.1958891,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-05-12T16:37:21.94116+05:00",
+   "updated_at": "2025-05-12T16:37:21.94116+05:00"
+  },
+  {
+   "id": 1092,
+   "initiative_id": "0a83d3c0-ea88-41c0-a3a3-6065d9b9dcf3",
+   "comment": "Asfalt ishlari boshlangan. 70% ishlar bajarilgan",
+   "images": [
+    "fafe8f6d531028acfd2adbaecddac734",
+    "fb03a158b7edfdcdfbdead5f33d97f72",
+    "fedc04c13ccd488ffc37db3c5b507e63"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Озодлик",
+   "latitude": 41.4017678,
+   "longitude": 69.1959246,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-04-03T14:30:19.909117+05:00",
+   "updated_at": "2025-04-03T14:30:19.909117+05:00"
+  },
+  {
+   "id": 244,
+   "initiative_id": "0a83d3c0-ea88-41c0-a3a3-6065d9b9dcf3",
+   "comment": "Piyodalar yo'lakchasi barpo etish ishlari olib borilmoqda. Asfalt ishlari hali boshlanmagan.",
+   "images": [
+    "fde62fc5a979169dfe18d1acbc01124b",
+    "ff7aee11935179befa9845df7ac60aca",
+    "fad38a869e99b508fbdce3236ad9aeff"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Озодлик",
+   "latitude": 41.4015748,
+   "longitude": 69.1959001,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-03-06T12:50:15.978614+05:00",
+   "updated_at": "2025-03-06T12:50:15.978614+05:00"
+  }
+ ]
+}
