@@ -1,0 +1,3186 @@
+{
+ "checked_at": "2026-12-10T13:50:49.272381+00:00",
+ "requests": [
+  {
+   "url": "https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
+   "query": "",
+   "post": "",
+   "keys": [
+    "id",
+    "matcher",
+    "matcher.dynamic",
+    "matcher.static",
+    "matcher.wildcard",
+    "prerendered",
+    "timestamp"
+   ],
+   "sample": {
+    "id": "1d205f4c-d378-4026-9ff6-efd08a65830c",
+    "timestamp": 1796906405667,
+    "matcher": {
+     "static": {},
+     "wildcard": {},
+     "dynamic": {}
+    },
+    "prerendered": []
+   },
+   "bytes": 151
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/initiative/count/73983503-49a7-448e-9267-e5b83ee804ed",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
+   "query": "",
+   "post": "",
+   "keys": [
+    "count",
+    "subInitiativesCount"
+   ],
+   "sample": {
+    "count": 13386,
+    "subInitiativesCount": []
+   },
+   "bytes": 43
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/initiatives/73983503-49a7-448e-9267-e5b83ee804ed",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
+   "query": "",
+   "post": "",
+   "keys": [
+    "account_current_balance",
+    "address_title",
+    "alternative_granted_amount",
+    "author",
+    "author_fullname",
+    "author_is_verified",
+    "board",
+    "board.accept_end_date",
+    "board.accept_start_date",
+    "board.can_grant_edit_permission",
+    "board.deputy_end_date",
+    "board.deputy_limit_amount",
+    "board.deputy_min_votes",
+    "board.deputy_start_date",
+    "board.edit_permission_end_date",
+    "board.equipment_initiatives_max_amount",
+    "board.icon",
+    "board.id",
+    "board.initiatives_count",
+    "board.initiatives_max_amount",
+    "board.is_active",
+    "board.partnership_budget",
+    "board.partnership_end_date",
+    "board.partnership_refund_end_date",
+    "board.partnership_refund_start_date",
+    "board.partnership_used_budget",
+    "board.promotion_end_date",
+    "board.promotion_start_date",
+    "board.review_end_date",
+    "board.review_start_date",
+    "board.season",
+    "board.stage",
+    "board.title",
+    "board.title_lang",
+    "board.title_lang.en",
+    "board.title_lang.kr",
+    "board.title_lang.ru",
+    "board.title_lang.uz_cyr",
+    "board.title_lang.uz_lat",
+    "board.total_amount",
+    "board.total_debt",
+    "board.type",
+    "board.voting_end_date",
+    "board.voting_start_date",
+    "board.year",
+    "board_id",
+    "board_season",
+    "board_title",
+    "board_type",
+    "board_year",
+    "cancelation_reason_files",
+    "cancelation_reason_id",
+    "cancelation_reason_title",
+    "category_id",
+    "category_title",
+    "council_decision",
+    "council_decision.board_id",
+    "council_decision.created_at",
+    "council_decision.district",
+    "council_decision.district_id",
+    "council_decision.file_id",
+    "council_decision.id",
+    "council_decision.region",
+    "council_decision.region_id",
+    "council_decision.title",
+    "council_decision.updated_at",
+    "council_decision_id",
+    "created_at",
+    "customer_id",
+    "customer_tin",
+    "description",
+    "district_id",
+    "district_soato",
+    "district_title",
+    "garden_place",
+    "garden_place_id",
+    "granted_amount",
+    "id",
+    "ignored",
+    "ignored_file_id",
+    "images",
+    "images[] (len 2)",
+    "initiative_final_sum_statistics",
+    "initiative_final_sum_statistics.display_sum",
+    "initiative_final_sum_statistics.not_restored_amount",
+    "initiative_final_sum_statistics.saved_amount",
+    "is_editable",
+    "is_partnership",
+    "kindergarden",
+    "kindergarden_id",
+    "latitude",
+    "longitude",
+    "mobile_monitorings_count",
+    "moderation_sub_stage",
+    "moderation_sub_stage_comment",
+    "moderator_comment",
+    "old_id",
+    "organization_id",
+    "organization_title",
+    "products",
+    "project_status",
+    "protocol_file_id",
+    "public_id",
+    "purchased_goods_file",
+    "quality",
+    "quarter_id",
+    "quarter_title",
+    "region_id",
+    "region_title",
+    "requested_amount",
+    "road_length",
+    "road_type",
+    "stage",
+    "title",
+    "transit_account_balance",
+    "transit_account_number",
+    "type",
+    "updated_at",
+    "vote_count"
+   ],
+   "sample": {
+    "id": "73983503-49a7-448e-9267-e5b83ee804ed",
+    "title": "",
+    "old_id": null,
+    "public_id": "053462274005",
+    "type": "CONSTRUCTION",
+    "region_title": "Qashqadaryo viloyati",
+    "district_title": "Кўкдала",
+    "district_soato": null,
+    "quarter_title": "Пахталисой",
+    "category_id": 11,
+    "category_title": "Ички йўлларни (пиёдалар йўлакчаси, йўл ўтказгичлар) таъмирлаш билан боғлиқ тадбирлар",
+    "organization_id": null,
+    "organization_title": null,
+    "author_fullname": "<redacted>",
+    "author_is_verified": "<redacted>",
+    "description": "PAXTALISOY MFYDA JOYLASHGAN 51-MAKTABGA VA 48-MAKTABGA BORADIGAN YULGA ASFALT QOPLAMASI YOTQIZISH.",
+    "stage": "WINNER",
+    "images": [
+     "fd487887af518e9ffd7f2cd850dcacf0",
+     "fece6b0448a1b7c4f96d1cceee794930"
+    ],
+    "purchased_goods_file": null,
+    "author": "<redacted>",
+    "board": {
+     "id": 53,
+     "title": "Tashabbusli budjet",
+     "title_lang": {
+      "ru": "",
+      "en": "",
+      "uz_lat": "",
+      "uz_cyr": "",
+      "kr": ""
+     },
+     "icon": "tashabbus_-owst20a4g",
+     "total_amount": 3274246549406,
+     "total_debt": 0,
+     "type": "INITIATIVE",
+     "year": 2026,
+     "season": 1,
+     "partnership_end_date": "2026-03-10T17:59:59+05:00",
+     "partnership_refund_start_date": null,
+     "partnership_refund_end_date": null,
+     "initiatives_max_amount": 1648000000,
+     "equipment_initiatives_max_amount": 824000000,
+     "deputy_limit_amount": 1648000000,
+     "partnership_budget": 506000000000,
+     "partnership_used_budget": 0,
+     "initiatives_count": 21049,
+     "accept_start_date": "2026-02-01T00:00:00.083+05:00",
+     "accept_end_date": "2026-02-20T23:59:59.735+05:00",
+     "review_start_date": "2026-02-21T00:00:00.281+05:00",
+     "review_end_date": "2026-03-07T23:59:59.735+05:00",
+     "promotion_start_date": "2026-03-08T00:00:00.735+05:00",
+     "promotion_end_date": "2026-03-10T23:59:59+05:00",
+     "voting_start_date": "2026-03-11T00:00:00.735+05:00",
+     "voting_end_date": "2026-03-20T23:59:59.735+05:00",
+     "deputy_start_date": "2026-03-21T00:00:00+05:00",
+     "deputy_end_date": "2026-03-31T23:59:59+05:00",
+     "stage": "FINAL",
+     "deputy_min_votes": 0,
+     "is_active": true,
+     "edit_permission_end_date": null,
+     "can_grant_edit_permission": true
+    },
+    "granted_amount": 67958764,
+    "requested_amount": 1647540000,
+    "vote_count": 13386,
+    "board_id": 53,
+    "is_partnership": false,
+    "board_title": "",
+    "board_type": "INITIATIVE",
+    "board_year": 0,
+    "board_season": 0,
+    "alternative_granted_amount": 1647540000,
+    "transit_account_number": null,
+    "transit_account_balance": 0,
+    "account_current_balance": 0,
+    "region_id": 5,
+    "district_id": 214,
+    "quarter_id": 2392,
+    "quality": "",
+    "cancelation_reason_id": null,
+    "cancelation_reason_files": null,
+    "cancelation_reason_title": null,
+    "moderator_comment": "Sizning taklifingiz ishchi komissiya xulosasiga ko'ra qabul qilindi va ovoz berish bosqichiga o'tkazildi.",
+    "created_at": "2026-02-06T09:17:04.6076Z",
+    "garden_place_id": null,
+    "garden_place": null,
+    "kindergarden_id": null,
+    "kindergarden": null,
+    "updated_at": "2026-03-04T11:16:45.027818Z",
+    "road_length": 3051,
+    "is_editable": false,
+    "project_status": "FINISHED",
+    "mobile_monitorings_count": 8,
+    "longitude": 66.181564,
+    "latitude": 39.35868,
+    "council_decision_id": 4431,
+    "council_decision": {
+     "id": 4431,
+     "title": "Xalq deputatlari Ko'kdala tuman kengashining qarori 2026-yil 2-Aprel",
+     "file_id": "feccf9a0e25d469ffe2317b8a56754c6",
+     "region_id": 5,
+     "board_id": 53,
+     "region": "Қашқадарё вилояти",
+     "district": "Кўкдала тумани",
+     "district_id": 214,
+     "updated_at": "2026-04-06T23:18:43.859994+05:00",
+     "created_at": "2026-04-06T23:18:43.859994+05:00"
+    },
+    "address_title": "Qashqadaryo viloyati, Koʻkdala tumani  Ayritom shaharchasi   ",
+    "road_type": "HALF_READY",
+    "customer_id": 257,
+    "customer_tin": null
+   },
+   "bytes": 4477
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/public-control?initiative_id=73983503-49a7-448e-9267-e5b83ee804ed",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
+   "query": "initiative_id=73983503-49a7-448e-9267-e5b83ee804ed",
+   "post": "",
+   "keys": [
+    "author",
+    "author_id",
+    "author_image",
+    "beginning_stage",
+    "can_post_message",
+    "created_at",
+    "emergency_stage",
+    "eveluation_stage",
+    "id",
+    "initiative_id",
+    "quarter_manager",
+    "quarter_manager_id",
+    "stage",
+    "updated_at"
+   ],
+   "sample": {
+    "id": 21423,
+    "author_id": "<redacted>",
+    "author": "<redacted>",
+    "author_image": "<redacted>",
+    "can_post_message": true,
+    "initiative_id": "73983503-49a7-448e-9267-e5b83ee804ed",
+    "quarter_manager": null,
+    "quarter_manager_id": null,
+    "stage": "BEGINNING",
+    "beginning_stage": "<redacted>",
+    "emergency_stage": [],
+    "eveluation_stage": [],
+    "created_at": "2026-03-21T00:32:06.809012+05:00",
+    "updated_at": "2026-03-21T00:32:06.809012+05:00"
+   },
+   "bytes": 449
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=053462274005&cache=off",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
+   "query": "public_id=053462274005&cache=off",
+   "post": "",
+   "keys": [
+    "created_at",
+    "date_put_into_use",
+    "deed_file_link",
+    "final_value",
+    "id",
+    "images",
+    "initiative_id",
+    "invest_object",
+    "invest_object.data",
+    "invest_object.data.accounts",
+    "invest_object.data.accounts[] (len 1)",
+    "invest_object.data.builderContracts",
+    "invest_object.data.builderContracts.[].buyerKls",
+    "invest_object.data.builderContracts.[].buyerTin",
+    "invest_object.data.builderContracts.[].contractBeginDate",
+    "invest_object.data.builderContracts.[].contractEndDate",
+    "invest_object.data.builderContracts.[].contractId",
+    "invest_object.data.builderContracts.[].contractNumber",
+    "invest_object.data.builderContracts.[].contractRegDate",
+    "invest_object.data.builderContracts.[].contractSumma",
+    "invest_object.data.builderContracts.[].contractType",
+    "invest_object.data.builderContracts.[].genId",
+    "invest_object.data.builderContracts.[].lotNumber",
+    "invest_object.data.builderContracts.[].requestId",
+    "invest_object.data.builderContracts.[].responseId",
+    "invest_object.data.builderContracts.[].status",
+    "invest_object.data.builderContracts.[].tovarCodes",
+    "invest_object.data.builderContracts.[].vendorAcc",
+    "invest_object.data.builderContracts.[].vendorKls",
+    "invest_object.data.builderContracts.[].vendorMfo",
+    "invest_object.data.builderContracts.[].vendorTin",
+    "invest_object.data.builderContracts.[].version",
+    "invest_object.data.builderContracts[] (len 1)",
+    "invest_object.data.builderDetails",
+    "invest_object.data.builderDetails.[].address",
+    "invest_object.data.builderDetails.[].basisDate",
+    "invest_object.data.builderDetails.[].basisNumber",
+    "invest_object.data.builderDetails.[].detectionType",
+    "invest_object.data.builderDetails.[].facturaCompletedAmount",
+    "invest_object.data.builderDetails.[].kaznaContractAmount",
+    "invest_object.data.builderDetails.[].kaznaPaymentAmount",
+    "invest_object.data.builderDetails.[].lotNumbers",
+    "invest_object.data.builderDetails.[].lotNumbers[] (len 1)",
+    "invest_object.data.builderDetails.[].name",
+    "invest_object.data.builderDetails.[].tin",
+    "invest_object.data.builderDetails[] (len 1)",
+    "invest_object.data.builderInvoices",
+    "invest_object.data.builderInvoices.[].buyerAccount",
+    "invest_object.data.builderInvoices.[].buyerBankId",
+    "invest_object.data.builderInvoices.[].buyerName",
+    "invest_object.data.builderInvoices.[].buyerTin",
+    "invest_object.data.builderInvoices.[].buyerVatRegCode",
+    "invest_object.data.builderInvoices.[].buyerVatRegStatus",
+    "invest_object.data.builderInvoices.[].catalogCode",
+    "invest_object.data.builderInvoices.[].catalogName",
+    "invest_object.data.builderInvoices.[].contractDate",
+    "invest_object.data.builderInvoices.[].contractNo",
+    "invest_object.data.builderInvoices.[].deliverySum",
+    "invest_object.data.builderInvoices.[].deliverySumWithVat",
+    "invest_object.data.builderInvoices.[].facturaCreatedDate",
+    "invest_object.data.builderInvoices.[].facturaDate",
+    "invest_object.data.builderInvoices.[].facturaId",
+    "invest_object.data.builderInvoices.[].facturaNo",
+    "invest_object.data.builderInvoices.[].facturaType",
+    "invest_object.data.builderInvoices.[].lotNumber",
+    "invest_object.data.builderInvoices.[].measureId",
+    "invest_object.data.builderInvoices.[].productCount",
+    "invest_object.data.builderInvoices.[].sellerAccount",
+    "invest_object.data.builderInvoices.[].sellerBankId",
+    "invest_object.data.builderInvoices.[].sellerName",
+    "invest_object.data.builderInvoices.[].sellerTin",
+    "invest_object.data.builderInvoices.[].sellerVatRegCode",
+    "invest_object.data.builderInvoices.[].sellerVatRegStatus",
+    "invest_object.data.builderInvoices.[].singleSidedType",
+    "invest_object.data.builderInvoices.[].stateId",
+    "invest_object.data.builderInvoices.[].summa",
+    "invest_object.data.builderInvoices.[].vatRate",
+    "invest_object.data.builderInvoices.[].vatSum",
+    "invest_object.data.builderInvoices[] (len 2)",
+    "invest_object.data.builderPayments",
+    "invest_object.data.builderPayments.[].action",
+    "invest_object.data.builderPayments.[].avans",
+    "invest_object.data.builderPayments.[].buyerAcc",
+    "invest_object.data.builderPayments.[].buyerKls",
+    "invest_object.data.builderPayments.[].buyerMfo",
+    "invest_object.data.builderPayments.[].buyerPinfl",
+    "invest_object.data.builderPayments.[].buyerTin",
+    "invest_object.data.builderPayments.[].contractId",
+    "invest_object.data.builderPayments.[].contractLegalId",
+    "invest_object.data.builderPayments.[].docDate",
+    "invest_object.data.builderPayments.[].docNumb",
+    "invest_object.data.builderPayments.[].lotNumber",
+    "invest_object.data.builderPayments.[].oper",
+    "invest_object.data.builderPayments.[].operDate",
+    "invest_object.data.builderPayments.[].payId",
+    "invest_object.data.builderPayments.[].payType",
+    "invest_object.data.builderPayments.[].purpose",
+    "invest_object.data.builderPayments.[].requestId",
+    "invest_object.data.builderPayments.[].responseId",
+    "invest_object.data.builderPayments.[].status",
+    "invest_object.data.builderPayments.[].sumPay",
+    "invest_object.data.builderPayments.[].vendorAcc",
+    "invest_object.data.builderPayments.[].vendorKls",
+    "invest_object.data.builderPayments.[].vendorMfo",
+    "invest_object.data.builderPayments.[].vendorPinfl",
+    "invest_object.data.builderPayments.[].vendorTin",
+    "invest_object.data.builderPayments[] (len 4)",
+    "invest_object.data.constructionTypeCode",
+    "invest_object.data.constructionTypeName",
+    "invest_object.data.customerDetail",
+    "invest_object.data.customerDetail.address",
+    "invest_object.data.customerDetail.name",
+    "invest_object.data.customerDetail.tin",
+    "invest_object.data.designerContracts",
+    "invest_object.data.designerContracts.[].buyerKls",
+    "invest_object.data.designerContracts.[].buyerTin",
+    "invest_object.data.designerContracts.[].contractBeginDate",
+    "invest_object.data.designerContracts.[].contractEndDate",
+    "invest_object.data.designerContracts.[].contractId",
+    "invest_object.data.designerContracts.[].contractNumber",
+    "invest_object.data.designerContracts.[].contractRegDate",
+    "invest_object.data.designerContracts.[].contractSumma",
+    "invest_object.data.designerContracts.[].contractType",
+    "invest_object.data.designerContracts.[].genId",
+    "invest_object.data.designerContracts.[].lotNumber",
+    "invest_object.data.designerContracts.[].requestId",
+    "invest_object.data.designerContracts.[].responseId",
+    "invest_object.data.designerContracts.[].status",
+    "invest_object.data.designerContracts.[].tovarCodes",
+    "invest_object.data.designerContracts.[].vendorAcc",
+    "invest_object.data.designerContracts.[].vendorKls",
+    "invest_object.data.designerContracts.[].vendorMfo",
+    "invest_object.data.designerContracts.[].vendorTin",
+    "invest_object.data.designerContracts.[].version",
+    "invest_object.data.designerContracts[] (len 1)",
+    "invest_object.data.designerDetails",
+    "invest_object.data.designerDetails.[].address",
+    "invest_object.data.designerDetails.[].basisDate",
+    "invest_object.data.designerDetails.[].basisNumber",
+    "invest_object.data.designerDetails.[].detectionType",
+    "invest_object.data.designerDetails.[].facturaCompletedAmount",
+    "invest_object.data.designerDetails.[].kaznaContractAmount",
+    "invest_object.data.designerDetails.[].kaznaPaymentAmount",
+    "invest_object.data.designerDetails.[].lotNumbers",
+    "invest_object.data.designerDetails.[].lotNumbers[] (len 1)",
+    "invest_object.data.designerDetails.[].name",
+    "invest_object.data.designerDetails.[].tin",
+    "invest_object.data.designerDetails[] (len 1)",
+    "invest_object.data.designerInvoices",
+    "invest_object.data.designerInvoices.[].buyerAccount",
+    "invest_object.data.designerInvoices.[].buyerBankId",
+    "invest_object.data.designerInvoices.[].buyerName",
+    "invest_object.data.designerInvoices.[].buyerTin",
+    "invest_object.data.designerInvoices.[].buyerVatRegCode",
+    "invest_object.data.designerInvoices.[].buyerVatRegStatus",
+    "invest_object.data.designerInvoices.[].catalogCode",
+    "invest_object.data.designerInvoices.[].catalogName",
+    "invest_object.data.designerInvoices.[].contractDate",
+    "invest_object.data.designerInvoices.[].contractNo",
+    "invest_object.data.designerInvoices.[].deliverySum",
+    "invest_object.data.designerInvoices.[].deliverySumWithVat",
+    "invest_object.data.designerInvoices.[].facturaCreatedDate",
+    "invest_object.data.designerInvoices.[].facturaDate",
+    "invest_object.data.designerInvoices.[].facturaId",
+    "invest_object.data.designerInvoices.[].facturaNo",
+    "invest_object.data.designerInvoices.[].facturaType",
+    "invest_object.data.designerInvoices.[].lotNumber",
+    "invest_object.data.designerInvoices.[].measureId",
+    "invest_object.data.designerInvoices.[].productCount",
+    "invest_object.data.designerInvoices.[].sellerAccount",
+    "invest_object.data.designerInvoices.[].sellerBankId",
+    "invest_object.data.designerInvoices.[].sellerName",
+    "invest_object.data.designerInvoices.[].sellerTin",
+    "invest_object.data.designerInvoices.[].sellerVatRegCode",
+    "invest_object.data.designerInvoices.[].sellerVatRegStatus",
+    "invest_object.data.designerInvoices.[].singleSidedType",
+    "invest_object.data.designerInvoices.[].stateId",
+    "invest_object.data.designerInvoices.[].summa",
+    "invest_object.data.designerInvoices.[].vatRate",
+    "invest_object.data.designerInvoices.[].vatSum",
+    "invest_object.data.designerInvoices[] (len 1)",
+    "invest_object.data.designerPayments",
+    "invest_object.data.designerPayments.[].action",
+    "invest_object.data.designerPayments.[].avans",
+    "invest_object.data.designerPayments.[].buyerAcc",
+    "invest_object.data.designerPayments.[].buyerKls",
+    "invest_object.data.designerPayments.[].buyerMfo",
+    "invest_object.data.designerPayments.[].buyerPinfl",
+    "invest_object.data.designerPayments.[].buyerTin",
+    "invest_object.data.designerPayments.[].contractId",
+    "invest_object.data.designerPayments.[].contractLegalId",
+    "invest_object.data.designerPayments.[].docDate",
+    "invest_object.data.designerPayments.[].docNumb",
+    "invest_object.data.designerPayments.[].lotNumber",
+    "invest_object.data.designerPayments.[].oper",
+    "invest_object.data.designerPayments.[].operDate",
+    "invest_object.data.designerPayments.[].payId",
+    "invest_object.data.designerPayments.[].payType",
+    "invest_object.data.designerPayments.[].purpose",
+    "invest_object.data.designerPayments.[].requestId"
+   ],
+   "sample": {
+    "id": 39167,
+    "initiative_id": "73983503-49a7-448e-9267-e5b83ee804ed",
+    "public_id": "053462274005",
+    "invest_object_id": "2603102400312003",
+    "created_at": "2026-04-06T23:14:36.016022+05:00",
+    "updated_at": "2026-04-06T23:14:36.016022+05:00",
+    "invest_object": {
+     "data": {
+      "accounts": [
+       "401722860102407045204118047"
+      ],
+      "builderContracts": [
+       {
+        "buyerKls": "401722860102407045204118047",
+        "buyerTin": null,
+        "contractBeginDate": "2026-06-17",
+        "contractEndDate": "2026-12-31",
+        "contractId": 55689506,
+        "contractNumber": "260894",
+        "contractRegDate": "2026-06-17",
+        "contractSumma": 1450927324,
+        "contractType": 18,
+        "genId": 223513,
+        "lotNumber": "26411012260894",
+        "requestId": 1888442,
+        "responseId": null,
+        "status": 2,
+        "tovarCodes": [],
+        "vendorAcc": "20208000004787569001",
+        "vendorKls": null,
+        "vendorMfo": "00083",
+        "vendorTin": "301232145",
+        "version": "0"
+       }
+      ],
+      "builderDetails": [
+       {
+        "address": "Пахтазор махалласи Обод кучаси 20-уй",
+        "basisDate": "2026-06-15",
+        "basisNumber": "260894",
+        "detectionType": "TENDER",
+        "facturaCompletedAmount": 0,
+        "kaznaContractAmount": 1450927324,
+        "kaznaPaymentAmount": 1518886088.5,
+        "lotNumbers": [
+         "26411012260894"
+        ],
+        "name": "\"EKSPRESS ASFALT VA BETON\" MCHJ",
+        "tin": "301232145"
+       }
+      ],
+      "builderInvoices": [
+       {
+        "buyerAccount": "401722860102407045204118047",
+        "buyerBankId": "01109",
+        "buyerName": "\"QASHQADARYO MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI\" DM",
+        "buyerTin": "304934733",
+        "buyerVatRegCode": "310010297206",
+        "buyerVatRegStatus": 20,
+        "catalogCode": null,
+        "catalogName": null,
+        "contractDate": "2026-06-17",
+        "contractNo": "260894",
+        "deliverySum": 388641247.5,
+        "deliverySumWithVat": 435278197.2,
+        "facturaCreatedDate": "2026-10-02T07:33:34.528",
+        "facturaDate": "2026-10-02",
+        "facturaId": "6abf5e4b7651fa72de5be724",
+        "facturaNo": "31",
+        "facturaType": 0,
+        "lotNumber": "SHAFFOF-26411012260894",
+        "measureId": null,
+        "productCount": null,
+        "sellerAccount": "20208000004787569001",
+        "sellerBankId": "00083",
+        "sellerName": "\"EKSPRESS ASFALT VA BETON\" MCHJ",
+        "sellerTin": "301232145",
+        "sellerVatRegCode": "310080225328",
+        "sellerVatRegStatus": 20,
+        "singleSidedType": 0,
+        "stateId": 30,
+        "summa": null,
+        "vatRate": null,
+        "vatSum": 46636949.7
+       },
+       {
+        "buyerAccount": "401722860102407045204118047",
+        "buyerBankId": "01109",
+        "buyerName": "\"QASHQADARYO MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI\" DM",
+        "buyerTin": "304934733",
+        "buyerVatRegCode": "310010297206",
+        "buyerVatRegStatus": 20,
+        "catalogCode": null,
+        "catalogName": null,
+        "contractDate": "2026-06-17",
+        "contractNo": "260894",
+        "deliverySum": 906829577.5,
+        "deliverySumWithVat": 1015649126.8,
+        "facturaCreatedDate": "2026-08-25T11:29:23.386",
+        "facturaDate": "2026-08-25",
+        "facturaId": "6a8d7c8f8f097b79a0b2028b",
+        "facturaNo": "26/260894",
+        "facturaType": 0,
+        "lotNumber": "SHAFFOF-26411012260894",
+        "measureId": null,
+        "productCount": null,
+        "sellerAccount": "20208000004787569001",
+        "sellerBankId": "00083",
+        "sellerName": "\"EKSPRESS ASFALT VA BETON\" MCHJ",
+        "sellerTin": "301232145",
+        "sellerVatRegCode": "310080225328",
+        "sellerVatRegStatus": 20,
+        "singleSidedType": 0,
+        "stateId": 30,
+        "summa": null,
+        "vatRate": null,
+        "vatSum": 108819549.3
+       }
+      ],
+      "builderPayments": [
+       {
+        "action": 4,
+        "avans": "Y",
+        "buyerAcc": "23402000300100001010",
+        "buyerKls": "401722860102407045204118047",
+        "buyerMfo": "00014",
+        "buyerPinfl": "<redacted>",
+        "buyerTin": "304934733",
+        "contractId": 55689506,
+        "contractLegalId": 1313871107,
+        "docDate": "2026-06-22",
+        "docNumb": "2784701922",
+        "lotNumber": "26411012260894",
+        "oper": "33*-102",
+        "operDate": "2026-06-22",
+        "payId": 0,
+        "payType": 3,
+        "purpose": "401722860102407045204118047~304934733~QASHQADARYO MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI DM~17.06.2026   y  №260894   sonli shartnomaga asosan PAXTALISOY MFYDA JOYLASHGAN 51-MAKTABGA VA 48-MAKTABGA BORADIGAN YULGA ASFALT QOPLAMASI YOTQIZISH obekti     uchun  15%  avans tul. ut ЛОТ 26411012260894; …",
+        "requestId": 0,
+        "responseId": 293089443,
+        "status": null,
+        "sumPay": 217639098.6,
+        "vendorAcc": "20208000004787569001",
+        "vendorKls": null,
+        "vendorMfo": "00083",
+        "vendorPinfl": "<redacted>",
+        "vendorTin": "301232145"
+       },
+       {
+        "action": 4,
+        "avans": "Y",
+        "buyerAcc": "23402000300100001010",
+        "buyerKls": "401722860102407045204118047",
+        "buyerMfo": "00014",
+        "buyerPinfl": "<redacted>",
+        "buyerTin": "304934733",
+        "contractId": 55689506,
+        "contractLegalId": 1312533172,
+        "docDate": "2026-06-19",
+        "docNumb": "2784701908",
+        "lotNumber": "26411012260894",
+        "oper": "33*-102",
+        "operDate": "2026-06-19",
+        "payId": 0,
+        "payType": 3,
+        "purpose": "401722860102407045204118047~304934733~QASHQADARYO MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI DM~17.06.2026   y  №260894   sonli shartnomaga asosan PAXTALISOY MFYDA JOYLASHGAN 51-MAKTABGA VA 48-MAKTABGA BORADIGAN YULGA ASFALT QOPLAMASI YOTQIZISH obekti     uchun  15%  avans tul. ut; Ст.  42.33100-21763…",
+        "requestId": 0,
+        "responseId": 292908776,
+        "status": null,
+        "sumPay": 217639098.6,
+        "vendorAcc": "20208000004787569001",
+        "vendorKls": null,
+        "vendorMfo": "00083",
+        "vendorPinfl": "<redacted>",
+        "vendorTin": "301232145"
+       }
+      ],
+      "constructionTypeCode": 9,
+      "constructionTypeName": "Жорий таъмирлаш",
+      "customerDetail": {
+       "address": "XONOBOD , 23-UY",
+       "name": "\"QASHQADARYO MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI\" DM",
+       "tin": "304934733"
+      },
+      "designerContracts": [
+       {
+        "buyerKls": "401722860102407045204118047",
+        "buyerTin": null,
+        "contractBeginDate": "2026-04-22",
+        "contractEndDate": "2026-12-31",
+        "contractId": 55072985,
+        "contractNumber": "239720",
+        "contractRegDate": "2026-04-22",
+        "contractSumma": 23483344.5,
+        "contractType": 18,
+        "genId": 212658,
+        "lotNumber": "26411012239720",
+        "requestId": 1845728,
+        "responseId": null,
+        "status": 2,
+        "tovarCodes": [],
+        "vendorAcc": "20208000704355496001",
+        "vendorKls": null,
+        "vendorMfo": "00190",
+        "vendorTin": "205213359",
+        "version": "0"
+       }
+      ],
+      "designerDetails": [
+       {
+        "address": "Араловул МФЙ, Жайхун кучаси, 1/19-уй",
+        "basisDate": "2026-04-20",
+        "basisNumber": "239720",
+        "detectionType": "TENDER",
+        "facturaCompletedAmount": 0,
+        "kaznaContractAmount": 23483344.5,
+        "kaznaPaymentAmount": 1518886088.5,
+        "lotNumbers": [
+         "26411012239720"
+        ],
+        "name": "\"KARSHI-ARXILYUKS \" XK",
+        "tin": "205213359"
+       }
+      ],
+      "designerInvoices": [
+       {
+        "buyerAccount": "401722860102407045204118047",
+        "buyerBankId": "01109",
+        "buyerName": "\"QASHQADARYO MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI\" DM",
+        "buyerTin": "304934733",
+        "buyerVatRegCode": "310010297206",
+        "buyerVatRegStatus": 20,
+        "catalogCode": null,
+        "catalogName": null,
+        "contractDate": "2026-04-22",
+        "contractNo": "239720",
+        "deliverySum": 20967271.87,
+        "deliverySumWithVat": 23483344.5,
+        "facturaCreatedDate": "2026-07-14T16:33:48.659",
+        "facturaDate": "2026-07-14",
+        "facturaId": "6a5664daa010e0ad73cdb95d",
+        "facturaNo": "19",
+        "facturaType": 0,
+        "lotNumber": "SHAFFOF-26411012239720",
+        "measureId": null,
+        "productCount": null,
+        "sellerAccount": "20208000704355496001",
+        "sellerBankId": "00190",
+        "sellerName": "\"KARSHI-ARXILYUKS \" XK",
+        "sellerTin": "205213359",
+        "sellerVatRegCode": "310010214330",
+        "sellerVatRegStatus": 20,
+        "singleSidedType": 0,
+        "stateId": 30,
+        "summa": null,
+        "vatRate": null,
+        "vatSum": 2516072.63
+       }
+      ],
+      "designerPayments": [
+       {
+        "action": 4,
+        "avans": "Y",
+        "buyerAcc": "23402000300100001010",
+        "buyerKls": "401722860102407045204118047",
+        "buyerMfo": "00014",
+        "buyerPinfl": "<redacted>",
+        "buyerTin": "304934733",
+        "contractId": 55072985,
+        "contractLegalId": 1303984712,
+        "docDate": "2026-06-04",
+        "docNumb": "2784700981",
+        "lotNumber": "26411012239720",
+        "oper": "33*-102",
+        "operDate": "2026-06-04",
+        "payId": 0,
+        "payType": 1,
+        "purpose": "401722860102407045204118047~304934733~Кашкадарё минтакавий йулларга буюртмачи хизмати ДУК (Фонд 3045)~22.04.2026  y  №239720   sonli shartnomaga asosan PAXTALISOY MFYDA JOYLASHGAN 51-MAKTABGA VA 48-MAKTABGA BORADIGAN YULGA ASFALT QOPLAMASI YOTQIZISH obektiga    loyixa- smeta xkjjatlarini ishlab chik…",
+        "requestId": 0,
+        "responseId": 0,
+        "status": null,
+        "sumPay": 3522501.68,
+        "vendorAcc": "20208000704355496001",
+        "vendorKls": "-",
+        "vendorMfo": "00190",
+        "vendorPinfl": "<redacted>",
+        "vendorTin": "205213359"
+       },
+       {
+        "action": 4,
+        "avans": "N",
+        "buyerAcc": "23402000300100001010",
+        "buyerKls": "401722860102407045204118047",
+        "buyerMfo": "00014",
+        "buyerPinfl": "<redacted>",
+        "buyerTin": "304934733",
+        "contractId": 55072985,
+        "contractLegalId": 1327933614,
+        "docDate": "2026-07-17",
+        "docNumb": "2784702348",
+        "lotNumber": "26411012239720",
+        "oper": "33*-102",
+        "operDate": "2026-07-17",
+        "payId": 0,
+        "payType": 3,
+        "purpose": "401722860102407045204118047~304934733~QASHQADARYO MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI DM~22.04.2026  y  №239720   sonli shartnomaga  14.07.2026 й №19 сонли с/ф (23483344,5) сумгаasosan PAXTALISOY MFYDA JOYLASHGAN 51-MAKTABGA VA 48-MAKTABGA BORADIGAN YULGA ASFALT QOPLAMASI YOTQIZISH obektiga    …",
+        "requestId": 0,
+        "responseId": 294955957,
+        "status": null,
+        "sumPay": 19960842.82,
+        "vendorAcc": "20208000704355496001",
+        "vendorKls": null,
+        "vendorMfo": "00190",
+        "vendorPinfl": "<redacted>",
+        "vendorTin": "205213359"
+       }
+      ],
+      "districtName": "Кўкдала тумани",
+      "districtSoatoCode": "1710240",
+      "funding": {
+       "clearlyPlannedTotalFunding": 0,
+       "completedManuallyCurrentTotalFunding": 0,
+       "completedOnlineCurrentTotalFunding": 1518886088.5,
+       "completedOnlineTotalFunding": 1518886088,
+       "distributedManuallyCurrentTotalFunding": 1647540000,
+       "paidManuallyCurrentTotalFunding": 0,
+       "paidOnlineCurrentTotalFunding": 1518886088.5,
+       "paidOnlineTotalFunding": 1518886088,
+       "plannedTotalFunding": 0
+      },
+      "fundingSourceName": "Маҳаллий бюджет",
+      "id": 132513,
+      "implementationPeriod": "2026 - 2026",
+      "link": {
+       "commissioningDeedLink": null,
+       "commissioningDeedPath": "/files/2026/OCTOBER/14/1791969620163.pdf",
+       "masterPlanLink": null,
+       "masterPlanPath": null,
+       "projectAssignmentLink": null,
+       "projectAssignmentPath": null,
+       "stateExpertiseConclusionLink": "https://ekspertiza.mc.uz/ru/site/pdfs?id=283787",
+       "stateExpertiseConclusionPath": null
+      },
+      "networkCode": 12,
+      "networkName": "Автомобиль йўллари, кўприклар ва йўл ўтказгичлар",
+      "objectCode": "2603102400312003",
+      "objectName": "PAXTALISOY MFYDA JOYLASHGAN 51-MAKTABGA VA 48-MAKTABGA BORADIGAN YULGA ASFALT QOPLAMASI YOTQIZISH.",
+      "periodicityCode": 1,
+      "periodicityName": "Янгидан бошланувчи",
+      "regionName": "Қашқадарё вилояти",
+      "regionSoatoCode": "1710",
+      "sphereCode": 3,
+      "sphereName": "Йўл-транспорт инфратузилмаси",
+      "statusName": "Фойдаланишга топширилган",
+      "totalCost": 1450927324
+     },
+     "success": true
+    },
+    "invest_updated_at": "2026-12-10T05:05:50.087017+05:00",
+    "final_value": null,
+    "deed_file_link": "fcb3631eebdc93b6f9d1080b9a03fa4d",
+    "date_put_into_use": "2026-10-14T15:49:07.478119+05:00",
+    "images": null,
+    "received_org": "\"QASHQADARYO MINTAQAVIY YO`LLARGA BUYURTMACHI XIZMATI\" DM"
+   },
+   "bytes": 14293
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/contact-info",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
+   "query": "",
+   "post": "",
+   "keys": [
+    "address",
+    "email",
+    "latitude",
+    "longitude",
+    "phone",
+    "pressure_phone",
+    "social_links",
+    "social_links.[].name",
+    "social_links.[].url",
+    "social_links[] (len 6)",
+    "transport",
+    "website",
+    "working_hours"
+   ],
+   "sample": {
+    "phone": "<redacted>",
+    "pressure_phone": "<redacted>",
+    "email": "<redacted>",
+    "website": "https://new.openbudget.uz/oz",
+    "social_links": [
+     {
+      "name": "X",
+      "url": "https://x.com/minecofinuz"
+     },
+     {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/minfinuzb"
+     }
+    ],
+    "address": "100017, Toşkent ş., Istiqlol köçasi 29",
+    "transport": "Mustaqillik maydoni metro bekati,\nMustaqillik maydoni, Avtobus №97, №58, №37, №44, №155, №148, №28\nMarşrut: 8, 129",
+    "working_hours": "Duşanba-Juma: 09:00 - 18:00\nTuşlik: 13:00 - 14:00\nDam oliş kunlari: şanba-yakşanba, bayram kunlari",
+    "latitude": 41.316664,
+    "longitude": 69.271778
+   },
+   "bytes": 998
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/survey/public/changes/summary?source=WEB",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
+   "query": "source=WEB",
+   "post": "",
+   "keys": [],
+   "sample": {},
+   "bytes": 2
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/initiatives/mobile-monitoring?limit=15&offset=0&initiative_id=73983503-49a7-448e-9267-e5b83ee804ed",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
+   "query": "limit=15&offset=0&initiative_id=73983503-49a7-448e-9267-e5b83ee804ed",
+   "post": "",
+   "keys": [
+    "count",
+    "monitorings",
+    "monitorings.[].address_title",
+    "monitorings.[].comment",
+    "monitorings.[].construction_status",
+    "monitorings.[].created_at",
+    "monitorings.[].current_work",
+    "monitorings.[].district",
+    "monitorings.[].expected_completion",
+    "monitorings.[].id",
+    "monitorings.[].images",
+    "monitorings.[].images[] (len 2)",
+    "monitorings.[].initiative_id",
+    "monitorings.[].issues_found",
+    "monitorings.[].latitude",
+    "monitorings.[].longitude",
+    "monitorings.[].moderator_fullname",
+    "monitorings.[].moderator_id",
+    "monitorings.[].not_started_reason",
+    "monitorings.[].quarter",
+    "monitorings.[].region",
+    "monitorings.[].updated_at",
+    "monitorings[] (len 8)"
+   ],
+   "sample": {
+    "count": 8,
+    "monitorings": [
+     {
+      "id": 46126,
+      "moderator_id": "9164cfd5-acb3-4cb1-bdab-96eb91255dfe",
+      "moderator_fullname": "<redacted>",
+      "initiative_id": "73983503-49a7-448e-9267-e5b83ee804ed",
+      "comment": "Qurilish ishlari yakunlangan foydalanishga topshirish dalolatnomasi rasmiylashtirilgan.",
+      "images": [
+       "f88dd7f09ec101dffb41c65ff172bd86",
+       "f96ee82766623e6ff9bb44b43749a8f1"
+      ],
+      "region": "Қашқадарё вилояти",
+      "district": "Кўкдала тумани",
+      "quarter": "Пахталисой",
+      "latitude": 39.3584212,
+      "longitude": 66.1818967,
+      "address_title": "",
+      "construction_status": "DOCUMENTING",
+      "current_work": "Ishlar yakunlangan foydalanishga topshirilgan",
+      "expected_completion": "2026.10.30",
+      "issues_found": "O'rganish jarayonida muammoli holatlar kuzatilmadi",
+      "not_started_reason": "",
+      "created_at": "2026-10-30T12:15:58.659534+05:00",
+      "updated_at": "2026-10-30T12:15:58.659534+05:00"
+     },
+     {
+      "id": 44157,
+      "moderator_id": "2a6e0d3d-eeef-492a-9e06-32b2b44bad39",
+      "moderator_fullname": "<redacted>",
+      "initiative_id": "73983503-49a7-448e-9267-e5b83ee804ed",
+      "comment": "Yo'llar asfalt qilingan yo'l belgilari o'rnatilgan qurilish ishlari yakunlangan foydalanishga topshirish dalolatnomasi rasmiylashtirish jarayonida",
+      "images": [
+       "fc532140dad5b6e7fd065547298c83de",
+       "f9f27c65cb1953e2fedb1ef10e2b30ac"
+      ],
+      "region": "Қашқадарё вилояти",
+      "district": "Кўкдала тумани",
+      "quarter": "Пахталисой",
+      "latitude": 39.3585249,
+      "longitude": 66.1821526,
+      "address_title": "",
+      "construction_status": "STARTED",
+      "current_work": "Ishlar yakunlangan foydalanishga topshirish dalolatnomasi rasmiylashtirish jarayonida",
+      "expected_completion": "2026.10.30",
+      "issues_found": "O'rganish jarayonida muammoli holatlar kuzatilmadi",
+      "not_started_reason": "",
+      "created_at": "2026-10-07T09:37:12.750282+05:00",
+      "updated_at": "2026-10-07T09:37:12.750282+05:00"
+     }
+    ]
+   },
+   "bytes": 9687
+  },
+  {
+   "url": "https://chatbot.imv.uz/anim/bot_icon.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
+   "query": "",
+   "post": "",
+   "keys": [
+    "assets",
+    "ddd",
+    "fr",
+    "h",
+    "ip",
+    "layers",
+    "layers.[].ao",
+    "layers.[].bm",
+    "layers.[].ddd",
+    "layers.[].ind",
+    "layers.[].ip",
+    "layers.[].ks",
+    "layers.[].ks.a",
+    "layers.[].ks.a.a",
+    "layers.[].ks.a.ix",
+    "layers.[].ks.a.k",
+    "layers.[].ks.a.k[] (len 3)",
+    "layers.[].ks.a.l",
+    "layers.[].ks.o",
+    "layers.[].ks.o.a",
+    "layers.[].ks.o.ix",
+    "layers.[].ks.o.k",
+    "layers.[].ks.p",
+    "layers.[].ks.p.a",
+    "layers.[].ks.p.ix",
+    "layers.[].ks.p.k",
+    "layers.[].ks.p.k[] (len 3)",
+    "layers.[].ks.p.l",
+    "layers.[].ks.r",
+    "layers.[].ks.r.a",
+    "layers.[].ks.r.ix",
+    "layers.[].ks.r.k",
+    "layers.[].ks.s",
+    "layers.[].ks.s.a",
+    "layers.[].ks.s.ix",
+    "layers.[].ks.s.k",
+    "layers.[].ks.s.k[] (len 3)",
+    "layers.[].ks.s.l",
+    "layers.[].nm",
+    "layers.[].op",
+    "layers.[].shapes",
+    "layers.[].shapes.[].bm",
+    "layers.[].shapes.[].cix",
+    "layers.[].shapes.[].hd",
+    "layers.[].shapes.[].it",
+    "layers.[].shapes.[].it.[].hd",
+    "layers.[].shapes.[].it.[].ind",
+    "layers.[].shapes.[].it.[].ix",
+    "layers.[].shapes.[].it.[].ks",
+    "layers.[].shapes.[].it.[].ks.a",
+    "layers.[].shapes.[].it.[].ks.ix",
+    "layers.[].shapes.[].it.[].ks.k",
+    "layers.[].shapes.[].it.[].ks.k.c",
+    "layers.[].shapes.[].it.[].ks.k.i",
+    "layers.[].shapes.[].it.[].ks.k.i.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.i[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.o",
+    "layers.[].shapes.[].it.[].ks.k.o.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.o[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.v",
+    "layers.[].shapes.[].it.[].ks.k.v.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.v[] (len 4)",
+    "layers.[].shapes.[].it.[].mn",
+    "layers.[].shapes.[].it.[].nm",
+    "layers.[].shapes.[].it.[].ty",
+    "layers.[].shapes.[].it[] (len 3)",
+    "layers.[].shapes.[].ix",
+    "layers.[].shapes.[].mn",
+    "layers.[].shapes.[].nm",
+    "layers.[].shapes.[].np",
+    "layers.[].shapes.[].ty",
+    "layers.[].shapes[] (len 1)",
+    "layers.[].sr",
+    "layers.[].st",
+    "layers.[].ty",
+    "layers[] (len 6)",
+    "markers",
+    "nm",
+    "op",
+    "v",
+    "w"
+   ],
+   "sample": {
+    "v": "5.8.1",
+    "fr": 30,
+    "ip": 0,
+    "op": 240,
+    "w": 660,
+    "h": 660,
+    "nm": "Comp 1",
+    "ddd": 0,
+    "assets": [],
+    "layers": [
+     {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Shape Layer 5",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 100,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         278.166,
+         383.847
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         -50.834,
+         53.847
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 0,
+        "k": [
+         130.585,
+         130.585
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "shapes": [
+       {
+        "ty": "gr",
+        "it": [
+         {
+          "ind": 0,
+          "ty": "sh",
+          "ix": 1,
+          "ks": {
+           "a": 0,
+           "k": {
+            "i": [
+             [
+              19.364,
+              0
+             ],
+             [
+              0,
+              -19.364
+             ]
+            ],
+            "o": [
+             [
+              -19.364,
+              0
+             ],
+             [
+              0,
+              19.364
+             ]
+            ],
+            "v": [
+             [
+              0,
+              -35.062
+             ],
+             [
+              -35.062,
+              0
+             ]
+            ],
+            "c": true
+           },
+           "ix": 2
+          },
+          "nm": "Path 1",
+          "mn": "ADBE Vector Shape - Group",
+          "hd": false
+         },
+         {
+          "ty": "fl",
+          "c": {
+           "a": 0,
+           "k": [
+            0.725490196078,
+            0.846274521772
+           ],
+           "ix": 4
+          },
+          "o": {
+           "a": 0,
+           "k": 100,
+           "ix": 5
+          },
+          "r": 1,
+          "bm": 0,
+          "nm": "Fill 1",
+          "mn": "ADBE Vector Graphic - Fill",
+          "hd": false
+         }
+        ],
+        "nm": "Ellipse 1",
+        "np": 3,
+        "cix": 2,
+        "bm": 0,
+        "ix": 1,
+        "mn": "ADBE Vector Group",
+        "hd": false
+       }
+      ],
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     },
+     {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 3,
+      "nm": "Null 1",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 0,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         330,
+         330
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         50,
+         50
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 1,
+        "k": [
+         {
+          "i": {
+           "x": [
+            0.833,
+            0.833
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.196,
+            0.204
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 0,
+          "s": [
+           100,
+           100
+          ]
+         },
+         {
+          "i": {
+           "x": [
+            0,
+            0
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.098,
+            0.102
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 3.156,
+          "s": [
+           100,
+           100
+          ]
+         }
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     }
+    ],
+    "markers": []
+   },
+   "bytes": 19217
+  },
+  {
+   "url": "https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+   "query": "",
+   "post": "",
+   "keys": [
+    "id",
+    "matcher",
+    "matcher.dynamic",
+    "matcher.static",
+    "matcher.wildcard",
+    "prerendered",
+    "timestamp"
+   ],
+   "sample": {
+    "id": "1d205f4c-d378-4026-9ff6-efd08a65830c",
+    "timestamp": 1796906405667,
+    "matcher": {
+     "static": {},
+     "wildcard": {},
+     "dynamic": {}
+    },
+    "prerendered": []
+   },
+   "bytes": 151
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/boards",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+   "query": "",
+   "post": "",
+   "keys": [
+    "boards",
+    "boards.[].accept_end_date",
+    "boards.[].accept_start_date",
+    "boards.[].can_grant_edit_permission",
+    "boards.[].deputy_end_date",
+    "boards.[].deputy_limit_amount",
+    "boards.[].deputy_min_votes",
+    "boards.[].deputy_start_date",
+    "boards.[].edit_permission_end_date",
+    "boards.[].equipment_initiatives_max_amount",
+    "boards.[].icon",
+    "boards.[].id",
+    "boards.[].initiatives_count",
+    "boards.[].initiatives_max_amount",
+    "boards.[].is_active",
+    "boards.[].partnership_budget",
+    "boards.[].partnership_end_date",
+    "boards.[].partnership_refund_end_date",
+    "boards.[].partnership_refund_start_date",
+    "boards.[].partnership_used_budget",
+    "boards.[].promotion_end_date",
+    "boards.[].promotion_start_date",
+    "boards.[].review_end_date",
+    "boards.[].review_start_date",
+    "boards.[].season",
+    "boards.[].stage",
+    "boards.[].title",
+    "boards.[].title_lang",
+    "boards.[].title_lang.en",
+    "boards.[].title_lang.kr",
+    "boards.[].title_lang.ru",
+    "boards.[].title_lang.uz_cyr",
+    "boards.[].title_lang.uz_lat",
+    "boards.[].total_amount",
+    "boards.[].total_debt",
+    "boards.[].type",
+    "boards.[].voting_end_date",
+    "boards.[].voting_start_date",
+    "boards.[].year",
+    "boards[] (len 19)",
+    "count"
+   ],
+   "sample": {
+    "count": 19,
+    "boards": [
+     {
+      "id": 56,
+      "title": "Mening bog'im",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "",
+      "total_amount": 0,
+      "total_debt": 0,
+      "type": "MY_GARDEN",
+      "year": 2027,
+      "season": 1,
+      "partnership_end_date": "2027-04-20T23:59:59+05:00",
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 440000000,
+      "equipment_initiatives_max_amount": 440000000,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 0,
+      "accept_start_date": "2027-04-01T00:00:00+05:00",
+      "accept_end_date": "2027-04-10T23:59:59+05:00",
+      "review_start_date": "2027-04-11T00:00:00+05:00",
+      "review_end_date": "2027-04-20T23:59:59+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2027-04-21T00:00:00+05:00",
+      "voting_end_date": "2027-04-30T23:59:59+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "PREPARE",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": "2027-04-20T23:59:59+05:00",
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 55,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 3441934130056,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2026,
+      "season": 2,
+      "partnership_end_date": "2026-08-21T18:00:00+05:00",
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 1648000000,
+      "equipment_initiatives_max_amount": 824000000,
+      "deputy_limit_amount": 1648000000,
+      "partnership_budget": 502652854775,
+      "partnership_used_budget": 0,
+      "initiatives_count": 23551,
+      "accept_start_date": "2026-07-15T00:00:00+05:00",
+      "accept_end_date": "2026-08-03T23:59:59+05:00",
+      "review_start_date": "2026-08-04T00:00:00+05:00",
+      "review_end_date": "2026-08-18T23:59:59+05:00",
+      "promotion_start_date": "2026-08-19T00:00:00+05:00",
+      "promotion_end_date": "2026-08-21T23:59:59+05:00",
+      "voting_start_date": "2026-08-22T00:00:00+05:00",
+      "voting_end_date": "2026-08-31T23:59:59+05:00",
+      "deputy_start_date": "2026-09-01T00:00:00+05:00",
+      "deputy_end_date": "2026-09-10T23:59:59+05:00",
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": "2026-08-18T20:10:59+05:00",
+      "can_grant_edit_permission": false
+     }
+    ]
+   },
+   "bytes": 20721
+  },
+  {
+   "url": "https://chatbot.imv.uz/anim/bot_icon.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+   "query": "",
+   "post": "",
+   "keys": [
+    "assets",
+    "ddd",
+    "fr",
+    "h",
+    "ip",
+    "layers",
+    "layers.[].ao",
+    "layers.[].bm",
+    "layers.[].ddd",
+    "layers.[].ind",
+    "layers.[].ip",
+    "layers.[].ks",
+    "layers.[].ks.a",
+    "layers.[].ks.a.a",
+    "layers.[].ks.a.ix",
+    "layers.[].ks.a.k",
+    "layers.[].ks.a.k[] (len 3)",
+    "layers.[].ks.a.l",
+    "layers.[].ks.o",
+    "layers.[].ks.o.a",
+    "layers.[].ks.o.ix",
+    "layers.[].ks.o.k",
+    "layers.[].ks.p",
+    "layers.[].ks.p.a",
+    "layers.[].ks.p.ix",
+    "layers.[].ks.p.k",
+    "layers.[].ks.p.k[] (len 3)",
+    "layers.[].ks.p.l",
+    "layers.[].ks.r",
+    "layers.[].ks.r.a",
+    "layers.[].ks.r.ix",
+    "layers.[].ks.r.k",
+    "layers.[].ks.s",
+    "layers.[].ks.s.a",
+    "layers.[].ks.s.ix",
+    "layers.[].ks.s.k",
+    "layers.[].ks.s.k[] (len 3)",
+    "layers.[].ks.s.l",
+    "layers.[].nm",
+    "layers.[].op",
+    "layers.[].shapes",
+    "layers.[].shapes.[].bm",
+    "layers.[].shapes.[].cix",
+    "layers.[].shapes.[].hd",
+    "layers.[].shapes.[].it",
+    "layers.[].shapes.[].it.[].hd",
+    "layers.[].shapes.[].it.[].ind",
+    "layers.[].shapes.[].it.[].ix",
+    "layers.[].shapes.[].it.[].ks",
+    "layers.[].shapes.[].it.[].ks.a",
+    "layers.[].shapes.[].it.[].ks.ix",
+    "layers.[].shapes.[].it.[].ks.k",
+    "layers.[].shapes.[].it.[].ks.k.c",
+    "layers.[].shapes.[].it.[].ks.k.i",
+    "layers.[].shapes.[].it.[].ks.k.i.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.i[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.o",
+    "layers.[].shapes.[].it.[].ks.k.o.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.o[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.v",
+    "layers.[].shapes.[].it.[].ks.k.v.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.v[] (len 4)",
+    "layers.[].shapes.[].it.[].mn",
+    "layers.[].shapes.[].it.[].nm",
+    "layers.[].shapes.[].it.[].ty",
+    "layers.[].shapes.[].it[] (len 3)",
+    "layers.[].shapes.[].ix",
+    "layers.[].shapes.[].mn",
+    "layers.[].shapes.[].nm",
+    "layers.[].shapes.[].np",
+    "layers.[].shapes.[].ty",
+    "layers.[].shapes[] (len 1)",
+    "layers.[].sr",
+    "layers.[].st",
+    "layers.[].ty",
+    "layers[] (len 6)",
+    "markers",
+    "nm",
+    "op",
+    "v",
+    "w"
+   ],
+   "sample": {
+    "v": "5.8.1",
+    "fr": 30,
+    "ip": 0,
+    "op": 240,
+    "w": 660,
+    "h": 660,
+    "nm": "Comp 1",
+    "ddd": 0,
+    "assets": [],
+    "layers": [
+     {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Shape Layer 5",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 100,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         278.166,
+         383.847
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         -50.834,
+         53.847
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 0,
+        "k": [
+         130.585,
+         130.585
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "shapes": [
+       {
+        "ty": "gr",
+        "it": [
+         {
+          "ind": 0,
+          "ty": "sh",
+          "ix": 1,
+          "ks": {
+           "a": 0,
+           "k": {
+            "i": [
+             [
+              19.364,
+              0
+             ],
+             [
+              0,
+              -19.364
+             ]
+            ],
+            "o": [
+             [
+              -19.364,
+              0
+             ],
+             [
+              0,
+              19.364
+             ]
+            ],
+            "v": [
+             [
+              0,
+              -35.062
+             ],
+             [
+              -35.062,
+              0
+             ]
+            ],
+            "c": true
+           },
+           "ix": 2
+          },
+          "nm": "Path 1",
+          "mn": "ADBE Vector Shape - Group",
+          "hd": false
+         },
+         {
+          "ty": "fl",
+          "c": {
+           "a": 0,
+           "k": [
+            0.725490196078,
+            0.846274521772
+           ],
+           "ix": 4
+          },
+          "o": {
+           "a": 0,
+           "k": 100,
+           "ix": 5
+          },
+          "r": 1,
+          "bm": 0,
+          "nm": "Fill 1",
+          "mn": "ADBE Vector Graphic - Fill",
+          "hd": false
+         }
+        ],
+        "nm": "Ellipse 1",
+        "np": 3,
+        "cix": 2,
+        "bm": 0,
+        "ix": 1,
+        "mn": "ADBE Vector Group",
+        "hd": false
+       }
+      ],
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     },
+     {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 3,
+      "nm": "Null 1",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 0,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         330,
+         330
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         50,
+         50
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 1,
+        "k": [
+         {
+          "i": {
+           "x": [
+            0.833,
+            0.833
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.196,
+            0.204
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 0,
+          "s": [
+           100,
+           100
+          ]
+         },
+         {
+          "i": {
+           "x": [
+            0,
+            0
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.098,
+            0.102
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 3.156,
+          "s": [
+           100,
+           100
+          ]
+         }
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     }
+    ],
+    "markers": []
+   },
+   "bytes": 19217
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/regions",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+   "query": "",
+   "post": "",
+   "keys": [
+    "count",
+    "regions",
+    "regions.[].id",
+    "regions.[].title",
+    "regions[] (len 14)"
+   ],
+   "sample": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     }
+    ],
+    "count": 14
+   },
+   "bytes": 628
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/district-budgets?board_id=56&region_id=2",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+   "query": "board_id=56&region_id=2",
+   "post": "",
+   "keys": [
+    "budget",
+    "debt",
+    "deputy_budget",
+    "partnership_budget",
+    "regions",
+    "regions.[].budget",
+    "regions.[].debt",
+    "regions.[].deputy_budget",
+    "regions.[].districts",
+    "regions.[].id",
+    "regions.[].order",
+    "regions.[].partnership_budget",
+    "regions.[].title",
+    "regions[] (len 1)"
+   ],
+   "sample": {
+    "budget": 0,
+    "debt": 0,
+    "partnership_budget": 0,
+    "deputy_budget": 0,
+    "regions": [
+     {
+      "id": 2,
+      "order": 1,
+      "title": "Qоraqalpog'iston Respublikasi",
+      "budget": 0,
+      "debt": 0,
+      "partnership_budget": 0,
+      "deputy_budget": 0,
+      "districts": []
+     }
+    ]
+   },
+   "bytes": 238
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/survey/public/changes/summary?source=WEB",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+   "query": "source=WEB",
+   "post": "",
+   "keys": [],
+   "sample": {},
+   "bytes": 2
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/contact-info",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+   "query": "",
+   "post": "",
+   "keys": [
+    "address",
+    "email",
+    "latitude",
+    "longitude",
+    "phone",
+    "pressure_phone",
+    "social_links",
+    "social_links.[].name",
+    "social_links.[].url",
+    "social_links[] (len 6)",
+    "transport",
+    "website",
+    "working_hours"
+   ],
+   "sample": {
+    "phone": "<redacted>",
+    "pressure_phone": "<redacted>",
+    "email": "<redacted>",
+    "website": "https://new.openbudget.uz/oz",
+    "social_links": [
+     {
+      "name": "X",
+      "url": "https://x.com/minecofinuz"
+     },
+     {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/minfinuzb"
+     }
+    ],
+    "address": "100017, Toşkent ş., Istiqlol köçasi 29",
+    "transport": "Mustaqillik maydoni metro bekati,\nMustaqillik maydoni, Avtobus №97, №58, №37, №44, №155, №148, №28\nMarşrut: 8, 129",
+    "working_hours": "Duşanba-Juma: 09:00 - 18:00\nTuşlik: 13:00 - 14:00\nDam oliş kunlari: şanba-yakşanba, bayram kunlari",
+    "latitude": 41.316664,
+    "longitude": 69.271778
+   },
+   "bytes": 998
+  },
+  {
+   "url": "https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/reports",
+   "query": "",
+   "post": "",
+   "keys": [
+    "id",
+    "matcher",
+    "matcher.dynamic",
+    "matcher.static",
+    "matcher.wildcard",
+    "prerendered",
+    "timestamp"
+   ],
+   "sample": {
+    "id": "1d205f4c-d378-4026-9ff6-efd08a65830c",
+    "timestamp": 1796906405667,
+    "matcher": {
+     "static": {},
+     "wildcard": {},
+     "dynamic": {}
+    },
+    "prerendered": []
+   },
+   "bytes": 151
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/quarterly-reports/years",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/reports",
+   "query": "",
+   "post": "",
+   "keys": [
+    "[] (len 6)",
+    "[].quarters",
+    "[].quarters[] (len 4)",
+    "[].year"
+   ],
+   "sample": [
+    {
+     "quarters": [
+      1,
+      2
+     ],
+     "year": 2021
+    },
+    {
+     "quarters": [
+      1,
+      2
+     ],
+     "year": 2022
+    }
+   ],
+   "bytes": 252
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/survey/public/changes/summary?source=WEB",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/reports",
+   "query": "source=WEB",
+   "post": "",
+   "keys": [],
+   "sample": {},
+   "bytes": 2
+  },
+  {
+   "url": "https://chatbot.imv.uz/anim/bot_icon.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/reports",
+   "query": "",
+   "post": "",
+   "keys": [
+    "assets",
+    "ddd",
+    "fr",
+    "h",
+    "ip",
+    "layers",
+    "layers.[].ao",
+    "layers.[].bm",
+    "layers.[].ddd",
+    "layers.[].ind",
+    "layers.[].ip",
+    "layers.[].ks",
+    "layers.[].ks.a",
+    "layers.[].ks.a.a",
+    "layers.[].ks.a.ix",
+    "layers.[].ks.a.k",
+    "layers.[].ks.a.k[] (len 3)",
+    "layers.[].ks.a.l",
+    "layers.[].ks.o",
+    "layers.[].ks.o.a",
+    "layers.[].ks.o.ix",
+    "layers.[].ks.o.k",
+    "layers.[].ks.p",
+    "layers.[].ks.p.a",
+    "layers.[].ks.p.ix",
+    "layers.[].ks.p.k",
+    "layers.[].ks.p.k[] (len 3)",
+    "layers.[].ks.p.l",
+    "layers.[].ks.r",
+    "layers.[].ks.r.a",
+    "layers.[].ks.r.ix",
+    "layers.[].ks.r.k",
+    "layers.[].ks.s",
+    "layers.[].ks.s.a",
+    "layers.[].ks.s.ix",
+    "layers.[].ks.s.k",
+    "layers.[].ks.s.k[] (len 3)",
+    "layers.[].ks.s.l",
+    "layers.[].nm",
+    "layers.[].op",
+    "layers.[].shapes",
+    "layers.[].shapes.[].bm",
+    "layers.[].shapes.[].cix",
+    "layers.[].shapes.[].hd",
+    "layers.[].shapes.[].it",
+    "layers.[].shapes.[].it.[].hd",
+    "layers.[].shapes.[].it.[].ind",
+    "layers.[].shapes.[].it.[].ix",
+    "layers.[].shapes.[].it.[].ks",
+    "layers.[].shapes.[].it.[].ks.a",
+    "layers.[].shapes.[].it.[].ks.ix",
+    "layers.[].shapes.[].it.[].ks.k",
+    "layers.[].shapes.[].it.[].ks.k.c",
+    "layers.[].shapes.[].it.[].ks.k.i",
+    "layers.[].shapes.[].it.[].ks.k.i.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.i[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.o",
+    "layers.[].shapes.[].it.[].ks.k.o.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.o[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.v",
+    "layers.[].shapes.[].it.[].ks.k.v.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.v[] (len 4)",
+    "layers.[].shapes.[].it.[].mn",
+    "layers.[].shapes.[].it.[].nm",
+    "layers.[].shapes.[].it.[].ty",
+    "layers.[].shapes.[].it[] (len 3)",
+    "layers.[].shapes.[].ix",
+    "layers.[].shapes.[].mn",
+    "layers.[].shapes.[].nm",
+    "layers.[].shapes.[].np",
+    "layers.[].shapes.[].ty",
+    "layers.[].shapes[] (len 1)",
+    "layers.[].sr",
+    "layers.[].st",
+    "layers.[].ty",
+    "layers[] (len 6)",
+    "markers",
+    "nm",
+    "op",
+    "v",
+    "w"
+   ],
+   "sample": {
+    "v": "5.8.1",
+    "fr": 30,
+    "ip": 0,
+    "op": 240,
+    "w": 660,
+    "h": 660,
+    "nm": "Comp 1",
+    "ddd": 0,
+    "assets": [],
+    "layers": [
+     {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Shape Layer 5",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 100,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         278.166,
+         383.847
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         -50.834,
+         53.847
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 0,
+        "k": [
+         130.585,
+         130.585
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "shapes": [
+       {
+        "ty": "gr",
+        "it": [
+         {
+          "ind": 0,
+          "ty": "sh",
+          "ix": 1,
+          "ks": {
+           "a": 0,
+           "k": {
+            "i": [
+             [
+              19.364,
+              0
+             ],
+             [
+              0,
+              -19.364
+             ]
+            ],
+            "o": [
+             [
+              -19.364,
+              0
+             ],
+             [
+              0,
+              19.364
+             ]
+            ],
+            "v": [
+             [
+              0,
+              -35.062
+             ],
+             [
+              -35.062,
+              0
+             ]
+            ],
+            "c": true
+           },
+           "ix": 2
+          },
+          "nm": "Path 1",
+          "mn": "ADBE Vector Shape - Group",
+          "hd": false
+         },
+         {
+          "ty": "fl",
+          "c": {
+           "a": 0,
+           "k": [
+            0.725490196078,
+            0.846274521772
+           ],
+           "ix": 4
+          },
+          "o": {
+           "a": 0,
+           "k": 100,
+           "ix": 5
+          },
+          "r": 1,
+          "bm": 0,
+          "nm": "Fill 1",
+          "mn": "ADBE Vector Graphic - Fill",
+          "hd": false
+         }
+        ],
+        "nm": "Ellipse 1",
+        "np": 3,
+        "cix": 2,
+        "bm": 0,
+        "ix": 1,
+        "mn": "ADBE Vector Group",
+        "hd": false
+       }
+      ],
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     },
+     {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 3,
+      "nm": "Null 1",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 0,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         330,
+         330
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         50,
+         50
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 1,
+        "k": [
+         {
+          "i": {
+           "x": [
+            0.833,
+            0.833
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.196,
+            0.204
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 0,
+          "s": [
+           100,
+           100
+          ]
+         },
+         {
+          "i": {
+           "x": [
+            0,
+            0
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.098,
+            0.102
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 3.156,
+          "s": [
+           100,
+           100
+          ]
+         }
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     }
+    ],
+    "markers": []
+   },
+   "bytes": 19217
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/contact-info",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/reports",
+   "query": "",
+   "post": "",
+   "keys": [
+    "address",
+    "email",
+    "latitude",
+    "longitude",
+    "phone",
+    "pressure_phone",
+    "social_links",
+    "social_links.[].name",
+    "social_links.[].url",
+    "social_links[] (len 6)",
+    "transport",
+    "website",
+    "working_hours"
+   ],
+   "sample": {
+    "phone": "<redacted>",
+    "pressure_phone": "<redacted>",
+    "email": "<redacted>",
+    "website": "https://new.openbudget.uz/oz",
+    "social_links": [
+     {
+      "name": "X",
+      "url": "https://x.com/minecofinuz"
+     },
+     {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/minfinuzb"
+     }
+    ],
+    "address": "100017, Toşkent ş., Istiqlol köçasi 29",
+    "transport": "Mustaqillik maydoni metro bekati,\nMustaqillik maydoni, Avtobus №97, №58, №37, №44, №155, №148, №28\nMarşrut: 8, 129",
+    "working_hours": "Duşanba-Juma: 09:00 - 18:00\nTuşlik: 13:00 - 14:00\nDam oliş kunlari: şanba-yakşanba, bayram kunlari",
+    "latitude": 41.316664,
+    "longitude": 69.271778
+   },
+   "bytes": 998
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/regions",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "count",
+    "regions",
+    "regions.[].id",
+    "regions.[].title",
+    "regions[] (len 14)"
+   ],
+   "sample": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     }
+    ],
+    "count": 14
+   },
+   "bytes": 628
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/regions",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+   "query": "",
+   "post": "",
+   "keys": [
+    "count",
+    "regions",
+    "regions.[].id",
+    "regions.[].title",
+    "regions[] (len 14)"
+   ],
+   "sample": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     }
+    ],
+    "count": 14
+   },
+   "bytes": 628
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/districts?offset=0",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+   "query": "offset=0",
+   "post": "",
+   "keys": [
+    "count",
+    "districts",
+    "districts.[].id",
+    "districts.[].region_id",
+    "districts.[].title",
+    "districts[] (len 100)"
+   ],
+   "sample": {
+    "districts": [
+     {
+      "id": 30,
+      "title": "Baliqchi tumani",
+      "region_id": 3
+     },
+     {
+      "id": 207,
+      "title": "Bandixon tumani",
+      "region_id": 9
+     }
+    ],
+    "count": 208
+   },
+   "bytes": 5810
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/districts?offset=100",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+   "query": "offset=100",
+   "post": "",
+   "keys": [
+    "count",
+    "districts",
+    "districts.[].id",
+    "districts.[].region_id",
+    "districts.[].title",
+    "districts[] (len 100)"
+   ],
+   "sample": {
+    "districts": [
+     {
+      "id": 51,
+      "title": "Paxtakor tumani",
+      "region_id": 4
+     },
+     {
+      "id": 36,
+      "title": "Paxtaobod tumani",
+      "region_id": 3
+     }
+    ],
+    "count": 208
+   },
+   "bytes": 5886
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/districts?offset=200",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+   "query": "offset=200",
+   "post": "",
+   "keys": [
+    "count",
+    "districts",
+    "districts.[].id",
+    "districts.[].region_id",
+    "districts.[].title",
+    "districts[] (len 8)"
+   ],
+   "sample": {
+    "districts": [
+     {
+      "id": 122,
+      "title": "Аngor tumani",
+      "region_id": 9
+     },
+     {
+      "id": 180,
+      "title": "Аngren shahri",
+      "region_id": 14
+     }
+    ],
+    "count": 208
+   },
+   "bytes": 710
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/quarter-payments/statistics/monthly-diagrams?year=2026&period=0",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+   "query": "year=2026&period=0",
+   "post": "",
+   "keys": [
+    "[] (len 12)",
+    "[].income",
+    "[].outcome"
+   ],
+   "sample": [
+    {
+     "income": 2005718865868,
+     "outcome": 731170529412
+    },
+    {
+     "income": 3920278082678,
+     "outcome": 3231606458342
+    }
+   ],
+   "bytes": 635
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/quarter-payments/statistics/main-diagrams?year=2026&period=0",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+   "query": "year=2026&period=0",
+   "post": "",
+   "keys": [
+    "income_diagram",
+    "income_diagram.additional",
+    "income_diagram.all",
+    "income_diagram.annual_forecast",
+    "income_diagram.compared_annual_forecast",
+    "income_diagram.compared_previous_year_percent",
+    "income_diagram.highest_income_month",
+    "income_diagram.highest_monthly_income",
+    "income_diagram.others",
+    "income_diagram.sponsorship",
+    "income_diagram.tax",
+    "outcome_diagram",
+    "outcome_diagram.average_monthly_outcome",
+    "outcome_diagram.build_and_equipment",
+    "outcome_diagram.family_financial_support",
+    "outcome_diagram.gas",
+    "outcome_diagram.gov_building_equipment",
+    "outcome_diagram.gov_building_repair",
+    "outcome_diagram.infra_development",
+    "outcome_diagram.lights",
+    "outcome_diagram.not_accepted",
+    "outcome_diagram.others",
+    "outcome_diagram.road",
+    "outcome_diagram.water",
+    "quarter_budget",
+    "quarter_budget.balance_beginning_of_the_year",
+    "quarter_budget.current_balance",
+    "quarter_budget.income",
+    "quarter_budget.outcome"
+   ],
+   "sample": {
+    "income_diagram": {
+     "additional": 6172959545540,
+     "all": 51559466227692,
+     "annual_forecast": 79829535072749,
+     "compared_annual_forecast": 64,
+     "compared_previous_year_percent": 0.9,
+     "highest_income_month": 6,
+     "highest_monthly_income": 6513159491068,
+     "others": 1905380001886,
+     "sponsorship": 5476303219775,
+     "tax": 38004823460491
+    },
+    "outcome_diagram": {
+     "average_monthly_outcome": 4290411111371.25,
+     "build_and_equipment": 0.7230606402366812,
+     "family_financial_support": 0.6713930620227562,
+     "gas": 0.07589014371381977,
+     "gov_building_equipment": 2.2904891755235157,
+     "gov_building_repair": 0.632748152464503,
+     "infra_development": 1.3762548110367006,
+     "lights": 0.8931214038135165,
+     "not_accepted": 89.61409340508398,
+     "others": 3.295366010299705,
+     "road": 0.33488902194599174,
+     "water": 0.09269417385883713
+    },
+    "quarter_budget": {
+     "balance_beginning_of_the_year": "<redacted>",
+     "current_balance": 24791072958023,
+     "income": 51559466227692,
+     "outcome": 51484933336455
+    }
+   },
+   "bytes": 948
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/quarter-payments/statistics/detail?year=2026&period=0&financial_status=BAD",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+   "query": "year=2026&period=0&financial_status=BAD",
+   "post": "",
+   "keys": [
+    "[] (len 14)",
+    "[].balance_beginning_of_the_year",
+    "[].current_balance",
+    "[].id",
+    "[].income",
+    "[].outcome",
+    "[].quarters_count",
+    "[].title"
+   ],
+   "sample": [
+    {
+     "id": 2,
+     "title": "Қорақалпоғистон Республикаси",
+     "quarters_count": 96,
+     "balance_beginning_of_the_year": "<redacted>",
+     "current_balance": 414608803740,
+     "income": 779598813786,
+     "outcome": 657257351237
+    },
+    {
+     "id": 3,
+     "title": "Андижон вилояти",
+     "quarters_count": 81,
+     "balance_beginning_of_the_year": "<redacted>",
+     "current_balance": 42368124064,
+     "income": 571271570656,
+     "outcome": 611084748918
+    }
+   ],
+   "bytes": 3727
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/quarter-payments/statistics/detail?year=2026&period=0",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+   "query": "year=2026&period=0",
+   "post": "",
+   "keys": [
+    "[] (len 14)",
+    "[].balance_beginning_of_the_year",
+    "[].current_balance",
+    "[].id",
+    "[].income",
+    "[].outcome",
+    "[].quarters_count",
+    "[].title"
+   ],
+   "sample": [
+    {
+     "id": 2,
+     "title": "Қорақалпоғистон Республикаси",
+     "quarters_count": 452,
+     "balance_beginning_of_the_year": "<redacted>",
+     "current_balance": 1223873682106,
+     "income": 2766848737709,
+     "outcome": 2729425268206
+    },
+    {
+     "id": 3,
+     "title": "Андижон вилояти",
+     "quarters_count": 879,
+     "balance_beginning_of_the_year": "<redacted>",
+     "current_balance": 559546426918,
+     "income": 4026783863809,
+     "outcome": 4265957721711
+    }
+   ],
+   "bytes": 3795
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/mahalla-fund-reports",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/fund-expenditure-reports",
+   "query": "",
+   "post": "",
+   "keys": [],
+   "sample": [],
+   "bytes": 2
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/initiative-categories?boardId=53",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "boardId=53",
+   "post": "",
+   "keys": [
+    "count",
+    "initiative_categories",
+    "initiative_categories.[].board_types",
+    "initiative_categories.[].board_types[] (len 4)",
+    "initiative_categories.[].id",
+    "initiative_categories.[].is_active",
+    "initiative_categories.[].is_equipable",
+    "initiative_categories.[].organization_type",
+    "initiative_categories.[].title",
+    "initiative_categories[] (len 20)"
+   ],
+   "sample": {
+    "initiative_categories": [
+     {
+      "id": 1,
+      "title": "Мактабгача таълим муассасаларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "KINDERGARDEN",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 2,
+      "title": "Умумтаълим мактабларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "SCHOOL",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     }
+    ],
+    "count": 20
+   },
+   "bytes": 11823
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/boards/53",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "accept_end_date",
+    "accept_start_date",
+    "can_grant_edit_permission",
+    "deputy_end_date",
+    "deputy_limit_amount",
+    "deputy_min_votes",
+    "deputy_start_date",
+    "edit_permission_end_date",
+    "equipment_initiatives_max_amount",
+    "icon",
+    "id",
+    "initiatives_count",
+    "initiatives_max_amount",
+    "is_active",
+    "partnership_budget",
+    "partnership_end_date",
+    "partnership_refund_end_date",
+    "partnership_refund_start_date",
+    "partnership_used_budget",
+    "promotion_end_date",
+    "promotion_start_date",
+    "review_end_date",
+    "review_start_date",
+    "season",
+    "stage",
+    "title",
+    "title_lang",
+    "title_lang.en",
+    "title_lang.kr",
+    "title_lang.ru",
+    "title_lang.uz_cyr",
+    "title_lang.uz_lat",
+    "total_amount",
+    "total_debt",
+    "type",
+    "voting_end_date",
+    "voting_start_date",
+    "year"
+   ],
+   "sample": {
+    "id": 53,
+    "title": "Tashabbusli budjet",
+    "title_lang": {
+     "ru": "",
+     "en": "",
+     "uz_lat": "",
+     "uz_cyr": "",
+     "kr": ""
+    },
+    "icon": "tashabbus_-owst20a4g",
+    "total_amount": 3274246549406,
+    "total_debt": 0,
+    "type": "INITIATIVE",
+    "year": 2026,
+    "season": 1,
+    "partnership_end_date": "2026-03-10T17:59:59+05:00",
+    "partnership_refund_start_date": null,
+    "partnership_refund_end_date": null,
+    "initiatives_max_amount": 1648000000,
+    "equipment_initiatives_max_amount": 824000000,
+    "deputy_limit_amount": 1648000000,
+    "partnership_budget": 506000000000,
+    "partnership_used_budget": 0,
+    "initiatives_count": 21049,
+    "accept_start_date": "2026-02-01T00:00:00.083+05:00",
+    "accept_end_date": "2026-02-20T23:59:59.735+05:00",
+    "review_start_date": "2026-02-21T00:00:00.281+05:00",
+    "review_end_date": "2026-03-07T23:59:59.735+05:00",
+    "promotion_start_date": "2026-03-08T00:00:00.735+05:00",
+    "promotion_end_date": "2026-03-10T23:59:59+05:00",
+    "voting_start_date": "2026-03-11T00:00:00.735+05:00",
+    "voting_end_date": "2026-03-20T23:59:59.735+05:00",
+    "deputy_start_date": "2026-03-21T00:00:00+05:00",
+    "deputy_end_date": "2026-03-31T23:59:59+05:00",
+    "stage": "FINAL",
+    "deputy_min_votes": 0,
+    "is_active": true,
+    "edit_permission_end_date": null,
+    "can_grant_edit_permission": true
+   },
+   "bytes": 1240
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/board/53?stage=WINNER&page=0&size=12",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "stage=WINNER&page=0&size=12",
+   "post": "",
+   "keys": [
+    "content",
+    "content.[].boardId",
+    "content.[].categoryName",
+    "content.[].createdDate",
+    "content.[].deputyId",
+    "content.[].description",
+    "content.[].districtId",
+    "content.[].districtName",
+    "content.[].grantedAmount",
+    "content.[].id",
+    "content.[].images",
+    "content.[].images[] (len 2)",
+    "content.[].isPartnership",
+    "content.[].publicControlQuality",
+    "content.[].publicId",
+    "content.[].quarterId",
+    "content.[].quarterName",
+    "content.[].regionId",
+    "content.[].regionName",
+    "content.[].requestedAmount",
+    "content.[].stage",
+    "content.[].title",
+    "content.[].voteCount",
+    "content[] (len 12)",
+    "empty",
+    "first",
+    "last",
+    "number",
+    "numberOfElements",
+    "pageable",
+    "pageable.offset",
+    "pageable.pageNumber",
+    "pageable.pageSize",
+    "pageable.paged",
+    "pageable.sort",
+    "pageable.sort.empty",
+    "pageable.sort.sorted",
+    "pageable.sort.unsorted",
+    "pageable.unpaged",
+    "size",
+    "sort",
+    "sort.empty",
+    "sort.sorted",
+    "sort.unsorted",
+    "totalElements",
+    "totalPages"
+   ],
+   "sample": {
+    "content": [
+     {
+      "id": "73983503-49a7-448e-9267-e5b83ee804ed",
+      "boardId": 53,
+      "quarterName": "\"Пахталисой\"",
+      "publicId": "053462274005",
+      "title": "",
+      "stage": "WINNER",
+      "createdDate": "2026-02-06",
+      "districtName": "Кўкдала тумани",
+      "categoryName": "Ички йўлларни (пиёдалар йўлакчаси, йўл ўтказгичлар) таъмирлаш билан боғлиқ тадбирлар",
+      "isPartnership": false,
+      "deputyId": null,
+      "regionName": "Қашқадарё вилояти",
+      "description": "PAXTALISOY MFYDA JOYLASHGAN 51-MAKTABGA VA 48-MAKTABGA BORADIGAN YULGA ASFALT QOPLAMASI YOTQIZISH.",
+      "voteCount": 13386,
+      "grantedAmount": 1647540000,
+      "requestedAmount": 1647540000,
+      "publicControlQuality": null,
+      "images": [
+       "fd487887af518e9ffd7f2cd850dcacf0",
+       "fece6b0448a1b7c4f96d1cceee794930"
+      ],
+      "regionId": 5,
+      "districtId": 214,
+      "quarterId": 2392
+     },
+     {
+      "id": "425877c0-55e1-40ca-a0f3-bfc922717d96",
+      "boardId": 53,
+      "quarterName": "Ўзбекистон",
+      "publicId": "053472607008",
+      "title": "",
+      "stage": "WINNER",
+      "createdDate": "2026-02-17",
+      "districtName": "Оқдарё тумани",
+      "categoryName": "Соғлиқни сақлаш муассасаларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "isPartnership": false,
+      "deputyId": null,
+      "regionName": "Самарқанд вилояти",
+      "description": "Oqdaryo tuman 9-sonli oilaviy poliknikaga yangi bino qurish",
+      "voteCount": 13068,
+      "grantedAmount": 1600000000,
+      "requestedAmount": 1600000000,
+      "publicControlQuality": null,
+      "images": [
+       "f902307433c8182bfaa4f6097bfe7701",
+       "fe167a9da1ee4f4ffbc37381a13d619c"
+      ],
+      "regionId": 8,
+      "districtId": 102,
+      "quarterId": 4379
+     }
+    ],
+    "pageable": {
+     "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+     },
+     "pageNumber": 0,
+     "pageSize": 12,
+     "offset": 0,
+     "paged": true,
+     "unpaged": false
+    },
+    "last": false,
+    "totalPages": 183,
+    "totalElements": 2192,
+    "sort": {
+     "sorted": false,
+     "unsorted": true,
+     "empty": true
+    },
+    "number": 0,
+    "numberOfElements": 12,
+    "first": true,
+    "size": 12,
+    "empty": false
+   },
+   "bytes": 17734
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/statistics/board-budget-sum/53",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "budgetSum",
+    "debtSum",
+    "deputyBudgetSum",
+    "partnershipBudgetSum",
+    "totalBudgetSum"
+   ],
+   "sample": {
+    "budgetSum": 3028730000000,
+    "debtSum": 0,
+    "partnershipBudgetSum": 6694290450,
+    "deputyBudgetSum": 238822258956,
+    "totalBudgetSum": 3274246549406
+   },
+   "bytes": 144
+  }
+ ],
+ "counts": {
+  "GET https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json": 8,
+  "GET https://new.openbudget.uz/api/v2/info/initiative/count/73983503-49a7-448e-9267-e5b83ee804ed": 1,
+  "GET https://new.openbudget.uz/api/v1/initiatives/73983503-49a7-448e-9267-e5b83ee804ed": 1,
+  "GET https://new.openbudget.uz/api/v1/public-control": 1,
+  "GET https://new.openbudget.uz/api/v1/chronology": 1,
+  "GET https://new.openbudget.uz/api/v1/contact-info": 8,
+  "GET https://new.openbudget.uz/api/v2/info/survey/public/changes/summary": 8,
+  "GET https://new.openbudget.uz/api/v1/initiatives/mobile-monitoring": 1,
+  "GET https://chatbot.imv.uz/anim/bot_icon.json": 8,
+  "GET https://new.openbudget.uz/api/v1/boards": 1,
+  "GET https://new.openbudget.uz/api/v1/regions": 5,
+  "GET https://new.openbudget.uz/api/v1/district-budgets": 1,
+  "GET https://new.openbudget.uz/api/v1/quarterly-reports/years": 1,
+  "GET https://new.openbudget.uz/api/v1/districts": 3,
+  "GET https://new.openbudget.uz/api/v1/quarter-payments/statistics/monthly-diagrams": 1,
+  "GET https://new.openbudget.uz/api/v1/quarter-payments/statistics/main-diagrams": 1,
+  "GET https://new.openbudget.uz/api/v1/quarter-payments/statistics/detail": 2,
+  "GET https://new.openbudget.uz/api/v1/mahalla-fund-reports": 1,
+  "GET https://new.openbudget.uz/api/v1/initiative-categories": 1,
+  "GET https://new.openbudget.uz/api/v1/boards/53": 1,
+  "GET https://new.openbudget.uz/api/v2/info/board/53": 1,
+  "GET https://new.openbudget.uz/api/v2/info/statistics/board-budget-sum/53": 1
+ }
+}
