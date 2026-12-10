@@ -30,7 +30,7 @@ function render(opts){
   item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools',t('Piyoda borish masofasi, 7–13 yosh','Пешая доступность, 7–13 лет','Walking access, ages 7–13')),
   item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids',t('Navbat, qamrab olish va ehtiyoj','Очередь, охват и спрос','Waiting lists, coverage, demand')),
   item(q('/xarita',{health:'all'}),t('Tibbiyot muassasalari xaritada','Медучреждения на карте','Health facilities on the map'),false,t('Turi bo‘yicha saralang: oilaviy poliklinika, shifoxona…','Фильтр по типу: семейная медицина, больницы…','Filter by type: family medicine, hospitals…')),
-  item(q('/tibbiyot-xaritasi'),t('Tibbiyot xaritasining to‘liqligi','Полнота карты медучреждений','Health mapping coverage'),page==='healthmap',t('Xaritadagi va rasmiy sonlar farqi, tumanlar bo‘yicha','Разница между картой и официальными данными по районам','Mapped vs official counts by district')),
+  item(q('/tibbiyot-xaritasi'),t('Tibbiyot: xarita va rasmiy son','Медпомощь: карта и официальное число','Health: map vs official count'),page==='healthmap',t('Xaritadagi va rasmiy sonlar farqi, tumanlar bo‘yicha','Разница между картой и официальными данными по районам','Mapped vs official counts by district')),
   item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Ekologik ogohlantirish signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
   el('hr'),
   item(q('/loyiham'),t('Loyihamni xaritaga tushirish','Мой проект на карте','Map my project'),page==='project',t('Ro‘yxatingizni yuklang: qamrov va bo‘shliqlar','Загрузите список: охват и пробелы','Upload your sites: coverage and gaps')),

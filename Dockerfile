@@ -27,7 +27,7 @@ COPY research/education_accessibility research/education_accessibility
 COPY research/health_accessibility research/health_accessibility
 COPY research/air_quality/mahalla_pm25.csv research/air_quality/report.json research/air_quality/
 COPY research/siat/trade research/siat/trade
-COPY population.py prepare_passports.py ./
+COPY population.py access_status.py prepare_passports.py ./
 RUN python prepare_passports.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.
 COPY research/kids_models research/kids_models

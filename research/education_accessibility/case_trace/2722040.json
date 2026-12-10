@@ -1,0 +1,28 @@
+{
+ "mahalla_id": "2722040",
+ "name": "Олтин тепа",
+ "area_km2": 2.581,
+ "occupied_cells": 309,
+ "child_proxy": 251.7,
+ "child_proxy_in_overlapping_cells_excluded": 3.5,
+ "routed_share_pct": 98.151,
+ "straight_within_1000_pct": 0.0,
+ "straight_within_2000_pct": 0.0,
+ "network_within_1000_routed_pct": 0.0,
+ "network_within_2000_routed_pct": 0.0,
+ "mean_straight_m": 3139.0,
+ "mean_routed_m": 4691.0,
+ "min_straight_m": 2720.0,
+ "detour_ratio_median": 1.5,
+ "schools_inside": [],
+ "nearest_schools": [
+  {
+   "name": "12-sonli umumiy o'rta ta'lim maktabi",
+   "inside": false,
+   "straight_to_boundary_m": 2020.0,
+   "segment_m": 3.5,
+   "node_m": 7.3,
+   "connected": true
+  }
+ ]
+}

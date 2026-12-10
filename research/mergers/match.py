@@ -53,7 +53,7 @@ def main():
     polys = {}
     for mid, name, code in names:
         polys.setdefault(code, {}).setdefault(norm(name), []).append(str(mid))
-    out, report = {}, []
+    out, report, receiving, ambiguous = {}, [], {}, {}
     for key, src in sources.items():
         rows = list(csv.DictReader(open(HERE / f"{key}.csv", encoding="utf-8")))
         districts = by_region_district[src["region"]]
@@ -85,13 +85,30 @@ def main():
                 hit += 1
             elif len(ids) > 1:
                 amb += 1
+                for i in ids:
+                    ambiguous[i] = [name, key, g["entry"]]
                 report.append(f"{key}: {name} ({meta['districts'][code][0]}) matches {len(ids)} polygons: {', '.join(ids)}")
             else:
                 miss += 1
                 near = difflib.get_close_matches(norm(name), list(polys.get(code, {})), n=2, cutoff=0.8)
                 report.append(f"{key}: {name} ({meta['districts'][code][0]}) not on the map" + (f" (close: {', '.join(near)})" if near else ""))
-        report.insert(0, f"{key}: {len(gone)} mahallas named, {hit} matched, {amb} ambiguous, {miss} not on the map")
-    (OUT / "mergers.json").write_text(json.dumps({"sources": sources, "ids": out}, ensure_ascii=False, separators=(",", ":")))
+        # Receiving mahallas, by the same name key within the district (a name match: confirm with the district).
+        into = {}
+        for (code, name), g in gone.items():
+            for to in g["to"]:
+                into.setdefault((code, to), []).append(name)
+        rhit = 0
+        for (code, to), names_from in into.items():
+            ids = polys.get(code, {}).get(norm(to), [])
+            if len(ids) == 1:
+                receiving.setdefault(ids[0], [[], key])[0].extend(sorted(set(names_from)))
+                rhit += 1
+            elif len(ids) > 1:
+                for i in ids:
+                    ambiguous.setdefault(i, [to, key, ""])
+        report.insert(0, f"{key}: {len(gone)} mahallas named, {hit} matched, {amb} ambiguous, {miss} not on the map; {rhit} of {len(into)} receiving mahallas matched")
+    (OUT / "mergers.json").write_text(json.dumps({"sources": sources, "ids": out, "receiving": receiving, "ambiguous": ambiguous},
+                                                 ensure_ascii=False, separators=(",", ":")))
     return report
 
 

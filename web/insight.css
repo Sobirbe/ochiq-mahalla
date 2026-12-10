@@ -497,3 +497,4 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:15px}
 .om-ft-open{white-space:nowrap}
 @media(max-width:900px){.om-ft-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.om-ft-cards{grid-template-columns:1fr}.om-ft-row{flex-direction:column;align-items:flex-start;gap:4px}}
+.om-sl-idn{display:block;color:#8A4B00;font-size:12px}.om-sl-recon{margin:4px 0 12px}

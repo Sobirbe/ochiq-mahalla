@@ -142,7 +142,7 @@ def values(ids):
         name, vals, states, hist, scale, area, repaired, flags, pct, peers, svc, wp, edu, health = row
         out["hmap"].append(health[5])  # Stage 13.7: district health-facility map completeness, %
         for k in (0, 1):  # Stage 13.6: % of children 7-13 within 1 km / 2 km of a school, only where the routing check passed
-            out["edu"][k].append(edu[k] if edu[4] == 2 else None)
+            out["edu"][k].append(None if edu[4] != 2 or edu[k] is None else round(edu[k], 2))
         out["name"].append(name)
         out["dist"].append(code)
         out["area"].append(sig(area, 3))

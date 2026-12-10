@@ -243,7 +243,7 @@ const G={
   ['ACAG V6.GL.03 (Shen va boshq.), 0,01° katak. Mahalla ko‘rsatkichi — markazi mahalla chegarasi ichiga tushgan kataklar o‘rtachasi; juda kichik mahallalarda bitta katak qiymati olinadi. Barcha yillar ma’lumotlarning bitta versiyasidan olingan.','ACAG V6.GL.03 (Shen и др.), ячейка 0,01°; значение махалли — среднее ячеек с центром внутри границы. Для очень маленьких махаллей берётся одна ячейка. Все годы — из одной версии продукта.','ACAG V6.GL.03 (Shen et al.) on a 0.01° grid; a mahalla’s value is the mean of grid cells whose centres fall inside it; very small mahallas take a single cell. All years come from one product version.'],
   ['Havosi ko‘proq ifloslangan hududlarni solishtirish va yillar davomidagi o‘zgarishni kuzatish.','Сравнение территорий по загрязнению воздуха и тенденции по годам.','Comparing places by air pollution and following the trend over years.'],
   ['JSSTning havo sifati bo‘yicha tavsiyasi (2021): PM2.5 ning yillik o‘rtacha me’yori — 5 mkg/m³. Bu bevosita o‘lchov emas, baho: qo‘shni mahallalarda ko‘rsatkich o‘xshash bo‘ladi, yo‘l harakati va isitish pechlari kabi mahalliy manbalar to‘liq aks etmaydi.','Рекомендации ВОЗ по качеству воздуха (2021): среднегодовое PM2.5 — 5 мкг/м³. Это оценка, а не измерение: соседние махалли выглядят похоже, местные источники (дороги, печи) отражены не полностью.','WHO Air Quality Guidelines (2021): annual PM2.5 of 5 µg/m³. An estimate, not a measurement: neighbouring mahallas look alike and local sources (roads, stoves) are not fully resolved.'],['acag','who_aqg']),
- health_map:e(['Tumandagi rasmiy ambulator muassasalarning qancha qismi OpenStreetMap xaritasida bor.','Какая доля официальных амбулаторных учреждений района есть на карте OpenStreetMap.','Share of the district’s official outpatient facilities that appear on OpenStreetMap.'],
+ health_map:e(['Tumandagi OpenStreetMap birlamchi tibbiyot nuqtalari soni rasmiy ambulator muassasalar sonining necha foizini tashkil qiladi. Bu ikki sonning nisbati: qaysi muassasa xaritada borligi tekshirilmagan; 100% dan ortig‘i toifalar mos emasligini bildirishi mumkin.','Число точек первичной медпомощи OpenStreetMap в районе в процентах от официального числа амбулаторных учреждений. Это отношение двух чисел: какие именно учреждения есть на карте, не проверялось; значение выше 100% может означать несовпадение категорий.','OpenStreetMap primary-care points in the district as a percentage of the official outpatient-facility count. It is a ratio of two counts: which facilities are on the map has not been checked; above 100% can mean the categories differ.'],
   ['Tuman hududidagi OSM birlamchi tibbiy yordam nuqtalari ÷ SIAT hisobidagi ambulator muassasalar soni (1362-to‘plam, oxirgi yil).','Точки первичной помощи OSM в границах района ÷ число амбулаторных учреждений SIAT (набор 1362, последний год).','OSM primary-care points within the district ÷ SIAT outpatient facilities (dataset 1362, latest year).'],
   ['Tibbiy yordamgacha masofani qayerda ishonchli o‘lchash mumkinligini va xaritani qayerda birinchi navbatda to‘ldirish kerakligini ko‘rsatadi.','Показывает, где расстояние до медпомощи можно измерить надёжно; приоритеты дополнения карты.','Shows where distance to health care can be measured reliably, and where the map most needs filling in.'],
   ['Ochiq ma’lumotlar sifatini rasmiy hisob bilan solishtirib tekshirish.','Проверка качества открытых данных по официальному учёту.','A check of open-data quality against an official count.'],['osm','siat','project']),
@@ -320,4 +320,75 @@ const css=`.omg-i{display:inline-flex;align-items:center;justify-content:center;
 .omg-pop dl{margin:0}.omg-row{padding:6px 0;border-top:1px solid #ECE7DA}.omg-row dt{font-size:12.5px;font-weight:600;color:#55605D;margin-bottom:1px}.omg-row dd{margin:0}
 .omg-row a{color:#1C2526}.omg-more{display:inline-block;margin-top:8px;font-weight:600;color:#1C2526}`;
 document.head.append(el('style',null,css));
+})();
+// ---- Shared evidence wording (window.OMEv): one meaning for the same result on the profile, shortlist, map and
+// field-visit pack. Every function takes the page's t(uz,ru,en) and number formatter; nothing here reads the DOM.
+(function(){
+// Walking-access status codes, as built by access_status.py: 0 no estimate, 1 routes for under 80% of the people,
+// 2 estimate shown, 3 under 80% of the people counted because their cells lie where this boundary overlaps another.
+const ROUTE_MIN=80;
+// A share as people should read it: a measured zero stays "0%", a positive share that would round to 0 is "<1%".
+function share(v,num){return v==null?'—':v===0?'0%':v<0.5?'<1%':num(v,0)+'%'}
+// Short answer + the limitation that changes what can be concluded + one next action.
+function school(t,num,x){
+ const {share:v,km,inside,status,routed,counted}=x,d=km||1;
+ if(status===0)return {kind:'na',head:t('Piyoda yo‘lni baholab bo‘lmadi.','Пешую доступность оценить не удалось.','Walking access could not be estimated here.'),
+  why:t('Bolalar yashaydigan joy xaritada aniqlanmadi.','На карте не найдено, где живут дети.','The map shows no residential cells with children here.'),next:t('Joyida tekshiring.','Проверьте на месте.','Check on site.')};
+ if(status===1||status===3)return {kind:'na',head:t('Piyoda yo‘lni ishonchli baholab bo‘lmadi.','Пешую доступность нельзя надёжно оценить.','Walking access could not be estimated reliably here.'),
+  why:status===1?t(`Yo‘l bolalarning faqat ${num(routed,0)} foizi uchun topildi (kamida ${ROUTE_MIN}% kerak).`,`Маршрут найден лишь для ${num(routed,0)}% детей (нужно не менее ${ROUTE_MIN}%).`,`Routes were found for only ${num(routed,0)}% of children (at least ${ROUTE_MIN}% is needed).`)
+   :t(`Bolalarning faqat ${num(counted,0)} foizi hisobga olindi: qolganlari bu chegara boshqa mahalla bilan ustma-ust tushgan joyda yashaydi.`,`Учтено лишь ${num(counted,0)}% детей: остальные живут там, где граница махалли накладывается на соседнюю.`,`Only ${num(counted,0)}% of the children could be counted: the rest live where this boundary overlaps another mahalla.`),
+  next:t('Chegarani va maktabgacha yo‘lni tuman hokimligi bilan aniqlang.','Уточните границу и путь до школы в хокимияте района.','Confirm the boundary and the walk to school with the district office.')};
+ const s=share(v,num);
+ if(v===0)return inside>0
+  ?{kind:'zero',head:t(`${d} km piyoda masofada bolalar yo‘q (0%).`,`Нет детей в пределах ${d} км пешком (0%).`,`No children within a ${d} km walk (0%).`),
+    why:t('Mahalla ichida maktab belgilangan, lekin model bo‘yicha uyidan unga yo‘l uzunroq.','Внутри махалли отмечена школа, но по модели путь от домов до неё длиннее.','A school is mapped inside this mahalla, but modelled walks from homes are longer.'),
+    next:t('Maktab kirish joyini va turar joylardan piyoda yo‘llarni tekshiring.','Проверьте вход в школу и пешие пути от жилых кварталов.','Check its entrance and walking routes from residential areas.')}
+  :{kind:'zero',head:t(`${d} km piyoda masofada bolalar yo‘q (0%).`,`Нет детей в пределах ${d} км пешком (0%).`,`No children within a ${d} km walk (0%).`),
+    why:t('Bu chegara ichida xaritada maktab yo‘q.','Внутри этой границы школ на карте нет.','No school is mapped inside this boundary.'),
+    next:t('Yaqin maktablarni, jumladan chegara ortidagilarini tekshiring.','Проверьте ближайшие школы, в том числе за границей махалли.','Check nearby schools, including those across the boundary.')};
+ return {kind:v<0.5?'small':'ok',head:t(`${d} km piyoda masofada bolalarning ${s}i.`,`${s} детей в пределах ${d} км пешком.`,`${s} of children within a ${d} km walk.`),
+  why:v<0.5?t('Ulush noldan katta, lekin 1 foizdan kam.','Доля больше нуля, но меньше 1%.','The share is above zero but below 1%.'):'',next:''};
+}
+// Where a school is on the map: every school is a Giga coordinate; none is a verified entrance.
+const SCHOOL_LOC=t=>t('Maktab joyi: Giga koordinatasi (kirish joyi tasdiqlanmagan); yo‘l tarmog‘iga eng yaqin yo‘l orqali (250 m gacha) ulangan deb hisoblangan.','Место школы: координата Giga (вход не подтверждён); подключение к ближайшей дороге (до 250 м) — допущение модели.','School location: Giga coordinate (entrance not verified); the connection to the nearest road (up to 250 m) is a model assumption.');
+// Health counts: two counts side by side; a ratio only with its label, never "coverage".
+function healthRatio(mapped,official){
+ if(official==null||!(official>0))return {pct:null,state:'na'};
+ const pct=100*mapped/official;return {pct,state:pct>100?'over':'ok'};
+}
+function healthCounts(t,num,x){const r=healthRatio(x.mapped,x.official);
+ return {head:t(`Xaritada ${num(x.mapped,0)} ta birlamchi tibbiyot nuqtasi`,`${num(x.mapped,0)} точек первичной медпомощи на карте`,`${num(x.mapped,0)} mapped primary-care points`),
+  sub:x.official>0?t(`Rasmiy ambulator muassasalar soni: ${num(x.official,0)}`,`Официальное число амбулаторных учреждений: ${num(x.official,0)}`,`Official outpatient-facility count: ${num(x.official,0)}`)+(x.year?` (SIAT, ${x.year})`:''):t('Rasmiy son yo‘q','Официального числа нет','No official count'),
+  ratio:r.pct==null?t('Nisbat: ma’lumot yo‘q','Соотношение: нет данных','Ratio: unavailable'):t(`Xaritadagi nuqtalarning rasmiy songa nisbati: ${num(r.pct,0)}%`,`Точки на карте к официальному числу: ${num(r.pct,0)}%`,`Mapped points as a share of the official count: ${num(r.pct,0)}%`),
+  flag:r.state==='over'?t('100% dan ortiq: toifalar mos emas bo‘lishi mumkin — solishtirib chiqish kerak.','Больше 100%: возможно несовпадение категорий — нужна сверка.','Above 100%: the categories may differ; reconcile before use.'):'',
+  note:t('Bu ikki sonning nisbati: qaysi muassasa qaysi yozuvga mosligi tekshirilmagan. OpenStreetMap nuqtalariga xususiy klinikalar ham kiradi.','Это отношение двух чисел: какие учреждения соответствуют каким записям, не проверено. Точки OpenStreetMap включают частные клиники.','This is a ratio of two counts: which facility matches which record has not been checked. OpenStreetMap points include private clinics.'),...r};
+}
+// Boundary vintage and current administrative identity. MG = /assets/atlas/mergers.json (research/mergers: regional
+// council decisions transcribed, matched to polygons by name within the district). A name match is not an official
+// match: every status except "not named" asks for confirmation, and the historical ID is always kept.
+function identityFor(MG,id,region){id=String(id);if(!MG)return {s:'unknown'};
+ const src=k=>MG.sources[k]||null;
+ if(MG.ids[id]){const r=MG.ids[id];return {s:'merged',to:r[0],src:src(r[1]),spelling:!!r[3]}}
+ if(MG.ambiguous&&MG.ambiguous[id]){const r=MG.ambiguous[id];return {s:'ambiguous',name:r[0],src:src(r[1])}}
+ if(MG.receiving&&MG.receiving[id]){const r=MG.receiving[id];return {s:'receiving',from:r[0],src:src(r[1])}}
+ return Object.values(MG.sources).some(x=>x.region===region)?{s:'not_named',src:Object.values(MG.sources).find(x=>x.region===region)}:{s:'unknown'};
+}
+function identity(t,x){
+ const VIN=t('Chegara: 2025-yilgi birlashtirishlardan oldingi mahalla ro‘yxati','Граница: список махаллей до объединений 2025 г.','Boundary: mahalla list before the 2025 mergers');
+ const need=t('Joriy ma’muriy mosligi tasdiqlanishi kerak','Текущее административное соответствие требует подтверждения','Current administrative match needs confirmation');
+ const dec=x.src?`${x.src.body}, ${x.src.number}, ${x.src.date}`:'';
+ const S={merged:t('2025-yilda boshqa mahallaga qo‘shilgan','В 2025 г. присоединена к другой махалле','Merged into another mahalla in 2025'),
+  receiving:t('2025-yilda unga boshqa mahalla(lar) qo‘shilgan','В 2025 г. к ней присоединены другие махалли','Other mahallas were merged into it in 2025'),
+  ambiguous:need,unknown:need,
+  not_named:t('2025-yilgi qarorda tilga olinmagan','В решении 2025 г. не упоминается','Not named in the 2025 decision')};
+ const detail=x.s==='merged'?t(`Qaror: ${dec}. Qabul qilgan mahalla: ${x.to.join(', ')}. Poligon qarordagi nom bo‘yicha topilgan${x.spelling?' (yozilishi farqli)':''}.`,`Решение: ${dec}. Принимающая махалля: ${x.to.join(', ')}. Полигон найден по названию в решении${x.spelling?' (написание отличается)':''}.`,`Decision: ${dec}. Receiving mahalla: ${x.to.join(', ')}. Polygon found by the name in the decision${x.spelling?' (spelling differs)':''}.`)
+  :x.s==='receiving'?t(`Qaror: ${dec}. Qo‘shilganlar: ${x.from.join(', ')}. Bu yerdagi raqamlar faqat eski chegara uchun; qo‘shilgan mahallalar aholisi qo‘shilmagan.`,`Решение: ${dec}. Присоединены: ${x.from.join(', ')}. Цифры здесь — только для прежней границы; население присоединённых не добавлено.`,`Decision: ${dec}. Merged in: ${x.from.join(', ')}. Figures here are for the historical boundary only; the merged mahallas’ populations are not added.`)
+  :x.s==='ambiguous'?t(`Qarordagi “${x.name}” nomi tumandagi bir nechta poligonga mos keladi (${dec}).`,`Название «${x.name}» из решения подходит к нескольким полигонам района (${dec}).`,`The name “${x.name}” in the decision fits several polygons in the district (${dec}).`)
+  :x.s==='not_named'?t(`Hudud qarori (${dec}) bu nomni tilga olmaydi: ehtimol nomi va chegarasi o‘zgarmagan.`,`Решение по региону (${dec}) это название не упоминает: вероятно, без изменений.`,`The regional decision (${dec}) does not name it: probably unchanged.`)
+  :t('Bu hudud uchun 2025-yilgi birlashtirish qarori hali kiritilmagan.','Решение об объединениях 2025 г. по этому региону ещё не внесено.','The 2025 merger decision for this region has not been transcribed yet.');
+ const verify=x.s==='merged'?t(`Tuman hokimligida tekshiriladigan nom: hozirgi “${x.to.join(' / ')}” mahallasi (oldingi nomi bilan).`,`Проверить в хокимияте: нынешняя махалля «${x.to.join(' / ')}» (с прежним названием).`,`Name to verify with the district office: the current “${x.to.join(' / ')}” mahalla (with the former name).`)
+  :t('Tuman hokimligida shu nom va chegarani tasdiqlang.','Подтвердите название и границу в хокимияте района.','Confirm this name and boundary with the district office.');
+ return {vintage:VIN,status:S[x.s]||need,detail,verify,confirm:true};
+}
+window.OMEv={share,school,SCHOOL_LOC,healthRatio,healthCounts,identity,identityFor,ROUTE_MIN};
 })();

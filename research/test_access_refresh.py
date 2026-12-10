@@ -72,7 +72,7 @@ case("more primary-care points", False, points=lambda p: p + [x for x in p if x[
 # Publishing an identical run changes no file in the repository.
 with tempfile.TemporaryDirectory() as t:
     e, h = outputs(Path(t))
-    keep = {p: p.read_bytes() for d in (AR.EDU, AR.HEALTH) for p in d.iterdir()}
+    keep = {p: p.read_bytes() for d in (AR.EDU, AR.HEALTH) for p in d.iterdir() if p.is_file()}
     code = AR.main(["x", str(e), str(h)])
     same = all(p.read_bytes() == b for p, b in keep.items())
     for p, b in keep.items():

@@ -85,8 +85,13 @@ def _district_table(path):
     with open(path, encoding='utf-8') as f:
         src = list(csv.DictReader(f))
     keep = [k for k in src[0] if k != 'district_code']
-    return (['district_code', 'district', 'region'] + keep,
-            [[r['district_code'], meta['districts'][r['district_code']][0], meta['regions'][meta['districts'][r['district_code']][1]], *[r[k] for k in keep]] for r in src])
+    # A ratio of two counts, not matched facilities: named for what it is; above 100 is flagged for reconciliation.
+    rename = {'primary_care_mapped_pct': 'mapped_points_as_pct_of_official_count'}
+    flag = 'primary_care_mapped_pct' in keep
+    rows = [[r['district_code'], meta['districts'][r['district_code']][0], meta['regions'][meta['districts'][r['district_code']][1]], *[r[k] for k in keep]]
+            + (['above 100: reconcile categories' if r['primary_care_mapped_pct'] and float(r['primary_care_mapped_pct']) > 100
+                else 'no official count' if not r['primary_care_mapped_pct'] else ''] if flag else []) for r in src]
+    return (['district_code', 'district', 'region'] + [rename.get(k, k) for k in keep] + (['ratio_note'] if flag else []), rows)
 
 
 def _school_access():
@@ -94,7 +99,12 @@ def _school_access():
                                ['routed_share_pct', 'mean_network_m_routed', 'network_within_1000_routed_pct', 'network_within_2000_routed_pct', 'screen_status'])
     with open('research/education_accessibility/schools_inside.csv', encoding='utf-8') as f:
         inside = {int(r['mahalla_id']): r['schools_inside'] for r in csv.DictReader(f)}
-    return header + ['schools_inside'], [r + [inside[r[0]]] for r in rows]
+    import access_status as AS
+    ov = AS.overlap()
+    st = header.index('screen_status')
+    names = {0: 'no estimate', 1: 'routes for under 80% of counted children', 2: 'shown', 3: 'under 80% of children counted (boundary overlap)'}
+    return (header + ['schools_inside', 'children_counted_pct', 'site_status'],
+            [r + [inside[r[0]], AS.counted(r[0], ov), names[AS.status(r[st], r[0], ov)]] for r in rows])
 
 
 def _counts():
@@ -148,7 +158,7 @@ DATASETS = {
                       ('Eng yaqin xaritalangan maktabdan 1 km va 2 km piyoda yo‘l ichida yashaydigan 7–13 yoshli bolalar ulushi; faqat screen_status = eligible_research qatorlaridan foydalaning.', 'Доля детей 7–13 лет в пределах 1 км и 2 км пешего пути до ближайшей школы на карте; используйте только строки со screen_status = eligible_research.', 'Share of children aged 7–13 within 1 km and 2 km of a mapped school by walking route; publish only rows with screen_status = eligible_research.'),
                       lambda: _school_access(),
                       'WorldPop 2026; OpenStreetMap (Geofabrik); Stage 13.6'),
-    'health_map_completeness': (('Tibbiyot xaritasi to‘liqligi (tumanlar)', 'Полнота карты медучреждений (районы)', 'Health facility map completeness (districts)'),
+    'health_map_completeness': (('Tibbiyot nuqtalari: xaritadagi va rasmiy son (tumanlar)', 'Медпомощь: точки на карте и официальное число (районы)', 'Health facilities: mapped points and official count (districts)'),
                                 ('OpenStreetMap’dagi birlamchi tibbiy yordam va shifoxona nuqtalari hamda rasmiy ambulator muassasalar soni, tumanlar bo‘yicha.', 'Точки первичной помощи и больниц в OpenStreetMap и официальное число амбулаторных учреждений по районам.', 'OpenStreetMap primary-care and hospital points against the official number of outpatient facilities, by district.'),
                                 lambda: _district_table('research/health_accessibility/district_completeness.csv'), 'OpenStreetMap (Geofabrik); SIAT dataset 1362; Stage 13.7'),
     'mahalla_counts': (('Mahallalar soni (rasmiy)', 'Число махаллей (офиц.)', 'Number of mahallas (official)'),
