@@ -13,15 +13,13 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 OUT = pathlib.Path("research/openbudget/discovery"); OUT.mkdir(parents=True, exist_ok=True)
-SUFFIX = "_3"
+SUFFIX = "_4"
 PAGES = [
     "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
-    "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
-    "https://new.openbudget.uz/robots.txt",
-    "https://new.openbudget.uz/uz/about/legal-documents",
 ]
-FILTERS = {"https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53": ["Toshkent viloyati", "Toshkent tumani"],
-           "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood": ["Toshkent viloyati", "Toshkent tumani"]}
+FILTERS = {"https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53": ["Toshkent viloyati", "Toshkent tumani"]}
+# Reference lists small enough to keep whole (no personal data in them).
+FULL = ("/api/v1/boards", "/api/v1/regions", "/api/v1/districts", "/api/v1/initiative-categories")
 PII = re.compile(r"phone|tel|passport|pinfl|jshshir|inn|email|token|password|author|fio|full_?name|first_?name|last_?name|middle|birth|address_?home|voter|user", re.I)
 
 
@@ -63,6 +61,8 @@ def main():
                     body = r.json()
                     entry["keys"] = sorted(keys(body))[:200]
                     entry["sample"] = redact(body)
+                    if any(u.split("?")[0].endswith(f) for f in FULL):
+                        entry["full"] = body
                     entry["bytes"] = len(json.dumps(body))
             except Exception as e:
                 entry["error"] = str(e)[:200]
@@ -94,11 +94,11 @@ def main():
                         visited.append({"filter": label, "options_found": n, "clicked": target is not None, "url": pg.url})
                     except Exception as e:
                         visited.append({"filter": label, "error": str(e)[:300]})
-                for tab in ["G'oliblar", "Tanlovdan o'tmaganlar", "Ovoz berish", "2 - bosqich"]:
+                for tab in ["1 - bosqich", "2 - bosqich", "Moderatsiya natijalari", "3 - bosqich", "4 - bosqich", "G'oliblar"]:
                     try:
                         t_ = pg.get_by_text(tab, exact=False)
                         if t_.count():
-                            t_.first.click(timeout=3000); time.sleep(3)
+                            t_.first.click(timeout=3000); time.sleep(4); visited.append({"tab": tab, "url": pg.url})
                     except Exception:
                         pass
                 # Follow the first two project links on a board page, as a reader would.
