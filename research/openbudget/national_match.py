@@ -11,7 +11,8 @@ Steps (all offline, from the collection on the openbudget-data branch, research/
  3. Check per district. A district goes live only if all of these hold:
       - the district match is verified (by name or by a person);
       - every winning project names a mahalla that is matched one-to-one (verified or confirmed by a person);
-      - no official project ID appears twice, and the district has at least one listed winner;
+      - no official project ID appears twice with different contents (identical repeats from overlapping list pages
+        count once), and the district has at least one listed winner;
       - where the official district envelope is published (two latest seasons): the deputies' winners add up to the
         deputies' quota (0.1 % tolerance) and the other winners stay within the general envelope plus partnership
         funds (0.5 % tolerance). Seasons with no published envelope are reported as "not available", not as passed.
@@ -38,13 +39,29 @@ OUT_DIR = HERE  # tests point this elsewhere
 OM_DISTRICTS = HERE.parents[0] / "education_accessibility" / "district_accessibility.csv"
 
 
+CYR = {"а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo", "ж": "j", "з": "z", "и": "i", "й": "y", "к": "k",
+       "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "x", "ц": "ts",
+       "ч": "ch", "ш": "sh", "щ": "sh", "ъ": "", "ь": "", "э": "e", "ю": "yu", "я": "ya", "ў": "oʻ", "қ": "q", "ғ": "gʻ", "ҳ": "h"}
+
+
+def latin(s):
+    """Uzbek Cyrillic title -> Latin; a mostly Latin title only gets its Cyrillic look-alike letters replaced."""
+    s = s or ""
+    cyr = sum(1 for ch in s if "\u0400" <= ch <= "\u04ff")
+    lat = sum(1 for ch in s if "a" <= ch.lower() <= "z")
+    if cyr <= lat:
+        return s.translate(LOOK)
+    return "".join(CYR.get(ch, CYR.get(ch.lower(), ch)) for ch in s)
+
+
 def dkey(s):
-    """Key for a district or region title: Latin look-alikes, no apostrophes, unified kind words."""
-    s = (s or "").translate(LOOK).lower()
+    """Key for a district or region title: Latin script, no apostrophes, unified kind words."""
+    s = latin(s).lower()
     s = re.sub(r"[ʼʻ‘’'`ʹ]", "", s)
     s = s.replace("shaxri", "shahri").replace("shaxar", "shahar")
     s = re.sub(r"\s+", " ", s).strip()
     s = re.sub(r" tumani$", " t", s)
+    s = s.replace("shahri", "shahri")
     s = re.sub(r" shahri$", " sh", s)
     return s
 
@@ -72,62 +89,120 @@ def write_csv(p, rows, fields=None):
         w.writeheader(); w.writerows(rows)
 
 
-def district_map(ob):
-    om = {}
-    for r in read_csv(OM_DISTRICTS):
-        om[r["district_code"]] = (r["region"], r["district"])
+REGION = {"qoraqalpogiston": "qoraqalpogiston", "andijon": "andijon", "buxoro": "buxoro", "jizzax": "jizzax", "qashqadaryo": "qashqadaryo",
+          "navoiy": "navoiy", "namangan": "namangan", "samarqand": "samarqand", "surxondaryo": "surxondaryo", "sirdaryo": "sirdaryo",
+          "toshkent": "toshkent_region", "toshkent sh": "toshkent_city", "fargona": "fargona", "xorazm": "xorazm"}
+
+
+def dname(s):
+    """Spelling-insensitive district key that keeps the kind (city or district)."""
+    s = latin(s)
+    return CW.norm(s) + ("#s" if re.search(r"(?i)(shahri|shahar|shaxri|shaxar)\b", s) else "#t")
+
+
+def evidence(quarters, names):
+    """Share of an Open Budget district's mahallas whose name matches a map polygon of a candidate district exactly."""
+    keys = {CW.norm(n) for _, n in names}
+    qs = [q for q in quarters if q.get("title")]
+    if not qs:
+        return 0.0
+    return sum(1 for q in qs if any(k in keys for k in CW.keys(q["title"]))) / len(qs)
+
+
+def district_map(ob, meta, quarters, polys):
+    """Open Budget district -> Ochiq Mahalla district. A unique name match in the same region is a match (the share of
+    its mahallas found by exact name is recorded; every mahalla is still matched on its own). Without one, a district
+    whose mahallas clearly sit in one map district (at least 60 %, and 25 points ahead of the next) is matched by its
+    mahallas: this covers spelling variants and districts created after the map (they map to the district they were
+    carved from). Several Open Budget districts may map to one map district; the map's combined districts (e.g.
+    Namangan shahri; Namangan tumani) are one district on the map."""
     by_region = defaultdict(dict)
-    for code, (reg, name) in om.items():
-        by_region[rkey(reg)][dkey(name)] = (code, reg, name)
+    for code, (name, reg, _) in meta.items():
+        for part in name.split(";"):
+            by_region[reg][dname(part.strip())] = code
     regions = {str(r["id"]): r["title"] for r in ob["regions"]["regions"]}
     manual = {r["ob_district_id"]: r for r in read_csv(HERE / "district_map_manual.csv")}
     rows = []
     for d in sorted(ob["districts"], key=lambda d: (d["region_id"], d["title"])):
         reg = regions.get(str(d["region_id"]), "")
+        slug = REGION.get(rkey(reg), "")
         base = {"ob_district_id": d["id"], "ob_district": d["title"], "ob_region_id": d["region_id"], "ob_region": reg}
+        q = quarters.get(str(d["id"]), [])
         if str(d["id"]) in manual:
             m = manual[str(d["id"])]
-            c = om.get(m["om_district_code"], ("", ""))
-            rows.append({**base, "om_district_code": m["om_district_code"], "om_district": c[1], "om_region": c[0], "method": "manually_verified",
-                         "note": f"manual: {m['verified_by']}, {m['verified_on']}; {m['note']}"})
+            rows.append({**base, "om_district_code": m["om_district_code"], "om_district": meta.get(m["om_district_code"], [""])[0], "method": "manually_verified",
+                         "mahalla_share": "", "note": f"manual: {m['verified_by']}, {m['verified_on']}; {m['note']}"})
             continue
-        cand = by_region.get(rkey(reg), {})
-        hit = cand.get(dkey(d["title"]))
-        if hit:
-            rows.append({**base, "om_district_code": hit[0], "om_district": hit[2], "om_region": hit[1], "method": "verified_name", "note": ""})
+        codes = [c for c, v in meta.items() if v[1] == slug]
+        share = sorted(((evidence(q, polys.get(c, [])), c) for c in codes), reverse=True)
+        best, second = (share + [(0, ""), (0, "")])[:2]
+        named = by_region.get(slug, {}).get(dname(d["title"]))
+        if named:
+            sh = dict((c, v) for v, c in share).get(named, 0)
+            rows.append({**base, "om_district_code": named, "om_district": meta[named][0], "method": "verified_name", "mahalla_share": f"{sh:.2f}",
+                         "note": "" if sh >= 0.5 or not q else "few mahalla names match (spelling); each mahalla is checked on its own"})
+        elif best[0] >= 0.6 and best[0] - second[0] >= 0.25:
+            rows.append({**base, "om_district_code": best[1], "om_district": meta[best[1]][0], "method": "verified_by_mahallas", "mahalla_share": f"{best[0]:.2f}",
+                         "note": "name differs; its mahallas are in this district"})
         else:
-            near = difflib.get_close_matches(dkey(d["title"]), list(cand), n=1, cutoff=0.75)
-            h = cand[near[0]] if near else None
-            rows.append({**base, "om_district_code": h[0] if h else "", "om_district": h[2] if h else "", "om_region": h[1] if h else "",
-                         "method": "probable" if h else "unmatched", "note": "spelling differs" if h else "no district of this name in the region"})
-    # One Ochiq Mahalla district claimed twice is not one-to-one: hold both.
-    claims = Counter(r["om_district_code"] for r in rows if r["method"] in ("verified_name", "manually_verified"))
-    for r in rows:
-        if r["method"] == "verified_name" and claims[r["om_district_code"]] > 1:
-            r["method"], r["note"] = "ambiguous", "two Open Budget districts point to this district"
+            rows.append({**base, "om_district_code": best[1] if best[0] else "", "om_district": meta[best[1]][0] if best[0] else "", "method": "unmatched",
+                         "mahalla_share": f"{best[0]:.2f}", "note": "no district of this name, and its mahallas do not point to one district"})
     return rows
 
 
-def main(names_path, mergers_path, nat=None):
+DOK = ("verified_name", "verified_by_mahallas", "manually_verified")
+
+
+def main(names_path, mergers_path, nat=None, meta_path=None):
     nat = Path(nat) if nat else HERE / "national"
+    meta = json.loads(Path(meta_path or Path(names_path).parents[1] / "passport" / "meta.json").read_text())["districts"]
     names = json.loads(Path(names_path).read_text())
     mg = json.loads(Path(mergers_path).read_text())
     ob = json.loads((nat / "districts.json").read_text())
     quarters = json.loads((nat / "quarters.json").read_text())
-    winners = read_csv(nat / "winners.csv")
+    winners, seen, exact_dups = [], set(), 0
+    for w in read_csv(nat / "winners.csv"):  # the same record listed twice (list pages overlap) counts once
+        k = tuple(w.items())
+        if k in seen:
+            exact_dups += 1; continue
+        seen.add(k); winners.append(w)
     env = json.loads((nat / "envelope.json").read_text()) if (nat / "envelope.json").exists() else {"districts": {}, "seasons": []}
-
-    dmap = district_map(ob)
-    write_csv(OUT_DIR / "openbudget_district_map.csv", dmap)
 
     polys = defaultdict(list)
     for i, n, c in names:
         polys[c].append((str(i), n))
+    for code in meta:  # combined map districts ("1714401+1714212") hold the polygons of each part
+        if "+" in code:
+            for part in code.split("+"):
+                polys[code] += polys.get(part, [])
+    dmap = district_map(ob, meta, quarters, polys)
+    write_csv(OUT_DIR / "openbudget_district_map.csv", dmap)
     by_d = defaultdict(list)
     for w in winners:
         by_d[str(w["district_id"])].append(w)
     manual = CW.load_manual()
+    rows_by = {}
+    for dm in dmap:
+        if dm["method"] in DOK:
+            did = str(dm["ob_district_id"])
+            rows_by[did] = [r for r in CW.match(quarters.get(did, []), by_d.get(did, []), polys.get(dm["om_district_code"], []), mg, manual, did, dm["om_district_code"])
+                            if r["method"] != "polygon_without_ob_quarter"]
+    # A polygon claimed by Open Budget mahallas of two districts is not one-to-one either.
+    claims = Counter(r["om_mahalla_ids"] for rs in rows_by.values() for r in rs if r["method"] == "verified_name")
+    for rs in rows_by.values():
+        for r in rs:
+            if r["method"] == "verified_name" and claims[r["om_mahalla_ids"]] > 1:
+                r["method"], r["confidence"], r["verification"], r["note"] = "ambiguous", "low", "automatic", "claimed by two Open Budget mahallas"
     cw_all, status, review = [], [], []
+    for code in sorted({dm["om_district_code"] for dm in dmap if dm["method"] in DOK}):
+        dids = [str(dm["ob_district_id"]) for dm in dmap if dm["om_district_code"] == code and dm["method"] in DOK]
+        used = {i for d in dids for r in rows_by[d] for i in str(r["om_mahalla_ids"]).split(";") if i}
+        for i, n in polys.get(code, []):
+            if i not in used:
+                gone = mg["ids"].get(i)
+                cw_all.append({"ob_quarter_id": "", "ob_title": "", "ob_district_id": dids[0], "ob_status": "", "om_district_code": code, "om_mahalla_ids": i,
+                               "om_names": n, "method": "polygon_without_ob_quarter", "confidence": "", "valid_for": "", "verification": "",
+                               "note": ("merged in 2025 into " + ", ".join(gone[0])) if gone else "no Open Budget quarter of this name"})
     for dm in dmap:
         did, code = str(dm["ob_district_id"]), dm["om_district_code"]
         W = by_d.get(did, [])
@@ -139,13 +214,13 @@ def main(names_path, mergers_path, nat=None):
         st["duplicates"] = len(dup)
         if dup:
             reasons.append(f"{len(dup)} duplicate official IDs")
-        if dm["method"] not in ("verified_name", "manually_verified"):
+        if dm["method"] not in DOK:
             reasons.append("district match: " + dm["method"])
             review.append({"kind": "district", "ob_district_id": did, "ob_district": dm["ob_district"], "ob_region": dm["ob_region"], "ob_quarter_id": "",
                            "ob_title": "", "projects": len(W), "suggested_om_id": code, "suggested_om_name": dm["om_district"], "why": dm["method"] + (": " + dm["note"] if dm["note"] else "")})
             st["projects_open"] = len(W)
         else:
-            rows = CW.match(quarters.get(did, []), W, polys.get(code, []), mg, manual, did, code)
+            rows = rows_by[did]
             cw_all += rows
             ok = {str(r["ob_quarter_id"]) for r in rows if r["method"] in ("verified_name", "manually_verified") and r["om_mahalla_ids"] and ";" not in str(r["om_mahalla_ids"])}
             n_q = Counter(w["ob_quarter_id"] for w in W)
@@ -187,6 +262,10 @@ def main(names_path, mergers_path, nat=None):
         st["status"] = "held" if reasons else "live"
         status.append(st)
 
+    # A map district is published only when every Open Budget district mapped to it passed.
+    held_codes = {s["om_district_code"] for s in status if s["status"] != "live"}
+    for s in status:
+        s["map_district_status"] = "live" if s["om_district_code"] and s["om_district_code"] not in held_codes else "held"
     write_csv(OUT_DIR / "openbudget_mahalla_crosswalk.csv", cw_all)
     write_csv(OUT_DIR / "openbudget_district_status.csv", status)
     write_csv(OUT_DIR / "openbudget_review.csv", sorted(review, key=lambda r: (r["ob_region"], r["ob_district"], -int(r["projects"]))),
@@ -200,8 +279,9 @@ def main(names_path, mergers_path, nat=None):
     for name in ("seasons.json", "envelope.json", "status.json"):
         if (nat / name).exists():
             shutil.copy(nat / name, pub / name)
-    live = [s for s in status if s["status"] == "live"]
-    summary = {"districts": len(status), "live": len(live), "held": len(status) - len(live), "winners": len(winners),
+    live = [s for s in status if s["map_district_status"] == "live"]
+    summary = {"exact_duplicates_dropped": exact_dups, "districts": len(status), "live": len(live), "held": len(status) - len(live),
+               "map_districts_live": len({s["om_district_code"] for s in live}), "winners": len(winners),
                "winners_live": sum(s["winners"] for s in live), "review_items": len(review),
                "district_match": dict(Counter(d["method"] for d in dmap)), "mahalla_match": dict(Counter(r["method"] for r in cw_all))}
     (pub / "summary.json").write_text(json.dumps(summary, indent=1))

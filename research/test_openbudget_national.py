@@ -17,6 +17,11 @@ def ok(name, cond, info=""):
 
 # District keys: look-alike Cyrillic letters, apostrophes, shaxri/shahri, kind kept.
 ok("cyrillic look-alike A", NM.dkey("Аngren shahri") == NM.dkey("Angren shahri"))
+ok("Cyrillic district = Latin district", NM.dname("Мирзо Улуғбек тумани") == NM.dname("Mirzo Ulugʻbek tumani"))
+ok("city kind kept without a space", NM.dname("Yangiyoʻlshahri") != NM.dname("Yangiyoʻl tumani") and NM.dname("Янгийўл шаҳри") == NM.dname("Yangiyoʻlshahri"))
+ok("Shahrisabz tumani is a district, not a city", NM.dname("Shahrisabz tumani") == NM.dname("Шаҳрисабз тумани") != NM.dname("Шаҳрисабз шаҳри"))
+ok("initials offered only", NM.CW.initials("Алишер Навоий", "A.Navoiy") and not NM.CW.initials("Алишер Навоий", "Navoiy"))
+ok("MFY in Cyrillic and Karakalpak w", NM.CW.norm('Соҳил" МФЙ') == NM.CW.norm("Soxil") and NM.CW.norm("Наврўз") == NM.CW.norm("Navrwz MFY"))
 ok("apostrophes", NM.dkey("Boʼka tumani") == NM.dkey("Boʻka tumani"))
 ok("shaxri = shahri", NM.dkey("Yangiyo'l shaxri") == NM.dkey("Yangiyoʻl shahri"))
 ok("city and district differ", NM.dkey("Bekobod shahri") != NM.dkey("Bekobod tumani"))
@@ -41,8 +46,10 @@ def run(winners, envelope, quarters):
     (nat / "seasons.json").write_text(json.dumps([{"id": 53, "year": 2026, "season": 1}]))
     names = [["900001", "Chigʻatoy", "1727265"], ["900002", "Navroʻz", "1727265"]]
     (tmp / "names.json").write_text(json.dumps(names)); (tmp / "mergers.json").write_text(json.dumps({"ids": {}}))
+    (tmp / "meta.json").write_text(json.dumps({"districts": {"1727265": ["Toshkent tumani", "toshkent_region", 12],
+                                                             "1727259": ["Yangiyoʻl tumani", "toshkent_region", 12]}}))
     NM.OUT_DIR = tmp
-    summ = NM.main(tmp / "names.json", tmp / "mergers.json", nat)
+    summ = NM.main(tmp / "names.json", tmp / "mergers.json", nat, tmp / "meta.json")
     with (tmp / "openbudget_district_status.csv").open() as f:
         st = {r["ob_district_id"]: r for r in csv.DictReader(f)}
     with (tmp / "openbudget_review.csv").open() as f:
@@ -70,7 +77,9 @@ s, st, rv = run(good, {"seasons": [], "districts": {}}, Q)
 ok("no published envelope: reported, not a failure", st["197"]["status"] == "live" and st["197"]["envelope"] == "not available")
 
 s, st, rv = run(good + [dict(good[0])], env_ok, Q)
-ok("duplicate official ID: held", st["197"]["status"] == "held" and st["197"]["duplicates"] == "1")
+ok("identical repeat counts once", st["197"]["status"] == "live" and s["exact_duplicates_dropped"] == 1)
+s, st, rv = run(good + [dict(good[0], granted_amount_uzs="901")], env_ok, Q)
+ok("same ID with different contents: held", st["197"]["status"] == "held" and st["197"]["duplicates"] == "1")
 
 odd = good + [dict(base, official_id="a3", ob_quarter_id="3", ob_quarter="Янги ҳаёт", granted_amount_uzs="0", deputy_project="False")]
 s, st, rv = run(odd, env_ok, Q)

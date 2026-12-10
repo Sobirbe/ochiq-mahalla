@@ -71,7 +71,7 @@ def record(p, d, e, m):
     """One project for the site: official list fields, plus detail/execution/monitoring when collected (None otherwise)."""
     last = m[-1] if m else None
     return {"id": p["official_id"], "y": int(p["year"]), "s": int(p["season"]), "cat": cat_of(d.get("category_id"), p["category"]), "cat_o": p["category"],
-            "text": p["description"], "votes": num(p["vote_count"]), "req": num(p["requested_amount_uzs"]), "grant": num(p["granted_amount_uzs"]),
+            "text": p["description"], "votes": num(p["vote_count"]), "req": num(p["requested_amount_uzs"]), "grant": num(p["granted_amount_uzs"]) or None,  # a winner listed with 0 granted: amount not published, not zero
             "status": d.get("project_status") or None, "det": bool(d), "deputy": p["deputy_project"] == "True", "partner": p["is_partnership"] == "True",
             "contract": num(e.get("contract_sum_uzs")), "paid": num(e.get("treasury_paid_uzs")), "payments": num(e.get("payments_sum_uzs")),
             "last_pay": e.get("last_payment_date") or None, "in_use": e.get("date_put_into_use") or None, "chron": bool(e.get("invest_object_id")),
@@ -81,9 +81,10 @@ def record(p, d, e, m):
 
 def build(districts, winners, details, ex, mon, cw, polys, seasons, env, retrieved, scope):
     coverage = {}
-    for ob_d, code in districts.items():
+    for code, obs in districts.items():  # one map district may hold several Open Budget districts (e.g. Namangan)
         mah, unassigned = defaultdict(list), []
-        for p in (x for x in winners if str(x["district_id"]) == ob_d):
+        for p in (x for x in winners if str(x["district_id"]) in obs):
+            ob_d = str(p["district_id"])
             rec = record(p, details.get(p["official_id"], {}), ex.get(p["official_id"], {}), sorted(mon.get(p["official_id"], []), key=lambda v: v["visit_date"] or ""))
             c = cw.get((ob_d, str(p["ob_quarter_id"])))
             if c and c["method"] in VERIFIED and c["om_mahalla_ids"] and ";" not in c["om_mahalla_ids"]:
@@ -93,15 +94,15 @@ def build(districts, winners, details, ex, mon, cw, polys, seasons, env, retriev
                 unassigned.append(rec)
         link = {}
         for (d, q), c in cw.items():
-            if d == ob_d and c["om_mahalla_ids"]:
+            if d in obs and c["om_mahalla_ids"]:
                 for i in c["om_mahalla_ids"].split(";"):
                     link[i] = {"ob": int(q), "title": c["ob_title"], "m": c["method"], "note": c["note"]}
         for c in polys:
-            if str(c["ob_district_id"]) == ob_d:
+            if str(c["ob_district_id"]) in obs:
                 link[c["om_mahalla_ids"]] = {"ob": None, "title": None, "m": "none", "note": c["note"]}
         all_p = [r for v in mah.values() for r in v] + unassigned
-        (OUT / f"{code}.json").write_text(json.dumps({"code": code, "ob_district": int(ob_d), "link": link, "projects": mah, "unassigned": unassigned,
-                                                     "envelope": env.get(ob_d, {})}, ensure_ascii=False, separators=(",", ":")))
+        (OUT / f"{code}.json").write_text(json.dumps({"code": code, "ob_districts": [int(o) for o in obs], "link": link, "projects": mah, "unassigned": unassigned,
+                                                     "envelope": {o: env.get(o, {}) for o in obs}}, ensure_ascii=False, separators=(",", ":")))
         coverage[code] = {"seasons": [f"{s['year']}-{s['season']}" for s in seasons], "first": min(s["year"] for s in seasons), "last": max(s["year"] for s in seasons),
                           "retrieved": retrieved, "scope": scope, "winners": len(all_p), "matched": sum(len(v) for v in mah.values()),
                           "details": sum(1 for r in all_p if r["det"])}
@@ -125,16 +126,28 @@ def main():
         mon = defaultdict(list)
         for r in load_gz("monitoring.csv.gz"):
             mon[r["official_id"]].append(r)
+        # The pilot (same portal, collected first) fills details the national collector has not reached yet.
+        for r in load("pilot/projects.csv"):
+            details.setdefault(r["official_id"], r)
+        for r in load("pilot/execution.csv"):
+            ex.setdefault(r["official_id"], r)
+        for r in load("pilot/monitoring.csv"):
+            if r["official_id"] not in mon or not any(v.get("visit_date") == r["visit_date"] for v in mon[r["official_id"]]):
+                mon[r["official_id"]].append(r)
         seasons = json.loads((SRC / "published/seasons.json").read_text())
         ep = SRC / "published/envelope.json"
         env = json.loads(ep.read_text())["districts"] if ep.exists() else {}
         st = json.loads((SRC / "published/status.json").read_text())
-        live = {s["ob_district_id"]: s["om_district_code"] for s in status if s["status"] == "live"}
+        live = defaultdict(list)
+        for s in status:
+            if s.get("map_district_status", s["status"]) == "live":
+                live[s["om_district_code"]].append(s["ob_district_id"])
         coverage = build(live, winners, details, ex, mon, cw, polys, seasons, env, st["last_run"][:10], "live")
         for s in status:  # held districts: listed, no figures
-            if s["status"] != "live" and s["om_district_code"] and s["om_district_code"] not in coverage:
-                coverage[s["om_district_code"]] = {"scope": "held", "winners": int(s["winners"]), "retrieved": st["last_run"][:10]}
-        meta["national"] = {"districts_live": len(live), "districts_held": sum(1 for s in status if s["status"] != "live"),
+            if s["om_district_code"] and s["om_district_code"] not in live:
+                c = coverage.setdefault(s["om_district_code"], {"scope": "held", "winners": 0, "retrieved": st["last_run"][:10]})
+                c["winners"] += int(s["winners"])
+        meta["national"] = {"districts_live": len(live), "districts_held": len({s["om_district_code"] for s in status if s["om_district_code"] and s["om_district_code"] not in live}),
                             "details_remaining": st.get("remaining")}
     else:
         projects = load("pilot/projects.csv")
@@ -150,7 +163,7 @@ def main():
         log = json.loads((SRC / "pilot/fetch_log.json").read_text())
         details = {p["official_id"]: p for p in projects}
         env = {ob: {f"{s['year']}-{s['season']}": s["district_totals"] for s in seasons if s["district_totals"] and s["district_totals"].get("totalBudgetSum")} for ob in PILOT}
-        coverage = build(PILOT, projects, details, ex, mon, cw, polys, seasons, env, log["retrieved_at"][:10], "pilot")
+        coverage = build({c: [o] for o, c in PILOT.items()}, projects, details, ex, mon, cw, polys, seasons, env, log["retrieved_at"][:10], "pilot")
     (OUT / "coverage.json").write_text(json.dumps({"districts": coverage, **meta}, ensure_ascii=False, separators=(",", ":")))
     print("budget:", {k: (v["winners"], v.get("matched")) for k, v in coverage.items()})
 

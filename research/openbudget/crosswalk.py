@@ -14,16 +14,40 @@ Only verified_name and manually_verified rows may carry mahalla-level money on t
 Usage: python3 research/openbudget/crosswalk.py NAMES_JSON MERGERS_JSON OB_DISTRICT_ID OM_DISTRICT_CODE
        (names.json and mergers.json from a site build: web/atlas/)
 """
-import csv, difflib, json, sys
+import csv, difflib, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mergers"))
 from match import norm as _norm  # noqa: E402  spelling key of the merger matcher
 
 
+KAA = str.maketrans({"ı": "i", "ә": "a", "Ә": "a", "ө": "o", "Ө": "o", "ү": "u", "Ү": "u", "ң": "n", "Ң": "n", "қ": "q", "ғ": "g"})
+
+
 def norm(s):
-    """Open Budget titles are Cyrillic: write ў as u (Latin o' becomes u in the shared key), then the shared key."""
-    return _norm(s.replace("ў", "u").replace("Ў", "U"))
+    """Open Budget titles are Cyrillic: write ў as u (Latin o' becomes u in the shared key), Karakalpak letters as
+    their Uzbek ones, drop the kind words of village and auls (OFY, QFY, "nomli"), then the shared key."""
+    s = s.replace("ў", "u").replace("Ў", "U").translate(KAA).replace('"', " ").replace("«", " ").replace("»", " ")
+    s = re.sub(r"(?i)\b(ofy|qfy|ovul fuqarolar yig.ini|nomli|м\.?\s?ф\.?\s?й\.?|m\.f\.y\.?)(?=\s|$)", " ", s)
+    s = re.sub(r"(?i)w", "u", s)  # Karakalpak Latin w = Uzbek o'/u
+    return _norm(s)
+
+
+def initials(title, name):
+    """"Алишер Навоий" and "A.Navoiy": the same last name, and the map name's initials are the first letters of the
+    other words. Only ever offered for review, never matched automatically."""
+    t = [w for w in re.split(r"[\s.]+", title) if w]
+    n = [w for w in re.split(r"[\s.]+", name) if w]
+    if len(t) < 2 or len(n) < 2 or norm(t[-1]) != norm(n[-1]):
+        return False
+    ini = [norm(w)[:1] for w in t[:-1]]
+    return all(len(w.rstrip(".")) <= 2 for w in n[:-1]) and [norm(w)[:1] for w in n[:-1]] == ini
+
+
+def keys(title):
+    """A title and, for "Name (Other name)", each of its two names: either may be the one on the map."""
+    m = re.match(r"^(.*?)\s*\(([^)]*)\)\s*$", title or "")
+    return [norm(title)] if not m else [norm(m.group(1)), norm(m.group(2))]
 
 HERE = Path(__file__).resolve().parent
 
@@ -58,7 +82,8 @@ def match(quarters, history, polys, mg, manual, ob_district, om_code):
                     receivers.setdefault(i, []).append(pid)
     rows = []
     for q in sorted(quarters, key=lambda q: q["title"]):
-        k = norm(q["title"])
+        ks = keys(q["title"])
+        k = ks[0]
         if str(q["id"]) in manual:
             mr = manual[str(q["id"])]
             rows.append({"ob_quarter_id": q["id"], "ob_title": q["title"], "ob_district_id": ob_district, "ob_status": q.get("status"),
@@ -66,7 +91,8 @@ def match(quarters, history, polys, mg, manual, ob_district, om_code):
                          "confidence": "high", "valid_for": "Open Budget list of " + (q.get("updated_at") or "")[:10],
                          "verification": f"manual: {mr['verified_by']}, {mr['verified_on']}", "note": mr["note"]})
             continue
-        hit = key.get(k, [])
+        hits = [key[x] for x in ks if x in key]
+        hit = hits[0] if len(hits) == 1 or (hits and all(h == hits[0] for h in hits)) else ([i for h in hits for i in h] if hits else [])
         method, conf, ids, note = "unmatched", "none", [], ""
         if len(hit) == 1:
             method, conf, ids = "verified_name", "high", [hit[0][0]]
@@ -78,6 +104,10 @@ def match(quarters, history, polys, mg, manual, ob_district, om_code):
             near = difflib.get_close_matches(k, list(key), n=2, cutoff=0.8)
             if len(near) == 1 and near[0][:3] == k[:3] and len(key[near[0]]) == 1:
                 method, conf, ids, note = "probable", "medium", [key[near[0]][0][0]], "spelling differs: " + key[near[0]][0][1]
+            else:
+                ini = [(i, n) for i, n in polys if initials(q["title"], n)]
+                if len(ini) == 1:
+                    method, conf, ids, note = "probable", "medium", [ini[0][0]], "initials: " + ini[0][1]
         rows.append({"ob_quarter_id": q["id"], "ob_title": q["title"], "ob_district_id": ob_district, "ob_status": q.get("status"),
                      "om_district_code": om_code, "om_mahalla_ids": ";".join(ids),
                      "om_names": ";".join(n for i, n in polys if i in ids), "method": method, "confidence": conf,

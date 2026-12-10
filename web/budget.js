@@ -43,11 +43,11 @@ window.OMBudget={panel(E){
   h('p',{class:'om-fine'},t('G‘olib bo‘lmagan tashabbuslar ochiq e’lon qilinmaydi, shuning uchun mahalla ishtirok etgan-etmagani noma’lum. Bu mablag‘ olmagan degani, lekin talab yo‘q degani emas.','Не победившие инициативы не публикуются, поэтому неизвестно, участвовала ли махалля. Это значит, что средства не выделялись, но не означает отсутствия потребности.','Initiatives that did not win are not published, so it is unknown whether the mahalla took part. It means no funding was won, not that there is no need.')),
   h('p',null,h('a',{href:'https://new.openbudget.uz/uz/initiative-budget',target:'_blank',rel:'noopener'},t('Keyingi mavsumda tashabbus berish — Ochiq budjet portali','Подать инициативу в следующем сезоне — портал «Открытый бюджет»','Submit an initiative next season — Open Budget portal'))),src);
  // ---- figures for a mahalla with winning projects
- const sum=f=>P.reduce((a,p)=>a+(p[f]||0),0),grant=sum('grant'),paidN=P.filter(p=>p.paid!=null).length,paid=sum('paid');
+ const sum=f=>P.reduce((a,p)=>a+(p[f]||0),0),grantN=P.filter(p=>p.grant!=null).length,grant=grantN?sum('grant'):null,paidN=P.filter(p=>p.paid!=null).length,paid=sum('paid');
  const by=k=>P.filter(p=>(p.status||'')===k).length,fin=by('FINISHED'),going=by('BUILDING_PROCESS')+by('DESIGNING_PROCESS')+by('NOT_STARTED'),unk=P.filter(p=>!p.status).length;
  const pop=r=>r&&r[11]?r[11][OY-2015]:null,me=pop(D.mahallas[ID]);
  const per=Object.entries(d.link).filter(([id,l])=>(l.m==='verified_name'||l.m==='manually_verified')&&D.mahallas[id]&&pop(D.mahallas[id])).map(([id])=>(d.projects[id]||[]).reduce((a,p)=>a+(p.grant||0),0)/pop(D.mahallas[id])).sort((a,b)=>a-b);
- const med=per.length?per[Math.floor(per.length/2)]:null,mine=me?grant/me:null;
+ const med=per.length?per[Math.floor(per.length/2)]:null,mine=me&&grant!=null?grant/me:null;
  const stat=(v,l,s)=>h('div',{class:'om-stat'},h('strong',null,v),h('span',null,l),s?h('small',null,s):null);
  const last=P[0];
  const cats={};P.forEach(p=>{cats[p.cat]=(cats[p.cat]||0)+(p.grant||0)});
@@ -73,7 +73,7 @@ window.OMBudget={panel(E){
  return wrap(
   h('p',{class:'om-fine'},period+' · '+t('mahalla nomi Ochiq budjetdagi ','название в «Открытом бюджете»: ','name in Open Budget: ')+'“'+L.title+'”'),
   h('div',{class:'om-stats'},
-   stat(money(grant),t('g‘olib loyihalarga ajratilgan','выделено проектам-победителям','granted to winning projects'),t('jami, ','всего, ','total, ')+period),
+   stat(money(grant),t('g‘olib loyihalarga ajratilgan','выделено проектам-победителям','granted to winning projects'),t('jami, ','всего, ','total, ')+period+(grantN<P.length?t(` · ${P.length-grantN} ta loyiha summasi e’lon qilinmagan`,` · у ${P.length-grantN} проектов сумма не опубликована`,` · amount not published for ${P.length-grantN} projects`):'')),
    stat(num(P.length,0),t('ta g‘olib loyiha','проектов-победителей','winning projects'),t(`${fin} yakunlangan · ${going} jarayonda · ${unk} holati noma’lum`,`${fin} завершено · ${going} в работе · ${unk} статус неизвестен`,`${fin} completed · ${going} in progress · ${unk} status unknown`)),
    stat(paidN?money(paid):'—',t('g‘aznachilik orqali to‘langan','оплачено через казначейство','paid through the treasury'),t(`${paidN} / ${P.length} loyiha bo‘yicha to‘lov ma’lumoti bor`,`данные об оплате есть по ${paidN} из ${P.length}`,`payment records for ${paidN} of ${P.length} projects`)),
    mine!=null?stat(money(mine),t('bir aholiga (jami davr uchun)','на жителя (за весь период)','per resident (whole period)'),med!=null?t(`tuman medianasi ${money(med)}; aholi ${OY}-yil`,`медиана района ${money(med)}; население ${OY} г.`,`district median ${money(med)}; population ${OY}`):''):null),
