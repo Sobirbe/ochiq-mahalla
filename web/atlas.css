@@ -184,3 +184,6 @@
 }
 .om-detail-value .om-detail-src .om-badge{display:inline-block}.om-detail-value .om-detail-src{display:block}
 @media (max-width:760px){.om-time{grid-template-columns:40px 1fr}.om-time .om-mode{grid-column:1/-1}}
+.om-airnow:empty{display:none}.om-airnow{margin:8px 0 12px;padding:9px 11px;background:#fff;border:1px solid var(--line);border-left:4px solid #C2410C;border-radius:3px;font-size:14px}
+.om-airnow p{margin:0 0 3px}.om-airnow-h{font-size:12.5px;font-weight:600;color:var(--muted)}.om-airnow strong{color:#9A3412}.om-airnow small{color:var(--muted);font-size:12px}
+.om-air-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#C2410C;margin-right:6px;vertical-align:1px}

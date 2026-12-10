@@ -298,12 +298,12 @@ async function syncHealth(){
 
 // "Find my mahalla by location": the browser asks the visitor for permission; coordinates stay in the browser
 // (matched against the mahalla shapes already loaded here) and are never sent to the server or written into links.
-let geoMsg='',geoLayer=null,geoHere=null,geoAcc=0;
+let geoMsg='',geoLayer=null,geoHere=null,geoAcc=0,geoPt=null;
 function geoText(code){return code===1?t('Joylashuvga ruxsat berilmadi. Brauzer sozlamalarida bu sayt uchun joylashuvni yoqishingiz yoki mahallani nomi bo‘yicha qidirishingiz mumkin.','Доступ к местоположению не разрешён. Его можно включить для этого сайта в настройках браузера или найти махаллю по названию.','Location access was not allowed. You can turn it on for this site in your browser settings, or search for the mahalla by name.')
  :code===3?t('Joylashuvni aniqlash juda uzoq davom etdi. Qayta urinib ko‘ring yoki nomi bo‘yicha qidiring.','Определение местоположения заняло слишком много времени. Попробуйте ещё раз или найдите махаллю по названию.','Finding your location took too long. Try again, or search by name.')
  :t('Joylashuvni aniqlab bo‘lmadi. Nomi bo‘yicha qidirib ko‘ring.','Не удалось определить местоположение. Попробуйте найти махаллю по названию.','Your location could not be found. Try searching by name.')}
 function setGeoMsg(m){geoMsg=m;const el=document.getElementById('geoStatus');if(el)el.textContent=m}
-function showGeo(lat,lon,acc){
+function showGeo(lat,lon,acc){geoPt=[lat,lon];
  const ll=L.latLng(lat,lon);if(geoLayer)geoLayer.remove();
  geoLayer=L.layerGroup([L.circle(ll,{radius:Math.max(acc||0,15),color:'#1C2526',weight:1,dashArray:'3 3',fillColor:'#1C2526',fillOpacity:.06,interactive:false}),
   L.circleMarker(ll,{radius:6,color:'#fff',weight:2.5,fillColor:'#1C2526',fillOpacity:1,interactive:false})]).addTo(map);
@@ -478,8 +478,31 @@ function renderDetail(){
    h('a',{class:'om-btn',href:compareHref(id)},t('Taqqoslash','Сравнить','Compare')),
    h('button',{type:'button',class:'om-btn',onclick:()=>zoomTo([i],15)},t('Yaqinlashtirish','Приблизить','Zoom in'))),
   level==='mahalla'&&window.OMReport?h('p',{class:'om-detail-report'},h('button',{type:'button',class:'om-linkbtn',onclick:e=>OMReport.open({place:V.name[i]+', '+M.districts[V.dist[i]][0],id,returnFocus:e.currentTarget})},t('Chegara, nom yoki raqamda xato bormi? Xabar bering','Ошибка в границе, названии или цифрах? Сообщите','Wrong boundary, name or figure? Tell us'))):null);
+ const pth=d.querySelector('.om-path');if(pth)pth.after(airNowBox(i));
  d.hidden=false;d.classList.toggle('is-min',sheetMin);d.setAttribute('aria-labelledby','detailName');
 }
+// Air now for the chosen place: the visitor's own point when they located themselves inside this mahalla,
+// otherwise the centre of the chosen mahalla, district or region (CAMS forecast via /api/air-now, ~45 km),
+// next to the annual satellite mean for the mahalla (or the mean of the district's or region's mahallas).
+const AIRN={},AIRQ={};let AIRA=null;
+function airNowBox(i){
+ const box=h('div',{class:'om-airnow',role:'status','aria-live':'polite'}),UG=t('mkg/m³','мкг/м³','µg/m³');
+ const ids=level==='mahalla'?[i]:V.ids.map((_,k)=>k).filter(k=>level==='tuman'?V.dist[k]===V.dist[i]:regionOf(k)===regionOf(i));
+ const mine=level==='mahalla'&&geoHere===i&&geoPt,c=mine?L.latLng(geoPt[0],geoPt[1]):boundsOf(ids).getCenter();
+ const where=mine?t('siz turgan joyda','в вашем месте','where you are'):level==='mahalla'?t('mahallada','в махалле','in this mahalla'):level==='tuman'?t('tuman markazida','в центре района','at the district centre'):t('hudud markazida','в центре региона','at the regional centre');
+ const key=c.lat.toFixed(1)+','+c.lng.toFixed(1);
+ const paint=()=>{const j=AIRN[key],p=j&&j.places&&j.places[0];
+  const ann=AIRA?(ids.length===1?AIRA[ids[0]]:(()=>{const v=ids.map(k=>AIRA[k]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})()):null;
+  if((!p||p.pm25==null)&&ann==null)return box.replaceChildren();
+  box.replaceChildren(h('p',{class:'om-airnow-h'},h('span',{class:'om-air-dot','aria-hidden':'true'}),t('Havo: PM2.5 mayda zarrachalari','Воздух: мелкие частицы PM2.5','Air: fine particles PM2.5')),
+   p&&p.pm25!=null?h('p',null,t(`Hozir (${String(j.time).slice(11,16)}) ${where}: `,`Сейчас (${String(j.time).slice(11,16)}) ${where}: `,`Now (${String(j.time).slice(11,16)}) ${where}: `),h('strong',null,Math.round(p.pm25)+' '+UG),
+    ' · '+(p.pm25>15?t(`JSSTning sutkalik me’yoridan ${num(p.pm25/15,1)} baravar yuqori`,`в ${num(p.pm25/15,1)} раза выше суточной нормы ВОЗ`,`${num(p.pm25/15,1)} times the WHO 24-hour guideline`):t('JSSTning sutkalik me’yori doirasida','в пределах суточной нормы ВОЗ','within the WHO 24-hour guideline'))+(j.stale?' '+t('(oxirgi ma’lum qiymat)','(последнее известное значение)','(last known value)'):'')):null,
+   ann!=null?h('p',{class:'om-airnow-y'},t(`Yillik o‘rtacha (sun’iy yo‘ldosh, ${ids.length===1?'mahalla':'mahallalar o‘rtachasi'}): `,`Среднегодовое (спутник, ${ids.length===1?'махалля':'среднее махаллей'}): `,`Annual mean (satellite, ${ids.length===1?'mahalla':'mean of mahallas'}): `)+num(ann,1)+' '+UG):null,
+   h('small',null,t('Joriy qiymat — CAMS prognozi (~45 km katak), har 30 daqiqada yangilanadi.','Текущее значение — прогноз CAMS (ячейка ~45 км), обновляется каждые 30 минут.','Current value: CAMS forecast (~45 km grid), refreshed every 30 minutes.'),' ',h('a',{href:'#',onclick:e=>{e.preventDefault();const l=layers.find(x=>x.id==='air_pm25');if(l){chooseLayer(l);renderPanel()}}},t('Xaritada ko‘rish','Показать на карте','Show on the map'))))};
+ if(!AIRA)file('air_pm25').then(v=>{AIRA=v;if(selected===i)paint()}).catch(()=>{});
+ if(AIRN[key]&&Date.now()-AIRN[key]._at<15*60e3)paint();
+ else{(AIRQ[key]=AIRQ[key]||fetch(`/api/air-now?lat=${c.lat.toFixed(2)}&lon=${c.lng.toFixed(2)}`).then(r=>r.json()).then(j=>{if(j&&j.places){j._at=Date.now();AIRN[key]=j}}).catch(()=>{}).finally(()=>{delete AIRQ[key]})).then(()=>{if(selected===i)paint()})}
+ paint();return box}
 
 function csv(){
  const lay=layer,rows=[['mahalla_id','mahalla','district','region',level!=='mahalla'?'unit':null,pick(lay.label)+' ('+yearLabel()+', '+unitFor(lay)+')'].filter(x=>x!==null)];
