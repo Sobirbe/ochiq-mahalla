@@ -438,7 +438,7 @@ def with_seo(html, path=None):
 
 PAGE_META = {
     'features': ('Bu saytda nimalarni ko‘rish mumkin? · Ochiq Mahalla',
-                 'Ochiq Mahalla imkoniyatlari: mahallangizni topish, havo sifati, maktabgacha yo‘l, tuman iqtisodiyoti va tashqi savdo hamda barcha ko‘rsatkichlar ro‘yxati.'),
+                 'Ochiq Mahalla imkoniyatlari: mahallangizni topish, havo sifati, maktabga piyoda yo‘l, tuman iqtisodiyoti va tashqi savdo hamda barcha ko‘rsatkichlar ro‘yxati.'),
     'guide': ('Qo‘llanma: Ochiq Mahalla’dan qanday foydalanish',
               'Sayt nima uchun kerak, mahalla pasportini qanday o‘qish, mediana, iqlim xavfi, erta ogohlantirish va boshqa atamalar — oddiy tilda.'),
     'project': ('Loyihamni xaritaga tushirish · Ochiq Mahalla',
