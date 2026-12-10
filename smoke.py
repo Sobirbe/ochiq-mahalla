@@ -9,6 +9,7 @@ import os
 import tempfile
 os.environ['DATA_DIR'] = tempfile.mkdtemp()  # build-time checks never write to the real store
 os.environ['ADMIN_TOKEN'] = ''
+os.environ['SMOKE'] = '1'  # no background air-quality refresher during build checks
 from app import app
 from openpyxl import load_workbook
 
@@ -229,6 +230,22 @@ _air = json.loads(Path('web/atlas/l/air_pm25.json').read_text()); _core = json.l
 assert len(_air) == len(_core['ids']) and sum(x is not None for x in _air) > 9000 and all(x is None or 0 < x < 300 for x in _air)
 _aj = json.loads(Path('web/atlas/air.json').read_text()); assert _aj['who'] == 5 and len(_aj['years']) >= 5
 print('air quality ok')
+import app as _appmod
+_calls = []
+def _fake(points):
+    _calls.append(len(points)); return [dict(time='2026-12-10T10:00', pm25=41.2, pm10=60.0, day_max=55.0, day_mean=44.0) for _ in points]
+_orig, _appmod._air_fetch = _appmod._air_fetch, _fake
+_appmod.AIR_CACHE.clear()
+_r = client.get('/api/air-now?regions=1'); _j = _r.get_json()
+assert _r.status_code == 200 and len(_j['places']) == 14 and _j['places'][0]['key'] and _j['places'][0]['pm25'] == 41.2
+client.get('/api/air-now?regions=1'); assert _calls == [14], _calls  # cached
+assert client.get('/api/air-now?lat=41.31&lon=69.28').get_json()['places'][0]['pm25'] == 41.2
+assert client.get('/api/air-now?lat=10&lon=10').status_code == 400
+def _down(points): raise OSError('offline')
+_appmod._air_fetch = _down; _appmod.AIR_CACHE.clear(); _appmod.AIR_FAIL.clear()
+assert client.get('/api/air-now?lat=40.1&lon=65.3').status_code == 503
+_appmod._air_fetch = _orig; _appmod.AIR_CACHE.clear(); _appmod.AIR_FAIL.clear()
+print('air now ok')
 assert client.get('/qollanma').status_code == 200 and b'data-page="guide"' in client.get('/qollanma').data
 print('guide page ok')
 _c = json.loads(Path('web/atlas/centres.json').read_text())
