@@ -1,0 +1,69 @@
+{
+ "checked_at": "2026-12-10T13:56:53.380758+00:00",
+ "pages": [
+  {
+   "page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "form_html": "<div class=\"mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between\"><div class=\"flex items-center gap-3\"><button type=\"button\" class=\"text-content-secondary inline-flex min-h-10 w-fit shrink-0 cursor-pointer items-center gap-2 rounded-sm text-sm font-medium transition-colors hover:text-(--color-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary)\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M15.8332 9.99996H4.1665M4.1665 9.99996L9.99984 15.8333M4.1665 9.99996L9.99984 4.16663\" stroke=\"currentColor\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg> Orqaga</button><h3 class=\"text-content-primary text-lg leading-tight font-bold sm:text-xl sm:leading-[30px]\">Tashabbusli budjet 2026 yil 1-Mavsum</h3></div><div class=\"flex w-fit shrink-0 items-center gap-2 sm:gap-3\"><!----><button data-v-85fce6d9=\"\" type=\"button\" class=\"base-button flex cursor-pointer items-center justify-center gap-2 border-none text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70 lg:text-base w-fit\" style=\"background-color: var(--color-bg-white); color: var(--color-text-primary); width: auto; height: 40px; padding: 0px 16px; border-radius: 8px; border: 1px solid var(--color-border-secondary); font-family: inherit; box-shadow: none;\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-4 w-4 shrink-0\"><g clip-path=\"url(#clip0_25824_8898)\"><path d=\"M9.99985 10.0003L1.94299 7.87161C1.42462 9.83354 1.63995 11.9172 2.54856 13.7317C3.45718 15.5461 4.99664 16.9667 6.87813 17.7269L9.99985 10.0003ZM9.99985 10.0003L10.0871 1.66745C8.23782 1.64808 6.43462 2.24443 4.96152 3.36258C3.48842 4.48072 2.42912 6.05712 1.95047 7.8435L9.99985 10.0003ZM18.3332 10.0003C18.3332 14.6027 14.6022 18.3337 9.99985 18.3337C5.39747 18.3337 1.66651 14.6027 1.66651 10.0003C1.66651 5.39795 5.39747 1.66699 9.99985 1.66699C14.6022 1.66699 18.3332 5.39795 18.3332 10.0003Z\" stroke=\"currentColor\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g><defs><clipPath id=\"clip0_25824_8898\"><rect width=\"20\" height=\"20\" fill=\"white\"></rect></clipPath></defs></svg><span class=\"text-content-primary text-sm\">Statistika</span></button></div></div><div class=\"dark:inset-ring-stroke-light my-6 grid grid-cols-1 items-center gap-3 rounded-xl bg-(--color-bg-primary) p-4 sm:grid-cols-2 lg:grid-cols-5 dark:inset-ring\"><div data-v-1a09a739=\"\" class=\"relative\" style=\"min-width: auto;\"><!----><div data-v-1a09a739=\"\" class=\"group relative\"><div data-v-1a09a739=\"\" class=\"pointer-events-none absolute top-1/2 left-3 flex -translate-y-1/2 items-center justify-center\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17.5 17.5L14.5834 14.5833M16.6667 9.58333C16.6667 13.4954 13.4954 16.6667 9.58333 16.6667C5.67132 16.6667 2.5 13.4954 2.5 9.58333C2.5 5.67132 5.67132 2.5 9.58333 2.5C13.4954 2.5 16.6667 5.67132 16.6667 9.58333Z\" stroke=\"#717680\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></div><input data-v-1a09a739=\"\" type=\"text\" placeholder=\"Izlash...\" autocomplete=\"off\" class=\"dark:text-content-primary dark:placeholder:text-content-muted w-full rounded-lg border-1 bg-white transition-all duration-75 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-(--color-bg-elevated) text-left border-[var(--color-border-secondary)] border-[var(--color-border-secondary)] hover:border-[var(--color-text-muted)] pr-4 pl-10\" value=\"\" style=\"height: 44px; outline: 2px solid rgba(7, 148, 85, 0); outline-offset: 0px;\"><!----><!----></div><!----></div><div data-v-c3cff791=\"\" class=\"relative\" style=\"min-width: auto; width: 100%;\"><!----><div data-v-c3cff791=\"\" class=\"relative\"><button data-v-c3cff791=\"\" type=\"button\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Variantni tanlang\" class=\"dark:text-content-primary flex w-full cursor-pointer items-center rounded-lg border bg-white text-left transition-all duration-75 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-(--color-bg-elevated) px-4 text-sm border-stroke-secondary hover:border-content-muted text-content-muted\" style=\"height: 44px; outline: 2px solid rgba(7, 148, 85, 0); outline-offset: 0px;\"><span data-v-c3cff791=\"\" class=\"block min-w-0 flex-1 truncate\">Viloyatni tanlang</span></button><!----><svg data-v-c3cff791=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 transition-transform duration-200\"><path d=\"M5 7.5L10 12.5L15 7.5\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke: var(--color-text-quaternary);\"></path></svg><!----></div><!----></div><div data-v-c3cff791=\"\" class=\"relative\" style=\"min-width: auto; width: 100%;\"><!----><div data-v-c3cff791=\"\" class=\"relative\"><button data-v-c3cff791=\"\" type=\"button\" role=\"combobox\" disabled=\"\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Variantni tanlang\" class=\"dark:text-content-primary flex w-full cursor-pointer items-center rounded-lg border bg-white text-left transition-all duration-75 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-(--color-bg-elevated) px-4 text-sm border-stroke-secondary text-content-muted\" style=\"height: 44px; outline: 2px solid rgba(7, 148, 85, 0); outline-offset: 0px;\"><span data-v-c3cff791=\"\" class=\"block min-w-0 flex-1 truncate\">Tuman/Shahar</span></button><!----><svg data-v-c3cff791=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 transition-transform duration-200\"><path d=\"M5 7.5L10 12.5L15 7.5\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"strok"
+  },
+  {
+   "filter": "Toshkent viloyati",
+   "options_found": 1,
+   "clicked": true,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53"
+  },
+  {
+   "filter": "Toshkent tumani",
+   "options_found": 1,
+   "clicked": true,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53"
+  },
+  {
+   "page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "final": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "title": "Faol tashabbuslar",
+   "links": [
+    "https://new.openbudget.uz/uz",
+    "https://new.openbudget.uz/uz/about",
+    "https://new.openbudget.uz/uz/about/contact",
+    "https://new.openbudget.uz/uz/about/legal-documents",
+    "https://new.openbudget.uz/uz/about/news",
+    "https://new.openbudget.uz/uz/about/partners",
+    "https://new.openbudget.uz/uz/about/questions",
+    "https://new.openbudget.uz/uz/about/release-calendar",
+    "https://new.openbudget.uz/uz/about/survey",
+    "https://new.openbudget.uz/uz/about/useful-information",
+    "https://new.openbudget.uz/uz/fiscal-statistics/k-mtut",
+    "https://new.openbudget.uz/uz/fiscal-statistics/regulatory-documents",
+    "https://new.openbudget.uz/uz/fiscal-statistics/release-calendar",
+    "https://new.openbudget.uz/uz/initiative-budget",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/361b6153-542d-4846-b733-44f44f2ad39a",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/48940045-7040-4553-a3fe-798ccfcfa184",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/65392e13-443b-4044-a594-f632f7278c1f",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73e625f8-a4c4-4372-9822-92fb22ef9b88",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/78338152-ebe5-49d5-87eb-6265d2c2596f",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/7d1dbec5-2e2a-4694-b1a1-994afe606807",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/82fe2512-7aae-4ecf-926a-267166ce68cd",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/a5b09bf3-147f-40a8-ae90-07367aa198c8",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/b3ea33d7-6ca6-4756-8fd6-8911d4019359",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/b8752023-4683-4df9-bfbd-f2b2bee524e5",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/eb66cd7f-d867-4393-8771-26314db90f49",
+    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/fd55ee27-3a21-4296-898c-de48e738bf0a",
+    "https://new.openbudget.uz/uz/initiative-budget/deputy-projects",
+    "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+    "https://new.openbudget.uz/uz/initiative-budget/laws",
+    "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+    "https://new.openbudget.uz/uz/initiative-budget/reports",
+    "https://new.openbudget.uz/uz/login",
+    "https://new.openbudget.uz/uz/neighborhood-budget/fund-expenditure-reports",
+    "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+    "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+    "https://new.openbudget.uz/uz/openness-organizations",
+    "https://new.openbudget.uz/uz/state-budget/finance-calendar",
+    "https://new.openbudget.uz/uz/state-budget/regulatory-documents",
+    "https://old.openbudget.uz/",
+    "mailto:info@openbudget.uz"
+   ],
+   "text": "Portal to'g'risida\nBudjet tizimi\nFiskal statistika\nMahalla budjeti\nTashabbusli budjet\nEski talqinga qaytish\n—\nQaytish\nFaol tashabbuslar\nTashabbusli budjet\nFaol tashabbuslar\nOrqaga\nTashabbusli budjet 2026 yil 1-Mavsum\nFiltrlarni tozalash\nStatistika\nToshkent viloyati\nToshkent tumani\nTurkum\nTuri\n1 - bosqich. Ro'yxatga olingan\n31.01.2026 - 20.02.2026\n(20 kun)\n2 - bosqich. Saralash\n20.02.2026 - 07.03.2026\n(15 kun)\nModeratsiya natijalari\n3 - bosqich. Targ'ibot\n07.03.2026 - 10.03.2026\n(3 kun)\n4 - bosqich. Ovoz berish\n10.03.2026 - 20.03.2026\n(10 kun)\nG'oliblar\nTashabbuslar ro'yxati\n\n15\n\nAjratilgan mablag': 23 224 000 000 so'm\n\nGʼolib deb topildi\n\nТошкент тумани\n\nID: 053474738014\n\nAjratilgan mablag'\n\n1 648 000 000 so'm\n\nQisqacha:\n\nBoshlang'inch sinflar binosini joriy ta'mirlash.Bino ichidagi eshik va romlar almashtirilishi binoning tom qismini almashtirish.Binoning ichki sinf xonalarini ta'mirlash\n\n3 971\n\n20.02.2026\n\nGʼolib deb topildi\n\nТошкент тумани\n\nID: 053454502014\n\nAjratilgan mablag'\n\n1 648 000 000 so'm\n\nQisqacha:\n\n15-SONLI UMUMIY O‘RTA TA’LIM MAKTABNI TAMIRLASH\n\n2 935\n\n02.02.2026\n\njamoatchilik nazorati\n\nТошкент тумани\n\nID: 053461622014\n\nAjratilgan mablag'\n\n1 546 372 558 so'm\n\nQisqacha:\n\nА.Навоий МФЙ Обод асосий 1000м Фирдавсий 300м Мингбулок 300 Бойтепа 5 тор 250м Бойтепа 4 тор 135м Юкори минг урик 4 ва 5- тор кучалари утиш йулаги 135м Мойкоргон утиш жойи 150м Гулзор 300м Обод 4 тор 221м Обод 2 тор 100м асфал килиш\n\n2 636\n\n05.02.2026\n\nGʼolib deb topildi\n\nТошкент тумани\n\nID: 0534"
+  }
+ ]
+}
