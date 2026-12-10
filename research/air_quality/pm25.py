@@ -1,7 +1,7 @@
 """Stage 14: satellite-derived fine particulate matter (PM2.5) for every mahalla, research use.
 
 Source: Washington University in St. Louis, Atmospheric Composition Analysis Group (ACAG), satellite-derived surface
-PM2.5, annual means on a 0.01-degree grid (CC BY 4.0), newest version in the AWS Open Data bucket satpmdata.
+PM2.5, annual means on a 0.01-degree grid (CC BY 4.0), V6.GL.03 (CNN), the single newest version, from the AWS Open Data bucket satpmdata.
 Boundaries: pdlpad/SOATO at the same revision as the rest of the project.
 For each mahalla and year: mean of the grid cells whose centres fall inside the boundary; a mahalla too small to
 contain a cell centre takes the cell under its representative point (flagged). Nothing is interpolated.
@@ -19,6 +19,7 @@ BUCKET = 'https://satpmdata.s3.amazonaws.com'  # AWS Open Data registry entry 'S
 REV = '57b7cf0b79360e37fc6e34567146b7955b1263f9'
 BOX = (55.8, 37.0, 73.3, 45.7)  # lon0, lat0, lon1, lat1
 FIRST = int(os.environ.get('FIRST_YEAR', '2015'))
+PREFIX = os.environ.get('PM_PREFIX', 'V6GL03/CNNPM25/Annual/GL/')
 
 def get(url, timeout=300):
     for k in range(4):
@@ -45,7 +46,8 @@ print('bucket objects', len(keys), flush=True)
 # annual, fine-resolution, global NetCDF files: a 12-month span YYYY01-YYYY12 and not the 0.1-degree product
 annual = {}
 for k, s in keys:
-    if not k.endswith('.nc') or re.search(r'0p10|0\.1deg|c0p10|Monthly', k, re.I): continue
+    # one consistent product only (V6.GL.03 CNN, global, 0.01 degree): mixing versions would invent trends
+    if not k.startswith(PREFIX) or not k.endswith('.nc'): continue
     m = re.search(r'((?:19|20)\d\d)01[-_]((?:19|20)\d\d)12', k)
     if not m or m.group(1) != m.group(2): continue
     y = int(m.group(1))
@@ -111,7 +113,7 @@ with (OUT / 'mahalla_pm25.csv').open('w') as f:
     for i in sorted(ids):
         f.write(i + ',' + ','.join('' if y not in res[i] else str(res[i][y]) for y in years) + ',' + ('1' if i in small else '0') + '\n')
 last = [res[i][years[-1]] for i in ids if years[-1] in res[i]]
-(OUT / 'report.json').write_text(json.dumps(dict(source='ACAG satellite-derived surface PM2.5 (V6.GL), annual mean, 0.01 degree (CC BY 4.0)', bucket=BUCKET,
+(OUT / 'report.json').write_text(json.dumps(dict(source='ACAG satellite-derived surface PM2.5 V6.GL.03 (Shen et al.), annual mean, 0.01 degree (CC BY 4.0)', prefix=PREFIX, bucket=BUCKET,
     boundary_revision=REV, years=years, files=manifest, mahallas=len(ids), single_cell=len(small),
     summary=dict(year=years[-1], median=float(np.median(last)), p10=float(np.percentile(last, 10)), p90=float(np.percentile(last, 90)), above_who_5=int(sum(1 for x in last if x > 5)))), indent=1))
 print('done', json.loads((OUT / 'report.json').read_text())['summary'], flush=True)
