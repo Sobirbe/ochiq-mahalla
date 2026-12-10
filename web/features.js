@@ -15,7 +15,7 @@ const THEMES=[['demo',['Aholi va qurilish','Население и застрой
  ['district',['Tuman iqtisodiyoti va tashqi savdo','Экономика района и внешняя торговля','District economy and foreign trade']],['future',['2035 ssenariylari','Сценарии 2035','2035 scenarios']],['warning',['Erta ogohlantirish','Раннее предупреждение','Early warning']]];
 // layers that are not passport indicators: [theme, label, levels, period, kind, map layer or link]
 const EXTRA=[
- ['demo',['Aholi soni, 1-yanvar (2015–2026, 2035-gacha prognoz)','Население на 1 января (2015–2026, прогноз до 2035)','Population, 1 January (2015–2026, projection to 2035)'],'mdr','2015–2035','allocated',{layer:'wp_pop'}],
+ ['demo',['Aholi soni, 1-yanvar (2015–{{OY}}, 2035-gacha prognoz)','Население на 1 января (2015–{{OY}}, прогноз до 2035)','Population, 1 January (2015–{{OY}}, projection to 2035)'],'mdr','2015–2035','allocated',{layer:'wp_pop'}],
  ['demo',['Aholi zichligi','Плотность населения','Population density'],'mdr','2015–2035','allocated',{layer:'wp_density'}],
  ['schools',['Maktabga 1 km piyoda yo‘l ichida yashovchi 7–13 yoshli bolalar ulushi','Доля детей 7–13 лет в 1 км пешком от школы','Children aged 7–13 within a 1 km walk of school'],'mdr','2026','model',{layer:'edu_school_1km'}],
  ['schools',['Maktabga 2 km piyoda yo‘l ichida yashovchi bolalar ulushi','В 2 км пешком от школы','Within a 2 km walk of school'],'mdr','2026','model',{layer:'edu_school_2km'}],
@@ -28,7 +28,7 @@ const EXTRA=[
  ['hazard',['Atmosfera havosi ifloslanishi (PM2.5), yillik o‘rtacha 2015–2024','Загрязнение воздуха (PM2.5), среднегодовое 2015–2024','Air pollution (PM2.5), annual mean 2015–2024'],'mdr','2015–2024','satellite',{layer:'air_pm25'}],
  ['hazard',['Havodagi PM2.5 hozir (har 30 daqiqada yangilanadi)','PM2.5 сейчас (обновляется каждые 30 минут)','PM2.5 now (refreshed every 30 minutes)'],'mdr',t('hozir','сейчас','now'),'model',{href:'/',hash:'airQ'}],
  ['district',['Eksport, import, tovar aylanmasi va savdo balansi','Экспорт, импорт, товарооборот и сальдо','Exports, imports, turnover and trade balance'],'dr','2010–2025','official',{layer:'trade_t',q:{level:'tuman'}}],
- ['district',['Tuman profili: aholi, bandlik, ish haqi, korxonalar, tibbiyot (SIAT, 2010–2026)','Профиль района: население, занятость, зарплата, предприятия, медицина (SIAT)','District profile: population, jobs, wages, firms, health (SIAT, 2010–2026)'],'dr','2010–2026','official',{href:'/tuman'}],
+ ['district',['Tuman profili: aholi, bandlik, ish haqi, korxonalar, tibbiyot (SIAT, 2010–{{OY}})','Профиль района: население, занятость, зарплата, предприятия, медицина (SIAT)','District profile: population, jobs, wages, firms, health (SIAT, 2010–{{OY}})'],'dr','2010–{{OY}}','official',{href:'/tuman'}],
  ['district',['“Og‘ir” toifadagi tumanlar (2026)','Районы категории «тяжёлые» (2026)','Districts classified as “difficult” (2026)'],'d','2026','official',{layer:'ogir_district',q:{level:'tuman'}}],
  ['warning',['Ogohlantirish signallari soni va turlari','Число и виды сигналов','Screening signals: count and types'],'mdr','2021–2025','experimental',{layer:'signals'}],
  ['warning',['Ekologik ogohlantirish sahifasi','Страница раннего предупреждения','Early warning page'],'md','2021–2025','experimental',{href:'/ogohlantirish'}]];
@@ -58,6 +58,24 @@ function catalogue(){
  return [h('p',{class:'om-ft-count'},t(`Jami ${total} ta ko‘rsatkich va xarita qatlami. Har birining yonida: qaysi darajada ko‘rish mumkin, qaysi yillar va ma’lumot turi.`,`Всего ${total} показателей и слоёв. У каждого: уровень, годы и тип данных.`,`${total} indicators and map layers in all. Each shows its level, years and kind of evidence.`)),
   ...THEMES.filter(([g])=>items[g]).map(([g,lab],k)=>h('details',{class:'om-panel om-ft-theme',open:k<2},h('summary',null,h('h3',null,pick(lab)),h('span',null,t(`${items[g].length} ta`,`${items[g].length}`,`${items[g].length}`))),
    h('ul',{class:'om-ft-list'},items[g].map(r=>row(...r)))))]}
+// When each kind of data is updated (web/atlas/freshness.json, written at build by prepare_years.py).
+function updates(){
+ const box=h('div',{class:'om-table-wrap'},h('p',{class:'om-fine'},t('Yuklanmoqda…','Загрузка…','Loading…')));
+ const D=d=>d?d.split('-').reverse().join('.'):'—';
+ fetch('/assets/atlas/freshness.json').then(r=>r.json()).then(F=>{
+  const R=[
+   [t('Havo ifloslanishi hozir (PM2.5)','Загрязнение воздуха сейчас (PM2.5)','Air pollution now (PM2.5)'),t('Har 30 daqiqada','Каждые 30 минут','Every 30 minutes'),t('Jonli: CAMS prognozi (Open-Meteo)','В реальном времени: прогноз CAMS (Open-Meteo)','Live: CAMS forecast (Open-Meteo)')],
+   [t('Rasmiy statistika (SIAT): tuman va hudud ko‘rsatkichlari, aholi, bolalar soni, mahallalar aholisi','Официальная статистика (SIAT): показатели районов и регионов, население, число детей, население махаллей','Official statistics (SIAT): district and region indicators, population, children, mahalla population'),t('Har hafta (chorshanba)','Каждую неделю (среда)','Weekly (Wednesday)'),t(`${F.siat.last_year}-yilgacha; ${D(F.siat.as_of)} holatiga`,`по ${F.siat.last_year} г.; на ${D(F.siat.as_of)}`,`to ${F.siat.last_year}; as of ${D(F.siat.as_of)}`)],
+   [t('Mahallalar soni (SIAT)','Число махаллей (SIAT)','Number of mahallas (SIAT)'),t('Har hafta (dushanba)','Каждую неделю (понедельник)','Weekly (Monday)'),t(`${F.count.last_year}-yil; ${D(F.count.as_of)} holatiga`,`${F.count.last_year} г.; на ${D(F.count.as_of)}`,`${F.count.last_year}; as of ${D(F.count.as_of)}`)],
+   [t('Tashqi savdo (eksport, import)','Внешняя торговля (экспорт, импорт)','Foreign trade (exports, imports)'),t('Har chorakda','Ежеквартально','Quarterly'),t(`${F.trade.last_year}-yilgacha; ${D(F.trade.as_of)} holatiga`,`по ${F.trade.last_year} г.; на ${D(F.trade.as_of)}`,`to ${F.trade.last_year}; as of ${D(F.trade.as_of)}`)],
+   [t('Havo ifloslanishi, yillik (PM2.5, mahallalar bo‘yicha)','Загрязнение воздуха за год (PM2.5, по махаллям)','Air pollution, annual (PM2.5, by mahalla)'),t('Har oy: yangi yil chiqsa qo‘shiladi','Ежемесячно: новый год добавляется при выходе','Monthly: a new year is added when released'),t(`${F.air.last_year}-yilgacha`,`по ${F.air.last_year} г.`,`to ${F.air.last_year}`)],
+   [t('Maktab va tibbiy yordamgacha piyoda yo‘l','Пешая доступность школ и медпомощи','Walking access to schools and health care'),t('Har oy (OpenStreetMap)','Ежемесячно (OpenStreetMap)','Monthly (OpenStreetMap)'),t(`Xarita ${D(F.access.osm)} holatiga`,`Карта на ${D(F.access.osm)}`,`Map as of ${D(F.access.osm)}`)],
+   [t('Sun’iy yo‘ldosh va iqlim ko‘rsatkichlari, ogohlantirish signallari, 2035 ssenariylari, mahalla chegaralari','Спутниковые и климатические показатели, сигналы, сценарии 2035, границы махаллей','Satellite and climate indicators, warning signals, 2035 scenarios, mahalla boundaries'),t('Yangi tadqiqot nashri bilan','С новым выпуском исследования','With each new research release'),t('Tekshirilgan nashr (2015–2025); chegaralarning yangi versiyasi chiqsa, tekshiruvga olinadi','Проверенный выпуск (2015–2025); новая версия границ ставится на проверку','Reviewed release (2015–2025); a new boundary version is flagged for review')]];
+  box.replaceChildren(h('table',{class:'om-table'},h('thead',null,h('tr',null,[t('Ma’lumot','Данные','Data'),t('Qachon tekshiriladi','Как часто проверяется','How often checked'),t('Hozirgi holat','Текущее состояние','Current state')].map(x=>h('th',{scope:'col'},x)))),
+   h('tbody',null,R.map(([a,b,c])=>h('tr',null,h('td',null,a),h('td',null,b),h('td',null,c))))))
+ }).catch(()=>box.replaceChildren(h('p',{class:'om-fine'},t('Ma’lumot yuklanmadi.','Не удалось загрузить.','Could not load.'))));
+ return h('section',{class:'om-ft-cat','aria-labelledby':'ftUpd'},h('h2',{id:'ftUpd'},t('Ma’lumotlar qachon yangilanadi','Когда обновляются данные','When the data are updated')),
+  h('p',null,t('Sayt manbalarni o‘zi tekshiradi. Yangi raqam avval tekshiruvdan o‘tadi: g‘ayrioddiy o‘zgarish bo‘lsa, saytga chiqmaydi va qo‘lda ko‘rib chiqiladi.','Сайт сам проверяет источники. Новые цифры сначала проходят проверку: необычное изменение не публикуется и уходит на ручной просмотр.','The site checks its sources itself. New figures are checked first: an unusual change is not published and goes to manual review.')),box)}
 function render(){
  const app=document.getElementById('app');chrome();
  document.title=t('Bu saytda nimalarni ko‘rish mumkin?','Что можно посмотреть на сайте?','What can you see on this site?')+' · Ochiq Mahalla';
@@ -70,6 +88,7 @@ function render(){
    h('p',{class:'om-ft-legend'},t('Belgilar: ','Обозначения: ','Labels: '),...['official','allocated','model','satellite','scenario','experimental','map'].map(k=>h('span',{class:'om-badge om-ft-badge'},pick(BADGE[k]))),
     ' ',h('a',{href:L('/qollanma')+'#terms'},t('Ular nimani bildiradi?','Что они значат?','What do they mean?'))),
    ...catalogue()),
+  updates(),
   h('section',{class:'om-panel om-ft-not'},h('h2',null,t('Bilib qo‘ying','Важно знать','Good to know')),
    h('ul',{class:'om-limits'},
     h('li',null,t('Mahallalar bo‘yicha rasmiy statistika e’lon qilinmaydi: mahalla raqamlarining ko‘pi — tuman ma’lumotidan taqsimlangan yoki model asosidagi baho.','Официальная статистика по махаллям не публикуется: большинство цифр махалли — распределённые районные данные или модельные оценки.','Official statistics are not published for mahallas: most mahalla figures are district data allocated down or modelled estimates.')),

@@ -1,0 +1,71 @@
+name: Official statistics refresh (SIAT)
+# Weekly: downloads every SIAT file the site uses (research/siat/current/raw) and compares it with the one
+# in use (research/siat_publish.py). Plausible changes, including a newly published year, are rebuilt into
+# the full site image (all build checks and smoke.py) and committed to main only if that build passes;
+# Railway then deploys them. Anything unusual, or a change that breaks the build, goes to a review branch
+# and an issue, and the site keeps the files in use.
+on:
+  schedule:
+    - cron: '23 3 * * 3'      # Wednesdays 03:23 UTC (08:23 Tashkent)
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: siat-publish
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and compare
+        id: run
+        run: |
+          set +e
+          python3 research/siat_publish.py > "$RUNNER_TEMP/report.md"
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 1 ]; then echo "SIAT could not be reached; the site keeps the files in use." >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Rebuild the whole site with the new files
+        id: build
+        if: steps.run.outputs.code == '10' || steps.run.outputs.code == '30'
+        run: |
+          set +e
+          docker build -t ochiq-mahalla-check . > "$RUNNER_TEMP/build.log" 2>&1
+          code=$?
+          set -e
+          tail -40 "$RUNNER_TEMP/build.log"
+          echo "ok=$([ $code = 0 ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        if: steps.build.outputs.ok == 'yes'
+        run: |
+          git config user.name "siat-refresh-bot"
+          git config user.email "siat-refresh-bot@users.noreply.github.com"
+          git add research/siat/current
+          git commit -F "$RUNNER_TEMP/report.md"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
+      - name: Hold for review
+        if: steps.run.outputs.code == '20' || steps.run.outputs.code == '30' || steps.build.outputs.ok == 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "siat-refresh-bot"
+          git config user.email "siat-refresh-bot@users.noreply.github.com"
+          branch="siat-review-$(date -u +%Y%m%d)-$GITHUB_RUN_ID"
+          if [ "${{ steps.build.outputs.ok }}" = "no" ]; then
+            # The site did not build with the new files: hold them all, keep main unchanged.
+            mkdir -p research/siat/pending
+            for f in $(git diff --name-only -- research/siat/current/raw); do cp "$f" research/siat/pending/; done
+            git checkout -- research/siat/current
+            { echo "The site build failed with these files, so nothing was published."; echo; echo '```'; tail -30 "$RUNNER_TEMP/build.log"; echo '```'; echo; } >> "$RUNNER_TEMP/report.md"
+          fi
+          git checkout -b "$branch"
+          git add research/siat/pending
+          git commit -F "$RUNNER_TEMP/report.md"
+          git push origin "$branch"
+          { cat "$RUNNER_TEMP/report.md"; echo; echo "New files are on branch \`$branch\` in research/siat/pending/. If they are correct, copy them to research/siat/current/raw/ and merge; otherwise close this issue."; } > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "SIAT statistics: change held for review ($(date -u +%Y-%m-%d))" --body-file "$RUNNER_TEMP/issue.md"

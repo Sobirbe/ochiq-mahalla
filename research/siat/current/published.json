@@ -1,0 +1,161 @@
+{
+ "datasets": {
+  "1191": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2026,
+   "sha256": "1a4a535e30cc6704d21882f5e823fb7f1ccc6108545e5b09f0eb840b7fd979c1",
+   "updated": "2026-12-08"
+  },
+  "1362": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "241a4537fe9fbd5a09f73e0cc80ff56365d13a6397a9ca9483bafb634048f1d5",
+   "updated": "2026-12-08"
+  },
+  "1409": {
+   "change": "initial reviewed snapshot (research/siat/20261207)",
+   "last_year": 2025,
+   "sha256": "a656c7829715084547b845dcc1747d391531385e9ee009cb67781bd4a97f3ddb",
+   "updated": "2026-12-07"
+  },
+  "1413": {
+   "change": "initial reviewed snapshot (research/siat/20261207)",
+   "last_year": 2025,
+   "sha256": "14a53b6e99a4907cc8b6ff1d02b974a4e748ffbbbaf359413e92756d81f18e0f",
+   "updated": "2026-12-07"
+  },
+  "1418": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "aa4e6271f2bc76c5d3cbe43d67f11b020d8feb200ad0c3c25374040899ccb5fd",
+   "updated": "2026-12-08"
+  },
+  "1420": {
+   "change": "initial reviewed snapshot (research/siat/20261207)",
+   "last_year": 2025,
+   "sha256": "9fff89c54a5803817b245706322846531afd77f553f158ec313ba8f790180e9a",
+   "updated": "2026-12-07"
+  },
+  "1432": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "5a09bc29ebe9f8b2538a04674ede94388625d5f492265e90e7cdbbbf7771eccc",
+   "updated": "2026-12-08"
+  },
+  "1875": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "a87992765a60b20c5d39790b08b140cdbfba37e942d060afbb3d0e78a9cded92",
+   "updated": "2026-12-08"
+  },
+  "1905": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "ea0e606e1768b7c8a76056af29b6a94dc648ff8a3ab9773bbc0dfbffca07e4d7",
+   "updated": "2026-12-08"
+  },
+  "1907": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "032f54502f974031fece364d7f16190a9e54401dcfc6a07e4b5721609c3f7152",
+   "updated": "2026-12-08"
+  },
+  "223": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "37cb5d97298e3f67dd6b8049403a56ee52769aec705ab47c91e9168bbea9c025",
+   "updated": "2026-12-08"
+  },
+  "238": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "e020661e9904fe30a6dcf26fd556c30ef2485c39c7b937933f4fb73593ec09d6",
+   "updated": "2026-12-08"
+  },
+  "239": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "1c9cf3b6ec0b7dba44eb854484e7f0d3dcb71286936a906b376e7fca3caca8e7",
+   "updated": "2026-12-08"
+  },
+  "246": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2026,
+   "sha256": "8de1fe14f63fa17992deacefe050204c665cbc41ed036e8ee9055bb7974b351f",
+   "updated": "2026-12-08"
+  },
+  "256": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2026,
+   "sha256": "3b2bebc11fa5193e9159bc97bb569a158a4d93962f8590fefcbe784ee2184e91",
+   "updated": "2026-12-08"
+  },
+  "259": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "6db270531385360462de4d16cc8ff410cf117efdd74ba86ae0ff30d0b5d9b005",
+   "updated": "2026-12-08"
+  },
+  "2631": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "f1cc08ba7c4d4cff8c488452a26aa4afe08fe606a5962618b6d816d30774e866",
+   "updated": "2026-12-08"
+  },
+  "2706": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "22bf03933aa012ee313342845e80621142601d508c5583c1c36b7dbde1962324",
+   "updated": "2026-12-08"
+  },
+  "2837": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2026,
+   "sha256": "16f3b10384f0d34407b15d79d890efb01c3e24936536ebf34a81f617c253a11b",
+   "updated": "2026-12-08"
+  },
+  "2838": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2026,
+   "sha256": "80a409a93a4f775fee13e09780be3b75f5db4af75f07c7d5bd1ad790590e40cc",
+   "updated": "2026-12-08"
+  },
+  "2846": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "59805fe78ecd38b779a3e0d17a7017678d82bb885b69eeb6a741692297ee9c4f",
+   "updated": "2026-12-08"
+  },
+  "3414": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "91c0d53d2911b38c68507040c4679237904554afdaa49be5484307307b8a7948",
+   "updated": "2026-12-08"
+  },
+  "500": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "f7d731fe035a6324c26ee7873f2e9fd0eaf0a8a7514de334acd6e9c3c3f95cdd",
+   "updated": "2026-12-08"
+  },
+  "554": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "934a327293b2e4219077eeb2d3efe7f5dcb35f297e86c19ec742c5f9daaf848e",
+   "updated": "2026-12-08"
+  },
+  "567": {
+   "change": "initial reviewed snapshot (research/siat/20261208)",
+   "last_year": 2025,
+   "sha256": "5d4f66eec1339f5c34487932fff604fd36e251fa9cd3da617a976ec89de5badd",
+   "updated": "2026-12-08"
+  },
+  "767": {
+   "change": "initial reviewed snapshot (research/siat/20261207)",
+   "last_year": 2025,
+   "sha256": "f1c15d17de214e5b08886da1cf4875581dd55d663f9cfdd8f5a04d9111dfcdf7",
+   "updated": "2026-12-07"
+  }
+ },
+ "published": "2026-12-08"
+}
