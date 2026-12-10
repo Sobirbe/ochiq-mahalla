@@ -1,6 +1,7 @@
 """Open Budget mahallas (quarters) → Ochiq Mahalla polygons, within one district (pilot).
 
 Matching, in order, always inside the same district (never by name alone):
+  manually_verified  confirmed by a person (research/openbudget/crosswalk_manual.csv: who, when, why); applied first
   verified_name   exact match after spelling normalisation (Latin/Cyrillic, apostrophes, o'/u, q/k, h/x, MFY suffixes)
                   to exactly one polygon of the district
   merged_into     the Open Budget mahalla receives polygons that a 2025 council decision merged into it
@@ -8,7 +9,7 @@ Matching, in order, always inside the same district (never by name alone):
   probable        one close spelling (similarity >= 0.85, same first three letters); needs manual review
   ambiguous       the name fits several polygons
   unmatched       no polygon fits
-Only verified_name rows may carry mahalla-level money on the site; the others stay in the review list.
+Only verified_name and manually_verified rows may carry mahalla-level money on the site; the others stay in the review list.
 
 Usage: python3 research/openbudget/crosswalk.py NAMES_JSON MERGERS_JSON OB_DISTRICT_ID OM_DISTRICT_CODE
        (names.json and mergers.json from a site build: web/atlas/)
@@ -48,9 +49,21 @@ def main(names_path, mergers_path, ob_district, om_code):
             for to in row[0]:
                 for i, n in key.get(norm(to), []):
                     receivers.setdefault(i, []).append(pid)
+    manual = {}
+    mp = HERE / "crosswalk_manual.csv"
+    if mp.exists():
+        with mp.open(encoding="utf-8") as f:
+            manual = {r["ob_quarter_id"]: r for r in csv.DictReader(f)}
     rows = []
     for q in sorted(quarters, key=lambda q: q["title"]):
         k = norm(q["title"])
+        if str(q["id"]) in manual:
+            mr = manual[str(q["id"])]
+            rows.append({"ob_quarter_id": q["id"], "ob_title": q["title"], "ob_district_id": ob_district, "ob_status": q.get("status"),
+                         "om_district_code": om_code, "om_mahalla_ids": mr["om_mahalla_id"], "om_names": mr["om_name"], "method": "manually_verified",
+                         "confidence": "high", "valid_for": "Open Budget list of " + (q.get("updated_at") or "")[:10],
+                         "verification": f"manual: {mr['verified_by']}, {mr['verified_on']}", "note": mr["note"]})
+            continue
         hit = key.get(k, [])
         method, conf, ids, note = "unmatched", "none", [], ""
         if len(hit) == 1:

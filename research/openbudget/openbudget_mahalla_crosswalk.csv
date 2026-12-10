@@ -2,7 +2,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9493,Ўрикзор,197,ACTIVE,1727265,2722072,Oʻrikzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 6945,Авлиё ота,197,ACTIVE,1727265,2722044,Avliyoota,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 6934,Айриота,197,ACTIVE,1727265,2722038,Ayriota,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 2722021 keep their own historical IDs
-6927,Алишер Навоий,197,ACTIVE,1727265,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
+6927,Алишер Навоий,197,ACTIVE,1727265,2722004,A.Navoiy,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-10",same mahalla: initial and full name
 6958,Аҳиллик,197,ACTIVE,1727265,2722025,Axillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 6962,Баҳор,197,ACTIVE,1727265,2722052,Baxor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 6967,Беруний,197,ACTIVE,1727265,2722020,Beruniy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -53,7 +53,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 6918,Ширин,197,ACTIVE,1727265,2722041,Shirin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 6929,Эъзоз,197,HISTORICAL (named by a 2021-1 project),1727265,2722010,Eʼzoz,verified_name,high,Open Budget list of ,"automatic, exact",
 9494,Янги ҳаёт,197,ACTIVE,1727265,2722070,Yangi hayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-6938,Ғишт кўприк,197,ACTIVE,1727265,2722067,gʻishkoʻprik,probable,medium,Open Budget list of 2026-12-07,automatic,spelling differs: gʻishkoʻprik
+6938,Ғишт кўприк,197,ACTIVE,1727265,2722067,gʻishkoʻprik,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-10",same mahalla: spelling
 6933,Қашқарлик,197,ACTIVE,1727265,2722066,Qashqarlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 6928,Қизғалдоқ,197,ACTIVE,1727265,2722007,Qizgʻaldoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 6959,Қир-ариқ,197,ACTIVE,1727265,2722009,Qirariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -64,7 +64,6 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 6963,Ҳасанбой,197,ACTIVE,1727265,2722051,Hasanboy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 6961,Ҳасанбой гузари,197,ACTIVE,1727265,2722049,Xasanboy guzari,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 6922,Ҳиёбон,197,ACTIVE,1727265,2722062,Hiyobon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-,,197,,1727265,2722004,A.Navoiy,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,197,,1727265,2722013,Iftixor,polygon_without_ob_quarter,,,,merged in 2025 into Xuvaydo
 ,,197,,1727265,2722014,Gulobod,polygon_without_ob_quarter,,,,"merged in 2025 into Ma'rifat, Xalimkop"
 ,,197,,1727265,2722021,Kuruvchi,polygon_without_ob_quarter,,,,merged in 2025 into Ayriota
