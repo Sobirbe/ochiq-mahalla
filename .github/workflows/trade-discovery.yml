@@ -1,0 +1,31 @@
+name: trade discovery (temporary)
+on:
+  push:
+    branches: [trade-discovery]
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p disc
+          for id in 2360 2361; do
+            for u in "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_${id}.csv" \
+                     "https://api.siat.stat.uz/sdmx/${id}/table/download/?download_format=json" \
+                     "https://api.siat.stat.uz/sdmx/${id}/table/download/?download_format=csv" \
+                     "https://api.siat.stat.uz/sdmx/${id}/table/download/?download_format=xml" \
+                     "https://api.siat.stat.uz/sdmx/${id}/?lang=en" \
+                     "https://api.siat.stat.uz/sdmx/${id}/meta/?lang=en" \
+                     "https://api.siat.stat.uz/media/uploads/sdmx/sdmx_data_${id}.json" \
+                     "https://siat.stat.uz/data/${id}/?lang=en"; do
+              f="disc/$(echo "$u" | tr -c 'A-Za-z0-9._-' '_' | cut -c1-120)"
+              curl -sS -L -m 40 -A "ochiq-mahalla-bot" -D "$f.headers" "$u" -o "$f" || echo "fail $u"
+              echo "$u $(head -c 200 "$f" | tr '\n' ' ')" >> disc/index.txt
+            done
+          done
+          ls -la disc
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add disc; git commit -m disc; git push origin HEAD:trade-discovery-out --force
