@@ -13,12 +13,13 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 OUT = pathlib.Path("research/openbudget/discovery"); OUT.mkdir(parents=True, exist_ok=True)
-SUFFIX = "_5"
+SUFFIX = "_6"
 PAGES = [
-    "https://new.openbudget.uz/uz/initiative-budget?type=INITIATIVE",
-    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+    "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+    "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
 ]
-FILTERS = {"https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53": ["Toshkent viloyati", "Toshkent tumani"]}
+FILTERS = {"https://new.openbudget.uz/uz/initiative-budget/moderation-result/53": ["Toshkent viloyati", "Toshkent tumani"],
+           "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood": ["Toshkent viloyati", "Toshkent tumani", "Авлиё ота"]}
 # Reference lists small enough to keep whole (no personal data in them).
 FULL = ("/api/v1/boards", "/api/v1/regions", "/api/v1/districts", "/api/v1/initiative-categories")
 PII = re.compile(r"phone|tel|passport|pinfl|jshshir|inn|email|token|password|author|fio|full_?name|first_?name|last_?name|middle|birth|address_?home|voter|user", re.I)
@@ -81,7 +82,7 @@ def main():
                     visited.append({"page": u, "form_html": pg.eval_on_selector("main", "e=>e.innerHTML")[:6000]})
                 except Exception as e:
                     visited.append({"page": u, "form_html_error": str(e)[:200]})
-                for label, ph in zip(FILTERS.get(u, []), ["Viloyatni tanlang", "Tuman/Shahar"]):
+                for label, ph in zip(FILTERS.get(u, []), ["Viloyatni tanlang", "Tuman/Shahar", "Mahallani tanlang"]):
                     try:
                         pg.get_by_text(ph, exact=False).first.click(timeout=5000); time.sleep(1.5)
                         opt = pg.get_by_text(label, exact=False)
@@ -95,7 +96,7 @@ def main():
                         visited.append({"filter": label, "options_found": n, "clicked": target is not None, "url": pg.url})
                     except Exception as e:
                         visited.append({"filter": label, "error": str(e)[:300]})
-                for tab in ["1 - bosqich", "2 - bosqich", "Moderatsiya natijalari", "3 - bosqich", "4 - bosqich", "G'oliblar"]:
+                for tab in ["O'tdi", "O'tmadi", "Tanlovdan o'tgan", "Tanlovdan o'tmagan", "Rad etilgan", "Qabul qilingan", "Mahalla budjet", "Tashabbusli budjet", "Boshqa tadbirlar", "Daromadlar", "Xarajatlar"]:
                     try:
                         n = pg.evaluate("""t=>{const els=[...document.querySelectorAll('button,a,div,span,li,p')].filter(e=>e.children.length<4&&(e.textContent||'').trim().startsWith(t));
                           const el=els.sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!el)return 0;(el.closest('button,a,[role=tab],li,div[class*=step],div[class*=stage]')||el).click();return els.length}""", tab)
