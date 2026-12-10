@@ -1,7 +1,7 @@
 """Stage 14: satellite-derived fine particulate matter (PM2.5) for every mahalla, research use.
 
 Source: Washington University in St. Louis, Atmospheric Composition Analysis Group (ACAG), satellite-derived surface
-PM2.5, V6.GL.02.04 annual means on a 0.01-degree grid (CC BY 4.0), read from the AWS Open Data bucket v6.gl.02.04.
+PM2.5, annual means on a 0.01-degree grid (CC BY 4.0), newest version in the AWS Open Data bucket satpmdata.
 Boundaries: pdlpad/SOATO at the same revision as the rest of the project.
 For each mahalla and year: mean of the grid cells whose centres fall inside the boundary; a mahalla too small to
 contain a cell centre takes the cell under its representative point (flagged). Nothing is interpolated.
@@ -15,7 +15,7 @@ import netCDF4
 
 OUT = Path('research/air_quality'); OUT.mkdir(parents=True, exist_ok=True)
 TMP = Path('inputs'); TMP.mkdir(exist_ok=True)
-BUCKET = 'https://s3.us-west-2.amazonaws.com/v6.gl.02.04'  # path style: the bucket name has dots
+BUCKET = 'https://satpmdata.s3.amazonaws.com'  # AWS Open Data registry entry 'SatPM2.5' (us-east-1)
 REV = '57b7cf0b79360e37fc6e34567146b7955b1263f9'
 BOX = (55.8, 37.0, 73.3, 45.7)  # lon0, lat0, lon1, lat1
 FIRST = int(os.environ.get('FIRST_YEAR', '2015'))
@@ -49,7 +49,8 @@ for k, s in keys:
     m = re.search(r'((?:19|20)\d\d)01[-_]((?:19|20)\d\d)12', k)
     if not m or m.group(1) != m.group(2): continue
     y = int(m.group(1))
-    if y >= FIRST and (y not in annual or s > annual[y][1]): annual[y] = (k, s)
+    ver = 3 if re.search(r'GL\.?0?3', k) else 2
+    if y >= FIRST and (y not in annual or (ver, s) > annual[y][2:]): annual[y] = (k, s, ver, s)
 print('annual files', {y: annual[y] for y in sorted(annual)}, flush=True)
 assert annual, 'no annual 0.01-degree files found; see bucket_listing.txt'
 
@@ -67,7 +68,7 @@ print('mahallas', len(ids), flush=True)
 # 3. per year
 res, manifest, small = {i: {} for i in ids}, {}, set()
 for y in sorted(annual):
-    key, size = annual[y]
+    key, size = annual[y][:2]
     path = TMP / f'{y}.nc'
     sha = hashlib.sha256()
     with get(BUCKET + '/' + urllib.parse.quote(key), timeout=900) as r, path.open('wb') as fo:
@@ -110,7 +111,7 @@ with (OUT / 'mahalla_pm25.csv').open('w') as f:
     for i in sorted(ids):
         f.write(i + ',' + ','.join('' if y not in res[i] else str(res[i][y]) for y in years) + ',' + ('1' if i in small else '0') + '\n')
 last = [res[i][years[-1]] for i in ids if years[-1] in res[i]]
-(OUT / 'report.json').write_text(json.dumps(dict(source='ACAG V6.GL.02.04 satellite-derived surface PM2.5, annual mean, 0.01 degree (CC BY 4.0)', bucket=BUCKET,
+(OUT / 'report.json').write_text(json.dumps(dict(source='ACAG satellite-derived surface PM2.5 (V6.GL), annual mean, 0.01 degree (CC BY 4.0)', bucket=BUCKET,
     boundary_revision=REV, years=years, files=manifest, mahallas=len(ids), single_cell=len(small),
     summary=dict(year=years[-1], median=float(np.median(last)), p10=float(np.percentile(last, 10)), p90=float(np.percentile(last, 90)), above_who_5=int(sum(1 for x in last if x > 5)))), indent=1))
 print('done', json.loads((OUT / 'report.json').read_text())['summary'], flush=True)
