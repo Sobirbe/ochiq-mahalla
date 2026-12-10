@@ -437,6 +437,8 @@ def with_seo(html, path=None):
 
 
 PAGE_META = {
+    'features': ('Bu saytda nimalarni ko‘rish mumkin? · Ochiq Mahalla',
+                 'Ochiq Mahalla imkoniyatlari: mahallangizni topish, havo sifati, maktabgacha yo‘l, tuman iqtisodiyoti va tashqi savdo hamda barcha ko‘rsatkichlar ro‘yxati.'),
     'guide': ('Qo‘llanma: Ochiq Mahalla’dan qanday foydalanish',
               'Sayt nima uchun kerak, mahalla pasportini qanday o‘qish, mediana, iqlim xavfi, erta ogohlantirish va boshqa atamalar — oddiy tilda.'),
     'project': ('Loyihamni xaritaga tushirish · Ochiq Mahalla',
@@ -476,6 +478,11 @@ def warning_page():
 @app.get('/taqqoslash')
 def compare_page():
     return insight_page('compare')
+
+@app.get('/imkoniyatlar')
+def features_page():
+    return insight_page('features')
+
 
 @app.get('/qollanma')
 def guide_page():
@@ -537,7 +544,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/saralash', '/loyiham', '/hamkorlik', '/tibbiyot-tekshiruv', '/qollanma', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/saralash', '/loyiham', '/hamkorlik', '/tibbiyot-tekshiruv', '/imkoniyatlar', '/qollanma', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]

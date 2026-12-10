@@ -7,7 +7,7 @@ const SECTION={
  atlas:'map',
  regions:'areas',region:'areas',districts:'areas',district:'areas',
  schools:'topics',kids:'topics',shortlist:'topics',project:'topics',healthmap:'topics',warning:'topics',compare:'topics',
- guide:'data',data:'data',method:'data',news:'data',about:'data'};
+ guide:'data',features:'data',data:'data',method:'data',news:'data',about:'data'};
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 function trayIds(extra){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(extra&&!ids.includes(String(extra)))ids=[...ids.slice(-3),String(extra)];return ids}
 function closeAll(except){for(const d of document.querySelectorAll('.om-dd[open]'))if(d!==except)d.open=false}
@@ -37,6 +37,7 @@ function render(opts){
   item(q('/saralash'),t('Dala tekshiruvi uchun mahallalarni saralash','Отбор махаллей для выезда','Shortlist for field visits'),page==='shortlist',t('Maktabga piyoda masofa bo‘yicha nomzodlar','Кандидаты по доступности школ','Candidates by school access')),
   item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare',t('To‘rttagacha mahallani yonma-yon solishtirish','До четырёх махаллей рядом','Up to four side by side'))]);
  const data=dd('data',t('Ma’lumotlar','Данные','Data'),[
+  item(q('/imkoniyatlar'),t('Bu saytda nimalarni ko‘rish mumkin?','Что можно посмотреть на сайте?','What can you see on this site?'),page==='features',t('Imkoniyatlar va barcha ko‘rsatkichlar ro‘yxati','Возможности и список всех показателей','What you can do, and every indicator')),
   item(q('/qollanma'),t('Qo‘llanma: saytdan qanday foydalanish','Руководство: как пользоваться сайтом','Guide: how to use the site'),page==='guide',t('Atamalar va raqamlarni tushunish','Термины и как читать цифры','Terms and how to read the numbers')),
   item(q('/yuklash'),t('Yuklab olish','Скачать','Downloads'),page==='data',t('CSV, Excel, GeoJSON · CC BY 4.0','CSV, Excel, GeoJSON · CC BY 4.0','CSV, Excel, GeoJSON · CC BY 4.0')),
   item(q('/metodologiya'),t('Metodologiya','Методология','Methodology'),page==='method',t('Ko‘rsatkichlar, manbalar, cheklovlar','Показатели, источники, ограничения','Indicators, sources, limitations')),

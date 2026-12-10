@@ -481,3 +481,19 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:15px}
 .om-tr-src p{margin:8px 0 0}
 .om-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.om-tr-ax{font-size:19px}.om-tr-figs{grid-template-columns:1fr 1fr}.om-tr-fig1 strong{font-size:21px}}
+/* /imkoniyatlar: what you can see on this site */
+.om-home-what{font-weight:600}
+.om-ft-tasks h2,.om-ft-cat h2{font-size:26px;margin:28px 0 12px}
+.om-ft-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.om-ft-card{display:flex;flex-direction:column;background:var(--plate);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.om-ft-card h3{margin:0 0 6px;font-size:18px}.om-ft-card p{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--muted)}.om-ft-card .om-btn{margin-top:auto;align-self:flex-start}
+.om-ft-count,.om-ft-legend{font-size:14px;color:var(--muted);max-width:75ch}.om-ft-legend .om-badge{margin:0 4px 4px 0}
+.om-ft-theme{margin:0 0 10px}.om-ft-theme summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;list-style:none}.om-ft-theme summary::-webkit-details-marker{display:none}
+.om-ft-theme summary::before{content:'›';display:inline-block;transition:transform .15s;font-size:20px;color:var(--muted)}.om-ft-theme[open] summary::before{transform:rotate(90deg)}
+.om-ft-theme summary h3{margin:0;font-size:19px}.om-ft-theme summary span{color:var(--muted);font-size:13px}
+.om-ft-list{list-style:none;margin:10px 0 0;padding:0}
+.om-ft-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.om-ft-name strong{display:block;font-weight:600;font-size:15px}.om-ft-meta{font-size:13px;color:var(--muted);margin-right:8px}.om-ft-badge{font-size:11.5px}
+.om-ft-open{white-space:nowrap}
+@media(max-width:900px){.om-ft-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.om-ft-cards{grid-template-columns:1fr}.om-ft-row{flex-direction:column;align-items:flex-start;gap:4px}}

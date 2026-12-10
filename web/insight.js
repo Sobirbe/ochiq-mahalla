@@ -388,7 +388,7 @@ function renderHome(){
    h('div',{class:'om-home-browse'},
     h('p',{class:'om-home-label',id:'homeBrowse'},t('Yoki ro‘yxatdan tanlang','Или выберите из списка','Or choose from the lists')),
     h('div',{class:'om-find-cascade',role:'group','aria-labelledby':'homeBrowse'},rSel,dSel,mSel)),
-   h('p',{class:'om-home-alt'},h('a',{href:'/xarita?lang='+lang},t('Butun mamlakat xaritasini ochish','Открыть карту всей страны','Open the map of the whole country')),' · ',
+   h('p',{class:'om-home-alt'},h('a',{class:'om-home-what',href:'/imkoniyatlar?lang='+lang},t('Bu saytda nimalarni ko‘rish mumkin?','Что можно посмотреть на сайте?','What can you see on this site?')),h('br'),h('a',{href:'/xarita?lang='+lang},t('Butun mamlakat xaritasini ochish','Открыть карту всей страны','Open the map of the whole country')),' · ',
     h('a',{href:'/hudud?lang='+lang},t('Hudud va tumanlar','Регионы и районы','Regions and districts')))),
   h('figure',{class:'om-home-figure'},
    h('a',{class:'om-home-map',href:'/xarita?lang='+lang+'&layer=wp_density'},
@@ -941,12 +941,14 @@ function lazy(src,name){return window[name]?Promise.resolve():new Promise((ok,er
 function tools(fn){const env={h,t,pick,num,loc,lang,M,NAMES,BYID,Q,chrome,setUrl,get,dName,dReg,D};
  const need=[fn==='project'||fn==='shortlist'?lazy('/assets/tools.js','OMTools'):0,fn!=='project'?lazy('/assets/pilot.js','OMPilot'):0];
  Promise.all(need).then(()=>{env.P=window.OMPilot?window.OMPilot(env):null;(fn==='project'||fn==='shortlist'?window.OMTools(env):env.P)[fn]()})}
-function render(){({guide,project:()=>tools('project'),shortlist:()=>tools('shortlist'),pilot:()=>tools('offer'),healthcheck:()=>tools('health'),about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions,data:renderData,news:renderNews,healthmap:renderHealthMap,schools:renderSchools})[PAGE]()}
+// /imkoniyatlar: what a visitor can see here (features.js, lazy).
+function features(){lazy('/assets/features.js','OMFeatures').then(()=>window.OMFeatures({h,t,pick,lang,M,chrome}).render())}
+function render(){({guide,features,project:()=>tools('project'),shortlist:()=>tools('shortlist'),pilot:()=>tools('offer'),healthcheck:()=>tools('health'),about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions,data:renderData,news:renderNews,healthmap:renderHealthMap,schools:renderSchools})[PAGE]()}
 async function main(){
  for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}chrome();render()});
  const g=Q.get('group');if(g&&GROUPS.some(x=>x[0]===g))group=g;
  // The home page needs the 9,471 names (~70 KB) only when someone starts typing in the search box.
- [M,NAMES,W]=await Promise.all([get('/assets/passport/meta.json'),['home','about','method','district','districts','region','regions','data','news','healthmap','shortlist','guide','pilot'].includes(PAGE)?Promise.resolve(null):get('/assets/atlas/names.json'),PAGE==='warning'?get('/assets/passport/warning.json'):Promise.resolve(null)]);
+ [M,NAMES,W]=await Promise.all([get('/assets/passport/meta.json'),['home','about','method','district','districts','region','regions','data','news','healthmap','shortlist','guide','pilot','features'].includes(PAGE)?Promise.resolve(null):get('/assets/atlas/names.json'),PAGE==='warning'?get('/assets/passport/warning.json'):Promise.resolve(null)]);
  indexNames();
  if(!(sig>=-1&&sig<5))sig=-1;if(region&&!M.regions[region])region='';
  chrome();
