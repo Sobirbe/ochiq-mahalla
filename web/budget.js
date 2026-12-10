@@ -1,0 +1,87 @@
+'use strict';
+// Tashabbusli budjet (Open Budget) on the mahalla profile. Loaded by mahalla.js; data from /assets/atlas/budget/
+// (prepare_budget.py: official records of winning initiatives, execution chronology and monitoring visits, matched to
+// mahallas by research/openbudget/crosswalk.py). Distinct states: district not collected; mahalla not in the Open Budget
+// list (merged); match not verified; no winning project; projects. Amounts are as published, in so'm.
+(function(){
+let COV=null,DATA={},loading=false;
+const CATS={roads:['Ichki yo‘llar','Внутренние дороги','Internal roads'],lighting:['Ko‘cha yoritgichlari','Уличное освещение','Street lighting'],water:['Ichimlik suvi va oqava','Питьевая вода и канализация','Drinking water and sewerage'],
+ electricity:['Elektr ta’minoti','Электроснабжение','Electricity supply'],gas:['Gaz ta’minoti','Газоснабжение','Gas supply'],schools:['Maktablar','Школы','Schools'],preschools:['Bog‘chalar','Детские сады','Preschools'],
+ education_other:['Boshqa ta’lim muassasalari','Другие учебные заведения','Other education'],health:['Tibbiyot muassasalari','Медучреждения','Health facilities'],sports:['Sport inshootlari','Спортивные объекты','Sports facilities'],
+ playgrounds:['Bolalar maydonchalari','Детские площадки','Playgrounds'],recreation:['Dam olish maskanlari','Места отдыха','Recreation'],landscaping:['Obodonlashtirish','Благоустройство','Landscaping'],
+ drainage:['Ariq va zovurlar','Арыки и дренаж','Drainage and ditches'],community:['Mahalla guzari','Махаллинский гузар','Community spaces'],cemeteries:['Qabristonlar','Кладбища','Cemeteries'],other:['Boshqa','Другое','Other']};
+const ST={FINISHED:['Yakunlangan','Завершён','Completed'],BUILDING_PROCESS:['Qurilish jarayonida','Идёт строительство','Under construction'],DESIGNING_PROCESS:['Loyihalash jarayonida','Проектирование','In design'],NOT_STARTED:['Boshlanmagan','Не начат','Not started']};
+const MON={NOT_STARTED:['boshlanmagan','не начат','not started'],STARTED:['boshlangan','начат','started'],DOCUMENTING:['hujjatlar rasmiylashtirilmoqda','оформление документов','documents being finalised'],FINISHED:['tugallangan','завершён','finished']};
+function load(code,rerender){if(loading)return;loading=true;
+ fetch('/assets/atlas/budget/coverage.json').then(r=>r.json()).then(c=>{COV=c;if(!c.districts[code]){rerender();return}
+  return fetch('/assets/atlas/budget/'+code+'.json').then(r=>r.json()).then(d=>{DATA[code]=d;rerender()})}).catch(()=>{COV={error:true};rerender()})}
+window.OMBudget={panel(E){
+ const {h,t,pick,num,lang,ID,CODE,D,OY,rerender}=E;
+ if(!COV){load(CODE,rerender);return h('section',{class:'om-panel om-bud'},h('p',{class:'om-loading'},'…'))}
+ const money=v=>v==null?'—':v>=1e12?num(v/1e12,2)+' '+t('trln so‘m','трлн сум','trn so‘m'):v>=1e9?num(v/1e9,2)+' '+t('mlrd so‘m','млрд сум','bn so‘m'):v>=1e6?num(v/1e6,1)+' '+t('mln so‘m','млн сум','mn so‘m'):num(v,0)+' '+t('so‘m','сум','so‘m');
+ const exact=v=>v==null?'—':num(v,0)+' '+t('so‘m','сум','so‘m');
+ const head=h('h2',null,t('Tashabbusli budjet — mahallangizga ajratilgan mablag‘lar','Инициативный бюджет — средства, выделенные махалле','Participatory budget — funding for your mahalla'));
+ const portal=h('a',{href:'https://new.openbudget.uz/uz/initiative-budget',target:'_blank',rel:'noopener'},t('Rasmiy manbada tekshirish','Проверить в официальном источнике','Verify at the official source'));
+ const wrap=(...x)=>h('section',{class:'om-panel om-bud','aria-labelledby':'omBudH'},head,...x);
+ head.id='omBudH';
+ if(COV.error)return wrap(h('p',{class:'om-note'},t('Ochiq budjet ma’lumotlarini yuklab bo‘lmadi. Keyinroq urinib ko‘ring.','Не удалось загрузить данные «Открытого бюджета». Попробуйте позже.','Open Budget data could not be loaded. Try again later.'),' ',portal));
+ const cov=COV.districts[CODE],d=DATA[CODE];
+ if(!cov)return wrap(h('p',null,t('Bu tuman bo‘yicha Ochiq budjet ma’lumotlari hali yig‘ilmagan. Hozircha faqat Toshkent tumani (sinov) ko‘rsatiladi; qolgan tumanlar yig‘ilmoqda.','Данные «Открытого бюджета» по этому району ещё не собраны. Пока показан только Ташкентский район (пилот); остальные собираются.','Open Budget data for this district has not been collected yet. Only Toshkent tumani (pilot) is shown so far; the other districts are being collected.')),h('p',null,portal));
+ if(!d)return wrap(h('p',{class:'om-loading'},'…'));
+ const L=d.link[ID]||{m:'none',note:''},period=`${cov.first}–${cov.last} (${cov.seasons.length} ${t('mavsum','сезонов','seasons')})`;
+ const src=h('details',{class:'om-source'},h('summary',null,t('Manba va cheklovlar','Источник и ограничения','Source and limitations')),
+  h('p',null,COV.publisher+'. '+t(`Ma’lumot ${cov.retrieved} holatiga, ${period}.`,`Данные на ${cov.retrieved}, ${period}.`,`Data as of ${cov.retrieved}, ${period}.`)),
+  h('p',null,t('Faqat g‘olib loyihalar ochiq e’lon qilinadi; taqdim etilgan, lekin g‘olib bo‘lmagan tashabbuslar ro‘yxati yo‘q. Mahallaga bog‘lash Ochiq Mahalla tomonidan nom bo‘yicha, tuman ichida bajarilgan.','Публикуются только проекты-победители; списка поданных, но не победивших инициатив нет. Привязку к махалле выполнил Ochiq Mahalla по названию внутри района.','Only winning projects are published; there is no list of initiatives that were submitted but did not win. Ochiq Mahalla matched them to mahallas by name within the district.')),
+  h('p',null,t('Ochiq Mahalla mustaqil tahliliy sayt; rasmiy ma’lumot va ovoz berish — Ochiq budjet portalida.','Ochiq Mahalla — независимый аналитический сайт; официальные данные и голосование — на портале «Открытый бюджет».','Ochiq Mahalla is an independent analysis site; official records and voting are on the Open Budget portal.'),' ',portal));
+ if(L.m==='none')return wrap(h('p',null,t('Bu mahalla Ochiq budjetning hozirgi ro‘yxatida yo‘q','Этой махалли нет в текущем списке «Открытого бюджета»','This mahalla is not in Open Budget’s current list'),(m=>m?': '+t(`2025-yilda ${m[1]} mahallasiga qo‘shilgan.`,`в 2025 г. присоединена к махалле ${m[1]}.`,`merged into ${m[1]} in 2025.`):': '+t('shu nomli mahalla topilmadi.','махалля с таким названием не найдена.','no mahalla of this name was found.'))((L.note||'').match(/merged in 2025 into (.+)/)),' ',t('Shu nom bilan e’lon qilingan eski loyihalar bo‘lsa, ular quyida yoki tuman ro‘yxatida.','Если есть старые проекты под этим названием, они ниже или в списке района.','Older projects under this name, if any, appear below or in the district list.')),src);
+ if(L.m!=='verified_name'){const n=d.unassigned.filter(p=>p.q===L.title).length;
+  return wrap(h('p',null,t(`Ochiq budjetdagi “${L.title}” mahallasi bilan mosligi hali tasdiqlanmagan`,`Соответствие махалле «${L.title}» в «Открытом бюджете» ещё не подтверждено`,`The match with “${L.title}” in Open Budget is not verified yet`)+(n?t(` (${n} ta g‘olib loyiha). Tekshirilgunicha summalar ko‘rsatilmaydi.`,` (${n} проектов-победителей). До проверки суммы не показываются.`,` (${n} winning projects). Amounts are not shown until it is checked.`):'.')),src)}
+ const P=(d.projects[ID]||[]).slice().sort((a,b)=>b.y-a.y||b.s-a.s);
+ if(!P.length)return wrap(h('p',{class:'om-bud-none'},h('strong',null,t(`${period}: g‘olib loyiha yo‘q.`,`${period}: проектов-победителей нет.`,`${period}: no winning project.`))),
+  h('p',{class:'om-fine'},t('G‘olib bo‘lmagan tashabbuslar ochiq e’lon qilinmaydi, shuning uchun mahalla ishtirok etgan-etmagani noma’lum. Bu mablag‘ olmagan degani, lekin talab yo‘q degani emas.','Не победившие инициативы не публикуются, поэтому неизвестно, участвовала ли махалля. Это значит, что средства не выделялись, но не означает отсутствия потребности.','Initiatives that did not win are not published, so it is unknown whether the mahalla took part. It means no funding was won, not that there is no need.')),
+  h('p',null,h('a',{href:'https://new.openbudget.uz/uz/initiative-budget',target:'_blank',rel:'noopener'},t('Keyingi mavsumda tashabbus berish — Ochiq budjet portali','Подать инициативу в следующем сезоне — портал «Открытый бюджет»','Submit an initiative next season — Open Budget portal'))),src);
+ // ---- figures for a mahalla with winning projects
+ const sum=f=>P.reduce((a,p)=>a+(p[f]||0),0),grant=sum('grant'),paidN=P.filter(p=>p.paid!=null).length,paid=sum('paid');
+ const by=k=>P.filter(p=>(p.status||'')===k).length,fin=by('FINISHED'),going=by('BUILDING_PROCESS')+by('DESIGNING_PROCESS')+by('NOT_STARTED'),unk=P.filter(p=>!p.status).length;
+ const pop=r=>r&&r[11]?r[11][OY-2015]:null,me=pop(D.mahallas[ID]);
+ const per=Object.entries(d.link).filter(([id,l])=>l.m==='verified_name'&&D.mahallas[id]&&pop(D.mahallas[id])).map(([id])=>(d.projects[id]||[]).reduce((a,p)=>a+(p.grant||0),0)/pop(D.mahallas[id])).sort((a,b)=>a-b);
+ const med=per.length?per[Math.floor(per.length/2)]:null,mine=me?grant/me:null;
+ const stat=(v,l,s)=>h('div',{class:'om-stat'},h('strong',null,v),h('span',null,l),s?h('small',null,s):null);
+ const last=P[0];
+ const cats={};P.forEach(p=>{cats[p.cat]=(cats[p.cat]||0)+(p.grant||0)});
+ const catRows=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+ let fc='',fs='';
+ const list=h('div');
+ const draw=()=>{const rows=P.filter(p=>(!fc||p.cat===fc)&&(!fs||(fs==='unknown'?!p.status:p.status===fs)));
+  list.replaceChildren(h('p',{class:'om-fine'},t(`${rows.length} ta loyiha`,`${rows.length} проектов`,`${rows.length} projects`)),...rows.map(p=>h('details',{class:'om-bud-p'},
+   h('summary',null,h('span',{class:'om-bud-y'},p.y+'-'+p.s),h('span',null,pick(CATS[p.cat]||CATS.other)),h('strong',null,money(p.grant)),h('em',null,p.status?pick(ST[p.status]||[p.status,p.status,p.status]):t('holati e’lon qilinmagan','статус не опубликован','status not published'))),
+   h('dl',null,
+    h('dt',null,t('Tashabbus matni (asl)','Текст инициативы (оригинал)','Initiative text (original)')),h('dd',{lang:'uz'},p.text||'—'),
+    h('dt',null,t('Rasmiy toifa','Официальная категория','Official category')),h('dd',null,p.cat_o),
+    h('dt',null,t('So‘ralgan / ajratilgan','Запрошено / выделено','Requested / granted')),h('dd',null,exact(p.req)+' / '+exact(p.grant)),
+    h('dt',null,t('Shartnoma','Договор','Contract')),h('dd',null,p.contract!=null?exact(p.contract):t('ma’lumot yo‘q','нет данных','not published')),
+    h('dt',null,t('G‘aznachilik orqali to‘langan','Оплачено через казначейство','Paid through the treasury')),h('dd',null,p.paid!=null?exact(p.paid)+(p.last_pay?' ('+t('oxirgi to‘lov ','последний платёж ','last payment ')+p.last_pay.slice(0,10)+')':''):t('ma’lumot yo‘q','нет данных','not published')),
+    p.in_use?[h('dt',null,t('Foydalanishga topshirilgan','Введён в эксплуатацию','Put into use')),h('dd',null,p.in_use.slice(0,10))]:null,
+    h('dt',null,t('Ovozlar','Голоса','Votes')),h('dd',null,p.votes==null?'—':num(p.votes,0),h('small',null,' '+t('(boshqa joydan ham ovoz berilgan bo‘lishi mumkin)','(голоса могли поступать не только от жителей)','(votes may come from outside the mahalla)'))),
+    p.deputy?[h('dt',null,t('Moliyalashtirish','Финансирование','Funding')),h('dd',null,t('deputatlar kvotasidan','из квоты депутатов','from the deputies’ quota'))]:null,
+    p.mon?[h('dt',null,t('Oxirgi rasmiy monitoring','Последний официальный мониторинг','Last official monitoring')),h('dd',null,p.mon.date+': '+pick(MON[p.mon.status]||[p.mon.status,p.mon.status,p.mon.status])+(p.mon.expected?' · '+t('kutilgan tugash: ','ожидаемое завершение: ','expected completion: ')+p.mon.expected:'')+` (${p.mon.n} ${t('ta tashrif','визитов','visits')})`)]:null,
+    h('dt',null,t('Rasmiy ID','Официальный ID','Official ID')),h('dd',null,p.id,' · ',h('a',{href:p.url,target:'_blank',rel:'noopener'},t('Rasmiy manbada tekshirish','Проверить в официальном источнике','Verify at the official source')))))))};
+ draw();
+ const sel=(label,opts,set)=>h('label',{class:'om-sl-field'},h('span',{class:'om-sl-label'},label),h('select',{onchange:e=>{set(e.target.value);draw()}},opts.map(([v,l])=>h('option',{value:v},l))));
+ return wrap(
+  h('p',{class:'om-fine'},period+' · '+t('mahalla nomi Ochiq budjetdagi ','название в «Открытом бюджете»: ','name in Open Budget: ')+'“'+L.title+'”'),
+  h('div',{class:'om-stats'},
+   stat(money(grant),t('g‘olib loyihalarga ajratilgan','выделено проектам-победителям','granted to winning projects'),t('jami, ','всего, ','total, ')+period),
+   stat(num(P.length,0),t('ta g‘olib loyiha','проектов-победителей','winning projects'),t(`${fin} yakunlangan · ${going} jarayonda · ${unk} holati noma’lum`,`${fin} завершено · ${going} в работе · ${unk} статус неизвестен`,`${fin} completed · ${going} in progress · ${unk} status unknown`)),
+   stat(paidN?money(paid):'—',t('g‘aznachilik orqali to‘langan','оплачено через казначейство','paid through the treasury'),t(`${paidN} / ${P.length} loyiha bo‘yicha to‘lov ma’lumoti bor`,`данные об оплате есть по ${paidN} из ${P.length}`,`payment records for ${paidN} of ${P.length} projects`)),
+   mine!=null?stat(money(mine),t('bir aholiga (jami davr uchun)','на жителя (за весь период)','per resident (whole period)'),med!=null?t(`tuman medianasi ${money(med)}; aholi ${OY}-yil`,`медиана района ${money(med)}; население ${OY} г.`,`district median ${money(med)}; population ${OY}`):''):null),
+  h('p',null,t('Eng so‘nggi g‘olib loyiha: ','Последний проект-победитель: ','Latest winning project: '),h('strong',null,last.y+'-'+last.s+', '+pick(CATS[last.cat]||CATS.other)+', '+money(last.grant)),' — ',last.status?pick(ST[last.status]):t('holati e’lon qilinmagan','статус не опубликован','status not published')),
+  h('p',{class:'om-fine'},t('“Ajratilgan” — g‘olib loyihaga tasdiqlangan summa; “to‘langan” — g‘aznachilikdagi haqiqiy to‘lov. Ikkalasi bir xil emas.','«Выделено» — сумма, утверждённая проекту-победителю; «оплачено» — фактические платежи казначейства. Это разные величины.','“Granted” is the amount approved for a winning project; “paid” is the actual treasury payment. They are not the same.')),
+  h('details',{class:'om-bud-more'},h('summary',null,t('Batafsil ko‘rish va tahlil qilish','Подробнее и анализ','Explore and analyse')),
+   h('div',{class:'om-bud-cats'},h('h3',null,t('Yo‘nalishlar bo‘yicha','По направлениям','By sector')),h('ul',{class:'om-bars om-bars-static'},catRows.map(([k,v])=>h('li',null,h('span',{class:'om-bar-label'},pick(CATS[k]||CATS.other)),h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill',style:`width:${(100*v/grant).toFixed(1)}%`})),h('span',{class:'om-bar-value'},money(v)+' · '+num(100*v/grant,0)+'%'))))),
+   h('div',{class:'om-filters'},sel(t('Yo‘nalish','Направление','Sector'),[['',t('Hammasi','Все','All')],...catRows.map(([k])=>[k,pick(CATS[k]||CATS.other)])],v=>fc=v),
+    sel(t('Holati','Статус','Status'),[['',t('Hammasi','Все','All')],...Object.keys(ST).map(k=>[k,pick(ST[k])]),['unknown',t('E’lon qilinmagan','Не опубликован','Not published')]],v=>fs=v)),
+   list),
+  src);
+}};
+})();

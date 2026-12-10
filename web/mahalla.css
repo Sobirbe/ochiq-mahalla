@@ -197,3 +197,18 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Source Serif 4',Georg
 .om-idn summary{cursor:pointer}.om-idn p{margin:6px 0 0}.om-hcounts{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}.om-hcounts p{margin:2px 0}
 .om-backlink{margin:0 0 6px}.om-backlink a{font-weight:600}.om-sig-val small{font-weight:400;color:var(--muted)}
 .om-warnline{color:#8A4B00}
+/* Tashabbusli budjet panel (budget.js) */
+.om-bud h2{font-size:22px;margin:0 0 6px}.om-bud .om-stats{margin:10px 0}.om-bud-none{margin:8px 0}
+.om-bud-p{border-top:1px solid var(--line);padding:6px 0}.om-bud-p summary{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto auto;gap:4px 12px;cursor:pointer;align-items:baseline}
+.om-bud-p summary em{color:var(--muted);font-style:normal;font-size:13px}.om-bud-y{color:var(--muted);font-variant-numeric:tabular-nums}
+.om-bud-p dl{display:grid;grid-template-columns:minmax(8em,14em) minmax(0,1fr);gap:4px 12px;margin:8px 0 4px;font-size:14px}.om-bud-p dt{color:var(--muted)}.om-bud-p dd{margin:0}
+.om-bud-more>summary{cursor:pointer;font-weight:600;margin:8px 0}.om-bud-cats h3{font-size:16px;margin:8px 0}
+@media (max-width:600px){.om-bud-p summary{grid-template-columns:4em minmax(0,1fr)}.om-bud-p summary strong,.om-bud-p summary em{grid-column:2}.om-bud-p dl{grid-template-columns:1fr}}
+.om-bud .om-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.om-bud .om-stat{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.om-bud .om-stat strong{font-size:22px;line-height:1.15}.om-bud .om-stat span{font-size:14px}.om-bud .om-stat small{font-size:12px;color:var(--muted)}
+.om-bud .om-bars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.om-bud .om-bars li{display:grid;grid-template-columns:minmax(9em,14em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.om-bud .om-bar-track{height:10px;background:#ECE7DA;border-radius:2px;overflow:hidden}.om-bud .om-bar-fill{display:block;height:100%;background:var(--accent)}
+.om-bud .om-filters{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.om-bud .om-sl-field{display:flex;flex-direction:column;gap:3px;font-size:13px}
+@media (max-width:600px){.om-bud .om-bars li{grid-template-columns:1fr auto}.om-bud .om-bar-track{grid-column:1/-1;grid-row:2}}

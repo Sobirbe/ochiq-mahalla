@@ -171,3 +171,16 @@ are never transferred to the new units, and the populations of merged mahallas a
 Indicators of the `district` group have one value per district. They are ranked among districts (each counted
 once), shown on the profile in a separate "economic context" section and never in the mahalla strengths and
 weaknesses; the map opens them at district level.
+
+## Tashabbusli budjet (Open Budget)
+`research/openbudget/` holds the source discovery (public portal API, `OPENBUDGET_DISCOVERY_REPORT.md`,
+`openbudget_verified_endpoints.json`), the pilot collection for Toshkent tumani (`ingest_pilot.py`, `pilot/`), the
+crosswalk from Open Budget mahallas (`quarterId`) to the historical polygons (`crosswalk.py`; only exact name matches
+within the district carry money) and the national collection (`ingest.py`, workflow `openbudget-national.yml`,
+data on the `openbudget-data` branch, one request per second, personal and banking fields never kept).
+`prepare_budget.py` builds `web/atlas/budget/coverage.json` and one file per collected district; the mahalla profile
+loads `web/budget.js`, which shows granted, paid, project status and monitoring for the selected mahalla, with
+separate states for "district not collected", "not in the Open Budget list", "match not verified" and "no winning
+project" (losing initiatives are not published, so participation is unknown). Only the pilot district is collected
+for the site so far; `smoke.py` checks that every collected project is either on a verified mahalla or listed as
+unassigned.

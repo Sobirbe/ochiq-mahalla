@@ -48,6 +48,10 @@ COPY prepare_trade.py .
 RUN python prepare_trade.py
 COPY prepare_health_check.py .
 RUN python prepare_health_check.py
+COPY research/openbudget/pilot research/openbudget/pilot
+COPY research/openbudget/openbudget_mahalla_crosswalk.csv research/openbudget/
+COPY prepare_budget.py .
+RUN python prepare_budget.py
 COPY prepare_years.py .
 RUN python prepare_years.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
