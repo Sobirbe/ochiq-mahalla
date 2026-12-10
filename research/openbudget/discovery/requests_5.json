@@ -1,0 +1,3026 @@
+{
+ "checked_at": "2026-12-10T13:59:50.106433+00:00",
+ "requests": [
+  {
+   "url": "https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget?type=INITIATIVE",
+   "query": "",
+   "post": "",
+   "keys": [
+    "id",
+    "matcher",
+    "matcher.dynamic",
+    "matcher.static",
+    "matcher.wildcard",
+    "prerendered",
+    "timestamp"
+   ],
+   "sample": {
+    "id": "1d205f4c-d378-4026-9ff6-efd08a65830c",
+    "timestamp": 1796906405667,
+    "matcher": {
+     "static": {},
+     "wildcard": {},
+     "dynamic": {}
+    },
+    "prerendered": []
+   },
+   "bytes": 151
+  },
+  {
+   "url": "https://chatbot.imv.uz/anim/bot_icon.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget?type=INITIATIVE",
+   "query": "",
+   "post": "",
+   "keys": [
+    "assets",
+    "ddd",
+    "fr",
+    "h",
+    "ip",
+    "layers",
+    "layers.[].ao",
+    "layers.[].bm",
+    "layers.[].ddd",
+    "layers.[].ind",
+    "layers.[].ip",
+    "layers.[].ks",
+    "layers.[].ks.a",
+    "layers.[].ks.a.a",
+    "layers.[].ks.a.ix",
+    "layers.[].ks.a.k",
+    "layers.[].ks.a.k[] (len 3)",
+    "layers.[].ks.a.l",
+    "layers.[].ks.o",
+    "layers.[].ks.o.a",
+    "layers.[].ks.o.ix",
+    "layers.[].ks.o.k",
+    "layers.[].ks.p",
+    "layers.[].ks.p.a",
+    "layers.[].ks.p.ix",
+    "layers.[].ks.p.k",
+    "layers.[].ks.p.k[] (len 3)",
+    "layers.[].ks.p.l",
+    "layers.[].ks.r",
+    "layers.[].ks.r.a",
+    "layers.[].ks.r.ix",
+    "layers.[].ks.r.k",
+    "layers.[].ks.s",
+    "layers.[].ks.s.a",
+    "layers.[].ks.s.ix",
+    "layers.[].ks.s.k",
+    "layers.[].ks.s.k[] (len 3)",
+    "layers.[].ks.s.l",
+    "layers.[].nm",
+    "layers.[].op",
+    "layers.[].shapes",
+    "layers.[].shapes.[].bm",
+    "layers.[].shapes.[].cix",
+    "layers.[].shapes.[].hd",
+    "layers.[].shapes.[].it",
+    "layers.[].shapes.[].it.[].hd",
+    "layers.[].shapes.[].it.[].ind",
+    "layers.[].shapes.[].it.[].ix",
+    "layers.[].shapes.[].it.[].ks",
+    "layers.[].shapes.[].it.[].ks.a",
+    "layers.[].shapes.[].it.[].ks.ix",
+    "layers.[].shapes.[].it.[].ks.k",
+    "layers.[].shapes.[].it.[].ks.k.c",
+    "layers.[].shapes.[].it.[].ks.k.i",
+    "layers.[].shapes.[].it.[].ks.k.i.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.i[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.o",
+    "layers.[].shapes.[].it.[].ks.k.o.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.o[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.v",
+    "layers.[].shapes.[].it.[].ks.k.v.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.v[] (len 4)",
+    "layers.[].shapes.[].it.[].mn",
+    "layers.[].shapes.[].it.[].nm",
+    "layers.[].shapes.[].it.[].ty",
+    "layers.[].shapes.[].it[] (len 3)",
+    "layers.[].shapes.[].ix",
+    "layers.[].shapes.[].mn",
+    "layers.[].shapes.[].nm",
+    "layers.[].shapes.[].np",
+    "layers.[].shapes.[].ty",
+    "layers.[].shapes[] (len 1)",
+    "layers.[].sr",
+    "layers.[].st",
+    "layers.[].ty",
+    "layers[] (len 6)",
+    "markers",
+    "nm",
+    "op",
+    "v",
+    "w"
+   ],
+   "sample": {
+    "v": "5.8.1",
+    "fr": 30,
+    "ip": 0,
+    "op": 240,
+    "w": 660,
+    "h": 660,
+    "nm": "Comp 1",
+    "ddd": 0,
+    "assets": [],
+    "layers": [
+     {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Shape Layer 5",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 100,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         278.166,
+         383.847
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         -50.834,
+         53.847
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 0,
+        "k": [
+         130.585,
+         130.585
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "shapes": [
+       {
+        "ty": "gr",
+        "it": [
+         {
+          "ind": 0,
+          "ty": "sh",
+          "ix": 1,
+          "ks": {
+           "a": 0,
+           "k": {
+            "i": [
+             [
+              19.364,
+              0
+             ],
+             [
+              0,
+              -19.364
+             ]
+            ],
+            "o": [
+             [
+              -19.364,
+              0
+             ],
+             [
+              0,
+              19.364
+             ]
+            ],
+            "v": [
+             [
+              0,
+              -35.062
+             ],
+             [
+              -35.062,
+              0
+             ]
+            ],
+            "c": true
+           },
+           "ix": 2
+          },
+          "nm": "Path 1",
+          "mn": "ADBE Vector Shape - Group",
+          "hd": false
+         },
+         {
+          "ty": "fl",
+          "c": {
+           "a": 0,
+           "k": [
+            0.725490196078,
+            0.846274521772
+           ],
+           "ix": 4
+          },
+          "o": {
+           "a": 0,
+           "k": 100,
+           "ix": 5
+          },
+          "r": 1,
+          "bm": 0,
+          "nm": "Fill 1",
+          "mn": "ADBE Vector Graphic - Fill",
+          "hd": false
+         }
+        ],
+        "nm": "Ellipse 1",
+        "np": 3,
+        "cix": 2,
+        "bm": 0,
+        "ix": 1,
+        "mn": "ADBE Vector Group",
+        "hd": false
+       }
+      ],
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     },
+     {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 3,
+      "nm": "Null 1",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 0,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         330,
+         330
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         50,
+         50
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 1,
+        "k": [
+         {
+          "i": {
+           "x": [
+            0.833,
+            0.833
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.196,
+            0.204
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 0,
+          "s": [
+           100,
+           100
+          ]
+         },
+         {
+          "i": {
+           "x": [
+            0,
+            0
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.098,
+            0.102
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 3.156,
+          "s": [
+           100,
+           100
+          ]
+         }
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     }
+    ],
+    "markers": []
+   },
+   "bytes": 19217
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/boards",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget?type=INITIATIVE",
+   "query": "",
+   "post": "",
+   "keys": [
+    "boards",
+    "boards.[].accept_end_date",
+    "boards.[].accept_start_date",
+    "boards.[].can_grant_edit_permission",
+    "boards.[].deputy_end_date",
+    "boards.[].deputy_limit_amount",
+    "boards.[].deputy_min_votes",
+    "boards.[].deputy_start_date",
+    "boards.[].edit_permission_end_date",
+    "boards.[].equipment_initiatives_max_amount",
+    "boards.[].icon",
+    "boards.[].id",
+    "boards.[].initiatives_count",
+    "boards.[].initiatives_max_amount",
+    "boards.[].is_active",
+    "boards.[].partnership_budget",
+    "boards.[].partnership_end_date",
+    "boards.[].partnership_refund_end_date",
+    "boards.[].partnership_refund_start_date",
+    "boards.[].partnership_used_budget",
+    "boards.[].promotion_end_date",
+    "boards.[].promotion_start_date",
+    "boards.[].review_end_date",
+    "boards.[].review_start_date",
+    "boards.[].season",
+    "boards.[].stage",
+    "boards.[].title",
+    "boards.[].title_lang",
+    "boards.[].title_lang.en",
+    "boards.[].title_lang.kr",
+    "boards.[].title_lang.ru",
+    "boards.[].title_lang.uz_cyr",
+    "boards.[].title_lang.uz_lat",
+    "boards.[].total_amount",
+    "boards.[].total_debt",
+    "boards.[].type",
+    "boards.[].voting_end_date",
+    "boards.[].voting_start_date",
+    "boards.[].year",
+    "boards[] (len 19)",
+    "count"
+   ],
+   "sample": {
+    "count": 19,
+    "boards": [
+     {
+      "id": 56,
+      "title": "Mening bog'im",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "",
+      "total_amount": 0,
+      "total_debt": 0,
+      "type": "MY_GARDEN",
+      "year": 2027,
+      "season": 1,
+      "partnership_end_date": "2027-04-20T23:59:59+05:00",
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 440000000,
+      "equipment_initiatives_max_amount": 440000000,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 0,
+      "accept_start_date": "2027-04-01T00:00:00+05:00",
+      "accept_end_date": "2027-04-10T23:59:59+05:00",
+      "review_start_date": "2027-04-11T00:00:00+05:00",
+      "review_end_date": "2027-04-20T23:59:59+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2027-04-21T00:00:00+05:00",
+      "voting_end_date": "2027-04-30T23:59:59+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "PREPARE",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": "2027-04-20T23:59:59+05:00",
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 55,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 3441934130056,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2026,
+      "season": 2,
+      "partnership_end_date": "2026-08-21T18:00:00+05:00",
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 1648000000,
+      "equipment_initiatives_max_amount": 824000000,
+      "deputy_limit_amount": 1648000000,
+      "partnership_budget": 502652854775,
+      "partnership_used_budget": 0,
+      "initiatives_count": 23551,
+      "accept_start_date": "2026-07-15T00:00:00+05:00",
+      "accept_end_date": "2026-08-03T23:59:59+05:00",
+      "review_start_date": "2026-08-04T00:00:00+05:00",
+      "review_end_date": "2026-08-18T23:59:59+05:00",
+      "promotion_start_date": "2026-08-19T00:00:00+05:00",
+      "promotion_end_date": "2026-08-21T23:59:59+05:00",
+      "voting_start_date": "2026-08-22T00:00:00+05:00",
+      "voting_end_date": "2026-08-31T23:59:59+05:00",
+      "deputy_start_date": "2026-09-01T00:00:00+05:00",
+      "deputy_end_date": "2026-09-10T23:59:59+05:00",
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": "2026-08-18T20:10:59+05:00",
+      "can_grant_edit_permission": false
+     }
+    ]
+   },
+   "full": {
+    "count": 19,
+    "boards": [
+     {
+      "id": 56,
+      "title": "Mening bog'im",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "",
+      "total_amount": 0,
+      "total_debt": 0,
+      "type": "MY_GARDEN",
+      "year": 2027,
+      "season": 1,
+      "partnership_end_date": "2027-04-20T23:59:59+05:00",
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 440000000,
+      "equipment_initiatives_max_amount": 440000000,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 0,
+      "accept_start_date": "2027-04-01T00:00:00+05:00",
+      "accept_end_date": "2027-04-10T23:59:59+05:00",
+      "review_start_date": "2027-04-11T00:00:00+05:00",
+      "review_end_date": "2027-04-20T23:59:59+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2027-04-21T00:00:00+05:00",
+      "voting_end_date": "2027-04-30T23:59:59+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "PREPARE",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": "2027-04-20T23:59:59+05:00",
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 55,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 3441934130056,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2026,
+      "season": 2,
+      "partnership_end_date": "2026-08-21T18:00:00+05:00",
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 1648000000,
+      "equipment_initiatives_max_amount": 824000000,
+      "deputy_limit_amount": 1648000000,
+      "partnership_budget": 502652854775,
+      "partnership_used_budget": 0,
+      "initiatives_count": 23551,
+      "accept_start_date": "2026-07-15T00:00:00+05:00",
+      "accept_end_date": "2026-08-03T23:59:59+05:00",
+      "review_start_date": "2026-08-04T00:00:00+05:00",
+      "review_end_date": "2026-08-18T23:59:59+05:00",
+      "promotion_start_date": "2026-08-19T00:00:00+05:00",
+      "promotion_end_date": "2026-08-21T23:59:59+05:00",
+      "voting_start_date": "2026-08-22T00:00:00+05:00",
+      "voting_end_date": "2026-08-31T23:59:59+05:00",
+      "deputy_start_date": "2026-09-01T00:00:00+05:00",
+      "deputy_end_date": "2026-09-10T23:59:59+05:00",
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": "2026-08-18T20:10:59+05:00",
+      "can_grant_edit_permission": false
+     },
+     {
+      "id": 54,
+      "title": "Mening Bog'im",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 52000000000,
+      "total_debt": 0,
+      "type": "MY_GARDEN",
+      "year": 2026,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 250000000,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 250000000,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 610,
+      "accept_start_date": "2026-04-01T00:00:00+05:00",
+      "accept_end_date": "2026-04-10T23:59:59+05:00",
+      "review_start_date": "2026-04-11T00:00:00+05:00",
+      "review_end_date": "2026-04-20T23:59:59+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2026-04-21T00:00:00+05:00",
+      "voting_end_date": "2026-04-30T23:59:59+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 53,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 3274246549406,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2026,
+      "season": 1,
+      "partnership_end_date": "2026-03-10T17:59:59+05:00",
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 1648000000,
+      "equipment_initiatives_max_amount": 824000000,
+      "deputy_limit_amount": 1648000000,
+      "partnership_budget": 506000000000,
+      "partnership_used_budget": 0,
+      "initiatives_count": 21049,
+      "accept_start_date": "2026-02-01T00:00:00.083+05:00",
+      "accept_end_date": "2026-02-20T23:59:59.735+05:00",
+      "review_start_date": "2026-02-21T00:00:00.281+05:00",
+      "review_end_date": "2026-03-07T23:59:59.735+05:00",
+      "promotion_start_date": "2026-03-08T00:00:00.735+05:00",
+      "promotion_end_date": "2026-03-10T23:59:59+05:00",
+      "voting_start_date": "2026-03-11T00:00:00.735+05:00",
+      "voting_end_date": "2026-03-20T23:59:59.735+05:00",
+      "deputy_start_date": "2026-03-21T00:00:00+05:00",
+      "deputy_end_date": "2026-03-31T23:59:59+05:00",
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 52,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 3337762000000,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2025,
+      "season": 2,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 1500000000,
+      "equipment_initiatives_max_amount": 1500000000,
+      "deputy_limit_amount": 1500000000,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 22263,
+      "accept_start_date": "2025-07-15T00:00:00.735+05:00",
+      "accept_end_date": "2025-08-03T23:59:59.735+05:00",
+      "review_start_date": "2025-08-04T00:00:00.735+05:00",
+      "review_end_date": "2025-08-18T23:59:59.735+05:00",
+      "promotion_start_date": "2025-08-19T00:00:00.735+05:00",
+      "promotion_end_date": "2025-08-21T23:59:59+05:00",
+      "voting_start_date": "2025-08-22T00:00:00.735+05:00",
+      "voting_end_date": "2025-08-31T23:59:59.735+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 51,
+      "title": "Mening Bog'im",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 52000000000,
+      "total_debt": 0,
+      "type": "MY_GARDEN",
+      "year": 2025,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 570,
+      "accept_start_date": "2025-04-05T05:00:00+05:00",
+      "accept_end_date": "2025-04-14T23:59:59+05:00",
+      "review_start_date": "2025-04-15T00:00:00+05:00",
+      "review_end_date": "2025-04-22T19:59:59+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2025-04-22T20:00:00+05:00",
+      "voting_end_date": "2025-04-30T18:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 50,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 3359784000000,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2025,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 28399,
+      "accept_start_date": "2025-02-01T00:00:00.735+05:00",
+      "accept_end_date": "2025-02-20T23:59:59.735+05:00",
+      "review_start_date": "2025-02-21T00:00:00.735+05:00",
+      "review_end_date": "2025-03-07T00:00:00.735+05:00",
+      "promotion_start_date": "2025-03-08T00:00:00.735+05:00",
+      "promotion_end_date": "2025-03-10T23:59:59+05:00",
+      "voting_start_date": "2025-03-11T00:00:00.735+05:00",
+      "voting_end_date": "2025-03-20T23:59:59.735+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 49,
+      "title": "Mening Bog'cham",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 397550040800,
+      "total_debt": 0,
+      "type": "KINDERGARDEN",
+      "year": 2024,
+      "season": 0,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 451,
+      "accept_start_date": "2024-10-14T23:00:00+05:00",
+      "accept_end_date": "2024-10-14T23:00:00+05:00",
+      "review_start_date": "2024-10-14T23:00:00+05:00",
+      "review_end_date": "2024-10-14T23:00:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2024-10-15T10:00:00+05:00",
+      "voting_end_date": "2024-10-25T10:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 48,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 2271719000000,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2024,
+      "season": 2,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 27474,
+      "accept_start_date": "2024-07-06T00:00:00+05:00",
+      "accept_end_date": "2024-07-26T00:00:00+05:00",
+      "review_start_date": "2024-07-26T00:00:00+05:00",
+      "review_end_date": "2024-08-15T00:00:00+05:00",
+      "promotion_start_date": "2024-08-15T00:00:00.723+05:00",
+      "promotion_end_date": "2024-08-22T00:00:00.91+05:00",
+      "voting_start_date": "2024-08-22T00:00:00+05:00",
+      "voting_end_date": "2024-09-01T00:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 33,
+      "title": "Mening Bog'im",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 52000000000,
+      "total_debt": 0,
+      "type": "MY_GARDEN",
+      "year": 2024,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 789,
+      "accept_start_date": "2024-06-10T10:00:00+05:00",
+      "accept_end_date": "2024-06-20T18:00:00+05:00",
+      "review_start_date": "2024-06-20T18:00:00+05:00",
+      "review_end_date": "2024-06-27T10:30:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2024-06-27T10:30:00+05:00",
+      "voting_end_date": "2024-07-07T10:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 32,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 3390465783000,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2024,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 35575,
+      "accept_start_date": "2024-02-01T12:00:00+05:00",
+      "accept_end_date": "2024-02-22T00:00:00+05:00",
+      "review_start_date": "2024-02-22T00:00:00+05:00",
+      "review_end_date": "2024-03-16T00:00:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2024-03-16T00:00:00+05:00",
+      "voting_end_date": "2024-04-04T23:59:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 34,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 457360119874,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2023,
+      "season": 0,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 569,
+      "accept_start_date": "2024-06-11T19:25:59.735+05:00",
+      "accept_end_date": "2024-06-30T19:25:59.735+05:00",
+      "review_start_date": "2024-07-11T19:25:59.735+05:00",
+      "review_end_date": "2024-07-31T19:25:59.735+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2024-07-31T19:25:59.735+05:00",
+      "voting_end_date": "2024-08-10T19:25:59.735+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 31,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 1424373806304,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2023,
+      "season": 2,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 49464,
+      "accept_start_date": "2023-07-17T10:00:00+05:00",
+      "accept_end_date": "2023-08-07T10:00:00+05:00",
+      "review_start_date": "2023-08-07T10:00:00+05:00",
+      "review_end_date": "2023-08-27T10:00:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2023-08-27T10:00:00+05:00",
+      "voting_end_date": "2023-09-16T10:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 2,
+      "title": "Mening yo'lim",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 412400000000,
+      "total_debt": 0,
+      "type": "MY_ROAD",
+      "year": 2023,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 10317,
+      "accept_start_date": "2023-04-17T10:00:00+05:00",
+      "accept_end_date": "2023-04-27T18:00:00+05:00",
+      "review_start_date": "2023-04-27T18:00:00+05:00",
+      "review_end_date": "2023-04-27T18:00:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2023-04-27T18:00:00+05:00",
+      "voting_end_date": "2023-05-07T18:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 1,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "tashabbus_-owst20a4g",
+      "total_amount": 2882889000000,
+      "total_debt": 322647000000,
+      "type": "INITIATIVE",
+      "year": 2023,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 55970,
+      "accept_start_date": "2023-02-06T00:00:00+05:00",
+      "accept_end_date": "2023-02-26T05:00:00+05:00",
+      "review_start_date": "2023-02-26T00:00:00+05:00",
+      "review_end_date": "2023-03-18T00:00:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2023-03-18T11:00:00+05:00",
+      "voting_end_date": "2023-04-07T11:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 44,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "",
+      "total_amount": 1419044000000,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2022,
+      "season": 2,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 61566,
+      "accept_start_date": "2022-07-15T05:00:00+05:00",
+      "accept_end_date": "2022-08-03T05:00:00+05:00",
+      "review_start_date": "2022-08-04T05:00:00+05:00",
+      "review_end_date": "2022-08-23T05:00:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2022-08-24T05:00:00+05:00",
+      "voting_end_date": "2022-09-17T05:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 46,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "",
+      "total_amount": 1201280714090,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2022,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 69699,
+      "accept_start_date": "2022-02-01T05:00:00+05:00",
+      "accept_end_date": "2022-02-22T05:00:00+05:00",
+      "review_start_date": "2022-02-23T05:00:00+05:00",
+      "review_end_date": "2022-03-04T05:00:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2022-03-05T05:00:00+05:00",
+      "voting_end_date": "2022-04-01T05:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 45,
+      "title": "Mening yo'lim",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "",
+      "total_amount": 272709624000,
+      "total_debt": 0,
+      "type": "MY_ROAD",
+      "year": 2022,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 9212,
+      "accept_start_date": "2022-04-04T05:00:00+05:00",
+      "accept_end_date": "2022-04-19T05:00:00+05:00",
+      "review_start_date": "2022-04-19T05:00:00+05:00",
+      "review_end_date": "2022-04-19T05:00:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2022-04-20T05:00:00+05:00",
+      "voting_end_date": "2022-04-29T05:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     },
+     {
+      "id": 47,
+      "title": "Tashabbusli budjet",
+      "title_lang": {
+       "ru": "",
+       "en": "",
+       "uz_lat": "",
+       "uz_cyr": "",
+       "kr": ""
+      },
+      "icon": "",
+      "total_amount": 530501000000,
+      "total_debt": 0,
+      "type": "INITIATIVE",
+      "year": 2021,
+      "season": 1,
+      "partnership_end_date": null,
+      "partnership_refund_start_date": null,
+      "partnership_refund_end_date": null,
+      "initiatives_max_amount": 0,
+      "equipment_initiatives_max_amount": 0,
+      "deputy_limit_amount": 0,
+      "partnership_budget": 0,
+      "partnership_used_budget": 0,
+      "initiatives_count": 41125,
+      "accept_start_date": "2021-07-01T05:00:00+05:00",
+      "accept_end_date": "2021-07-31T05:00:00+05:00",
+      "review_start_date": "2021-08-01T05:00:00+05:00",
+      "review_end_date": "2021-08-12T05:00:00+05:00",
+      "promotion_start_date": null,
+      "promotion_end_date": null,
+      "voting_start_date": "2021-08-13T05:00:00+05:00",
+      "voting_end_date": "2021-09-02T05:00:00+05:00",
+      "deputy_start_date": null,
+      "deputy_end_date": null,
+      "stage": "FINAL",
+      "deputy_min_votes": 0,
+      "is_active": true,
+      "edit_permission_end_date": null,
+      "can_grant_edit_permission": true
+     }
+    ]
+   },
+   "bytes": 20721
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/contact-info",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget?type=INITIATIVE",
+   "query": "",
+   "post": "",
+   "keys": [
+    "address",
+    "email",
+    "latitude",
+    "longitude",
+    "phone",
+    "pressure_phone",
+    "social_links",
+    "social_links.[].name",
+    "social_links.[].url",
+    "social_links[] (len 6)",
+    "transport",
+    "website",
+    "working_hours"
+   ],
+   "sample": {
+    "phone": "<redacted>",
+    "pressure_phone": "<redacted>",
+    "email": "<redacted>",
+    "website": "https://new.openbudget.uz/oz",
+    "social_links": [
+     {
+      "name": "X",
+      "url": "https://x.com/minecofinuz"
+     },
+     {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/minfinuzb"
+     }
+    ],
+    "address": "100017, Toşkent ş., Istiqlol köçasi 29",
+    "transport": "Mustaqillik maydoni metro bekati,\nMustaqillik maydoni, Avtobus №97, №58, №37, №44, №155, №148, №28\nMarşrut: 8, 129",
+    "working_hours": "Duşanba-Juma: 09:00 - 18:00\nTuşlik: 13:00 - 14:00\nDam oliş kunlari: şanba-yakşanba, bayram kunlari",
+    "latitude": 41.316664,
+    "longitude": 69.271778
+   },
+   "bytes": 998
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/survey/public/changes/summary?source=WEB",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget?type=INITIATIVE",
+   "query": "source=WEB",
+   "post": "",
+   "keys": [],
+   "sample": {},
+   "bytes": 2
+  },
+  {
+   "url": "https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "id",
+    "matcher",
+    "matcher.dynamic",
+    "matcher.static",
+    "matcher.wildcard",
+    "prerendered",
+    "timestamp"
+   ],
+   "sample": {
+    "id": "1d205f4c-d378-4026-9ff6-efd08a65830c",
+    "timestamp": 1796906405667,
+    "matcher": {
+     "static": {},
+     "wildcard": {},
+     "dynamic": {}
+    },
+    "prerendered": []
+   },
+   "bytes": 151
+  },
+  {
+   "url": "https://chatbot.imv.uz/anim/bot_icon.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "assets",
+    "ddd",
+    "fr",
+    "h",
+    "ip",
+    "layers",
+    "layers.[].ao",
+    "layers.[].bm",
+    "layers.[].ddd",
+    "layers.[].ind",
+    "layers.[].ip",
+    "layers.[].ks",
+    "layers.[].ks.a",
+    "layers.[].ks.a.a",
+    "layers.[].ks.a.ix",
+    "layers.[].ks.a.k",
+    "layers.[].ks.a.k[] (len 3)",
+    "layers.[].ks.a.l",
+    "layers.[].ks.o",
+    "layers.[].ks.o.a",
+    "layers.[].ks.o.ix",
+    "layers.[].ks.o.k",
+    "layers.[].ks.p",
+    "layers.[].ks.p.a",
+    "layers.[].ks.p.ix",
+    "layers.[].ks.p.k",
+    "layers.[].ks.p.k[] (len 3)",
+    "layers.[].ks.p.l",
+    "layers.[].ks.r",
+    "layers.[].ks.r.a",
+    "layers.[].ks.r.ix",
+    "layers.[].ks.r.k",
+    "layers.[].ks.s",
+    "layers.[].ks.s.a",
+    "layers.[].ks.s.ix",
+    "layers.[].ks.s.k",
+    "layers.[].ks.s.k[] (len 3)",
+    "layers.[].ks.s.l",
+    "layers.[].nm",
+    "layers.[].op",
+    "layers.[].shapes",
+    "layers.[].shapes.[].bm",
+    "layers.[].shapes.[].cix",
+    "layers.[].shapes.[].hd",
+    "layers.[].shapes.[].it",
+    "layers.[].shapes.[].it.[].hd",
+    "layers.[].shapes.[].it.[].ind",
+    "layers.[].shapes.[].it.[].ix",
+    "layers.[].shapes.[].it.[].ks",
+    "layers.[].shapes.[].it.[].ks.a",
+    "layers.[].shapes.[].it.[].ks.ix",
+    "layers.[].shapes.[].it.[].ks.k",
+    "layers.[].shapes.[].it.[].ks.k.c",
+    "layers.[].shapes.[].it.[].ks.k.i",
+    "layers.[].shapes.[].it.[].ks.k.i.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.i[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.o",
+    "layers.[].shapes.[].it.[].ks.k.o.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.o[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.v",
+    "layers.[].shapes.[].it.[].ks.k.v.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.v[] (len 4)",
+    "layers.[].shapes.[].it.[].mn",
+    "layers.[].shapes.[].it.[].nm",
+    "layers.[].shapes.[].it.[].ty",
+    "layers.[].shapes.[].it[] (len 3)",
+    "layers.[].shapes.[].ix",
+    "layers.[].shapes.[].mn",
+    "layers.[].shapes.[].nm",
+    "layers.[].shapes.[].np",
+    "layers.[].shapes.[].ty",
+    "layers.[].shapes[] (len 1)",
+    "layers.[].sr",
+    "layers.[].st",
+    "layers.[].ty",
+    "layers[] (len 6)",
+    "markers",
+    "nm",
+    "op",
+    "v",
+    "w"
+   ],
+   "sample": {
+    "v": "5.8.1",
+    "fr": 30,
+    "ip": 0,
+    "op": 240,
+    "w": 660,
+    "h": 660,
+    "nm": "Comp 1",
+    "ddd": 0,
+    "assets": [],
+    "layers": [
+     {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Shape Layer 5",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 100,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         278.166,
+         383.847
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         -50.834,
+         53.847
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 0,
+        "k": [
+         130.585,
+         130.585
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "shapes": [
+       {
+        "ty": "gr",
+        "it": [
+         {
+          "ind": 0,
+          "ty": "sh",
+          "ix": 1,
+          "ks": {
+           "a": 0,
+           "k": {
+            "i": [
+             [
+              19.364,
+              0
+             ],
+             [
+              0,
+              -19.364
+             ]
+            ],
+            "o": [
+             [
+              -19.364,
+              0
+             ],
+             [
+              0,
+              19.364
+             ]
+            ],
+            "v": [
+             [
+              0,
+              -35.062
+             ],
+             [
+              -35.062,
+              0
+             ]
+            ],
+            "c": true
+           },
+           "ix": 2
+          },
+          "nm": "Path 1",
+          "mn": "ADBE Vector Shape - Group",
+          "hd": false
+         },
+         {
+          "ty": "fl",
+          "c": {
+           "a": 0,
+           "k": [
+            0.725490196078,
+            0.846274521772
+           ],
+           "ix": 4
+          },
+          "o": {
+           "a": 0,
+           "k": 100,
+           "ix": 5
+          },
+          "r": 1,
+          "bm": 0,
+          "nm": "Fill 1",
+          "mn": "ADBE Vector Graphic - Fill",
+          "hd": false
+         }
+        ],
+        "nm": "Ellipse 1",
+        "np": 3,
+        "cix": 2,
+        "bm": 0,
+        "ix": 1,
+        "mn": "ADBE Vector Group",
+        "hd": false
+       }
+      ],
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     },
+     {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 3,
+      "nm": "Null 1",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 0,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         330,
+         330
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         50,
+         50
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 1,
+        "k": [
+         {
+          "i": {
+           "x": [
+            0.833,
+            0.833
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.196,
+            0.204
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 0,
+          "s": [
+           100,
+           100
+          ]
+         },
+         {
+          "i": {
+           "x": [
+            0,
+            0
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.098,
+            0.102
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 3.156,
+          "s": [
+           100,
+           100
+          ]
+         }
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     }
+    ],
+    "markers": []
+   },
+   "bytes": 19217
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/regions",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "count",
+    "regions",
+    "regions.[].id",
+    "regions.[].title",
+    "regions[] (len 14)"
+   ],
+   "sample": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     }
+    ],
+    "count": 14
+   },
+   "full": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     },
+     {
+      "id": 13,
+      "title": "Buxoro viloyati"
+     },
+     {
+      "id": 4,
+      "title": "Jizzax viloyati"
+     },
+     {
+      "id": 5,
+      "title": "Qashqadaryo viloyati"
+     },
+     {
+      "id": 6,
+      "title": "Navoiy viloyati"
+     },
+     {
+      "id": 7,
+      "title": "Namangan viloyati"
+     },
+     {
+      "id": 8,
+      "title": "Samarqand viloyati"
+     },
+     {
+      "id": 9,
+      "title": "Surxondaryo viloyati"
+     },
+     {
+      "id": 10,
+      "title": "Sirdaryo viloyati"
+     },
+     {
+      "id": 14,
+      "title": "Toshkent viloyati"
+     },
+     {
+      "id": 11,
+      "title": "Fargʼona viloyati"
+     },
+     {
+      "id": 12,
+      "title": "Xorazm viloyati"
+     },
+     {
+      "id": 1,
+      "title": "Toshkent shahri"
+     }
+    ],
+    "count": 14
+   },
+   "bytes": 628
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/initiative-categories?boardId=53",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "boardId=53",
+   "post": "",
+   "keys": [
+    "count",
+    "initiative_categories",
+    "initiative_categories.[].board_types",
+    "initiative_categories.[].board_types[] (len 4)",
+    "initiative_categories.[].id",
+    "initiative_categories.[].is_active",
+    "initiative_categories.[].is_equipable",
+    "initiative_categories.[].organization_type",
+    "initiative_categories.[].title",
+    "initiative_categories[] (len 20)"
+   ],
+   "sample": {
+    "initiative_categories": [
+     {
+      "id": 1,
+      "title": "Мактабгача таълим муассасаларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "KINDERGARDEN",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 2,
+      "title": "Умумтаълим мактабларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "SCHOOL",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     }
+    ],
+    "count": 20
+   },
+   "full": {
+    "initiative_categories": [
+     {
+      "id": 1,
+      "title": "Мактабгача таълим муассасаларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "KINDERGARDEN",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 2,
+      "title": "Умумтаълим мактабларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "SCHOOL",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 3,
+      "title": "Мусиқа ва мактабдан ташқари ташкилотларни таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "MUSIC",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 4,
+      "title": "Бошқа таълим муассасаларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "OTHEREDUCATIONS",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 5,
+      "title": "Спорт муассасаларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "SPORT",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 6,
+      "title": "Соғлиқни сақлаш муассасаларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "HEALTHCARE",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 7,
+      "title": "Болалар майдончаларини (ўйингоҳларини) барпо этиш ёки таъмирлаш билан боғлиқ тадбирлар",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 8,
+      "title": "Ахоли дам олиш масканларини таъмирлаш ёки моддий-техник базасини ривожлантириш билан боғлиқ тадбирлар",
+      "organization_type": "CULTURE",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 9,
+      "title": "Кўча чироқларини ўрнатиш ёки таъмирлаш тадбирлари",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 10,
+      "title": "Дренаж ва ариқ (зовур) ларни тартибга келтириш билан боғлиқ тадбирлар",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 11,
+      "title": "Ички йўлларни (пиёдалар йўлакчаси, йўл ўтказгичлар) таъмирлаш билан боғлиқ тадбирлар",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 12,
+      "title": "Ичимлик суви ва оқава тизимини яхшилаш билан боғлиқ тадбирлар",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 13,
+      "title": "Маҳалла гузари (маҳаллада умумфойдаланишда бўлган бошқа объектлар) ни таъмирлаш-тиклаш билан боғлиқ харажатлар",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 14,
+      "title": "Қабристонларни тартибга келтириш тадбирлари",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 15,
+      "title": "Ободонлаштириш ва кўкаламзорлаштириш (туман ёки шаҳар қиёфасини ўзгартириш) билан боғлиқ тадбирлар",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 16,
+      "title": "Қонун хужжатлари билан белгиланган мезонларга мувофиқ бошқа тадбирлар",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 17,
+      "title": "Олий ўқув юртларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "organization_type": "HIGHERSCHOOL",
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "1"
+     },
+     {
+      "id": 18,
+      "title": "Табиий газ таъминоти билан боғлиқ лойиҳалар",
+      "organization_type": null,
+      "board_types": [],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 19,
+      "title": "Мактабгача таълим муассасаларини қуриш ва реконструкцияқуриш ва реконструкция тадбирлари",
+      "organization_type": "KINDERGARDEN",
+      "board_types": [
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     },
+     {
+      "id": 20,
+      "title": "Электр энергияси таъминоти билан боғлиқ тадбирлар",
+      "organization_type": null,
+      "board_types": [
+       "INITIATIVE",
+       "MY_ROAD",
+       "MY_GARDEN",
+       "KINDERGARDEN"
+      ],
+      "is_active": "1",
+      "is_equipable": "0"
+     }
+    ],
+    "count": 20
+   },
+   "bytes": 11823
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/boards/53",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "accept_end_date",
+    "accept_start_date",
+    "can_grant_edit_permission",
+    "deputy_end_date",
+    "deputy_limit_amount",
+    "deputy_min_votes",
+    "deputy_start_date",
+    "edit_permission_end_date",
+    "equipment_initiatives_max_amount",
+    "icon",
+    "id",
+    "initiatives_count",
+    "initiatives_max_amount",
+    "is_active",
+    "partnership_budget",
+    "partnership_end_date",
+    "partnership_refund_end_date",
+    "partnership_refund_start_date",
+    "partnership_used_budget",
+    "promotion_end_date",
+    "promotion_start_date",
+    "review_end_date",
+    "review_start_date",
+    "season",
+    "stage",
+    "title",
+    "title_lang",
+    "title_lang.en",
+    "title_lang.kr",
+    "title_lang.ru",
+    "title_lang.uz_cyr",
+    "title_lang.uz_lat",
+    "total_amount",
+    "total_debt",
+    "type",
+    "voting_end_date",
+    "voting_start_date",
+    "year"
+   ],
+   "sample": {
+    "id": 53,
+    "title": "Tashabbusli budjet",
+    "title_lang": {
+     "ru": "",
+     "en": "",
+     "uz_lat": "",
+     "uz_cyr": "",
+     "kr": ""
+    },
+    "icon": "tashabbus_-owst20a4g",
+    "total_amount": 3274246549406,
+    "total_debt": 0,
+    "type": "INITIATIVE",
+    "year": 2026,
+    "season": 1,
+    "partnership_end_date": "2026-03-10T17:59:59+05:00",
+    "partnership_refund_start_date": null,
+    "partnership_refund_end_date": null,
+    "initiatives_max_amount": 1648000000,
+    "equipment_initiatives_max_amount": 824000000,
+    "deputy_limit_amount": 1648000000,
+    "partnership_budget": 506000000000,
+    "partnership_used_budget": 0,
+    "initiatives_count": 21049,
+    "accept_start_date": "2026-02-01T00:00:00.083+05:00",
+    "accept_end_date": "2026-02-20T23:59:59.735+05:00",
+    "review_start_date": "2026-02-21T00:00:00.281+05:00",
+    "review_end_date": "2026-03-07T23:59:59.735+05:00",
+    "promotion_start_date": "2026-03-08T00:00:00.735+05:00",
+    "promotion_end_date": "2026-03-10T23:59:59+05:00",
+    "voting_start_date": "2026-03-11T00:00:00.735+05:00",
+    "voting_end_date": "2026-03-20T23:59:59.735+05:00",
+    "deputy_start_date": "2026-03-21T00:00:00+05:00",
+    "deputy_end_date": "2026-03-31T23:59:59+05:00",
+    "stage": "FINAL",
+    "deputy_min_votes": 0,
+    "is_active": true,
+    "edit_permission_end_date": null,
+    "can_grant_edit_permission": true
+   },
+   "bytes": 1240
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/statistics/board-budget-sum/53",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "budgetSum",
+    "debtSum",
+    "deputyBudgetSum",
+    "partnershipBudgetSum",
+    "totalBudgetSum"
+   ],
+   "sample": {
+    "budgetSum": 3028730000000,
+    "debtSum": 0,
+    "partnershipBudgetSum": 6694290450,
+    "deputyBudgetSum": 238822258956,
+    "totalBudgetSum": 3274246549406
+   },
+   "bytes": 144
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/board/53?stage=WINNER&page=0&size=12",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "stage=WINNER&page=0&size=12",
+   "post": "",
+   "keys": [
+    "content",
+    "content.[].boardId",
+    "content.[].categoryName",
+    "content.[].createdDate",
+    "content.[].deputyId",
+    "content.[].description",
+    "content.[].districtId",
+    "content.[].districtName",
+    "content.[].grantedAmount",
+    "content.[].id",
+    "content.[].images",
+    "content.[].images[] (len 2)",
+    "content.[].isPartnership",
+    "content.[].publicControlQuality",
+    "content.[].publicId",
+    "content.[].quarterId",
+    "content.[].quarterName",
+    "content.[].regionId",
+    "content.[].regionName",
+    "content.[].requestedAmount",
+    "content.[].stage",
+    "content.[].title",
+    "content.[].voteCount",
+    "content[] (len 12)",
+    "empty",
+    "first",
+    "last",
+    "number",
+    "numberOfElements",
+    "pageable",
+    "pageable.offset",
+    "pageable.pageNumber",
+    "pageable.pageSize",
+    "pageable.paged",
+    "pageable.sort",
+    "pageable.sort.empty",
+    "pageable.sort.sorted",
+    "pageable.sort.unsorted",
+    "pageable.unpaged",
+    "size",
+    "sort",
+    "sort.empty",
+    "sort.sorted",
+    "sort.unsorted",
+    "totalElements",
+    "totalPages"
+   ],
+   "sample": {
+    "content": [
+     {
+      "id": "73983503-49a7-448e-9267-e5b83ee804ed",
+      "boardId": 53,
+      "quarterName": "\"Пахталисой\"",
+      "publicId": "053462274005",
+      "title": "",
+      "stage": "WINNER",
+      "createdDate": "2026-02-06",
+      "districtName": "Кўкдала тумани",
+      "categoryName": "Ички йўлларни (пиёдалар йўлакчаси, йўл ўтказгичлар) таъмирлаш билан боғлиқ тадбирлар",
+      "isPartnership": false,
+      "deputyId": null,
+      "regionName": "Қашқадарё вилояти",
+      "description": "PAXTALISOY MFYDA JOYLASHGAN 51-MAKTABGA VA 48-MAKTABGA BORADIGAN YULGA ASFALT QOPLAMASI YOTQIZISH.",
+      "voteCount": 13386,
+      "grantedAmount": 1647540000,
+      "requestedAmount": 1647540000,
+      "publicControlQuality": null,
+      "images": [
+       "fd487887af518e9ffd7f2cd850dcacf0",
+       "fece6b0448a1b7c4f96d1cceee794930"
+      ],
+      "regionId": 5,
+      "districtId": 214,
+      "quarterId": 2392
+     },
+     {
+      "id": "425877c0-55e1-40ca-a0f3-bfc922717d96",
+      "boardId": 53,
+      "quarterName": "Ўзбекистон",
+      "publicId": "053472607008",
+      "title": "",
+      "stage": "WINNER",
+      "createdDate": "2026-02-17",
+      "districtName": "Оқдарё тумани",
+      "categoryName": "Соғлиқни сақлаш муассасаларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "isPartnership": false,
+      "deputyId": null,
+      "regionName": "Самарқанд вилояти",
+      "description": "Oqdaryo tuman 9-sonli oilaviy poliknikaga yangi bino qurish",
+      "voteCount": 13068,
+      "grantedAmount": 1600000000,
+      "requestedAmount": 1600000000,
+      "publicControlQuality": null,
+      "images": [
+       "f902307433c8182bfaa4f6097bfe7701",
+       "fe167a9da1ee4f4ffbc37381a13d619c"
+      ],
+      "regionId": 8,
+      "districtId": 102,
+      "quarterId": 4379
+     }
+    ],
+    "pageable": {
+     "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+     },
+     "pageNumber": 0,
+     "pageSize": 12,
+     "offset": 0,
+     "paged": true,
+     "unpaged": false
+    },
+    "last": false,
+    "totalPages": 183,
+    "totalElements": 2192,
+    "sort": {
+     "sorted": false,
+     "unsorted": true,
+     "empty": true
+    },
+    "number": 0,
+    "numberOfElements": 12,
+    "first": true,
+    "size": 12,
+    "empty": false
+   },
+   "bytes": 17734
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/survey/public/changes/summary?source=WEB",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "source=WEB",
+   "post": "",
+   "keys": [],
+   "sample": {},
+   "bytes": 2
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/contact-info",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "address",
+    "email",
+    "latitude",
+    "longitude",
+    "phone",
+    "pressure_phone",
+    "social_links",
+    "social_links.[].name",
+    "social_links.[].url",
+    "social_links[] (len 6)",
+    "transport",
+    "website",
+    "working_hours"
+   ],
+   "sample": {
+    "phone": "<redacted>",
+    "pressure_phone": "<redacted>",
+    "email": "<redacted>",
+    "website": "https://new.openbudget.uz/oz",
+    "social_links": [
+     {
+      "name": "X",
+      "url": "https://x.com/minecofinuz"
+     },
+     {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/minfinuzb"
+     }
+    ],
+    "address": "100017, Toşkent ş., Istiqlol köçasi 29",
+    "transport": "Mustaqillik maydoni metro bekati,\nMustaqillik maydoni, Avtobus №97, №58, №37, №44, №155, №148, №28\nMarşrut: 8, 129",
+    "working_hours": "Duşanba-Juma: 09:00 - 18:00\nTuşlik: 13:00 - 14:00\nDam oliş kunlari: şanba-yakşanba, bayram kunlari",
+    "latitude": 41.316664,
+    "longitude": 69.271778
+   },
+   "bytes": 998
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/districts?region_id=14",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "region_id=14",
+   "post": "",
+   "keys": [
+    "count",
+    "districts",
+    "districts.[].id",
+    "districts.[].region_id",
+    "districts.[].title",
+    "districts[] (len 22)"
+   ],
+   "sample": {
+    "districts": [
+     {
+      "id": 181,
+      "title": "Bekobod shahri",
+      "region_id": 14
+     },
+     {
+      "id": 184,
+      "title": "Bekobod tumani",
+      "region_id": 14
+     }
+    ],
+    "count": 22
+   },
+   "full": {
+    "districts": [
+     {
+      "id": 181,
+      "title": "Bekobod shahri",
+      "region_id": 14
+     },
+     {
+      "id": 184,
+      "title": "Bekobod tumani",
+      "region_id": 14
+     },
+     {
+      "id": 185,
+      "title": "Boʼka tumani",
+      "region_id": 14
+     },
+     {
+      "id": 195,
+      "title": "Boʼstonliq tumani",
+      "region_id": 14
+     },
+     {
+      "id": 191,
+      "title": "Chinoz tumani",
+      "region_id": 14
+     },
+     {
+      "id": 194,
+      "title": "Chirchiq shahri",
+      "region_id": 14
+     },
+     {
+      "id": 203,
+      "title": "Nurafshon shahri",
+      "region_id": 14
+     },
+     {
+      "id": 179,
+      "title": "Ohangaron shahri",
+      "region_id": 14
+     },
+     {
+      "id": 183,
+      "title": "Ohangaron tumani",
+      "region_id": 14
+     },
+     {
+      "id": 178,
+      "title": "Olmaliq shahri",
+      "region_id": 14
+     },
+     {
+      "id": 182,
+      "title": "Oqqoʼrqon tumani",
+      "region_id": 14
+     },
+     {
+      "id": 190,
+      "title": "Oʼrtachirchiq tumani",
+      "region_id": 14
+     },
+     {
+      "id": 188,
+      "title": "Parkent tumani",
+      "region_id": 14
+     },
+     {
+      "id": 189,
+      "title": "Piskent tumani",
+      "region_id": 14
+     },
+     {
+      "id": 186,
+      "title": "Qibray tumani",
+      "region_id": 14
+     },
+     {
+      "id": 187,
+      "title": "Quyichirchiq tumani",
+      "region_id": 14
+     },
+     {
+      "id": 197,
+      "title": "Toshkent tumani",
+      "region_id": 14
+     },
+     {
+      "id": 202,
+      "title": "Yangiyo'l shaxri",
+      "region_id": 14
+     },
+     {
+      "id": 193,
+      "title": "Yangiyoʼl tumani",
+      "region_id": 14
+     },
+     {
+      "id": 192,
+      "title": "Yuqorichirchiq tumani",
+      "region_id": 14
+     },
+     {
+      "id": 196,
+      "title": "Zangiota tumani",
+      "region_id": 14
+     },
+     {
+      "id": 180,
+      "title": "Аngren shahri",
+      "region_id": 14
+     }
+    ],
+    "count": 22
+   },
+   "bytes": 1343
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/board/53?regionId=14&stage=WINNER&page=0&size=12",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "regionId=14&stage=WINNER&page=0&size=12",
+   "post": "",
+   "keys": [
+    "content",
+    "content.[].boardId",
+    "content.[].categoryName",
+    "content.[].createdDate",
+    "content.[].deputyId",
+    "content.[].description",
+    "content.[].districtId",
+    "content.[].districtName",
+    "content.[].grantedAmount",
+    "content.[].id",
+    "content.[].images",
+    "content.[].images[] (len 3)",
+    "content.[].isPartnership",
+    "content.[].publicControlQuality",
+    "content.[].publicId",
+    "content.[].quarterId",
+    "content.[].quarterName",
+    "content.[].regionId",
+    "content.[].regionName",
+    "content.[].requestedAmount",
+    "content.[].stage",
+    "content.[].title",
+    "content.[].voteCount",
+    "content[] (len 12)",
+    "empty",
+    "first",
+    "last",
+    "number",
+    "numberOfElements",
+    "pageable",
+    "pageable.offset",
+    "pageable.pageNumber",
+    "pageable.pageSize",
+    "pageable.paged",
+    "pageable.sort",
+    "pageable.sort.empty",
+    "pageable.sort.sorted",
+    "pageable.sort.unsorted",
+    "pageable.unpaged",
+    "size",
+    "sort",
+    "sort.empty",
+    "sort.sorted",
+    "sort.unsorted",
+    "totalElements",
+    "totalPages"
+   ],
+   "sample": {
+    "content": [
+     {
+      "id": "783908c5-c662-4c6a-bef4-b3e9f5c4b064",
+      "boardId": 53,
+      "quarterName": "Култепа",
+      "publicId": "053472397014",
+      "title": "",
+      "stage": "WINNER",
+      "createdDate": "2026-02-17",
+      "districtName": "Пискент тумани",
+      "categoryName": "Болалар майдончаларини (ўйингоҳларини) барпо этиш ёки таъмирлаш билан боғлиқ тадбирлар",
+      "isPartnership": false,
+      "deputyId": null,
+      "regionName": "Тошкент вилояти",
+      "description": "Култепа МФЙ худудидаги эски футбол стадиони атрофини ураб замонавий типдаги стадионга айлантириш",
+      "voteCount": 8375,
+      "grantedAmount": 1648000000,
+      "requestedAmount": 1648000000,
+      "publicControlQuality": null,
+      "images": [
+       "fea723ee5eedeafcfcf589e08c48f58c",
+       "f8dc0ad487276af0fd8b1792d1dafaca"
+      ],
+      "regionId": 14,
+      "districtId": 189,
+      "quarterId": 6906
+     },
+     {
+      "id": "1f1d4b1b-70d3-4250-8a41-f9e8441aadb9",
+      "boardId": 53,
+      "quarterName": "Лолаариқ",
+      "publicId": "053457680014",
+      "title": "",
+      "stage": "PUBLIC_CONTROL",
+      "createdDate": "2026-02-04",
+      "districtName": "Пискент тумани",
+      "categoryName": "Ички йўлларни (пиёдалар йўлакчаси, йўл ўтказгичлар) таъмирлаш билан боғлиқ тадбирлар",
+      "isPartnership": false,
+      "deputyId": null,
+      "regionName": "Тошкент вилояти",
+      "description": "Лолаариқ МФЙ Дўстлик кўчасининг 500 м Ўрмонзор кўчасининг 300 м Токзор кўчасининг 600 м Тинчлик кўчасининг 400 м Ёшлик кўчасининг 400 м Наврўз кўчасининг 400 м Навбаҳор кўчасининг 300 м. Дўстли кўчасидан Тинчлик кўчасига ўтиш йўли 150 м қисми таъмирталаб.",
+      "voteCount": 8268,
+      "grantedAmount": 1528991806,
+      "requestedAmount": 1647610000,
+      "publicControlQuality": "GREEN",
+      "images": [
+       "faa04b7b8ef34b62f870a450baca87fd",
+       "fd77b957f459d555fea5ab02a9ff6e1b"
+      ],
+      "regionId": 14,
+      "districtId": 189,
+      "quarterId": 6898
+     }
+    ],
+    "pageable": {
+     "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+     },
+     "pageNumber": 0,
+     "pageSize": 12,
+     "offset": 0,
+     "paged": true,
+     "unpaged": false
+    },
+    "totalPages": 20,
+    "totalElements": 238,
+    "last": false,
+    "sort": {
+     "sorted": false,
+     "unsorted": true,
+     "empty": true
+    },
+    "number": 0,
+    "numberOfElements": 12,
+    "first": true,
+    "size": 12,
+    "empty": false
+   },
+   "bytes": 22167
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/statistics/board-budget-sum/53?regionId=14",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "regionId=14",
+   "post": "",
+   "keys": [
+    "budgetSum",
+    "debtSum",
+    "deputyBudgetSum",
+    "partnershipBudgetSum",
+    "totalBudgetSum"
+   ],
+   "sample": {
+    "budgetSum": 336168000000,
+    "debtSum": 0,
+    "partnershipBudgetSum": 74100000,
+    "deputyBudgetSum": 22594950000,
+    "totalBudgetSum": 358837050000
+   },
+   "bytes": 139
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/board/53?regionId=14&districtId=197&stage=WINNER&page=0&size=12",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "regionId=14&districtId=197&stage=WINNER&page=0&size=12",
+   "post": "",
+   "keys": [
+    "content",
+    "content.[].boardId",
+    "content.[].categoryName",
+    "content.[].createdDate",
+    "content.[].deputyId",
+    "content.[].description",
+    "content.[].districtId",
+    "content.[].districtName",
+    "content.[].grantedAmount",
+    "content.[].id",
+    "content.[].images",
+    "content.[].images[] (len 2)",
+    "content.[].isPartnership",
+    "content.[].publicControlQuality",
+    "content.[].publicId",
+    "content.[].quarterId",
+    "content.[].quarterName",
+    "content.[].regionId",
+    "content.[].regionName",
+    "content.[].requestedAmount",
+    "content.[].stage",
+    "content.[].title",
+    "content.[].voteCount",
+    "content[] (len 12)",
+    "empty",
+    "first",
+    "last",
+    "number",
+    "numberOfElements",
+    "pageable",
+    "pageable.offset",
+    "pageable.pageNumber",
+    "pageable.pageSize",
+    "pageable.paged",
+    "pageable.sort",
+    "pageable.sort.empty",
+    "pageable.sort.sorted",
+    "pageable.sort.unsorted",
+    "pageable.unpaged",
+    "size",
+    "sort",
+    "sort.empty",
+    "sort.sorted",
+    "sort.unsorted",
+    "totalElements",
+    "totalPages"
+   ],
+   "sample": {
+    "content": [
+     {
+      "id": "eb66cd7f-d867-4393-8771-26314db90f49",
+      "boardId": 53,
+      "quarterName": "А.Навоий",
+      "publicId": "053474738014",
+      "title": "",
+      "stage": "WINNER",
+      "createdDate": "2026-02-20",
+      "districtName": "Тошкент тумани",
+      "categoryName": "Умумтаълим мактабларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "isPartnership": false,
+      "deputyId": null,
+      "regionName": "Тошкент вилояти",
+      "description": "Boshlang'inch sinflar binosini joriy ta'mirlash.Bino ichidagi eshik va romlar almashtirilishi binoning tom qismini almashtirish.Binoning ichki sinf xonalarini ta'mirlash ",
+      "voteCount": 3971,
+      "grantedAmount": 1648000000,
+      "requestedAmount": 1648000000,
+      "publicControlQuality": null,
+      "images": [
+       "fade73b8fa1ca023fa28ea65578e8c53",
+       "fba2b2ab5ac19f2dfeba41758002bd4d"
+      ],
+      "regionId": 14,
+      "districtId": 197,
+      "quarterId": 6927
+     },
+     {
+      "id": "a5b09bf3-147f-40a8-ae90-07367aa198c8",
+      "boardId": 53,
+      "quarterName": "Гултепа",
+      "publicId": "053454502014",
+      "title": "",
+      "stage": "WINNER",
+      "createdDate": "2026-02-02",
+      "districtName": "Тошкент тумани",
+      "categoryName": "Умумтаълим мактабларини таъмирлаш ва моддий-техника базасини ривожлантириш тадбирлари",
+      "isPartnership": false,
+      "deputyId": null,
+      "regionName": "Тошкент вилояти",
+      "description": "15-SONLI UMUMIY O‘RTA TA’LIM MAKTABNI TAMIRLASH ",
+      "voteCount": 2935,
+      "grantedAmount": 1648000000,
+      "requestedAmount": 1648000000,
+      "publicControlQuality": null,
+      "images": [
+       "f852d7ba7c7d9759f81879297a09c35f",
+       "ff80880d7a9e6c95f89618b77d548bd2"
+      ],
+      "regionId": 14,
+      "districtId": 197,
+      "quarterId": 6916
+     }
+    ],
+    "pageable": {
+     "sort": {
+      "sorted": false,
+      "unsorted": true,
+      "empty": true
+     },
+     "pageNumber": 0,
+     "pageSize": 12,
+     "offset": 0,
+     "paged": true,
+     "unpaged": false
+    },
+    "totalElements": 15,
+    "last": false,
+    "totalPages": 2,
+    "sort": {
+     "sorted": false,
+     "unsorted": true,
+     "empty": true
+    },
+    "number": 0,
+    "numberOfElements": 12,
+    "first": true,
+    "size": 12,
+    "empty": false
+   },
+   "bytes": 21954
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/statistics/board-budget-sum/53?regionId=14&districtId=197",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+   "query": "regionId=14&districtId=197",
+   "post": "",
+   "keys": [
+    "budgetSum",
+    "debtSum",
+    "deputyBudgetSum",
+    "partnershipBudgetSum",
+    "totalBudgetSum"
+   ],
+   "sample": {
+    "budgetSum": 21576000000,
+    "debtSum": 0,
+    "partnershipBudgetSum": 0,
+    "deputyBudgetSum": 1648000000,
+    "totalBudgetSum": 23224000000
+   },
+   "bytes": 129
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/regions",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "count",
+    "regions",
+    "regions.[].id",
+    "regions.[].title",
+    "regions[] (len 14)"
+   ],
+   "sample": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     }
+    ],
+    "count": 14
+   },
+   "full": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     },
+     {
+      "id": 13,
+      "title": "Buxoro viloyati"
+     },
+     {
+      "id": 4,
+      "title": "Jizzax viloyati"
+     },
+     {
+      "id": 5,
+      "title": "Qashqadaryo viloyati"
+     },
+     {
+      "id": 6,
+      "title": "Navoiy viloyati"
+     },
+     {
+      "id": 7,
+      "title": "Namangan viloyati"
+     },
+     {
+      "id": 8,
+      "title": "Samarqand viloyati"
+     },
+     {
+      "id": 9,
+      "title": "Surxondaryo viloyati"
+     },
+     {
+      "id": 10,
+      "title": "Sirdaryo viloyati"
+     },
+     {
+      "id": 14,
+      "title": "Toshkent viloyati"
+     },
+     {
+      "id": 11,
+      "title": "Fargʼona viloyati"
+     },
+     {
+      "id": 12,
+      "title": "Xorazm viloyati"
+     },
+     {
+      "id": 1,
+      "title": "Toshkent shahri"
+     }
+    ],
+    "count": 14
+   },
+   "bytes": 628
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/survey/public/changes/summary?source=WEB",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "query": "source=WEB",
+   "post": "",
+   "keys": [],
+   "sample": {},
+   "bytes": 2
+  }
+ ],
+ "counts": {
+  "GET https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json": 2,
+  "GET https://chatbot.imv.uz/anim/bot_icon.json": 2,
+  "GET https://new.openbudget.uz/api/v1/boards": 1,
+  "GET https://new.openbudget.uz/api/v1/contact-info": 2,
+  "GET https://new.openbudget.uz/api/v2/info/survey/public/changes/summary": 3,
+  "GET https://new.openbudget.uz/api/v1/regions": 2,
+  "GET https://new.openbudget.uz/api/v1/initiative-categories": 1,
+  "GET https://new.openbudget.uz/api/v1/boards/53": 1,
+  "GET https://new.openbudget.uz/api/v2/info/statistics/board-budget-sum/53": 5,
+  "GET https://new.openbudget.uz/api/v2/info/board/53": 5,
+  "GET https://new.openbudget.uz/api/v1/districts": 1
+ }
+}
