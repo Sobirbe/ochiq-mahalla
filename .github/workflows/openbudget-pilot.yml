@@ -1,0 +1,23 @@
+name: Open Budget pilot ingestion (Toshkent tumani)
+# Collects the pilot dataset (research/openbudget/ingest_pilot.py) at one request per second and commits it to the
+# branch for review. Runs on push to an openbudget-pilot* branch. Not part of the site build.
+on:
+  push:
+    branches: ['openbudget-pilot*']
+    paths: ['research/openbudget/ingest_pilot.py', '.github/workflows/openbudget-pilot.yml']
+permissions:
+  contents: write
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u research/openbudget/ingest_pilot.py
+      - name: Commit the pilot data
+        if: always()
+        run: |
+          git config user.name "openbudget-pilot-bot"; git config user.email "openbudget-pilot-bot@users.noreply.github.com"
+          git add research/openbudget/pilot || true
+          git commit -m "Open Budget pilot data ($(date -u +%Y-%m-%dT%H:%MZ))" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}
