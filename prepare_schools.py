@@ -19,6 +19,10 @@ import json
 import re
 from pathlib import Path
 
+import access_status as AS
+
+OV = AS.overlap()
+
 OUT = Path('web/atlas')
 EDU = Path('research/education_accessibility')
 SPECIAL = re.compile(r'ixtisos|ихтисос|специализ|\bIDUM\b|\bDIMI\b|ИДУМ|ДИМИ|\bIM\b|ijod|ижод|prezident|президент', re.I)
@@ -74,7 +78,7 @@ def main():
     low = []
     with open(EDU / 'mahalla_school_access.csv', encoding='utf-8') as f:
         for r in csv.DictReader(f):
-            if r['screen_status'] == 'eligible_research' and r['network_within_2000_routed_pct'] != '':
+            if AS.status(r['screen_status'], r['mahalla_id'], OV) == 2 and r['network_within_2000_routed_pct'] != '':
                 low.append([r['mahalla_id'], num(r, 'network_within_1000_routed_pct'), num(r, 'network_within_2000_routed_pct'),
                             round(float(r['mean_network_m_routed'])), inside[r['mahalla_id']]])
     low.sort(key=lambda x: (x[2], -x[3]))

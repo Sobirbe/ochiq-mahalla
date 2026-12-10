@@ -29,7 +29,9 @@ def latest(ds):
 def counts():
     from statistics import median
     with open("research/education_accessibility/mahalla_school_access.csv", encoding="utf-8") as f:
-        edu = sum(r["screen_status"] == "eligible_research" and r["network_within_1000_routed_pct"] != "" for r in csv.DictReader(f))
+        import access_status as AS
+        ov = AS.overlap()
+        edu = sum(r["network_within_1000_routed_pct"] != "" and AS.status(r["screen_status"], r["mahalla_id"], ov) == 2 for r in csv.DictReader(f))
     with open("research/health_accessibility/facility_points.csv", encoding="utf-8") as f:
         pc = sum(r["facility_type"] == "primary" for r in csv.DictReader(f))
     with open("research/health_accessibility/district_completeness.csv", encoding="utf-8") as f:

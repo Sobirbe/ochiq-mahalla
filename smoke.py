@@ -74,7 +74,7 @@ assert page.status_code == 200 and b'data-mahalla="52"' in page.data and 'Urgut'
 assert client.get('/mahalla/0').status_code == 404
 d52 = json.loads(Path('web/passport/d/1718236.json').read_text())
 row = d52['mahallas']['52']
-assert len(row[8]) == 28 and len(row[9]) == 5 and len(row[10]) == 5 and len(row[11]) == 21 and len(row[12]) == 6 and len(row[13]) == 8 and d52['dist']
+assert len(row[8]) == 28 and len(row[9]) == 5 and len(row[10]) == 5 and len(row[11]) == 21 and len(row[12]) == 7 and len(row[13]) == 10 and d52['dist']
 assert client.get('/qr?path=/mahalla/52').mimetype == 'image/svg+xml'
 assert client.get('/qr?path=https://example.com').status_code == 400
 # National map explorer.
@@ -158,7 +158,7 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 33_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 9_500, 'web/atlas/trade.json': 60_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 37_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 9_500, 'web/atlas/trade.json': 60_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))

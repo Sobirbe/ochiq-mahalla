@@ -315,7 +315,9 @@ for mid, p in profiles.items():
                  for f in ('mean_route_m', 'within_pct_routable', 'routable_pct')] for k in SERVICES]
 # Stage 13.6 (research/education_accessibility): share of children aged 7-13 within 1 km and 2 km of a mapped
 # school by walking route, mean route, routed share and status (2 shown, 1 below the 80% routing check, 0 none).
-EDU_ST = {'eligible_research': 2, 'hold_low_routing_coverage': 1, 'hold_no_assigned_proxy': 0}
+# Status: access_status.py (0 none, 1 below the routing check, 2 shown, 3 too few residents counted: boundary overlap).
+import access_status as AS
+OV = AS.overlap()
 with open('research/education_accessibility/mahalla_school_access.csv', encoding='utf-8') as f:
     edu = {int(r['mahalla_id']): r for r in csv.DictReader(f)}
 with open('research/education_accessibility/schools_inside.csv', encoding='utf-8') as f:
@@ -323,9 +325,11 @@ with open('research/education_accessibility/schools_inside.csv', encoding='utf-8
 assert len(edu) == 9471 and len(inside) == 9471
 for mid, p in profiles.items():
     r = edu[mid]
-    val = lambda k: None if r[k] == '' else round(float(r[k]), 1)
-    p['edu'] = [val('network_within_1000_routed_pct'), val('network_within_2000_routed_pct'), val('mean_network_m_routed'),
-                val('routed_share_pct'), EDU_ST[r['screen_status']], inside[mid]]  # [5] mapped schools inside the mahalla
+    val = lambda k, d=1: None if r[k] == '' else round(float(r[k]), d)
+    # Shares keep the study's precision (3 decimals) so a small positive share is never shown as a measured zero.
+    p['edu'] = [val('network_within_1000_routed_pct', 3), val('network_within_2000_routed_pct', 3), val('mean_network_m_routed'),
+                val('routed_share_pct'), AS.status(r['screen_status'], mid, OV), inside[mid],  # [5] mapped schools inside
+                AS.counted(mid, OV)]  # [6] % of the child proxy counted (the rest lies in overlapping boundary cells)
 # Stage 13.7 (research/health_accessibility): primary-care walking access and the district's facility-map
 # completeness. health = [within 2 km, within 5 km, mean route, routed %, status, map completeness %, mapped, official].
 with open('research/health_accessibility/mahalla_health_access.csv', encoding='utf-8') as f:
@@ -335,11 +339,12 @@ with open('research/health_accessibility/district_completeness.csv', encoding='u
 assert len(hacc) == 9471 and len(hmap) == 205
 for mid, p in profiles.items():
     r, c = hacc[mid], hmap[p['dist']]
-    val = lambda k: None if r[k] == '' else round(float(r[k]), 1)
-    p['health'] = [val('network_within_2000_routed_pct'), val('network_within_5000_routed_pct'), val('mean_network_m_routed'),
-                   val('routed_share_pct'), EDU_ST[r['screen_status']],
+    val = lambda k, d=1: None if r[k] == '' else round(float(r[k]), d)
+    p['health'] = [val('network_within_2000_routed_pct', 3), val('network_within_5000_routed_pct', 3), val('mean_network_m_routed'),
+                   val('routed_share_pct'), AS.status(r['screen_status'], mid, OV, 'health'),
                    None if c['primary_care_mapped_pct'] == '' else float(c['primary_care_mapped_pct']),
-                   int(c['osm_primary_care_points']), None if c['official_outpatient_facilities'] == '' else int(float(c['official_outpatient_facilities']))]
+                   int(c['osm_primary_care_points']), None if c['official_outpatient_facilities'] == '' else int(float(c['official_outpatient_facilities'])),
+                   AS.counted(mid, OV, 'health'), c['official_year'] or None]  # [8] % of population counted, [9] official count year
 cond_i = ki['population_2026_conditional']
 members = defaultdict(list)
 for mid, p in profiles.items():

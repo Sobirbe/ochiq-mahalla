@@ -201,7 +201,8 @@ def main():
     with open("research/health_accessibility/district_completeness.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             districts[r["district_code"]]["m"]["health"] = [int(r["osm_primary_care_points"]), int(float(r["official_outpatient_facilities"])) if r["official_outpatient_facilities"] else None,
-                                                             float(r["primary_care_mapped_pct"]) if r["primary_care_mapped_pct"] else None]
+                                                             float(r["primary_care_mapped_pct"]) if r["primary_care_mapped_pct"] else None,
+                                                             r["official_year"] or None]  # mapped points, official count, ratio %, official year
     regions = {key: series([rc]) for key, rc in region_code.items()}
     national = series(["1700"])
 

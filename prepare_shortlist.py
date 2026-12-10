@@ -20,6 +20,10 @@ import csv
 import json
 from pathlib import Path
 
+import access_status as AS
+
+OV = AS.overlap()
+
 OUT = Path('web/atlas/shortlist.json')
 EDU = Path('research/education_accessibility')
 AGE = Path('research/siat/current/raw/sdmx_data_2837.csv')
@@ -53,24 +57,31 @@ def main():
         code = v['dist'][i]
         children = None if pop[i] is None or not district_pop[code] else round(district_age[code] * pop[i] / district_pop[code])
         a = access.get(str(mid))
-        status = 0 if a is None or a['network_within_1000_routed_pct'] == '' else 2 if a['screen_status'] == 'eligible_research' else 1
+        status = 0 if a is None or a['network_within_1000_routed_pct'] == '' else AS.status(a['screen_status'], mid, OV)
         rows.append([mid, v['name'][i], code, kids[i][2], kids[i][3], children,
-                     num(a and a['network_within_1000_routed_pct']), num(a and a['network_within_2000_routed_pct']),
-                     num(a and a['mean_network_m_routed'], 0), status, inside.get(str(mid))])
+                     num(a and a['network_within_1000_routed_pct'], 3), num(a and a['network_within_2000_routed_pct'], 3),
+                     num(a and a['mean_network_m_routed'], 0), status, inside.get(str(mid)),
+                     num(a and a['routed_share_pct']), AS.counted(mid, OV)])
 
     national = float(age['1700'][year])
     total = sum(r[5] for r in rows if r[5] is not None)
     assert abs(total - national) < 0.002 * national, (total, national)
-    eligible = sum(r['screen_status'] == 'eligible_research' and r['network_within_1000_routed_pct'] != '' for r in access.values())
+    eligible = sum(r['network_within_1000_routed_pct'] != '' and AS.status(r['screen_status'], k, OV) == 2 for k, r in access.items())
     assert sum(r[9] == 2 for r in rows) == eligible, (sum(r[9] == 2 for r in rows), eligible)
     report = json.loads((EDU / 'report.json').read_text())
     OUT.write_text(json.dumps({
         'release': v.get('version'), 'boundary': report['boundary_revision'][:12],
+        # What a colleague needs to tell whether a later refresh changed the list: passport release date, walking-access
+        # run date, and the status rule (v2: boundary-overlap check, access_status.py).
+        'access_date': report.get('checked_at', '')[:10],
+        'release_id': f"{str(v.get('version') or '').split('·')[-1].strip()} · access {report.get('checked_at', '')[:10]} · rule v2",
         'year': int(year),
         'sources': {'children': f'SIAT 2837 ({year}), allocated by conditional 2026 population',
                     'access': 'Stage 13.6 walking routes (Giga schools, OpenStreetMap network, WorldPop 2026 child proxy)'},
         'cols': ['id', 'name', 'district', 'lat', 'lon', 'children_7_13', 'within_1km_pct', 'within_2km_pct',
-                 'mean_route_m', 'status', 'schools_inside'],
+                 'mean_route_m', 'status', 'schools_inside', 'routed_pct', 'counted_pct'],
+        'status_codes': {'0': 'no estimate', '1': 'routes for under 80% of counted children', '2': 'assessed',
+                         '3': 'under 80% of children counted (boundary overlap)'},
         'rows': rows}, ensure_ascii=False, separators=(',', ':')))
     # Population-weighted centre of each district and region (from mahalla centres): where the bars stand
     # on the growth map of district, region and national pages.

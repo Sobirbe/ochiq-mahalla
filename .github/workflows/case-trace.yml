@@ -1,0 +1,31 @@
+name: School access case trace (diagnostic)
+# Explains surprising walking-access results cell by cell (research/school_case_trace.py) for the mahalla IDs
+# listed in research/education_accessibility/case_trace/ids.txt. Runs on push to a case-trace* branch or by hand,
+# and commits the trace to that branch. Not part of the site build.
+on:
+  push:
+    branches: ['case-trace*']
+    paths: ['research/school_case_trace.py', 'research/education_accessibility/case_trace/ids.txt', '.github/workflows/case-trace.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy rasterio shapely osmium
+      - run: python -u research/school_case_trace.py $(grep -o '^[0-9]\+\|^--coverage' research/education_accessibility/case_trace/ids.txt)
+      - name: Commit the trace
+        run: |
+          mkdir -p research/education_accessibility/case_trace
+          cp case_trace/* research/education_accessibility/case_trace/
+          cat case_trace/*.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "case-trace-bot"; git config user.email "case-trace-bot@users.noreply.github.com"
+          git add research/education_accessibility/case_trace
+          git commit -m "School access case trace ($(date -u +%Y-%m-%d))" || exit 0
+          git push origin HEAD:${GITHUB_REF_NAME}

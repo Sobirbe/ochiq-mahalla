@@ -147,3 +147,27 @@ Not automatic, by design: the Stage 7–12 research release (satellite and clima
 (a newer SOATO revision opens an issue), the 2025 merger lists and the “og‘ir” district list (legal documents),
 the Giga school list and the UN WPP projection. These change with a new research release or document and are
 updated by hand.
+
+## Walking-access status and boundary overlaps
+The access studies leave out every 100 m cell covered by two mahalla polygons. `access_status.py` holds the one
+status rule used by the passports, map, shortlist, exports and field-visit pack: 0 no estimate, 1 routes for under
+80% of the counted residents, 2 shown, 3 under 80% of the residents counted because the rest live where the
+boundary overlaps another polygon (`research/education_accessibility/overlap_exclusion.csv`, from
+`research/school_case_trace.py --coverage`). Shares keep the study's 3 decimals; the site shows a measured zero
+as "0%" and a positive share below 0.5% as "<1%". Wording for zero, small, unavailable and overlap results,
+health counts and boundary identity is shared by every page (`window.OMEv` in `web/glossary.js`). Case traces for
+reviewed results are in `research/education_accessibility/case_trace/` (CASES.md lists the reviewed cases and the
+before/after shortlist positions).
+
+## Boundary vintage and current identity
+Polygons are the mahalla list before the 2025 mergers, with their historical IDs. `research/mergers/match.py`
+matches the names in transcribed council decisions to polygons within the district: abolished mahallas (`ids`),
+receiving mahallas (`receiving`) and names that fit several polygons (`ambiguous`). These are name matches, not
+official matches, so profiles, shortlist rows, CSV and field-visit pack say which name to confirm with the district
+office; regions without a transcribed decision show "Current administrative match needs confirmation". Estimates
+are never transferred to the new units, and the populations of merged mahallas are never added together.
+
+## District statistics
+Indicators of the `district` group have one value per district. They are ranked among districts (each counted
+once), shown on the profile in a separate "economic context" section and never in the mahalla strengths and
+weaknesses; the map opens them at district level.
