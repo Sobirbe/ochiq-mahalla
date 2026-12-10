@@ -1,0 +1,56 @@
+{
+ "mahalla_id": "2715023",
+ "name": "Самарқанд",
+ "area_km2": 5.66,
+ "occupied_cells": 15,
+ "child_proxy": 7.4,
+ "child_proxy_in_overlapping_cells_excluded": 461.7,
+ "routed_share_pct": 98.18,
+ "straight_within_1000_pct": 0.0,
+ "straight_within_2000_pct": 100.0,
+ "network_within_1000_routed_pct": 0.0,
+ "network_within_2000_routed_pct": 59.647,
+ "mean_straight_m": 1436.0,
+ "mean_routed_m": 2125.0,
+ "min_straight_m": 1214.0,
+ "detour_ratio_median": 1.68,
+ "schools_inside": [
+  {
+   "name": "30-sonli umumiy o'rta ta'lim maktabi",
+   "lon": 69.16707,
+   "lat": 41.14489,
+   "segment_m": 25.2,
+   "node_m": 150.3,
+   "connected": true,
+   "children_within_1km_straight": 0.0,
+   "nearest_occupied_cell_m": 1214.0,
+   "routed_m_for_those_children_median": null
+  }
+ ],
+ "nearest_schools": [
+  {
+   "name": "30-sonli umumiy o'rta ta'lim maktabi",
+   "inside": true,
+   "straight_to_boundary_m": 0.0,
+   "segment_m": 25.2,
+   "node_m": 150.3,
+   "connected": true
+  },
+  {
+   "name": "44-sonli umumiy o'rta ta'lim maktabi",
+   "inside": false,
+   "straight_to_boundary_m": 1048.0,
+   "segment_m": 27.0,
+   "node_m": 32.4,
+   "connected": true
+  },
+  {
+   "name": "11-sonli umumiy o'rta ta'lim maktabi",
+   "inside": false,
+   "straight_to_boundary_m": 1051.0,
+   "segment_m": 43.7,
+   "node_m": 58.2,
+   "connected": true
+  }
+ ]
+}
