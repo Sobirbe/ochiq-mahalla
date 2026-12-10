@@ -15,7 +15,18 @@ concurrency:
   group: siat-publish
   cancel-in-progress: false
 jobs:
+  # Scheduled updates start on 4 January 2027 (project decision, 10 Dec 2026); manual runs are always allowed.
+  start:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.d.outputs.go }}
+    steps:
+      - id: d
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%Y%m%d)" -ge 20270104 ]; then echo go=true >> "$GITHUB_OUTPUT"; else echo "Scheduled updates start on 2027-01-04." >> "$GITHUB_STEP_SUMMARY"; echo go=false >> "$GITHUB_OUTPUT"; fi
   refresh:
+    needs: start
+    if: needs.start.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

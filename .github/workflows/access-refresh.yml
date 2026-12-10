@@ -13,7 +13,18 @@ concurrency:
   group: access-refresh
   cancel-in-progress: false
 jobs:
+  # Scheduled updates start on 4 January 2027 (project decision, 10 Dec 2026); manual runs are always allowed.
+  start:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.d.outputs.go }}
+    steps:
+      - id: d
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%Y%m%d)" -ge 20270104 ]; then echo go=true >> "$GITHUB_OUTPUT"; else echo "Scheduled updates start on 2027-01-04." >> "$GITHUB_STEP_SUMMARY"; echo go=false >> "$GITHUB_OUTPUT"; fi
   study:
+    needs: start
+    if: needs.start.outputs.go == 'true'
     strategy:
       matrix:
         include:

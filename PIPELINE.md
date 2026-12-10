@@ -129,9 +129,13 @@ passes; Railway then deploys it. Anything unusual goes to a review branch and an
 | Air pollution now (PM2.5) | — (`/api/air-now`) | every 30 min | CAMS via Open-Meteo, cached |
 | Official SIAT statistics (26 files: district/region indicators, population, children 3–5 and 7–13, preschool coverage) | `siat-publish.yml` | weekly, Wednesday | `research/siat_publish.py` (tests: `research/test_siat_publish.py`) |
 | Number of mahallas (SIAT 4620), SOATO boundary check | `mahalla-count.yml` | weekly, Monday | `research/mahalla_count.py` |
-| Foreign trade (SIAT 2360/2361) | `trade-refresh.yml` | quarterly | `research/trade_refresh.py` |
-| Annual PM2.5 by mahalla (ACAG) | `air-quality.yml` | monthly | `research/air_quality/pm25.py` (opens a PR) |
+| Foreign trade (SIAT 2360/2361) | `trade-refresh.yml` | quarterly, 4 Jan/Apr/Jul/Oct | `research/trade_refresh.py` |
+| Annual PM2.5 by mahalla (ACAG) | `air-quality.yml` | monthly, 4th | `research/air_quality/pm25.py` (opens a PR) |
 | Walking access to schools and health care (OpenStreetMap) | `access-refresh.yml` | monthly, 9th | `research/access_refresh.py` (tests: `research/test_access_refresh.py`) |
+
+Scheduled runs of these five workflows start on 4 January 2027 (a `start` job skips earlier scheduled runs;
+manual runs from the Actions tab always work). First runs: mahalla count and foreign trade 4 January, air quality
+4 January, SIAT statistics 6 January, walking access 9 January.
 
 A new SIAT year flows through on its own: `population.py` takes the latest official population year (projection
 starts the year after), the district series run to it, children counts use the latest year, and
