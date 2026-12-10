@@ -132,6 +132,10 @@ assert 38_000_000 < districts['national'][0][districts['years'].index(2026)] < 4
 assert districts['years'][0] == 2010 and districts['years'][-1] >= 2026
 _bc = json.loads(Path('web/atlas/budget/coverage.json').read_text())
 for _code, _c in _bc['districts'].items():
+    if _c['scope'] == 'held':  # collected but not checked: listed without any figures
+        assert not Path(f'web/atlas/budget/{_code}.json').exists(); continue
+    assert _c['scope'] in ('pilot', 'live') and 0 <= _c['details'] <= _c['winners']
+    assert len(__import__('gzip').compress(Path(f'web/atlas/budget/{_code}.json').read_bytes())) <= 250_000, _code  # loaded per district, compressed
     _bd = json.loads(Path(f'web/atlas/budget/{_code}.json').read_text())
     _n = sum(len(v) for v in _bd['projects'].values()) + len(_bd['unassigned'])
     assert _n == _c['winners'] and all(p['grant'] is None or p['grant'] >= 0 for v in _bd['projects'].values() for p in v)  # nothing dropped or invented
@@ -164,7 +168,7 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 37_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 9_500, 'web/budget.js': 9_000, 'web/atlas/budget/1727265.json': 60_000, 'web/atlas/trade.json': 60_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 37_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 9_500, 'web/budget.js': 9_000, 'web/atlas/trade.json': 60_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))

@@ -8,6 +8,9 @@ continues from done.txt. Same allow-list as the pilot: no personal or banking fi
 
 Files in research/openbudget/national/ (kept on the openbudget-data branch, not on main):
   seasons.json, districts.json, quarters.json, winners.csv   (phase 1, rewritten each time phase 1 runs)
+  envelope.json                                              (official district budget envelope of the two latest
+                                                              seasons, /api/v2/info/statistics/board-budget-sum; used
+                                                              to reconcile winners before a district is published)
   projects.csv, execution.csv, monitoring.csv                (phase 2, appended)
   done.txt                                                   (public IDs finished)
   raw/<utc>.jsonl.gz                                         (cleaned official responses of the run)
@@ -82,6 +85,23 @@ def lists(now):
     write_csv("winners.csv", win)
 
 
+def envelope(now):
+    """District budget envelopes (budgetSum, deputyBudgetSum, ...) of the two latest seasons: about 420 requests.
+    Earlier seasons return 0 on this endpoint (seen in the pilot), so they are not requested."""
+    seasons = json.loads((OUT / "seasons.json").read_text())[-2:]
+    districts = json.loads((OUT / "districts.json").read_text())["districts"]
+    out = {"retrieved_at": now, "seasons": [f"{b['year']}-{b['season']}" for b in seasons], "districts": {}}
+    for d in districts:
+        row = {}
+        for b in seasons:
+            r = P.get(f"/v2/info/statistics/board-budget-sum/{b['id']}", regionId=d["region_id"], districtId=d["id"])
+            if r is not None:
+                row[f"{b['year']}-{b['season']}"] = {k: r.get(k) for k in ("budgetSum", "debtSum", "partnershipBudgetSum", "deputyBudgetSum", "totalBudgetSum")}
+        out["districts"][str(d["id"])] = row
+    (OUT / "envelope.json").write_text(json.dumps(out, ensure_ascii=False))
+    print("envelope districts", len(out["districts"]), flush=True)
+
+
 def details(now, budget):
     t0 = time.time()
     done_p = OUT / "done.txt"
@@ -137,6 +157,8 @@ def main():
     t0 = time.time()
     if a.lists or not (OUT / "winners.csv").exists():
         lists(now)
+    if a.lists or not (OUT / "envelope.json").exists():
+        envelope(now)
     left = details(now, a.budget - (time.time() - t0))
     if RAW:
         (OUT / "raw").mkdir(exist_ok=True)

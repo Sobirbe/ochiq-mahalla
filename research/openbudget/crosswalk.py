@@ -28,32 +28,34 @@ def norm(s):
 HERE = Path(__file__).resolve().parent
 
 
-def main(names_path, mergers_path, ob_district, om_code):
-    names = json.loads(Path(names_path).read_text())
-    mg = json.loads(Path(mergers_path).read_text())
-    quarters = json.loads((HERE / "pilot" / "quarters.json").read_text())["quarters"]
-    # Mahallas named by older projects but missing from today's list (merged or renamed since): historical units.
+def load_manual():
+    mp = HERE / "crosswalk_manual.csv"
+    if not mp.exists():
+        return {}
+    with mp.open(encoding="utf-8") as f:
+        return {r["ob_quarter_id"]: r for r in csv.DictReader(f)}
+
+
+def match(quarters, history, polys, mg, manual, ob_district, om_code):
+    """Crosswalk rows for one district. quarters: today's Open Budget mahallas of the district; history: project rows
+    (ob_quarter_id, ob_quarter, year, season) that may name mahallas missing from today's list; polys: [(id, name)] of
+    the Ochiq Mahalla district."""
+    quarters = [dict(q) for q in quarters]
     current = {str(q["id"]) for q in quarters}
-    with (HERE / "pilot" / "projects.csv").open(encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            if r["ob_quarter_id"] and r["ob_quarter_id"] not in current:
-                current.add(r["ob_quarter_id"])
-                quarters.append({"id": int(r["ob_quarter_id"]), "title": r["ob_quarter"], "status": "HISTORICAL (named by a " + r["year"] + "-" + r["season"] + " project)"})
-    polys = [(str(i), n) for i, n, c in names if c == om_code]
+    for r in history:
+        if r["ob_quarter_id"] and r["ob_quarter_id"] not in current:
+            current.add(r["ob_quarter_id"])
+            quarters.append({"id": int(r["ob_quarter_id"]), "title": r["ob_quarter"], "status": "HISTORICAL (named by a " + str(r["year"]) + "-" + str(r["season"]) + " project)"})
     key = {}
     for i, n in polys:
         key.setdefault(norm(n), []).append((i, n))
     receivers = {}  # receiving polygon -> predecessor polygons merged into it (by the 2025 decision)
+    pids = {i for i, _ in polys}
     for pid, row in mg["ids"].items():
-        if any(pid == i for i, _ in polys):
+        if pid in pids:
             for to in row[0]:
                 for i, n in key.get(norm(to), []):
                     receivers.setdefault(i, []).append(pid)
-    manual = {}
-    mp = HERE / "crosswalk_manual.csv"
-    if mp.exists():
-        with mp.open(encoding="utf-8") as f:
-            manual = {r["ob_quarter_id"]: r for r in csv.DictReader(f)}
     rows = []
     for q in sorted(quarters, key=lambda q: q["title"]):
         k = norm(q["title"])
@@ -81,7 +83,13 @@ def main(names_path, mergers_path, ob_district, om_code):
                      "om_names": ";".join(n for i, n in polys if i in ids), "method": method, "confidence": conf,
                      "valid_for": "Open Budget list of " + (q.get("updated_at") or "")[:10], "verification": "automatic" if method != "verified_name" else "automatic, exact",
                      "note": note})
-    used = {i for r in rows for i in r["om_mahalla_ids"].split(";") if i}
+    # One polygon claimed by two Open Budget mahallas is not a verified one-to-one match: demote both to ambiguous.
+    from collections import Counter
+    claims = Counter(r["om_mahalla_ids"] for r in rows if r["method"] == "verified_name")
+    for r in rows:
+        if r["method"] == "verified_name" and claims[r["om_mahalla_ids"]] > 1:
+            r["method"], r["confidence"], r["verification"], r["note"] = "ambiguous", "low", "automatic", "two Open Budget mahallas share this name"
+    used = {i for r in rows for i in str(r["om_mahalla_ids"]).split(";") if i}
     for i, n in polys:
         if i not in used:
             gone = mg["ids"].get(i)
@@ -89,12 +97,24 @@ def main(names_path, mergers_path, ob_district, om_code):
                          "om_mahalla_ids": i, "om_names": n, "method": "polygon_without_ob_quarter", "confidence": "",
                          "valid_for": "", "verification": "",
                          "note": ("merged in 2025 into " + ", ".join(gone[0])) if gone else "no Open Budget quarter of this name"})
+    return rows
+
+
+def main(names_path, mergers_path, ob_district, om_code):
+    """Pilot (one district) from research/openbudget/pilot/."""
+    names = json.loads(Path(names_path).read_text())
+    mg = json.loads(Path(mergers_path).read_text())
+    quarters = json.loads((HERE / "pilot" / "quarters.json").read_text())["quarters"]
+    with (HERE / "pilot" / "projects.csv").open(encoding="utf-8") as f:
+        history = list(csv.DictReader(f))
+    polys = [(str(i), n) for i, n, c in names if c == om_code]
+    rows = match(quarters, history, polys, mg, load_manual(), ob_district, om_code)
     out = HERE / "openbudget_mahalla_crosswalk.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
     from collections import Counter
     c = Counter(r["method"] for r in rows)
-    print(dict(c), "OB quarters", len(quarters), "OM polygons", len(polys))
+    print(dict(c), "OM polygons", len(polys))
     return c
 
 
