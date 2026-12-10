@@ -11,6 +11,9 @@ connection at the nearest road segment and nearest node (whichever is shorter). 
 so schools across the mahalla boundary count. Cells covered by two polygons are excluded, as in the study.
 
 Usage: python3 research/school_case_trace.py ID [ID ...]   (writes case_trace/<id>.json and case_trace/README.md)
+       python3 research/school_case_trace.py --coverage        (every mahalla in research/boundary_audit/overlaps.json:
+         how much of its child proxy (ages 7-13) and population lies in cells it shares with another polygon, which
+         the studies leave out; writes case_trace/overlap_exclusion.csv)
 """
 import csv, gzip, base64, json, math, pathlib, sys, urllib.request, zipfile, hashlib
 import numpy as np, osmium, rasterio, shapely
@@ -50,6 +53,53 @@ def xyz(lon, lat):
 
 def arc(ch):
     return 2 * R * np.arcsin(np.clip(np.asarray(ch) / (2 * R), 0, 1))
+
+
+def coverage():
+    """Child proxy and population counted vs left out because the cell is covered by two or more polygons."""
+    pairs = json.loads(pathlib.Path("research/boundary_audit/overlaps.json").read_text())
+    ids = sorted({x for p in pairs for x in p[1:]}, key=int)
+    paths = {n: get(n, WP + n) for n in NAMES}
+    tot = "uzb_pop_2026_CN_100m_R2025A_v1.tif"
+    paths[tot] = get(tot, "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/UZB/v1/100m/constrained/" + tot)
+    bz = get("boundaries.zip", f"https://codeload.github.com/pdlpad/SOATO/zip/{REV}")
+    polys = {}
+    with zipfile.ZipFile(bz) as z:
+        for p in z.namelist():
+            if "/data/polygons/" in p and p.endswith(".geojson"):
+                for f in json.loads(z.read(p))["features"]:
+                    g = shape(f["geometry"])
+                    polys[str(f["properties"]["mahalla_id"])] = g if g.is_valid else shapely.make_valid(g)
+    all_ids = list(polys); tree_p = shapely.STRtree([polys[i] for i in all_ids])
+    src = {n: rasterio.open(p) for n, p in paths.items()}
+    ref = src[NAMES[0]]
+    rows = []
+    for mid in ids:
+        g = polys[mid]
+        win = from_bounds(*g.bounds, transform=ref.transform).round_offsets().round_lengths()
+        win = rasterio.windows.Window(win.col_off - 1, win.row_off - 1, win.width + 2, win.height + 2)
+        tr = rasterio.windows.transform(win, ref.transform)
+        def band(n):
+            b = src[n].read(1, window=win, masked=True)
+            return np.where(np.ma.getmaskarray(b) | ~np.isfinite(np.asarray(b.data, dtype=float)), 0., np.maximum(0., np.asarray(b.data, dtype=float)))
+        v = [band(n) for n in NAMES]
+        child = .6 * (v[0] + v[1]) + .8 * (v[2] + v[3]); pop = band(tot)
+        near = [all_ids[i] for i in tree_p.query(g, predicate="intersects")]
+        cover = rasterize([(polys[i], 1) for i in near], out_shape=child.shape, transform=tr, fill=0, dtype="uint16", merge_alg=rasterio.enums.MergeAlg.add)
+        mine = rasterize([(g, 1)], out_shape=child.shape, transform=tr, fill=0, dtype="uint8") == 1
+        row = [mid]
+        for grid in (child, pop):
+            kept, out = float(grid[mine & (cover == 1)].sum()), float(grid[mine & (cover > 1)].sum())
+            row += [round(kept, 1), round(out, 1), round(100 * kept / (kept + out), 1) if kept + out > 0 else ""]
+        rows.append(row)
+    with (OUT / "overlap_exclusion.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["mahalla_id", "child_proxy_counted", "child_proxy_overlap_excluded", "child_counted_pct",
+                    "population_counted", "population_overlap_excluded", "population_counted_pct"])
+        w.writerows(rows)
+    low = sum(1 for r in rows if r[3] != "" and r[3] < 80)
+    (OUT / "overlap_exclusion.md").write_text(f"# Boundary-overlap exclusion\n\n{len(rows)} mahallas in overlapping pairs; {low} have under 80% of their child proxy counted.\n")
+    print(len(rows), "mahallas;", low, "below 80% of child proxy counted")
 
 
 def main(ids):
@@ -197,4 +247,4 @@ def main(ids):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    coverage() if sys.argv[1:] == ["--coverage"] else main(sys.argv[1:])

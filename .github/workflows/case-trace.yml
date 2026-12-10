@@ -19,12 +19,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install numpy scipy rasterio shapely osmium
-      - run: python -u research/school_case_trace.py $(grep -o '^[0-9]\+' research/education_accessibility/case_trace/ids.txt)
+      - run: python -u research/school_case_trace.py $(grep -o '^[0-9]\+\|^--coverage' research/education_accessibility/case_trace/ids.txt)
       - name: Commit the trace
         run: |
           mkdir -p research/education_accessibility/case_trace
           cp case_trace/* research/education_accessibility/case_trace/
-          cat case_trace/README.md >> "$GITHUB_STEP_SUMMARY"
+          cat case_trace/*.md >> "$GITHUB_STEP_SUMMARY"
           git config user.name "case-trace-bot"; git config user.email "case-trace-bot@users.noreply.github.com"
           git add research/education_accessibility/case_trace
           git commit -m "School access case trace ($(date -u +%Y-%m-%d))" || exit 0
