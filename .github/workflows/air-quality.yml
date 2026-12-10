@@ -3,7 +3,7 @@ name: Stage 14 air quality (PM2.5) by mahalla
 # request is opened for review. Also runs on push to air-quality-run and by hand.
 on:
   schedule:
-    - cron: '17 3 2 * *'
+    - cron: '17 3 4 * *'   # the 4th of every month
   push:
     branches: [air-quality-run]
     paths: ['research/air_quality/pm25.py', '.github/workflows/air-quality.yml']
@@ -12,7 +12,18 @@ permissions:
   contents: write
   pull-requests: write
 jobs:
+  # Scheduled updates start on 4 January 2027 (project decision, 10 Dec 2026); manual runs are always allowed.
+  start:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.d.outputs.go }}
+    steps:
+      - id: d
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%Y%m%d)" -ge 20270104 ]; then echo go=true >> "$GITHUB_OUTPUT"; else echo "Scheduled updates start on 2027-01-04." >> "$GITHUB_STEP_SUMMARY"; echo go=false >> "$GITHUB_OUTPUT"; fi
   model:
+    needs: start
+    if: needs.start.outputs.go == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
