@@ -1,0 +1,189 @@
+{
+ "count": 8,
+ "monitorings": [
+  {
+   "id": 17554,
+   "initiative_id": "cfde340a-83f1-4a48-9950-5ab0cd829807",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan",
+   "images": [
+    "faacb940119081b7fcf2f29963de9132",
+    "fe026e070d25e1dcfe681bfebd23f770",
+    "fe3055774df90962ff259fc5ced513e2"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ободлик",
+   "latitude": 41.4211244,
+   "longitude": 69.1888518,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-04T12:28:38.731351+05:00",
+   "updated_at": "2025-11-04T12:28:38.731351+05:00"
+  },
+  {
+   "id": 14534,
+   "initiative_id": "cfde340a-83f1-4a48-9950-5ab0cd829807",
+   "comment": "1. Qurilish ishlari olib borilmoqda hozirda 70% ishlar bitirilgan.Kabel simlari tortilgan  \n2. Loyiha-smeta ishlari tugallangan\n3. Ekspertiza xulosasi olingan",
+   "images": [
+    "fcc141aee072e87afef7803c598eaf7a",
+    "fb21169c4a1ecff8fff2f2b19b5817ce",
+    "f972b12416773aedfb9b984e5ce4d805"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ободлик",
+   "latitude": 41.42109513935058,
+   "longitude": 69.18880966567211,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-06T10:17:05.879596+05:00",
+   "updated_at": "2025-10-06T10:17:05.879596+05:00"
+  },
+  {
+   "id": 13129,
+   "initiative_id": "cfde340a-83f1-4a48-9950-5ab0cd829807",
+   "comment": "1. Qurilish ishlari boshlanish jarayonida \n2. Loyiha-smeta ishlari tugallangan\n3. Ekspertiza xulosasi olingan",
+   "images": [
+    "fc813f5cc2d4833cfa4cc4a644443f6a",
+    "fcc5a6b723d2ce49fe9af27b364d4b06",
+    "ffe4002ffbe1ee65f8c3bb40b071d569"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ободлик",
+   "latitude": 41.4212457,
+   "longitude": 69.1886377,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-09-08T12:43:51.668989+05:00",
+   "updated_at": "2025-09-08T12:43:51.668989+05:00"
+  },
+  {
+   "id": 11381,
+   "initiative_id": "cfde340a-83f1-4a48-9950-5ab0cd829807",
+   "comment": "1. Qurilish ishlari boshlanmagan\n2. Loyiha-smeta ishlari tugallangan\n3. Ekspertiza xulosasi olish jarayonida",
+   "images": [
+    "ffec858e4fbc0ad7fd7cdbf8a7139244",
+    "fff6f33e7289e8edf994717595c38454",
+    "ff25d3f9919087b0fe7b105f9a4e4f78"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ободлик",
+   "latitude": 41.42125168785981,
+   "longitude": 69.18869850943858,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-08-08T10:46:14.313911+05:00",
+   "updated_at": "2025-08-08T10:46:14.313911+05:00"
+  },
+  {
+   "id": 8758,
+   "initiative_id": "cfde340a-83f1-4a48-9950-5ab0cd829807",
+   "comment": "1. Qurilish ishlari hali boshlanmagan\n2. Loyiha-smeta hujjatlari qilingan\n3. Hozirda ekspertiza xulosasi olish jarayonida turibdi",
+   "images": [
+    "fc02cb8085bb1c26f8b229223b59b797",
+    "f8ce489ac173e931fc57d35a051a9e97",
+    "fce9c3c13b224384fcf7f0670a3133bb"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ободлик",
+   "latitude": 41.4211622,
+   "longitude": 69.1888998,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-07-02T11:48:50.03898+05:00",
+   "updated_at": "2025-07-02T11:48:50.03898+05:00"
+  },
+  {
+   "id": 6740,
+   "initiative_id": "cfde340a-83f1-4a48-9950-5ab0cd829807",
+   "comment": "1. Qurilish ishlari hali boshlanmagan.\n2. Loyihachi tashkilot aniqlangan.\n3. Hozirda loyiha-smeta ishlari olib borilmoqda.",
+   "images": [
+    "feca6ecee5a2d9f0f8a8f745813f057d",
+    "fbb88e85e3d6ae86f89df0f2c74fa799",
+    "fb48b8d7fd090beafd40febffa2b5995"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ободлик",
+   "latitude": 41.4212039,
+   "longitude": 69.1886241,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-06-03T15:33:36.601043+05:00",
+   "updated_at": "2025-06-03T15:33:36.601043+05:00"
+  },
+  {
+   "id": 5129,
+   "initiative_id": "cfde340a-83f1-4a48-9950-5ab0cd829807",
+   "comment": "1. Ushbu obyektda qurilish ishlari hali boshlanmagan.\n2. Loyihachi aniqlash bo'yicha rentender bo'ldi.\n3. Hozirda qayta e'longa berilgan.",
+   "images": [
+    "fd44cb835a18a7d3fe4413ba8610a7fa",
+    "fe6fd9caad64e2c6ff6537a72cd25c51",
+    "f92a0b187243ef6ef9ed05a996a72ab7"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ободлик",
+   "latitude": 41.4211232,
+   "longitude": 69.1887726,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-05-12T16:48:11.713738+05:00",
+   "updated_at": "2025-05-12T16:48:11.713738+05:00"
+  },
+  {
+   "id": 3422,
+   "initiative_id": "cfde340a-83f1-4a48-9950-5ab0cd829807",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali boshlanmagan. Moliyalashtirish ishlari olib borilmoqda.",
+   "images": [
+    "f909ee9bf5638f1dfa0734548f26ea1e",
+    "f88a8f16c77d4021f9262f1be816df20",
+    "f9093124cfbe1787fdabb29d596e47f5"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ободлик",
+   "latitude": 41.421193,
+   "longitude": 69.188668,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-04-22T18:07:13.890039+05:00",
+   "updated_at": "2025-04-22T18:07:13.890039+05:00"
+  }
+ ]
+}

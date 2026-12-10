@@ -1,0 +1,212 @@
+{
+ "count": 9,
+ "monitorings": [
+  {
+   "id": 20660,
+   "initiative_id": "02d735f0-f0aa-4449-9941-3b450b695bc8",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib\nborilmoqda",
+   "images": [
+    "f808ee0619571f93faa223cb42254014",
+    "fffdb9722703169afa40e0aafdd44ba7"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қизғалдоқ",
+   "latitude": 41.386824,
+   "longitude": 69.2000825,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-12-05T14:17:26.869646+05:00",
+   "updated_at": "2025-12-05T14:17:26.869646+05:00"
+  },
+  {
+   "id": 17813,
+   "initiative_id": "02d735f0-f0aa-4449-9941-3b450b695bc8",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib borilmoqda\nborilmoqda",
+   "images": [
+    "fa9d20336f01e76cf9a6038471e660fe",
+    "fb53e4858b37a854ffee8daf6ab41f4d",
+    "fa542cacdafc06cff944f29e01b5f0d4"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қизғалдоқ",
+   "latitude": 41.3865327,
+   "longitude": 69.1999681,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-06T16:20:36.335132+05:00",
+   "updated_at": "2025-11-06T16:20:36.335132+05:00"
+  },
+  {
+   "id": 14377,
+   "initiative_id": "02d735f0-f0aa-4449-9941-3b450b695bc8",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\nrasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fec2a3e1e0d2e01afde60dcec508f59c",
+    "fe1e7cd2f7028e30fcd5b21ed43f1d6c",
+    "f838b7bf3fbf8e43fd3c27d20d338ef4"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қизғалдоқ",
+   "latitude": 41.3866343,
+   "longitude": 69.1999856,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-03T16:46:08.208334+05:00",
+   "updated_at": "2025-10-03T16:46:08.208334+05:00"
+  },
+  {
+   "id": 13120,
+   "initiative_id": "02d735f0-f0aa-4449-9941-3b450b695bc8",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fc74ee9ea2b2c60dfcb54e1ddcaceca3",
+    "fb7a7ba0a3c4a6fbfadeffe1cce04203",
+    "fed102033918391ef86c93d3ee3a5485",
+    "fd731461d1527c2cfa89f40a315bbf30"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қизғалдоқ",
+   "latitude": 41.3865988,
+   "longitude": 69.200109,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-09-08T12:15:41.075744+05:00",
+   "updated_at": "2025-09-08T12:15:41.075744+05:00"
+  },
+  {
+   "id": 11486,
+   "initiative_id": "02d735f0-f0aa-4449-9941-3b450b695bc8",
+   "comment": "1. Qurilish ishlari tugallangan \n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fa56f87177275339fc8360c2cefa1504",
+    "fda0fd1fcc318958f935a3319cba315e",
+    "f83576217a03e2b0fc65a10e7742bae0"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қизғалдоқ",
+   "latitude": 41.3867107,
+   "longitude": 69.2001443,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-08-09T09:19:39.240457+05:00",
+   "updated_at": "2025-08-09T09:19:39.240457+05:00"
+  },
+  {
+   "id": 8756,
+   "initiative_id": "02d735f0-f0aa-4449-9941-3b450b695bc8",
+   "comment": "1. Pudratchi tashkilot aniqlangan\n2. Asfalt qilish ishlari boshlangan\n3. Hozirda ko'chalarda asos ishlari olib borilmoqda",
+   "images": [
+    "fe5fceec63f07afefdeefcd728dc5105",
+    "fa71e3615ef96e83ffaec3e4db420e02",
+    "fbff543e48c62703ffb828330549997a"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қизғалдоқ",
+   "latitude": 41.3866839,
+   "longitude": 69.1999852,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-07-02T11:31:34.063659+05:00",
+   "updated_at": "2025-07-02T11:31:34.063659+05:00"
+  },
+  {
+   "id": 6664,
+   "initiative_id": "02d735f0-f0aa-4449-9941-3b450b695bc8",
+   "comment": "1. Qurilish ishlari boshlanmagan.\n2. Loyiha-smeta ishlari yakunlanagan.\n3. Hozirda Ekspertiza xulosasi olish jarayonida",
+   "images": [
+    "fe502fdeee6b9747fedf10e746042024",
+    "fa6b573f5d8cddcafbbada3c10554ccb",
+    "fab64c593ac87acbfa2956b2288fb735"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қизғалдоқ",
+   "latitude": 41.3865818,
+   "longitude": 69.2000327,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-06-03T10:56:21.929461+05:00",
+   "updated_at": "2025-06-03T10:56:21.929461+05:00"
+  },
+  {
+   "id": 5123,
+   "initiative_id": "02d735f0-f0aa-4449-9941-3b450b695bc8",
+   "comment": "1. Mazkur obyektda qurilish ishlari boshlanmagan.\n2. Loyihachi tashkilot aniqlash bo'yicha tenderda turibdi.",
+   "images": [
+    "fca914144d9578a0fd0ca1a3fcc2d2d9",
+    "fa993adea01853e5fbdec8f8acb14287",
+    "fcdcf76e0050b655faffd48ba16e6f93"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қизғалдоқ",
+   "latitude": 41.3865491,
+   "longitude": 69.2000808,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-05-12T16:24:33.246264+05:00",
+   "updated_at": "2025-05-12T16:24:33.246264+05:00"
+  },
+  {
+   "id": 3386,
+   "initiative_id": "02d735f0-f0aa-4449-9941-3b450b695bc8",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali boshlanmagan. Hozirda loyihachi tashkilot aniqlash bo'yicha tenderga berilgan.",
+   "images": [
+    "fde4d0dac344dde8fb2608994d6529e0",
+    "ff4de173e4d36119fe670b1d75578f2f",
+    "fe5663eb430aff6dffd9aea7b5a6a30c"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қизғалдоқ",
+   "latitude": 41.3866248,
+   "longitude": 69.2000132,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-04-22T16:19:07.532129+05:00",
+   "updated_at": "2025-04-22T16:19:07.532129+05:00"
+  }
+ ]
+}

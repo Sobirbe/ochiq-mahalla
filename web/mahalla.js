@@ -50,6 +50,13 @@ function identityNote(){if(!MG)return null;const x=OMEv.identityFor(MG,ID,region
 // Coming from a shortlist: one link back to the same list, with its settings.
 function backLink(){const f=new URLSearchParams(location.search).get('from');if(!f||!/^\/saralash\?/.test(f))return null;
  return h('p',{class:'om-backlink'},h('a',{href:f},t('← Saralangan ro‘yxatga qaytish','← Вернуться к списку отбора','← Back to the shortlist')))}
+// Tashabbusli budjet (Open Budget): /assets/budget.js, loaded once, renders for the mahalla already selected.
+let budLoading=false;
+function budgetSlot(){
+ if(window.OMBudget)return OMBudget.panel({h,t,pick,num,lang,ID,CODE,D,OY,rerender:render});
+ if(!budLoading){budLoading=true;const s=document.createElement('script');s.src='/assets/budget.js';s.onload=()=>render();document.head.append(s)}
+ return h('section',{class:'om-panel om-bud'},h('p',{class:'om-loading'},'…'));
+}
 function mergedNote(){if(!MERGED)return null;const [to,key,entry,fuzzy]=MERGED.row,src=MERGED.sources[key];
  const norm=x=>(window.UZS?UZS.fold(x):String(x).toLocaleLowerCase()).replace(/[ʻʼ‘’'`\s.-]/g,'');
  const link=n=>{const hit=Object.entries(D.mahallas).find(([id,r])=>id!==ID&&norm(r[0])===norm(n));return hit?h('a',{href:'/mahalla/'+hit[0]+'?lang='+lang},n):n};
@@ -343,7 +350,7 @@ const DIRECTION={landsat_summer_lst:1,modis_summer_lst_2025:1,annual_hot_days_20
 const TAB_OF={env:'env',climate:'climate',hazard:'hazard',district:'district'};
 let FC=null,bigMap=null;
 function districtRank(){
- const rows=Object.entries(D.mahallas).map(([id,r])=>{const p=r[11]?r[11][11]:null;return {id,p,d:p!=null&&r[5]?p/r[5]:null}});
+ const rows=Object.entries(D.mahallas).map(([id,r])=>{const p=r[11]?r[11][OY-2015]:null;return {id,p,d:p!=null&&r[5]?p/r[5]:null}});
  const rank=(k)=>{const ok=rows.filter(x=>x[k]!=null).sort((a,b)=>b[k]-a[k]);const j=ok.findIndex(x=>x.id===ID);return j<0?null:[j+1,ok.length]};
  return {pop:rank('p'),dens:rank('d')};
 }
@@ -529,7 +536,7 @@ function render(){
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
    h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),
     window.OMReport?h('button',{type:'button',class:'om-btn om-report-btn',onclick:e=>OMReport.open({place:r.name+', '+dname,id:ID,returnFocus:e.currentTarget})},t('Xato haqida xabar berish','Сообщить об ошибке','Report an error')):null,qr)),
-  overview(),
+  overview(),budgetSlot(),
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
   mergedNote()||'',identityNote()||'',overlapNote()||'',signalsPanel(),districtContext(),
   h('h2',{class:'om-detail-head'},t('Batafsil ko‘rsatkichlar','Подробные показатели','Detailed indicators')),

@@ -1,0 +1,73 @@
+{
+ "count": 3,
+ "monitorings": [
+  {
+   "id": 50641,
+   "initiative_id": "8b33e97a-b5c4-47ae-882e-bbe62accfe61",
+   "comment": "Asfaltlash ishlari tugatilgan",
+   "images": [
+    "fe80a22dc3695152f84eb736a4aec4b6",
+    "fa1f5e1671b9504af9ac5398e6ed3bb4",
+    "fc904bf069b3bb94f9990ddf36ffe153",
+    "f90a1c3d24f46dbcfd6d442ef1440560"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Сабзавот",
+   "latitude": 41.38808981519322,
+   "longitude": 69.32148965082068,
+   "address_title": "",
+   "construction_status": "DOCUMENTING",
+   "current_work": "Asfaltlash ishlari yakunlangan hozirgi vaqtda qabul qilish topshirish dalolatnomalari rasmilashtirilmoqda",
+   "expected_completion": "2026.12.15",
+   "issues_found": "Aniqlangan muamo mavjud emas",
+   "not_started_reason": "",
+   "created_at": "2026-12-03T10:11:08.250743+05:00",
+   "updated_at": "2026-12-03T10:11:08.250743+05:00"
+  },
+  {
+   "id": 47294,
+   "initiative_id": "8b33e97a-b5c4-47ae-882e-bbe62accfe61",
+   "comment": "Loyiha ishlari olib borilmoqda",
+   "images": [
+    "f81de955a668391ff849afea73fda290",
+    "fe7610916080777ffe72bc6f06768319"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Сабзавот",
+   "latitude": 41.3879343,
+   "longitude": 69.3236497,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha ishlari olib borilmoqda",
+   "expected_completion": "2026.12.22",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Loyiha ishlari olib borilmoqda",
+   "created_at": "2026-11-04T09:03:11.244184+05:00",
+   "updated_at": "2026-11-04T09:03:11.244184+05:00"
+  },
+  {
+   "id": 44684,
+   "initiative_id": "8b33e97a-b5c4-47ae-882e-bbe62accfe61",
+   "comment": "Loyiha ishlari olib borilmoqda",
+   "images": [
+    "fc7325810f0ea22afae82268d30a3c16",
+    "f902bcc6cacc981df90b8751d56155d6"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Сабзавот",
+   "latitude": 41.3881514,
+   "longitude": 69.3214966,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha ishlari olib borilmoqda",
+   "expected_completion": "2026.11.13",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Loyiha ishlari olib borilmoqda",
+   "created_at": "2026-10-08T18:06:23.757174+05:00",
+   "updated_at": "2026-10-08T18:06:23.757174+05:00"
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "count": 9,
+ "monitorings": [
+  {
+   "id": 20780,
+   "initiative_id": "ae8d6440-2ae8-468d-b470-587847dd3087",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Hozirda qabul qilish-topshirish rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "ffae131eded68b4af8caba90bd54fc09",
+    "f80130389ad156b8fcbcf44af40f247b",
+    "fe233c101ab9f5bbff917474a7e039f1"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч чинор",
+   "latitude": 41.4242735,
+   "longitude": 69.201268,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-12-09T11:00:36.922107+05:00",
+   "updated_at": "2025-12-09T11:00:36.922107+05:00"
+  },
+  {
+   "id": 17850,
+   "initiative_id": "ae8d6440-2ae8-468d-b470-587847dd3087",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Hozirda qabul qilish-topshirish rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "f89cc93b7c6663ddfa763a25a8206bed",
+    "f879ee3e61b1ebf3fcc4fde9a394fce8",
+    "fd0a868fa3d5e522f8bdf72ca262f243"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч чинор",
+   "latitude": 41.4241335,
+   "longitude": 69.2016862,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-07T10:29:43.0933+05:00",
+   "updated_at": "2025-11-07T10:29:43.0933+05:00"
+  },
+  {
+   "id": 14851,
+   "initiative_id": "ae8d6440-2ae8-468d-b470-587847dd3087",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\nrasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fd433d31c4b8ac88ff2af29fd3e0dccf",
+    "fed1cad7cf9aa826f855a3d2618dc83c",
+    "fee1c23514738ce4fbe5e131595af5c4"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч чинор",
+   "latitude": 41.4243308,
+   "longitude": 69.2013646,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-07T11:52:39.371303+05:00",
+   "updated_at": "2025-10-07T11:52:39.371303+05:00"
+  },
+  {
+   "id": 12836,
+   "initiative_id": "ae8d6440-2ae8-468d-b470-587847dd3087",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\nrasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fba79f247cefc2e6fa7a85a23a2d9ec3",
+    "fb5c92166e3d5080f9bee0d32a74f0ae",
+    "f81152f571fb54aefc9df7be756e8d34"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч чинор",
+   "latitude": 41.4240117,
+   "longitude": 69.20114,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-09-04T11:52:30.687678+05:00",
+   "updated_at": "2025-09-04T11:52:30.687678+05:00"
+  },
+  {
+   "id": 11356,
+   "initiative_id": "ae8d6440-2ae8-468d-b470-587847dd3087",
+   "comment": "1. Qurilish ishlari tugallangan \n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fe6a99c80d0e42e2fd14ef1a0595ee27",
+    "fba924ad3a422c59fb30c2004793ba29",
+    "fa0e842a110a042bffe265a272283422"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч чинор",
+   "latitude": 41.42386302874086,
+   "longitude": 69.20143448358061,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-08-08T09:45:45.283951+05:00",
+   "updated_at": "2025-08-08T09:45:45.283951+05:00"
+  },
+  {
+   "id": 9188,
+   "initiative_id": "ae8d6440-2ae8-468d-b470-587847dd3087",
+   "comment": "Ucchinor MFY\n\n1. Qurilish ishlari tugallangan \n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fc824920cfe48f20ff85130dae629962",
+    "ff28a3c1e60a53ddfcac12295a981845",
+    "f991f46801889408fcfd2cdd362bc5d6"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч чинор",
+   "latitude": 41.42403805259693,
+   "longitude": 69.20149486494189,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-07-08T13:46:44.686828+05:00",
+   "updated_at": "2025-07-08T13:46:44.686828+05:00"
+  },
+  {
+   "id": 6771,
+   "initiative_id": "ae8d6440-2ae8-468d-b470-587847dd3087",
+   "comment": "1. Qurilish ishlari boshlanmagan.\n2. Loyiha-smeta ishlari yakunlanagan.\n3. Hozirda Ekspertiza xulosasi olish jarayonida",
+   "images": [
+    "fc3816d7fa69a4eaf84d93711a7b9476",
+    "fb392db5843caa95fb1787b3c1335371",
+    "f8bdf3f14f89d184fce80b22c7caa078"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч чинор",
+   "latitude": 41.4241807,
+   "longitude": 69.2012173,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-06-03T16:34:09.016339+05:00",
+   "updated_at": "2025-06-03T16:34:09.016339+05:00"
+  },
+  {
+   "id": 5161,
+   "initiative_id": "ae8d6440-2ae8-468d-b470-587847dd3087",
+   "comment": "1. Asfalt qilish ishlari boshlanmagan.\n2 Loyihachi aniqlangan.\n3. Hozirda loyiha-smeta qilish ishlari ketmoqda.",
+   "images": [
+    "fa51834b0a43257ffcdf29d76b963a9c",
+    "fb5666d7802132b2fde12296359e6458",
+    "fc9578a1663c4543fe8ea1ed92c5cf27"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч чинор",
+   "latitude": 41.4240358,
+   "longitude": 69.2016316,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-05-12T17:51:26.64193+05:00",
+   "updated_at": "2025-05-12T17:51:26.64193+05:00"
+  },
+  {
+   "id": 3410,
+   "initiative_id": "ae8d6440-2ae8-468d-b470-587847dd3087",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali boshlanmagan. Hozirda loyihachi tashkilot aniqlash bo'yicha tenderga berilgan.",
+   "images": [
+    "fc2aff9ed7a2b9a0ff9b8f73c54ed262",
+    "fa792e3e7c16532dfb041937102a103e",
+    "fa9116b2af64248ffa5da327cb5f271c"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч чинор",
+   "latitude": 41.4241561,
+   "longitude": 69.2012338,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-04-22T17:19:00.506362+05:00",
+   "updated_at": "2025-04-22T17:19:00.506362+05:00"
+  }
+ ]
+}

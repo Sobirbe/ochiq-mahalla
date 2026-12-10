@@ -1,0 +1,72 @@
+{
+ "id": 37887,
+ "initiative_id": "65392e13-443b-4044-a594-f632f7278c1f",
+ "public_id": "053457309014",
+ "invest_object_id": "2603272650101002",
+ "created_at": "2026-04-03T18:32:46.473699+05:00",
+ "updated_at": "2026-04-03T18:32:46.473699+05:00",
+ "invest_object": {
+  "data": {
+   "builderContracts": [],
+   "builderDetails": [],
+   "builderInvoices": [],
+   "builderPayments": [],
+   "constructionTypeCode": 7,
+   "constructionTypeName": "Жиҳоз",
+   "customerDetail": {
+    "address": "Keles yo'li ko'chasi 14 uy.",
+    "name": "\"TOSHKENT TUMANI MAKTABGACHA VA MAKTAB TA'LIMI BO'LIMI.\" DM",
+    "tin": "207266892"
+   },
+   "designerContracts": [],
+   "designerDetails": [],
+   "designerInvoices": [],
+   "designerPayments": [],
+   "districtName": "Тошкент тумани",
+   "districtSoatoCode": "1727265",
+   "funding": {
+    "clearlyPlannedTotalFunding": 0,
+    "completedManuallyCurrentTotalFunding": 0,
+    "completedOnlineCurrentTotalFunding": 0,
+    "completedOnlineTotalFunding": 0,
+    "distributedManuallyCurrentTotalFunding": 0,
+    "paidManuallyCurrentTotalFunding": 0,
+    "paidOnlineCurrentTotalFunding": 0,
+    "paidOnlineTotalFunding": 0,
+    "plannedTotalFunding": 0
+   },
+   "fundingSourceName": "Маҳаллий бюджет",
+   "id": 131097,
+   "implementationPeriod": "2026 - 2026",
+   "link": {
+    "commissioningDeedLink": null,
+    "commissioningDeedPath": null,
+    "masterPlanLink": null,
+    "masterPlanPath": null,
+    "projectAssignmentLink": null,
+    "projectAssignmentPath": null,
+    "stateExpertiseConclusionLink": null,
+    "stateExpertiseConclusionPath": null
+   },
+   "networkCode": 1,
+   "networkName": "Умумтаълим мактаблари",
+   "objectCode": "2603272650101002",
+   "objectName": "17-SONLI UMUMIY O‘RTA TA’LIM MAKTABI (Жиҳозлаш)",
+   "periodicityCode": 1,
+   "periodicityName": "Янгидан бошланувчи",
+   "regionName": "Тошкент вилояти",
+   "regionSoatoCode": "1727",
+   "sphereCode": 1,
+   "sphereName": "Ижтимоий соҳалар",
+   "statusName": "Бошланмаган",
+   "totalCost": null
+  },
+  "success": true
+ },
+ "invest_updated_at": "2026-12-10T05:08:10.977324+05:00",
+ "final_value": null,
+ "deed_file_link": null,
+ "date_put_into_use": null,
+ "images": null,
+ "received_org": null
+}

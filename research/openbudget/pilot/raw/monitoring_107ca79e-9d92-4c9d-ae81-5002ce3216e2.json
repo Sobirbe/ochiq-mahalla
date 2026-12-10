@@ -1,0 +1,119 @@
+{
+ "count": 5,
+ "monitorings": [
+  {
+   "id": 25005,
+   "initiative_id": "107ca79e-9d92-4c9d-ae81-5002ce3216e2",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Foydalanishga topshirilgan",
+   "images": [
+    "fe8efec1ec3c40fcfa28cb97085c252d",
+    "f98c41fddb89d4a6ffc8269c9275d814",
+    "fdf94f6908debd17fab438e85431c887"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.39360950718414,
+   "longitude": 69.19781220192951,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-02-06T17:04:39.432657+05:00",
+   "updated_at": "2026-02-06T17:04:39.432657+05:00"
+  },
+  {
+   "id": 22951,
+   "initiative_id": "107ca79e-9d92-4c9d-ae81-5002ce3216e2",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fc80dede50a7b250fc1838e33a827f98",
+    "f8b6538bd36de103fb0b50987186448a",
+    "fa2e449a7ddb5569fe9fc767b38ca802"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.391046,
+   "longitude": 69.1993255,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-01-07T11:18:41.646488+05:00",
+   "updated_at": "2026-01-07T11:18:41.646488+05:00"
+  },
+  {
+   "id": 20655,
+   "initiative_id": "107ca79e-9d92-4c9d-ae81-5002ce3216e2",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "f988f3657046f9fcf8618b8cc96aa460",
+    "fe46e843e61bbeccfd4f0f9c350d957b"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.3910729,
+   "longitude": 69.199274,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-12-05T14:03:38.431345+05:00",
+   "updated_at": "2025-12-05T14:03:38.431345+05:00"
+  },
+  {
+   "id": 17812,
+   "initiative_id": "107ca79e-9d92-4c9d-ae81-5002ce3216e2",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fdf80acd9071d02efd5925c7fbd878a5",
+    "feaef4cd969f9117f815b514e47f1b59",
+    "f8dd4f8f2ee18747fc5ea7dc434bc7fa"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.391802,
+   "longitude": 69.199983,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-06T16:14:29.846167+05:00",
+   "updated_at": "2025-11-06T16:14:29.846167+05:00"
+  },
+  {
+   "id": 15236,
+   "initiative_id": "107ca79e-9d92-4c9d-ae81-5002ce3216e2",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali\nboshlanmagan. Hozirda loyihachi tashkilot\naniqlash bo'yicha tenderga berilgan",
+   "images": [
+    "fcfcbbb69f9fad7fff8d32ab1e379f20",
+    "fb49887a8e949a95f9a72e843a8c0c3b",
+    "f94de2785e90882bfdc16e992089ef51"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.3905092,
+   "longitude": 69.1998932,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-09T16:20:38.037345+05:00",
+   "updated_at": "2025-10-09T16:20:38.037345+05:00"
+  }
+ ]
+}

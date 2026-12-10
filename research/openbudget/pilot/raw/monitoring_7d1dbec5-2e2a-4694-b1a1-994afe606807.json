@@ -1,0 +1,142 @@
+{
+ "count": 6,
+ "monitorings": [
+  {
+   "id": 40631,
+   "initiative_id": "7d1dbec5-2e2a-4694-b1a1-994afe606807",
+   "comment": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "fe2d9373bc115a6dfaca5cdc4f0d8419",
+    "fe494153df815a3ffa9e5def90ac86c0"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Олтинтепа",
+   "latitude": 41.3692177,
+   "longitude": 69.1126476,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.09.26",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-09-09T12:36:27.507565+05:00",
+   "updated_at": "2026-09-09T12:36:27.507565+05:00"
+  },
+  {
+   "id": 38168,
+   "initiative_id": "7d1dbec5-2e2a-4694-b1a1-994afe606807",
+   "comment": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda.",
+   "images": [
+    "f8f67888630c41a6ff9a62963942481b",
+    "fb6c2d4caba3b537f8e2f3e0385d1112",
+    "fcc9132b4d77171cfe9785a210bec125"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Олтинтепа",
+   "latitude": 41.36874336643483,
+   "longitude": 69.1134607691063,
+   "address_title": "",
+   "construction_status": "DOCUMENTING",
+   "current_work": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.08.30",
+   "issues_found": "Aniqlangan muammo mavjud emas",
+   "not_started_reason": "",
+   "created_at": "2026-08-07T13:27:39.931975+05:00",
+   "updated_at": "2026-08-07T13:27:39.931975+05:00"
+  },
+  {
+   "id": 36259,
+   "initiative_id": "7d1dbec5-2e2a-4694-b1a1-994afe606807",
+   "comment": "Aniqlangan muammo va kamchiliklar mavjud emas",
+   "images": [
+    "fc1a82943487e1f6fb2a364c817957ae",
+    "f83ca3e39e74b232f9377c027a182141",
+    "f85ba533d4f6069afa486be249c7cc79"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Олтинтепа",
+   "latitude": 41.3685706,
+   "longitude": 69.1134277,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "Hozirda qurilish ishlari 90% bajarilgan qurilish ishlari ketmoqda",
+   "expected_completion": "2026yil avgust ",
+   "issues_found": "Aniqlangan muammo va kamchiliklar mavjud emas",
+   "not_started_reason": "",
+   "created_at": "2026-07-08T13:07:26.043439+05:00",
+   "updated_at": "2026-07-08T13:07:26.043439+05:00"
+  },
+  {
+   "id": 32864,
+   "initiative_id": "7d1dbec5-2e2a-4694-b1a1-994afe606807",
+   "comment": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlati qilingan\n3.Quruvchi aniqlangan",
+   "images": [
+    "fb53306ad717e89ff9d49e5dc76039db",
+    "ff9b247ab5f7559cf94f2acd5c46f543",
+    "fd49b4929a36aed9fa0740f8ee5492df"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Олтинтепа",
+   "latitude": 41.369407368281024,
+   "longitude": 69.1123355519586,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlati qilingan\n3.Quruvchi aniqlangan",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "Qurilish ishlari boshlanish jarayonida",
+   "created_at": "2026-06-02T10:54:55.991297+05:00",
+   "updated_at": "2026-06-02T10:54:55.991297+05:00"
+  },
+  {
+   "id": 30183,
+   "initiative_id": "7d1dbec5-2e2a-4694-b1a1-994afe606807",
+   "comment": "Loyiha smeta ishlari qilinmoqda",
+   "images": [
+    "ffe197e53dd72dfff9e57448140c7058",
+    "fc1ef7c534c438bffe3f1e2c0e4188b2",
+    "faf0aeb3c276b1d0f828b1c4fb18be7a"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Олтинтепа",
+   "latitude": 41.368921304576254,
+   "longitude": 69.1127420314873,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Qurilish ishlari boshlanmagan Loyiha smeta ishlari qilinmoqda",
+   "expected_completion": "2026-08-30",
+   "issues_found": "muammo yòq",
+   "not_started_reason": "Loyiha smeta ishlari qilinmoqda",
+   "created_at": "2026-05-02T13:53:35.242959+05:00",
+   "updated_at": "2026-05-02T13:53:35.242959+05:00"
+  },
+  {
+   "id": 27585,
+   "initiative_id": "7d1dbec5-2e2a-4694-b1a1-994afe606807",
+   "comment": "1.Qurilish ishlari boshlanmagan",
+   "images": [
+    "fb1e177a32b8a535fad84c1b26e4f08d",
+    "fb4d4d655802a6d7fa289c3321882976",
+    "fa307881a96ce874fa2f07017955d25e"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Олтинтепа",
+   "latitude": 41.3684673671413,
+   "longitude": 69.112099707123,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-04-03T12:10:58.442358+05:00",
+   "updated_at": "2026-04-03T12:10:58.442358+05:00"
+  }
+ ]
+}

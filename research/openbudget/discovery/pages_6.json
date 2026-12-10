@@ -1,0 +1,219 @@
+{
+ "checked_at": "2026-12-10T14:03:49.745833+00:00",
+ "pages": [
+  {
+   "page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "form_html": "<div class=\"mb-6 flex items-center gap-3\"><button type=\"button\" class=\"text-content-secondary inline-flex min-h-10 w-fit shrink-0 cursor-pointer items-center gap-2 rounded-sm text-sm font-medium transition-colors hover:text-(--color-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary)\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M15.8332 9.99996H4.1665M4.1665 9.99996L9.99984 15.8333M4.1665 9.99996L9.99984 4.16663\" stroke=\"currentColor\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg> Orqaga</button><h1 class=\"text-content-primary text-lg font-bold sm:text-xl\">Moderatsiya natijalari</h1></div><div class=\"space-y-3\"><details class=\"group border-stroke-primary bg-surface-primary overflow-hidden rounded-xl border\"><summary class=\"text-content-primary flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-semibold sm:p-5 [&amp;::-webkit-details-marker]:hidden\">Qоraqalpog'iston Respublikasi <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5 shrink-0 transition-transform group-open:rotate-180\"><polyline points=\"6 9 12 15 18 9\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline></svg></summary><div class=\"border-stroke-primary border-t p-4 sm:p-5\" aria-busy=\"false\"><table class=\"text-content-secondary w-full border-collapse text-left text-sm\"><thead class=\"bg-surface-secondary\"><tr><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Tuman/shahar</th><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Bayonnoma</th></tr></thead><tbody></tbody></table></div></details><details class=\"group border-stroke-primary bg-surface-primary overflow-hidden rounded-xl border\"><summary class=\"text-content-primary flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-semibold sm:p-5 [&amp;::-webkit-details-marker]:hidden\">Аndijon viloyati <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5 shrink-0 transition-transform group-open:rotate-180\"><polyline points=\"6 9 12 15 18 9\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline></svg></summary><div class=\"border-stroke-primary border-t p-4 sm:p-5\" aria-busy=\"false\"><table class=\"text-content-secondary w-full border-collapse text-left text-sm\"><thead class=\"bg-surface-secondary\"><tr><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Tuman/shahar</th><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Bayonnoma</th></tr></thead><tbody></tbody></table></div></details><details class=\"group border-stroke-primary bg-surface-primary overflow-hidden rounded-xl border\"><summary class=\"text-content-primary flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-semibold sm:p-5 [&amp;::-webkit-details-marker]:hidden\">Buxoro viloyati <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5 shrink-0 transition-transform group-open:rotate-180\"><polyline points=\"6 9 12 15 18 9\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline></svg></summary><div class=\"border-stroke-primary border-t p-4 sm:p-5\" aria-busy=\"false\"><table class=\"text-content-secondary w-full border-collapse text-left text-sm\"><thead class=\"bg-surface-secondary\"><tr><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Tuman/shahar</th><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Bayonnoma</th></tr></thead><tbody></tbody></table></div></details><details class=\"group border-stroke-primary bg-surface-primary overflow-hidden rounded-xl border\"><summary class=\"text-content-primary flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-semibold sm:p-5 [&amp;::-webkit-details-marker]:hidden\">Jizzax viloyati <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5 shrink-0 transition-transform group-open:rotate-180\"><polyline points=\"6 9 12 15 18 9\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline></svg></summary><div class=\"border-stroke-primary border-t p-4 sm:p-5\" aria-busy=\"false\"><table class=\"text-content-secondary w-full border-collapse text-left text-sm\"><thead class=\"bg-surface-secondary\"><tr><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Tuman/shahar</th><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Bayonnoma</th></tr></thead><tbody></tbody></table></div></details><details class=\"group border-stroke-primary bg-surface-primary overflow-hidden rounded-xl border\"><summary class=\"text-content-primary flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-semibold sm:p-5 [&amp;::-webkit-details-marker]:hidden\">Qashqadaryo viloyati <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5 shrink-0 transition-transform group-open:rotate-180\"><polyline points=\"6 9 12 15 18 9\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></polyline></svg></summary><div class=\"border-stroke-primary border-t p-4 sm:p-5\" aria-busy=\"false\"><table class=\"text-content-secondary w-full border-collapse text-left text-sm\"><thead class=\"bg-surface-secondary\"><tr><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Tuman/shahar</th><th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Bayonnoma</th></tr></thead><tbody></tbody></table></div></details><details class=\"group border-stroke-primary bg-surface-primary overflow-hidden rounded-xl border\"><summary class=\"text-content-p"
+  },
+  {
+   "filter": "Toshkent viloyati",
+   "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Viloyatni tanlang\").first\n"
+  },
+  {
+   "filter": "Toshkent tumani",
+   "error": "Locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for get_by_text(\"Tuman/Shahar\").first\n    - locator resolved to <th scope=\"col\" class=\"border-stroke-primary border p-3 font-semibold\">Tuman/shahar</th>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and st"
+  },
+  {
+   "tab": "O'tdi",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "O'tmadi",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "Tanlovdan o'tgan",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "Tanlovdan o'tmagan",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "Rad etilgan",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "Qabul qilingan",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "Mahalla budjet",
+   "matches": 4,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "Tashabbusli budjet",
+   "matches": 14,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "Boshqa tadbirlar",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "Daromadlar",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "tab": "Xarajatlar",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53"
+  },
+  {
+   "page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "final": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "title": "Moderatsiya natijalari",
+   "links": [
+    "https://new.openbudget.uz/uz",
+    "https://new.openbudget.uz/uz/about",
+    "https://new.openbudget.uz/uz/about/contact",
+    "https://new.openbudget.uz/uz/about/legal-documents",
+    "https://new.openbudget.uz/uz/about/news",
+    "https://new.openbudget.uz/uz/about/partners",
+    "https://new.openbudget.uz/uz/about/questions",
+    "https://new.openbudget.uz/uz/about/release-calendar",
+    "https://new.openbudget.uz/uz/about/survey",
+    "https://new.openbudget.uz/uz/about/useful-information",
+    "https://new.openbudget.uz/uz/fiscal-statistics/k-mtut",
+    "https://new.openbudget.uz/uz/fiscal-statistics/regulatory-documents",
+    "https://new.openbudget.uz/uz/fiscal-statistics/release-calendar",
+    "https://new.openbudget.uz/uz/initiative-budget",
+    "https://new.openbudget.uz/uz/initiative-budget/deputy-projects",
+    "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+    "https://new.openbudget.uz/uz/initiative-budget/laws",
+    "https://new.openbudget.uz/uz/initiative-budget/reports",
+    "https://new.openbudget.uz/uz/login",
+    "https://new.openbudget.uz/uz/neighborhood-budget/fund-expenditure-reports",
+    "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+    "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+    "https://new.openbudget.uz/uz/openness-organizations",
+    "https://new.openbudget.uz/uz/state-budget/finance-calendar",
+    "https://new.openbudget.uz/uz/state-budget/regulatory-documents",
+    "https://old.openbudget.uz/",
+    "mailto:info@openbudget.uz"
+   ],
+   "text": "Portal to'g'risida\nBudjet tizimi\nFiskal statistika\nMahalla budjeti\nTashabbusli budjet\nEski talqinga qaytish\n—\nQaytish\nModeratsiya natijalari\nTashabbusli budjet\nFaol tashabbuslar\nModeratsiya natijalari\nOrqaga\nModeratsiya natijalari\nQоraqalpog'iston Respublikasi\nАndijon viloyati\nBuxoro viloyati\nJizzax viloyati\nQashqadaryo viloyati\nNavoiy viloyati\nNamangan viloyati\nSamarqand viloyati\nSurxondaryo viloyati\nSirdaryo viloyati\nToshkent viloyati\nFargʼona viloyati\nXorazm viloyati\nToshkent shahri\nUshbu sahifani yaxshilashga yordam bering\n\nFikr bildirish uchun tizimga kiring. Kirganingizdan so‘ng shu sahifaga qaytasiz.\n\nFikringiz ommaga shaxsiy ma’lumotlarsiz ko‘rsatiladi.\n\nKirish\nA'zo bo'lish\nManzil\n\n100017, Toşkent ş., Istiqlol köçasi 29\n\nIshonch telefoni\n+998 (71) 203 50 50 (01322-01327)\nEmail\ninfo@openbudget.uz\n© 2026 Iqtisodiyot va moliya vazirligi huzuridagi Axborot texnologiyalari markazi\nPlay store\nApp store"
+  },
+  {
+   "page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+   "form_html": "<!----><div data-v-b3a7fa17=\"\" class=\"hidden gap-4 rounded-xl bg-[var(--color-bg-primary)] p-4 md:flex\"><div data-v-c3cff791=\"\" class=\"relative\" style=\"min-width: auto; width: 100%;\"><!----><div data-v-c3cff791=\"\" class=\"relative\"><button data-v-c3cff791=\"\" type=\"button\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Variantni tanlang\" class=\"dark:text-content-primary flex w-full cursor-pointer items-center rounded-lg border bg-white text-left transition-all duration-75 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-(--color-bg-elevated) px-4 text-sm border-stroke-secondary hover:border-content-muted text-content-muted\" style=\"height: 44px; outline: 2px solid rgba(7, 148, 85, 0); outline-offset: 0px;\"><span data-v-c3cff791=\"\" class=\"block min-w-0 flex-1 truncate\">Viloyatni tanlang</span></button><!----><svg data-v-c3cff791=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 transition-transform duration-200\"><path d=\"M5 7.5L10 12.5L15 7.5\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke: var(--color-text-quaternary);\"></path></svg><!----></div><!----></div><div data-v-c3cff791=\"\" class=\"relative\" style=\"min-width: auto; width: 100%;\"><!----><div data-v-c3cff791=\"\" class=\"relative\"><button data-v-c3cff791=\"\" type=\"button\" role=\"combobox\" disabled=\"\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Variantni tanlang\" class=\"dark:text-content-primary flex w-full cursor-pointer items-center rounded-lg border bg-white text-left transition-all duration-75 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-(--color-bg-elevated) px-4 text-sm border-stroke-secondary text-content-muted\" style=\"height: 44px; outline: 2px solid rgba(7, 148, 85, 0); outline-offset: 0px;\"><span data-v-c3cff791=\"\" class=\"block min-w-0 flex-1 truncate\">Tuman/Shahar</span></button><!----><svg data-v-c3cff791=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 transition-transform duration-200\"><path d=\"M5 7.5L10 12.5L15 7.5\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke: var(--color-text-quaternary);\"></path></svg><!----></div><!----></div><div data-v-c3cff791=\"\" class=\"relative\" style=\"min-width: auto; width: 100%;\"><!----><div data-v-c3cff791=\"\" class=\"relative\"><button data-v-c3cff791=\"\" type=\"button\" role=\"combobox\" disabled=\"\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Variantni tanlang\" class=\"dark:text-content-primary flex w-full cursor-pointer items-center rounded-lg border bg-white text-left transition-all duration-75 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-(--color-bg-elevated) px-4 text-sm border-stroke-secondary text-content-muted\" style=\"height: 44px; outline: 2px solid rgba(7, 148, 85, 0); outline-offset: 0px;\"><span data-v-c3cff791=\"\" class=\"block min-w-0 flex-1 truncate\">Mahallani tanlang</span></button><!----><svg data-v-c3cff791=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" class=\"pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 transition-transform duration-200\"><path d=\"M5 7.5L10 12.5L15 7.5\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"stroke: var(--color-text-quaternary);\"></path></svg><!----></div><!----></div></div><div data-v-b3a7fa17=\"\" class=\"md:hidden\"><button data-v-85fce6d9=\"\" data-v-b3a7fa17=\"\" type=\"button\" class=\"base-button flex cursor-pointer items-center justify-center gap-2 border-none text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70 lg:text-base\" style=\"background-color: var(--color-bg-white); color: var(--color-text-secondary); width: 100%; height: 40px; padding: 8px; border-radius: 8px; font-family: inherit; box-shadow: rgba(10, 13, 18, 0.1) 0px 1px 2px 0px, rgba(10, 13, 18, 0.1) 0px -2px 0px 0px inset, rgba(10, 13, 18, 0.1) 0px 0px 0px 1px inset;\"><svg data-v-b3a7fa17=\"\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 10H15M2.5 5H17.5M7.5 15H12.5\" stroke=\"#414651\" stroke-width=\"1.66667\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg><span data-v-b3a7fa17=\"\">Saralash</span></button></div><div class=\"grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-3\"><div class=\"flex items-center gap-4 px-5 py-4 border border-[var(--color-border-primary)] rounded-xl hover:shadow-lg hover:border-[var(--color-bg-green-accent)] transition duration-150 ease-in-out cursor-pointer !border-[var(--color-bg-green-accent)] shadow-lg\" aria-busy=\"false\"><div class=\"flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[var(--color-bg-blue)] md:rounded-xl\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 30 30\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M20.2812 17.2083H20.2935M3.6875 6.14583V23.3542C3.6875 24.7119 4.78813 25.8125 6.14583 25.8125H23.3542C24.7119 25.8125 25.8125 24.7119 25.8125 23.3542V11.0625C25.8125 9.7048 24.7119 8.60417 23.3542 8.60417L6.14583 8.60417C4.78813 8.60417 3.6875 7.50353 3.6875 6.14583ZM3.6875 6.14583C3.6875 4.78813 4.78813 3.6875 6.14583 3.6875H20.8958M20.8958 17.2083C20.8958 17.5478 20.6207 17.8229 20.2812 17.8229C19.9418 17.8229 19.6667 17.5478 19.6667 17.2083C19.6667 16.8689 19.9418 16.5937 20.2812 16.5937C20.6207 16.5937 20.8958 16.8689 20.8958 17.2083Z\" stroke=\"white\" stroke-width=\"2.45833\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg></div><div class=\"min-w-0\"><div class=\"mb-1 text-base text-[var(--color-text-secondary)]\">Mahalla budjet</div><!----></div></div><div class=\"flex items-center gap-4 px-5 py-4 border border-[var(--color-border-primary)] rounded-xl hover:shadow-lg hover:border-[var(--color-bg-green-accent)] transition duration-150 ease-in-out cursor-pointer\" aria-busy=\"false\"><div class=\"fle"
+  },
+  {
+   "filter": "Toshkent viloyati",
+   "options_found": 1,
+   "clicked": true,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood"
+  },
+  {
+   "filter": "Toshkent tumani",
+   "options_found": 1,
+   "clicked": true,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14"
+  },
+  {
+   "filter": "Авлиё ота",
+   "options_found": 1,
+   "clicked": true,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197"
+  },
+  {
+   "tab": "O'tdi",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "O'tmadi",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "Tanlovdan o'tgan",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "Tanlovdan o'tmagan",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "Rad etilgan",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "Qabul qilingan",
+   "matches": 0,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "Mahalla budjet",
+   "matches": 12,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "Tashabbusli budjet",
+   "matches": 13,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "Boshqa tadbirlar",
+   "matches": 3,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "Daromadlar",
+   "matches": 4,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "tab": "Xarajatlar",
+   "matches": 3,
+   "url": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945"
+  },
+  {
+   "page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+   "final": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945",
+   "title": "Mahalla budjeti",
+   "links": [
+    "https://new.openbudget.uz/uz",
+    "https://new.openbudget.uz/uz/about",
+    "https://new.openbudget.uz/uz/about/contact",
+    "https://new.openbudget.uz/uz/about/legal-documents",
+    "https://new.openbudget.uz/uz/about/news",
+    "https://new.openbudget.uz/uz/about/partners",
+    "https://new.openbudget.uz/uz/about/questions",
+    "https://new.openbudget.uz/uz/about/release-calendar",
+    "https://new.openbudget.uz/uz/about/survey",
+    "https://new.openbudget.uz/uz/about/useful-information",
+    "https://new.openbudget.uz/uz/fiscal-statistics/k-mtut",
+    "https://new.openbudget.uz/uz/fiscal-statistics/regulatory-documents",
+    "https://new.openbudget.uz/uz/fiscal-statistics/release-calendar",
+    "https://new.openbudget.uz/uz/initiative-budget",
+    "https://new.openbudget.uz/uz/initiative-budget/deputy-projects",
+    "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
+    "https://new.openbudget.uz/uz/initiative-budget/laws",
+    "https://new.openbudget.uz/uz/initiative-budget/reports",
+    "https://new.openbudget.uz/uz/login",
+    "https://new.openbudget.uz/uz/neighborhood-budget/fund-expenditure-reports",
+    "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
+    "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+    "https://new.openbudget.uz/uz/openness-organizations",
+    "https://new.openbudget.uz/uz/state-budget/finance-calendar",
+    "https://new.openbudget.uz/uz/state-budget/regulatory-documents",
+    "https://old.openbudget.uz/",
+    "mailto:info@openbudget.uz"
+   ],
+   "text": "Portal to'g'risida\nBudjet tizimi\nFiskal statistika\nMahalla budjeti\nTashabbusli budjet\nEski talqinga qaytish\n—\nQaytish\nMening mahallam\nMahalla budjeti\nMening mahallam\nToshkent viloyati\nToshkent tumani\nАвлиё ота\nMahalla budjet\n33.0 mln so'm\nTashabbusli budjet\n21 ta\nBoshqa tadbirlar\nDaromadlar\nJami: 214 275 569 so'm\nOy\tSana\tDaromad\tSumma (so'm)\tAmallar\nNoyabr\t09.11.2026\tMol-mulk va yer soligʼi\t6 475 342\t\n\nOktabr\t16.10.2026\tMol-mulk va yer soligʼi\t25 396 810\t\n\nAvgust\t17.08.2026\tMol-mulk va yer soligʼi\t14 598 564\t\n\nIyun\t02.06.2026\tMol-mulk va yer soligʼi\t19 225 842\t\n\nAprel\t22.04.2026\tMol-mulk va yer soligʼi\t13 025 976\t\n\nMart\t12.03.2026\tMol-mulk va yer soligʼi\t7 394 427\t\n\nFevral\t09.02.2026\tMol-mulk va yer soligʼi\t3 090 971\t\n\nYanvar\t26.01.2026\tMol-mulk va yer soligʼi\t5 453 918\t\n\nYanvar\t08.01.2026\tMol-mulk va yer soligʼi\t6 086 257\t\n\nNoyabr\t10.11.2025\tMol-mulk va yer soligʼi\t11 020 707\t\nOldingi\n1\n2\n3\n4\nKeyingi\nXarajatlar\nJami: 75 968 735 so'm\nOy\tSana\tXarajat\tSumma (so'm)\tAmallar\nAprel\t10.04.2026\tObodonlashtirish va boshqa tadbirlar\t3 207 000\t\n\nAprel\t07.04.2026\tObodonlashtirish va boshqa tadbirlar\t230 000\t\n\nMart\t11.03.2026\tObodonlashtirish va boshqa tadbirlar\t2 400 000\t\n\nMart\t10.03.2026\tObodonlashtirish va boshqa tadbirlar\t1 839 999\t\n\nMart\t10.03.2026\tObodonlashtirish va boshqa tadbirlar\t8 950 000\t\n\nNoyabr\t20.11.2025\tMahalla fuqarolar yig‘ini binosini jihozlash\t20 804 236\t\n\nAvgust\t11.08.2025\tMahalla fuqarolar yig‘ini binosini jihozlash\t11 266 500\t\n\nIyun\t19.06.2025\tObodonlashtirish va bo"
+  }
+ ]
+}

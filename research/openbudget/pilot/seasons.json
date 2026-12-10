@@ -1,0 +1,278 @@
+[
+ {
+  "board_id": 47,
+  "year": 2021,
+  "season": 1,
+  "stage": "FINAL",
+  "accept": [
+   "2021-07-01T05:00:00+05:00",
+   "2021-07-31T05:00:00+05:00"
+  ],
+  "voting": [
+   "2021-08-13T05:00:00+05:00",
+   "2021-09-02T05:00:00+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 5,
+  "source": "https://new.openbudget.uz/api/v2/info/board/47?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 46,
+  "year": 2022,
+  "season": 1,
+  "stage": "FINAL",
+  "accept": [
+   "2022-02-01T05:00:00+05:00",
+   "2022-02-22T05:00:00+05:00"
+  ],
+  "voting": [
+   "2022-03-05T05:00:00+05:00",
+   "2022-04-01T05:00:00+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 9,
+  "source": "https://new.openbudget.uz/api/v2/info/board/46?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 44,
+  "year": 2022,
+  "season": 2,
+  "stage": "FINAL",
+  "accept": [
+   "2022-07-15T05:00:00+05:00",
+   "2022-08-03T05:00:00+05:00"
+  ],
+  "voting": [
+   "2022-08-24T05:00:00+05:00",
+   "2022-09-17T05:00:00+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 8,
+  "source": "https://new.openbudget.uz/api/v2/info/board/44?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 34,
+  "year": 2023,
+  "season": 0,
+  "stage": "FINAL",
+  "accept": [
+   "2024-06-11T19:25:59.735+05:00",
+   "2024-06-30T19:25:59.735+05:00"
+  ],
+  "voting": [
+   "2024-07-31T19:25:59.735+05:00",
+   "2024-08-10T19:25:59.735+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 0,
+  "source": "https://new.openbudget.uz/api/v2/info/board/34?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 1,
+  "year": 2023,
+  "season": 1,
+  "stage": "FINAL",
+  "accept": [
+   "2023-02-06T00:00:00+05:00",
+   "2023-02-26T05:00:00+05:00"
+  ],
+  "voting": [
+   "2023-03-18T11:00:00+05:00",
+   "2023-04-07T11:00:00+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 14,
+  "source": "https://new.openbudget.uz/api/v2/info/board/1?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 31,
+  "year": 2023,
+  "season": 2,
+  "stage": "FINAL",
+  "accept": [
+   "2023-07-17T10:00:00+05:00",
+   "2023-08-07T10:00:00+05:00"
+  ],
+  "voting": [
+   "2023-08-27T10:00:00+05:00",
+   "2023-09-16T10:00:00+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 4,
+  "source": "https://new.openbudget.uz/api/v2/info/board/31?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 32,
+  "year": 2024,
+  "season": 1,
+  "stage": "FINAL",
+  "accept": [
+   "2024-02-01T12:00:00+05:00",
+   "2024-02-22T00:00:00+05:00"
+  ],
+  "voting": [
+   "2024-03-16T00:00:00+05:00",
+   "2024-04-04T23:59:00+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 13,
+  "source": "https://new.openbudget.uz/api/v2/info/board/32?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 48,
+  "year": 2024,
+  "season": 2,
+  "stage": "FINAL",
+  "accept": [
+   "2024-07-06T00:00:00+05:00",
+   "2024-07-26T00:00:00+05:00"
+  ],
+  "voting": [
+   "2024-08-22T00:00:00+05:00",
+   "2024-09-01T00:00:00+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 7,
+  "source": "https://new.openbudget.uz/api/v2/info/board/48?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 50,
+  "year": 2025,
+  "season": 1,
+  "stage": "FINAL",
+  "accept": [
+   "2025-02-01T00:00:00.735+05:00",
+   "2025-02-20T23:59:59.735+05:00"
+  ],
+  "voting": [
+   "2025-03-11T00:00:00.735+05:00",
+   "2025-03-20T23:59:59.735+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 11,
+  "source": "https://new.openbudget.uz/api/v2/info/board/50?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 52,
+  "year": 2025,
+  "season": 2,
+  "stage": "FINAL",
+  "accept": [
+   "2025-07-15T00:00:00.735+05:00",
+   "2025-08-03T23:59:59.735+05:00"
+  ],
+  "voting": [
+   "2025-08-22T00:00:00.735+05:00",
+   "2025-08-31T23:59:59.735+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 0,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 0,
+   "totalBudgetSum": 0
+  },
+  "winners_listed": 10,
+  "source": "https://new.openbudget.uz/api/v2/info/board/52?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 53,
+  "year": 2026,
+  "season": 1,
+  "stage": "FINAL",
+  "accept": [
+   "2026-02-01T00:00:00.083+05:00",
+   "2026-02-20T23:59:59.735+05:00"
+  ],
+  "voting": [
+   "2026-03-11T00:00:00.735+05:00",
+   "2026-03-20T23:59:59.735+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 21576000000,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 1648000000,
+   "totalBudgetSum": 23224000000
+  },
+  "winners_listed": 15,
+  "source": "https://new.openbudget.uz/api/v2/info/board/53?regionId=14&districtId=197&stage=WINNER"
+ },
+ {
+  "board_id": 55,
+  "year": 2026,
+  "season": 2,
+  "stage": "FINAL",
+  "accept": [
+   "2026-07-15T00:00:00+05:00",
+   "2026-08-03T23:59:59+05:00"
+  ],
+  "voting": [
+   "2026-08-22T00:00:00+05:00",
+   "2026-08-31T23:59:59+05:00"
+  ],
+  "district_totals": {
+   "budgetSum": 8778000000,
+   "debtSum": 0,
+   "partnershipBudgetSum": 0,
+   "deputyBudgetSum": 1747540000,
+   "totalBudgetSum": 10525540000
+  },
+  "winners_listed": 7,
+  "source": "https://new.openbudget.uz/api/v2/info/board/55?regionId=14&districtId=197&stage=WINNER"
+ }
+]

@@ -1,0 +1,50 @@
+{
+ "count": 2,
+ "monitorings": [
+  {
+   "id": 47117,
+   "initiative_id": "4e79d927-7bb1-4037-8683-0759093ee552",
+   "comment": "Loyiha ishlari olib borilmoqda",
+   "images": [
+    "fdca3f986b772045fb92f3fa0b05738a",
+    "fb03400c6e8f5637fd24f37ed32dfb2b"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Зарбдор",
+   "latitude": 41.3714351,
+   "longitude": 69.1501231,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha ishlari olib borilmoqda",
+   "expected_completion": "2026.12.20",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Loyiha ishlari olib borilmoqda",
+   "created_at": "2026-11-03T13:53:58.575928+05:00",
+   "updated_at": "2026-11-03T13:53:58.575928+05:00"
+  },
+  {
+   "id": 44599,
+   "initiative_id": "4e79d927-7bb1-4037-8683-0759093ee552",
+   "comment": "Loyiha qilish jarayonida",
+   "images": [
+    "fe99dcfe455beb71fae9174730dc9e0d",
+    "ff94b7de621d220ffb4b4c834a388886",
+    "fb04843a453bdba7fce1bd6db86d11bf"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Зарбдор",
+   "latitude": 41.3714661,
+   "longitude": 69.1499179,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha qilish jarayonida",
+   "expected_completion": "2026.11.23",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Loyiha qilish jarayonida",
+   "created_at": "2026-10-08T15:23:49.965094+05:00",
+   "updated_at": "2026-10-08T15:23:49.965094+05:00"
+  }
+ ]
+}

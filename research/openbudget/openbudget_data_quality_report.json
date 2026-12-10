@@ -1,0 +1,155 @@
+{
+ "checked_at": "2026-12-10T14:05:53.997236+00:00",
+ "pilot": "Toshkent viloyati (regionId 14) / Toshkent tumani (districtId 197; SOATO 1727265)",
+ "seasons_requested": 12,
+ "records": 103,
+ "unique_projects": 103,
+ "duplicates": [],
+ "requests": 335,
+ "failed_requests": 22,
+ "failed_note": "22 x 404 on /api/v1/chronology: no execution chronology published for those projects (older seasons)",
+ "project_match": {
+  "verified_name": 100,
+  "unmatched": 3
+ },
+ "granted_in_verified_mahallas_uzs": 123016564054,
+ "granted_total_uzs": 127629644985,
+ "missing": {
+  "granted_amount": 0,
+  "requested_amount": 0,
+  "project_status": 22,
+  "chronology": 22,
+  "payments": 25
+ },
+ "coordinates": {
+  "project_detail_lat_lon": 51,
+  "note": "detail latitude/longitude: source and accuracy not documented; monitoring GPS is the visit location"
+ },
+ "project_status": {
+  "unknown": 22,
+  "FINISHED": 68,
+  "BUILDING_PROCESS": 10,
+  "DESIGNING_PROCESS": 2,
+  "NOT_STARTED": 1
+ },
+ "reconciliation_by_season": [
+  {
+   "season": "2021-1",
+   "board_id": 47,
+   "winners": 5,
+   "granted_sum_uzs": 1760000000,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2022-1",
+   "board_id": 46,
+   "winners": 9,
+   "granted_sum_uzs": 6957999999,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2022-2",
+   "board_id": 44,
+   "winners": 8,
+   "granted_sum_uzs": 9600000000,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2023-0",
+   "board_id": 34,
+   "winners": 0,
+   "granted_sum_uzs": 0,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2023-1",
+   "board_id": 1,
+   "winners": 14,
+   "granted_sum_uzs": 16600000000,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2023-2",
+   "board_id": 31,
+   "winners": 4,
+   "granted_sum_uzs": 5280000000,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2024-1",
+   "board_id": 32,
+   "winners": 13,
+   "granted_sum_uzs": 16709834815,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2024-2",
+   "board_id": 48,
+   "winners": 7,
+   "granted_sum_uzs": 9365259987,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2025-1",
+   "board_id": 50,
+   "winners": 11,
+   "granted_sum_uzs": 14665720415,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2025-2",
+   "board_id": 52,
+   "winners": 10,
+   "granted_sum_uzs": 14622039737,
+   "official_district_total_uzs": 0,
+   "reconciled": null,
+   "note": "official district total returned 0 for this past season (not usable for reconciliation)"
+  },
+  {
+   "season": "2026-1",
+   "board_id": 53,
+   "winners": 15,
+   "granted_sum_uzs": 22083640032,
+   "official_district_total_uzs": 23224000000,
+   "reconciled": "partly",
+   "note": "deputy portion 1,648,000,000 = official deputyBudgetSum; general winners granted 20,435,640,032 of the district envelope budgetSum 21,576,000,000 (94.7%): the envelope is an allocation ceiling, not the sum granted"
+  },
+  {
+   "season": "2026-2",
+   "board_id": 55,
+   "winners": 7,
+   "granted_sum_uzs": 9985150000,
+   "official_district_total_uzs": 10525540000,
+   "reconciled": "partly",
+   "note": "deputy portion 1,747,540,000 = official deputyBudgetSum; general winners granted 8,237,610,000 of the district envelope budgetSum 8,778,000,000 (93.8%)"
+  }
+ ],
+ "crosswalk": {
+  "verified_name": 63,
+  "unmatched": 1,
+  "probable": 1,
+  "polygon_without_ob_quarter": 6
+ },
+ "not_available": [
+  "non-winning initiatives (submitted / eligible / not selected) at mahalla level: no public list observed",
+  "official district totals for seasons before 2026"
+ ]
+}

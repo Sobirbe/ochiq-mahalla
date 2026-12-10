@@ -1,0 +1,97 @@
+{
+ "count": 4,
+ "monitorings": [
+  {
+   "id": 8452,
+   "initiative_id": "878dde9e-b8b6-48fc-a609-5c5c784d04fa",
+   "comment": "1. Qurilish ishlari yakunlangan\n2. Qabul qilish va topshirish dalolatnomasi rasmiylashtirilgan va yuklangan\n3. Ushbu obyekt foydalanishga topshirilgan",
+   "images": [
+    "f855fb7c086ac0e3fa7393702be8f5e2",
+    "f9c661283d41bddafd30233b97005f80",
+    "fdd25d6ac2e046dff97c2fd41deda2f7"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.352058,
+   "longitude": 69.1528307,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-06-27T09:41:11.278187+05:00",
+   "updated_at": "2025-06-27T09:41:11.278187+05:00"
+  },
+  {
+   "id": 5117,
+   "initiative_id": "878dde9e-b8b6-48fc-a609-5c5c784d04fa",
+   "comment": "1. Ushbu obyektda qurilish ishlari to'liq yakunlangan.\n2. Qabul qilish-topshirish dalolatnomasi rasmiylashtirilmoqda.\n3. Mazkur obyekt bo'yicha muammo mavjud emas.",
+   "images": [
+    "fbeddd8204c4ec49f8ae340052a74bc9",
+    "ff2d7daac9225975fa6d20d389622de0",
+    "fa3d3e6cd2316ffbfc68f24ca0ddad2a"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.3518281,
+   "longitude": 69.1531568,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-05-12T16:03:21.05304+05:00",
+   "updated_at": "2025-05-12T16:03:21.05304+05:00"
+  },
+  {
+   "id": 1147,
+   "initiative_id": "878dde9e-b8b6-48fc-a609-5c5c784d04fa",
+   "comment": "Chig'atoy MFY obyekti\n\nUshbu obyektda qurilish-ta'mirlash ishlari to'liq yakunlangan.\nQabul qilish-topshirish dalolatnomasi rasmiylashtirilmoqda.\nMazkur obyekt bo'yicha hech qanday muammo mavjud emas.",
+   "images": [
+    "ff4d55879d03e890fe0a1fb5394805d8",
+    "ff5eaafa7ddca8c9fcbef9e0f1f06fb4",
+    "f873a3d681b1adbffe01de42431748c8"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.35157021506534,
+   "longitude": 69.15348495399122,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-04-04T10:59:38.147506+05:00",
+   "updated_at": "2025-04-04T10:59:38.147506+05:00"
+  },
+  {
+   "id": 124,
+   "initiative_id": "878dde9e-b8b6-48fc-a609-5c5c784d04fa",
+   "comment": "Kabel tortish ishlari ketmoqda.",
+   "images": [
+    "fd348d4ac4a8808bf86eb31e5672c310",
+    "fdc535430597642bfd148d888514ddb4",
+    "fe49ca4543b1a60afa1c63898fe01493"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.3517323,
+   "longitude": 69.1534128,
+   "address_title": "Toshkent viloyati, Toshkent tumani  Chigʻatoy shaharchasi  Shifobaxsh suvlar ko'chasi ",
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-03-04T16:52:46.171933+05:00",
+   "updated_at": "2025-03-04T16:52:46.171933+05:00"
+  }
+ ]
+}

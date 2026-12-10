@@ -1,0 +1,208 @@
+{
+ "count": 9,
+ "monitorings": [
+  {
+   "id": 50443,
+   "initiative_id": "fd55ee27-3a21-4296-898c-de48e738bf0a",
+   "comment": "Bir etaj kutarilgan , ikkinchisi ko'tarilish jarayonida",
+   "images": [
+    "ff699a8977c0fe8fff8fdc09742037f5",
+    "fbab9e9871d6cafbfb0f7f1462212598",
+    "fe35fccbc0b9ded8fa7292fd945741d2"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.3519411,
+   "longitude": 69.1536776,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "Bir etaj kutarilgan , ikkinchisi ko'tarilish jarayonida",
+   "expected_completion": "2026.12.29",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-12-02T13:29:36.078941+05:00",
+   "updated_at": "2026-12-02T13:29:36.078941+05:00"
+  },
+  {
+   "id": 47141,
+   "initiative_id": "fd55ee27-3a21-4296-898c-de48e738bf0a",
+   "comment": "1 qavat qurilmoqda",
+   "images": [
+    "ffc669e2eab1bba9fb8a7b60071c6599",
+    "fc2887338342afcafe9714d3afa2cf83"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.3514344,
+   "longitude": 69.1536881,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "1 qavat qurilmoqda",
+   "expected_completion": "2026.12.26",
+   "issues_found": "Aniqlangan muammolar bartaraf etilgan",
+   "not_started_reason": "",
+   "created_at": "2026-11-03T14:31:12.090006+05:00",
+   "updated_at": "2026-11-03T14:31:12.090006+05:00"
+  },
+  {
+   "id": 44660,
+   "initiative_id": "fd55ee27-3a21-4296-898c-de48e738bf0a",
+   "comment": "Quruvchilar aniqlanib qurilish jarayonida",
+   "images": [
+    "ffe1775cb31c94ddfae80d98c4c73426",
+    "fe3ce80b00c56d9df9ee65990bf68e26"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.3514422,
+   "longitude": 69.1536756,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "Quruvchilar aniqlanib qurilish jarayonida",
+   "expected_completion": "2026.11.29",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-10-08T17:19:38.729108+05:00",
+   "updated_at": "2026-10-08T17:19:38.729108+05:00"
+  },
+  {
+   "id": 40687,
+   "initiative_id": "fd55ee27-3a21-4296-898c-de48e738bf0a",
+   "comment": "Quruvchilar  aniqlanib ishni boshlash bosqichida",
+   "images": [
+    "ffaf38b7bd17ce61fbd28bd35a6061e5",
+    "fd67a1bb7c75fcfffe25ef9608ce64ea"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.3515877,
+   "longitude": 69.1532813,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Quruvchilar aniqlanib ishni boshlash bosqichida",
+   "expected_completion": "2026.10.20",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Quruvchilar aniqlashda",
+   "created_at": "2026-09-09T14:35:36.247423+05:00",
+   "updated_at": "2026-09-09T14:35:36.247423+05:00"
+  },
+  {
+   "id": 38174,
+   "initiative_id": "fd55ee27-3a21-4296-898c-de48e738bf0a",
+   "comment": "Loyiha smeta hujjatlari qilingan \nHozirda hokimlik tomonidan yer ajratish  qarorni kutilmoqda",
+   "images": [
+    "ffcc03e1a5af98f5fe18d5e6bec35971",
+    "f9d4d70ed66160ebfbb286e77ab3d5b8"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.35165012639834,
+   "longitude": 69.15338226090813,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha smeta hujjatlari qilingan \nHozirda hokimlik tomonidan yer ajratish  qarorni kutilmoqda",
+   "expected_completion": "2026.08.07",
+   "issues_found": "Aniqlangan muamo mavjud emas",
+   "not_started_reason": "Loyiha smeta hujjatlari qilingan \nHozirda hokimlik tomonidan yer ajratish  qarorni kutilmoqda",
+   "created_at": "2026-08-07T14:44:11.678801+05:00",
+   "updated_at": "2026-08-07T14:44:11.678801+05:00"
+  },
+  {
+   "id": 36261,
+   "initiative_id": "fd55ee27-3a21-4296-898c-de48e738bf0a",
+   "comment": "Hozirda aniqlangan muamo yoq",
+   "images": [
+    "f970f907f08b7ab2ff79bd899d563ba9",
+    "fc62d4308ef6fa9bfbbd561187058a9c",
+    "f8e7f76e7cce3f25feee8f55dbcd7dd9"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.35174743135217,
+   "longitude": 69.1535592773501,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Hozirda loyihachi aniqlangan loyiha smeta ishlari qilinmoqda",
+   "expected_completion": "2026 yil ",
+   "issues_found": "Hozirda aniqlangan muamo yoq",
+   "not_started_reason": "Hozirda loyihachi aniqlangan loyiha smeta ishlari qilinmoqda",
+   "created_at": "2026-07-08T13:41:21.316992+05:00",
+   "updated_at": "2026-07-08T13:41:21.316992+05:00"
+  },
+  {
+   "id": 32930,
+   "initiative_id": "fd55ee27-3a21-4296-898c-de48e738bf0a",
+   "comment": "1.Loyihachi aniqlash bòyicha elonga berilgan",
+   "images": [
+    "f8b0a160cdf7fe0cf8463fba73dc255f",
+    "f96181b20d455b2bf9a3dc4ccb1d674f",
+    "f916b06782cab4c8fb252f74a8648832"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.351685027101446,
+   "longitude": 69.15332655745144,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "1.Loyihachi aniqlash bòyicha elonga berilgan",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "1.Loyihachi aniqlash bòyicha elonga berilgan",
+   "created_at": "2026-06-02T12:18:59.46029+05:00",
+   "updated_at": "2026-06-02T12:18:59.46029+05:00"
+  },
+  {
+   "id": 30281,
+   "initiative_id": "fd55ee27-3a21-4296-898c-de48e738bf0a",
+   "comment": "loyihachi aniqlanmadi",
+   "images": [
+    "fe4a45aa5048566efb363ca23706f593",
+    "f8cc473d0fde9c04fcea97c3f3daa7ce",
+    "fac16b71d977c8f3fcfc9f89cde8c077"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.35176949779527,
+   "longitude": 69.15333749453677,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyihachi hali kelmadi",
+   "expected_completion": "2027-04-05",
+   "issues_found": "loyihachi aniqlanmadi",
+   "not_started_reason": "loyihachi aniqlanmadi",
+   "created_at": "2026-05-04T10:20:59.960992+05:00",
+   "updated_at": "2026-05-04T10:20:59.960992+05:00"
+  },
+  {
+   "id": 27591,
+   "initiative_id": "fd55ee27-3a21-4296-898c-de48e738bf0a",
+   "comment": "1.Qurilish ishlar boshlanmagan",
+   "images": [
+    "fd4aeacf412fba7ffd22f8ed5051a238",
+    "fc6bf1ea7c104696f9dfeb465127d335",
+    "ff80e4ce5e2a04c2fc4cd8f4d3408fac"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Чиғатой",
+   "latitude": 41.351808198489294,
+   "longitude": 69.15341842530361,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-04-03T12:26:55.082229+05:00",
+   "updated_at": "2026-04-03T12:26:55.082229+05:00"
+  }
+ ]
+}

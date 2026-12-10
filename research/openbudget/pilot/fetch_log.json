@@ -1,0 +1,95 @@
+{
+ "retrieved_at": "2026-12-10T14:05:53.997236+00:00",
+ "requests": 335,
+ "ok": 313,
+ "failures": [
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970300079&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970300031&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970300020&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970300158&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970300101&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970400049&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970400125&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970400106&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970400039&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970400004&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970400118&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970400176&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970400191&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970400010&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970600196&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970600207&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970600005&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970600185&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970600018&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970600035&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970600218&cache=off",
+   "status": 404
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/chronology?public_id=1970600026&cache=off",
+   "status": 404
+  }
+ ]
+}

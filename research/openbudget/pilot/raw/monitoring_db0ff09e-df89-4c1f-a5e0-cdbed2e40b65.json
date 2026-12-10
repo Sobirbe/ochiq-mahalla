@@ -1,0 +1,97 @@
+{
+ "count": 4,
+ "monitorings": [
+  {
+   "id": 23240,
+   "initiative_id": "db0ff09e-df89-4c1f-a5e0-cdbed2e40b65",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "ff6c0a3f3dd27156fa1cff6743107933",
+    "fb1e0e5581a93a9bfb8706cd73171103",
+    "fec713511ceb2c5afbf11f50c09cf8d9"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Сабзавот",
+   "latitude": 41.3872246,
+   "longitude": 69.3172487,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-01-09T11:54:28.151789+05:00",
+   "updated_at": "2026-01-09T11:54:28.151789+05:00"
+  },
+  {
+   "id": 20902,
+   "initiative_id": "db0ff09e-df89-4c1f-a5e0-cdbed2e40b65",
+   "comment": "1. Pudratchi tashkilot aniqlangan 2. Asfalt qilish ishlari boshlangan 3. Hozirda ko'chalarda asos ishlari olib borilmoqda",
+   "images": [
+    "fb361aa85aa2ec47fe1716600a2999c9",
+    "fbf5cfa013ebf4acfe9ccb7948e33a79",
+    "fe9864e7b6b2b024f818e65d158c5e3f"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Сабзавот",
+   "latitude": 41.3867065,
+   "longitude": 69.3151679,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-12-10T10:42:29.979116+05:00",
+   "updated_at": "2025-12-10T10:42:29.979116+05:00"
+  },
+  {
+   "id": 17815,
+   "initiative_id": "db0ff09e-df89-4c1f-a5e0-cdbed2e40b65",
+   "comment": "1. Pudratchi tashkilot aniqlangan 2. Asfalt qilish ishlari boshlanmagan ",
+   "images": [
+    "fb35fbe30aec7ac5fb046a03413482ee",
+    "ff5b1c2c5552c395f908d00e15daeb03",
+    "fae55a5248cf4d4bfe3a112f73efc388"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Сабзавот",
+   "latitude": 41.3853266,
+   "longitude": 69.3162075,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-06T17:12:28.794012+05:00",
+   "updated_at": "2025-11-06T17:12:28.794012+05:00"
+  },
+  {
+   "id": 15137,
+   "initiative_id": "db0ff09e-df89-4c1f-a5e0-cdbed2e40b65",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali\nboshlanmagan. \n2.Hozirda loyihachi tashkilot aniqlash bo'yicha tenderga \nberilgan",
+   "images": [
+    "fee2eee7121f2684fb6d00136f4cf885",
+    "fbd31364d3cf9bc4fe1b999c244af69c",
+    "ffcbeed333595bf4f94490faee232df5"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Сабзавот",
+   "latitude": 41.385449903191194,
+   "longitude": 69.31559098573409,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-09T09:28:00.758958+05:00",
+   "updated_at": "2025-10-09T09:28:00.758958+05:00"
+  }
+ ]
+}

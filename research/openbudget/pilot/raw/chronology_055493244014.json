@@ -1,0 +1,232 @@
+{
+ "id": 40774,
+ "initiative_id": "c54c2628-794a-4911-bdde-ae054940e781",
+ "public_id": "055493244014",
+ "invest_object_id": "2603272650101005",
+ "created_at": "2026-09-07T17:55:57.064927+05:00",
+ "updated_at": "2026-09-07T17:55:57.064927+05:00",
+ "invest_object": {
+  "data": {
+   "builderContracts": [
+    {
+     "buyerTin": null,
+     "contractBeginDate": "2026-11-13",
+     "contractEndDate": "2026-12-31",
+     "contractId": 57291146,
+     "contractNumber": "301028",
+     "contractRegDate": "2026-11-13",
+     "contractSumma": 1555728024,
+     "contractType": 18,
+     "genId": 252608,
+     "lotNumber": "26411012301028",
+     "requestId": 2053933,
+     "responseId": 0,
+     "status": 2,
+     "tovarCodes": [],
+     "vendorTin": "305131309",
+     "version": "0"
+    }
+   ],
+   "builderDetails": [
+    {
+     "address": "Tirsakobod MFY,  Chorbog' ko'chasi , 1а-uy",
+     "basisDate": "2026-11-11",
+     "basisNumber": "301028",
+     "detectionType": "TENDER",
+     "facturaCompletedAmount": 0,
+     "kaznaContractAmount": 1555728024,
+     "kaznaPaymentAmount": 288471503,
+     "lotNumbers": [
+      "26411012301028"
+     ],
+     "name": "\"ALFA  LUX  STROY\" MCHJ",
+     "tin": "305131309"
+    }
+   ],
+   "builderInvoices": [],
+   "builderPayments": [
+    {
+     "action": 4,
+     "avans": "Y",
+     "buyerTin": "202230110",
+     "contractId": 57291146,
+     "contractLegalId": 1398268985,
+     "docDate": "2026-11-16",
+     "docNumb": "2074209535",
+     "lotNumber": "26411012301028",
+     "oper": "33*-102",
+     "operDate": "2026-11-16",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657092100018012~202230110~TOSHKENT VILOYATI HOKIMLIGI YAGONA BUYURTMACHI XIZMATI DM~Предоплата 15 % аванса по об Toshkent tumani  6-sonli umumiy o`rta talim maktabini joriy ta`mirlash с-но дог №301028 от 13.11.2026г ККС 12% Шартнома киймати 1 555 728 024 сум; Ст.  42.32200-233359203.00",
+     "requestId": 0,
+     "responseId": 304161357,
+     "status": null,
+     "sumPay": 233359203,
+     "vendorTin": "305131309"
+    }
+   ],
+   "constructionTypeCode": 9,
+   "constructionTypeName": "Жорий таъмирлаш",
+   "customerDetail": {
+    "address": "Toshkent yo'li ko'chasi, 90-uy",
+    "name": "\"TOSHKENT VILOYATI HOKIMLIGI \"YAGONA BUYURTMACHI\" XIZMATI\" DM",
+    "tin": "202230110"
+   },
+   "designerContracts": [
+    {
+     "buyerTin": null,
+     "contractBeginDate": "2026-10-12",
+     "contractEndDate": "2026-12-31",
+     "contractId": 56906078,
+     "contractNumber": "292091",
+     "contractRegDate": "2026-10-12",
+     "contractSumma": 39126700,
+     "contractType": 18,
+     "genId": 245215,
+     "lotNumber": "26411012292091",
+     "requestId": 2010131,
+     "responseId": 0,
+     "status": 2,
+     "tovarCodes": [],
+     "vendorTin": "308348834",
+     "version": "0"
+    }
+   ],
+   "designerDetails": [
+    {
+     "address": "Yuqori Sebzor MFY, Sebzor S17/18 dahasi, 39-uy, 1-xonadon",
+     "basisDate": "2026-10-08",
+     "basisNumber": "292091",
+     "detectionType": "TENDER",
+     "facturaCompletedAmount": 0,
+     "kaznaContractAmount": 39126700,
+     "kaznaPaymentAmount": 288471503,
+     "lotNumbers": [
+      "26411012292091"
+     ],
+     "name": "\"GRANDLOYIHA\" MCHJ",
+     "tin": "308348834"
+    }
+   ],
+   "designerInvoices": [
+    {
+     "buyerName": "\"TOSHKENT VILOYATI HOKIMLIGI \"YAGONA BUYURTMACHI\" XIZMATI\" DM",
+     "buyerTin": "202230110",
+     "buyerVatRegCode": "327230315298",
+     "buyerVatRegStatus": 20,
+     "catalogCode": null,
+     "catalogName": null,
+     "contractDate": "2026-10-12",
+     "contractNo": "292091",
+     "deliverySum": 36911981.13,
+     "deliverySumWithVat": 39126700,
+     "facturaCreatedDate": "2026-11-06T10:40:00.792",
+     "facturaDate": "2026-11-06",
+     "facturaId": "6aedae7cde2fad96c61501bb",
+     "facturaNo": "20",
+     "facturaType": 0,
+     "lotNumber": "SHAFFOF-26411012292091",
+     "measureId": null,
+     "productCount": null,
+     "sellerName": "\"GRANDLOYIHA\" MCHJ",
+     "sellerTin": "308348834",
+     "sellerVatRegCode": "326010224001",
+     "sellerVatRegStatus": 20,
+     "singleSidedType": 0,
+     "stateId": 30,
+     "summa": null,
+     "vatRate": null,
+     "vatSum": 2214718.87
+    }
+   ],
+   "designerPayments": [
+    {
+     "action": 4,
+     "avans": "N",
+     "buyerTin": "202230110",
+     "contractId": 56906078,
+     "contractLegalId": 1395873472,
+     "docDate": "2026-11-11",
+     "docNumb": "2074209407",
+     "lotNumber": "26411012292091",
+     "oper": "33*-102",
+     "operDate": "2026-11-11",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657092100018012~202230110~TOSHKENT VILOYATI HOKIMLIGI YAGONA BUYURTMACHI XIZMATI DM~Оплата 85% по сч.фак. № 20 от 06.11.2026г за РП по об 6-sonli umumiy o`rta talim maktabini joriy ta`mirlash  с-но дог№292091 от 12.10.2026г ККС 12% ш/к-39126700сум сч-ф-39126700сум; Ст.  42.39000-33257695.00",
+     "requestId": 0,
+     "responseId": 303856555,
+     "status": null,
+     "sumPay": 33257695,
+     "vendorTin": "308348834"
+    },
+    {
+     "action": 4,
+     "avans": "Y",
+     "buyerTin": "202230110",
+     "contractId": 56906078,
+     "contractLegalId": 1378824116,
+     "docDate": "2026-10-14",
+     "docNumb": "2074208503",
+     "lotNumber": "26411012292091",
+     "oper": "33*-102",
+     "operDate": "2026-10-14",
+     "payId": 0,
+     "payType": 3,
+     "purpose": "401722860272657092100018012~202230110~TOSHKENT VILOYATI HOKIMLIGI YAGONA BUYURTMACHI XIZMATI DM~Предоплата 15% аванса за РП по об 6-sonli umumiy o`rta talim maktabini joriy ta`mirlash  с-но дог№292091 от 12.10.2026г ККС 12% ш/к-39126700сум; Ст.  42.39000-5869005.00",
+     "requestId": 0,
+     "responseId": 301931132,
+     "status": null,
+     "sumPay": 5869005,
+     "vendorTin": "308348834"
+    }
+   ],
+   "districtName": "Тошкент тумани",
+   "districtSoatoCode": "1727265",
+   "funding": {
+    "clearlyPlannedTotalFunding": 0,
+    "completedManuallyCurrentTotalFunding": 0,
+    "completedOnlineCurrentTotalFunding": 55112300,
+    "completedOnlineTotalFunding": 55112300,
+    "distributedManuallyCurrentTotalFunding": 1647540000,
+    "paidManuallyCurrentTotalFunding": 0,
+    "paidOnlineCurrentTotalFunding": 288471503,
+    "paidOnlineTotalFunding": 288471503,
+    "plannedTotalFunding": 0
+   },
+   "fundingSourceName": "Маҳаллий бюджет",
+   "id": 142361,
+   "implementationPeriod": "2026 - 2026",
+   "link": {
+    "commissioningDeedLink": null,
+    "commissioningDeedPath": null,
+    "masterPlanLink": null,
+    "masterPlanPath": null,
+    "projectAssignmentLink": null,
+    "projectAssignmentPath": null,
+    "stateExpertiseConclusionLink": null,
+    "stateExpertiseConclusionPath": null
+   },
+   "networkCode": 1,
+   "networkName": "Умумтаълим мактаблари",
+   "objectCode": "2603272650101005",
+   "objectName": "6-sonli umumiy o'rta talim maktabini joriy ta'mirlash ",
+   "periodicityCode": 1,
+   "periodicityName": "Янгидан бошланувчи",
+   "regionName": "Тошкент вилояти",
+   "regionSoatoCode": "1727",
+   "sphereCode": 1,
+   "sphereName": "Ижтимоий соҳалар",
+   "statusName": "Қурилиш жараёнида ",
+   "totalCost": 1555728024
+  },
+  "success": true
+ },
+ "invest_updated_at": "2026-12-10T05:02:52.052799+05:00",
+ "final_value": null,
+ "deed_file_link": null,
+ "date_put_into_use": null,
+ "images": null,
+ "received_org": null
+}

@@ -1,0 +1,141 @@
+{
+ "count": 6,
+ "monitorings": [
+  {
+   "id": 40746,
+   "initiative_id": "73e625f8-a4c4-4372-9822-92fb22ef9b88",
+   "comment": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "fac3838a77ab20f3f9e030a75d3a6768",
+    "f913b2256bef6f48f909ff3840da67e4"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.3904497,
+   "longitude": 69.199707,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.09.20",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-09-09T16:38:04.825947+05:00",
+   "updated_at": "2026-09-09T16:38:04.825947+05:00"
+  },
+  {
+   "id": 38151,
+   "initiative_id": "73e625f8-a4c4-4372-9822-92fb22ef9b88",
+   "comment": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "f8a389516c457aa7fbb833cd6183642a",
+    "f89060a6840d2111fdb46e37cf3227a0",
+    "fc7e29073b68173af9440f526ccf6ff1"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.390379453204766,
+   "longitude": 69.19957820666863,
+   "address_title": "",
+   "construction_status": "DOCUMENTING",
+   "current_work": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.08.30",
+   "issues_found": "Aniqlangan muamolar mavjud emas",
+   "not_started_reason": "",
+   "created_at": "2026-08-07T12:10:30.742595+05:00",
+   "updated_at": "2026-08-07T12:10:30.742595+05:00"
+  },
+  {
+   "id": 36365,
+   "initiative_id": "73e625f8-a4c4-4372-9822-92fb22ef9b88",
+   "comment": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlari yakunlangan\n3.Quruvchi aniqlangan \n4.Hozirda asfalt qilish ishlari olib borilmoqda",
+   "images": [
+    "fecab30c38d1c70effd6c30ba49e797e",
+    "fba266fae22e0370fb573812472319ec"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.39042582398657,
+   "longitude": 69.1998983914302,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlari yakunlangan\n3.Quruvchi aniqlangan \n4.Hozirda asfalt qilish ishlari olib borilmoqda",
+   "expected_completion": "2026-07-31",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "",
+   "created_at": "2026-07-09T17:03:15.4018+05:00",
+   "updated_at": "2026-07-09T17:03:15.4018+05:00"
+  },
+  {
+   "id": 32804,
+   "initiative_id": "73e625f8-a4c4-4372-9822-92fb22ef9b88",
+   "comment": "1.Loyihachi aniqlangan\n2.Hozirda loyiha smeta ishlari tugalangan\n3.Quruvchi aniqlangan",
+   "images": [
+    "fb5dfe04a8964c7ff9bbec500648e5b7",
+    "ff79edb48633effbfe89263b6a20bc55",
+    "fbbcfde92e633b06ff2dd1d622b5b3af"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.390886690444255,
+   "longitude": 69.19917543791954,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "1.Loyihachi aniqlangan\n2.Hozirda loyiha smeta ishlari tugalangan\n3.Quruvchi aniqlangan ",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "Qurilish ishlari boshlash jarayonida",
+   "created_at": "2026-06-02T09:33:19.062469+05:00",
+   "updated_at": "2026-06-02T09:33:19.062469+05:00"
+  },
+  {
+   "id": 30038,
+   "initiative_id": "73e625f8-a4c4-4372-9822-92fb22ef9b88",
+   "comment": "Loyiha smetasi qilinmoqda",
+   "images": [
+    "fdba912197522e65fe7e80653d9b6acd",
+    "fa2813f7322c6e46fbdcd98d95a23a1a",
+    "fc83f511a1e20007fdb04ba7102bc8b5"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.390501804653454,
+   "longitude": 69.19974264146305,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha smetasi qilinmoqda",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Muammo yòq",
+   "not_started_reason": "Loyiha smetasi qilinmoqda",
+   "created_at": "2026-05-01T18:46:43.028498+05:00",
+   "updated_at": "2026-05-01T18:46:43.028498+05:00"
+  },
+  {
+   "id": 27436,
+   "initiative_id": "73e625f8-a4c4-4372-9822-92fb22ef9b88",
+   "comment": "1.Qurilish ishlari boshlanmagan",
+   "images": [
+    "fe237670d2a55d0bfbd4185327a5da26",
+    "f99897eb20690ef7f9d712e9c9fdd44b",
+    "f967706f7cf47b2dfb0ef2ef21fde915"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Алишер Навоий",
+   "latitude": 41.390516298318374,
+   "longitude": 69.19981834433602,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-04-02T16:52:32.272854+05:00",
+   "updated_at": "2026-04-02T16:52:32.272854+05:00"
+  }
+ ]
+}

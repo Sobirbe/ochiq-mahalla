@@ -1,0 +1,72 @@
+ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,om_names,method,confidence,valid_for,verification,note
+9493,Ўрикзор,197,ACTIVE,1727265,2722072,Oʻrikzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6945,Авлиё ота,197,ACTIVE,1727265,2722044,Avliyoota,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6934,Айриота,197,ACTIVE,1727265,2722038,Ayriota,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 2722021 keep their own historical IDs
+6927,Алишер Навоий,197,ACTIVE,1727265,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
+6958,Аҳиллик,197,ACTIVE,1727265,2722025,Axillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6962,Баҳор,197,ACTIVE,1727265,2722052,Baxor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6967,Беруний,197,ACTIVE,1727265,2722020,Beruniy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6976,Бештерак,197,ACTIVE,1727265,2722030,Beshterak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6940,Боғбон,197,ACTIVE,1727265,2722029,Bogbon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6925,Боғизилол,197,ACTIVE,1727265,2722001,Bogʻizilol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6926,Бунёдкор,197,ACTIVE,1727265,2722002,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6916,Гултепа,197,ACTIVE,1727265,2722039,Gultepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6942,Дархон,197,ACTIVE,1727265,2722064,Darxon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6968,Дийдор,197,ACTIVE,1727265,2722027,Diydor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6969,Зарбдор,197,ACTIVE,1727265,2722061,Zarbdor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6921,Заргар,197,ACTIVE,1727265,2722057,Zargar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6930,Зах-ариқ,197,ACTIVE,1727265,2722028,Zaxariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 2722010 keep their own historical IDs
+6932,Ибрат,197,ACTIVE,1727265,2722012,Ibrat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6917,Истиқбол,197,ACTIVE,1727265,2722036,Istiqbol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6948,Иқбол,197,ACTIVE,1727265,2722005,Iqbol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6913,Калас,197,ACTIVE,1727265,2722016,Kalas,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6964,Кенсой,197,ACTIVE,1727265,2722053,Kensoy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6966,Кўксарой,197,ACTIVE,1727265,2722022,Kuksaroy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6955,Кўктерак,197,ACTIVE,1727265,2722056,Koʻkterak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 2722024 keep their own historical IDs
+6971,Кўҳинур,197,ACTIVE,1727265,2722043,Kuxinur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6920,Мажнунтол,197,ACTIVE,1727265,2722059,Majnuntol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6911,Маърифат,197,ACTIVE,1727265,2722017,Maʼrifat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 2722014 keep their own historical IDs
+6937,Мустақиллик,197,ACTIVE,1727265,2722026,Mustaqillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 2722033 keep their own historical IDs
+6923,Нурҳаёт,197,ACTIVE,1727265,2722063,Nurxayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6954,Ободлик,197,ACTIVE,1727265,2722023,Obodlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6949,Озодлик,197,ACTIVE,1727265,2722068,Ozodlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6943,Ойдин ҳаёт,197,ACTIVE,1727265,2722048,Oydin xayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6973,Олтинтепа,197,ACTIVE,1727265,2722040,Oltin tepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6951,Оқибат,197,ACTIVE,1727265,2722034,Okibat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6977,Оқтом,197,ACTIVE,1727265,2722006,Oqtom,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6974,Оқтош,197,ACTIVE,1727265,2722031,Oqtosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6944,Раҳбаробод,197,ACTIVE,1727265,2722042,Raxbarobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6947,Сабзавот,197,ACTIVE,1727265,2722032,Sabzavot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6941,Сарке,197,ACTIVE,1727265,2722065,Sarke,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6939,Сирғали,197,ACTIVE,1727265,2722055,Sirgali,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6924,Соҳибкор,197,ACTIVE,1727265,2722060,Soxibkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6957,Тинчлик,197,ACTIVE,1727265,2722037,Tinchlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6946,Тутзор,197,ACTIVE,1727265,2722008,Tutzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6956,Уч сада,197,ACTIVE,1727265,2722045,Uch sada,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6910,Уч чинор,197,ACTIVE,1727265,2722019,Uch chinor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 2722015 keep their own historical IDs
+6931,Файзобод,197,ACTIVE,1727265,2722003,Fayzobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6915,Фаровон,197,HISTORICAL (named by a 2023-1 project),1727265,2722015,Farovon,verified_name,high,Open Budget list of ,"automatic, exact",
+6950,Хувайдо,197,ACTIVE,1727265,2722050,Huvaydo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 2722013 keep their own historical IDs
+6965,Чиғатой,197,ACTIVE,1727265,2722047,Chigʻatoy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6919,Чувалачи,197,ACTIVE,1727265,2722046,Chuvalachi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6972,Шамсиобод,197,ACTIVE,1727265,2722054,Shamsiobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6918,Ширин,197,ACTIVE,1727265,2722041,Shirin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6929,Эъзоз,197,HISTORICAL (named by a 2021-1 project),1727265,2722010,Eʼzoz,verified_name,high,Open Budget list of ,"automatic, exact",
+9494,Янги ҳаёт,197,ACTIVE,1727265,2722070,Yangi hayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6938,Ғишт кўприк,197,ACTIVE,1727265,2722067,gʻishkoʻprik,probable,medium,Open Budget list of 2026-12-07,automatic,spelling differs: gʻishkoʻprik
+6933,Қашқарлик,197,ACTIVE,1727265,2722066,Qashqarlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6928,Қизғалдоқ,197,ACTIVE,1727265,2722007,Qizgʻaldoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6959,Қир-ариқ,197,ACTIVE,1727265,2722009,Qirariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6970,Қорабўрик,197,ACTIVE,1727265,2722035,Kora burik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6960,Қорасарой,197,ACTIVE,1727265,2722018,Qorasaroy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6975,Қўш қўнди,197,ACTIVE,1727265,2722058,Kushkundi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6912,Ҳалимкўп,197,ACTIVE,1727265,2722011,Xalimkoʻp,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6963,Ҳасанбой,197,ACTIVE,1727265,2722051,Hasanboy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6961,Ҳасанбой гузари,197,ACTIVE,1727265,2722049,Xasanboy guzari,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+6922,Ҳиёбон,197,ACTIVE,1727265,2722062,Hiyobon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+,,197,,1727265,2722004,A.Navoiy,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,197,,1727265,2722013,Iftixor,polygon_without_ob_quarter,,,,merged in 2025 into Xuvaydo
+,,197,,1727265,2722014,Gulobod,polygon_without_ob_quarter,,,,"merged in 2025 into Ma'rifat, Xalimkop"
+,,197,,1727265,2722021,Kuruvchi,polygon_without_ob_quarter,,,,merged in 2025 into Ayriota
+,,197,,1727265,2722024,Sagbon,polygon_without_ob_quarter,,,,merged in 2025 into Ko'kterak
+,,197,,1727265,2722033,Sanoat,polygon_without_ob_quarter,,,,merged in 2025 into Mustaqillik

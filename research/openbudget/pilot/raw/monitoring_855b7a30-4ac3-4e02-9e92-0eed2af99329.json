@@ -1,0 +1,120 @@
+{
+ "count": 5,
+ "monitorings": [
+  {
+   "id": 24990,
+   "initiative_id": "855b7a30-4ac3-4e02-9e92-0eed2af99329",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3.Foydalanishga topshirilgan",
+   "images": [
+    "fc2a8b99188055bbfb4a8729130491df",
+    "ff3a1088f6451f51fa2733ff11480cb3",
+    "fa164f4849c99fccfc2e4afcfd3ac654"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.4173329529362,
+   "longitude": 69.20908503069064,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-02-06T15:56:46.242185+05:00",
+   "updated_at": "2026-02-06T15:56:46.242185+05:00"
+  },
+  {
+   "id": 23178,
+   "initiative_id": "855b7a30-4ac3-4e02-9e92-0eed2af99329",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fb6e2f0d0a7b1449f80acefcbbbc6189",
+    "fb5d26c081f47bb5f925417110819d06",
+    "f8a629c36f7f9991fa10bcebe3dc11a2"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.4174133,
+   "longitude": 69.2093752,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-01-08T16:36:18.620485+05:00",
+   "updated_at": "2026-01-08T16:36:18.620485+05:00"
+  },
+  {
+   "id": 20651,
+   "initiative_id": "855b7a30-4ac3-4e02-9e92-0eed2af99329",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib\nborilmoqda",
+   "images": [
+    "fdcd3ca1d6e3969bfbed83c1354b3ea5",
+    "fc0a5a26882887e2ffe1ba454a43ecf9",
+    "fe2b9e38dc80d46afbf04f3b160760aa"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.4172049,
+   "longitude": 69.2091978,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-12-05T13:47:10.891714+05:00",
+   "updated_at": "2025-12-05T13:47:10.891714+05:00"
+  },
+  {
+   "id": 17838,
+   "initiative_id": "855b7a30-4ac3-4e02-9e92-0eed2af99329",
+   "comment": "1. Qurilish ishlari tugallangan\n2. Loyiha-smeta ishlari tugallangan\n3. Hozirda qabul qilish-topshirish\ndalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fca23b361f0efc16f8d35455ab170ba5",
+    "fa15779b8dbdfb85ff3996bf3c689fd6",
+    "ffc0be9a8af5ff48fbc7357799974279"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.4174681,
+   "longitude": 69.2088186,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-07T09:57:26.768188+05:00",
+   "updated_at": "2025-11-07T09:57:26.768188+05:00"
+  },
+  {
+   "id": 14781,
+   "initiative_id": "855b7a30-4ac3-4e02-9e92-0eed2af99329",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali\nboshlanmagan. Hozirda loyihachi tashkilot\naniqlash bo'yicha tenderga berilgan",
+   "images": [
+    "fc8367fcfabcd9e0fcadcafc8ea33578",
+    "fded6cab0c4e9a91f9966c37466e3317",
+    "fd48408b05dd94effb393b22d70c6c5a"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Уч сада",
+   "latitude": 41.417356721116604,
+   "longitude": 69.20874794378983,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-07T09:53:55.576496+05:00",
+   "updated_at": "2025-10-07T09:53:55.576496+05:00"
+  }
+ ]
+}

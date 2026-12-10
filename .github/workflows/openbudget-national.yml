@@ -1,0 +1,37 @@
+name: Open Budget national collection
+# Collects Tashabbusli budjet winning initiatives for every district (research/openbudget/ingest.py) at one request
+# per second and commits them to the openbudget-data branch (not main). Each run stops after about 5 hours and the
+# next one continues where it stopped. Lists are refreshed on Mondays; nothing here touches the site build.
+on:
+  push:
+    branches: ['openbudget-data']
+    paths: ['research/openbudget/ingest.py', '.github/workflows/openbudget-national.yml']
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: openbudget-national
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: openbudget-data
+      - name: Collect (about 5 hours at most)
+        run: |
+          lists=""
+          if [ "$(date -u +%u)" = 1 ] && [ "$(date -u +%H)" -lt 6 ]; then lists="--lists"; fi
+          python3 -u research/openbudget/ingest.py $lists --budget 17500
+      - name: Commit
+        if: always()
+        run: |
+          cat research/openbudget/national/status.json >> "$GITHUB_STEP_SUMMARY" || true
+          git config user.name "openbudget-bot"; git config user.email "openbudget-bot@users.noreply.github.com"
+          git add research/openbudget/national || true
+          git commit -m "Open Budget national collection ($(date -u +%Y-%m-%dT%H:%MZ))" || exit 0
+          for i in 1 2 3; do git pull --rebase origin openbudget-data && git push origin HEAD:openbudget-data && break; sleep 10; done

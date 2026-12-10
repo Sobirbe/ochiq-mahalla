@@ -1,0 +1,106 @@
+{
+ "id": 40782,
+ "initiative_id": "3a2b3439-66f4-4dd4-a254-95a0d6f60bd2",
+ "public_id": "055504140014",
+ "invest_object_id": "2603272650226003",
+ "created_at": "2026-09-07T19:04:07.460187+05:00",
+ "updated_at": "2026-09-07T19:04:07.460187+05:00",
+ "invest_object": {
+  "data": {
+   "builderContracts": [],
+   "builderDetails": [],
+   "builderInvoices": [],
+   "builderPayments": [],
+   "constructionTypeCode": 9,
+   "constructionTypeName": "Жорий таъмирлаш",
+   "customerDetail": {
+    "address": "OSIYO KO`CHASI 8-UY.",
+    "name": "\"HUDUDIY  ELEKTR TARMOQLARI\" AJ",
+    "tin": "306350099"
+   },
+   "designerContracts": [
+    {
+     "buyerTin": null,
+     "contractBeginDate": "2026-12-09",
+     "contractEndDate": "2026-12-31",
+     "contractId": 57665741,
+     "contractNumber": "305790",
+     "contractRegDate": "2026-12-09",
+     "contractSumma": 3000000,
+     "contractType": 18,
+     "genId": 257336,
+     "lotNumber": "26411012305790",
+     "requestId": 2086431,
+     "responseId": 0,
+     "status": 2,
+     "tovarCodes": [],
+     "vendorTin": "310213282",
+     "version": "0"
+    }
+   ],
+   "designerDetails": [
+    {
+     "address": "Боғидашт МФЙ, Навоий шох кучаси, 20-уй, 9-хонадон",
+     "basisDate": "2026-12-04",
+     "basisNumber": "305790",
+     "detectionType": "TENDER",
+     "facturaCompletedAmount": 0,
+     "kaznaContractAmount": 3000000,
+     "kaznaPaymentAmount": 0,
+     "lotNumbers": [
+      "26411012305790"
+     ],
+     "name": "\"KOBASMET\" MCHJ",
+     "tin": "310213282"
+    }
+   ],
+   "designerInvoices": [],
+   "designerPayments": [],
+   "districtName": "Тошкент тумани",
+   "districtSoatoCode": "1727265",
+   "funding": {
+    "clearlyPlannedTotalFunding": 0,
+    "completedManuallyCurrentTotalFunding": 0,
+    "completedOnlineCurrentTotalFunding": 0,
+    "completedOnlineTotalFunding": 0,
+    "distributedManuallyCurrentTotalFunding": 0,
+    "paidManuallyCurrentTotalFunding": 0,
+    "paidOnlineCurrentTotalFunding": 0,
+    "paidOnlineTotalFunding": 0,
+    "plannedTotalFunding": 0
+   },
+   "fundingSourceName": "Маҳаллий бюджет",
+   "id": 142369,
+   "implementationPeriod": "2026 - 2026",
+   "link": {
+    "commissioningDeedLink": null,
+    "commissioningDeedPath": null,
+    "masterPlanLink": null,
+    "masterPlanPath": null,
+    "projectAssignmentLink": null,
+    "projectAssignmentPath": null,
+    "stateExpertiseConclusionLink": null,
+    "stateExpertiseConclusionPath": null
+   },
+   "networkCode": 26,
+   "networkName": "Электр энергия тармоғини қуриш",
+   "objectCode": "2603272650226003",
+   "objectName": "Раҳбаробод МФЙ ҳудудига 1 та трансформатор ва 30 та столба урнатиш.",
+   "periodicityCode": 1,
+   "periodicityName": "Янгидан бошланувчи",
+   "regionName": "Тошкент вилояти",
+   "regionSoatoCode": "1727",
+   "sphereCode": 2,
+   "sphereName": "Муҳандислик-коммуникация тармоқлари",
+   "statusName": "Лойиҳа-смета хужжатларини ишлаб чиқиш жараёнида",
+   "totalCost": null
+  },
+  "success": true
+ },
+ "invest_updated_at": "2026-12-10T05:02:52.025959+05:00",
+ "final_value": null,
+ "deed_file_link": null,
+ "date_put_into_use": null,
+ "images": null,
+ "received_org": null
+}

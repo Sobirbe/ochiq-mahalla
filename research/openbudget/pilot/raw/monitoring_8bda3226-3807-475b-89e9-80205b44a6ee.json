@@ -1,0 +1,191 @@
+{
+ "count": 8,
+ "monitorings": [
+  {
+   "id": 17962,
+   "initiative_id": "8bda3226-3807-475b-89e9-80205b44a6ee",
+   "comment": "1. Qurilish ishlari tugallangan 2. Loyiha-smeta ishlari tugallangan 3. Hozirda qabul qilish-topshirish dalolatnomasini rasmiylashtirish ishlari olib borilmoqda",
+   "images": [
+    "fc2965c6e7d67026ffb6b40b63db84f4",
+    "fe4193d4ac956dccf9932acbdc684176",
+    "fbbf3f284f9c19bcfa515172f82fc44e"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қир-ариқ",
+   "latitude": 41.4107665,
+   "longitude": 69.2286185,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-11-07T16:30:28.017947+05:00",
+   "updated_at": "2025-11-07T16:30:28.017947+05:00"
+  },
+  {
+   "id": 14794,
+   "initiative_id": "8bda3226-3807-475b-89e9-80205b44a6ee",
+   "comment": "1. Qurilish ishlari boshlangan, pardozlash\nishlari olib borilmoqda.Qurilish jarayonida\n2. Loyiha-smeta ishlari tugallangan\n3. Ekspertiza xulosasi olingan",
+   "images": [
+    "f9a8eb26f4bd7567f81c15f39a870d22",
+    "fda51315c13c00e3fb3da3368bc35646",
+    "fd30a29a3b88f86cfbc7c90e28d56a25"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қир-ариқ",
+   "latitude": 41.4098945,
+   "longitude": 69.2293746,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-10-07T10:30:32.560792+05:00",
+   "updated_at": "2025-10-07T10:30:32.560792+05:00"
+  },
+  {
+   "id": 12789,
+   "initiative_id": "8bda3226-3807-475b-89e9-80205b44a6ee",
+   "comment": "1. Qurilish ishlari boshlangan, pardozlash\nishlari olib borilmoqda.Qurilish jarayonida\n2. Loyiha-smeta ishlari tugallangan\n3. Ekspertiza xulosasi olingan",
+   "images": [
+    "fd60644a9a0990fafe5c529370456dec",
+    "f8c88bcd480080e7fe10877dbee2ecc4",
+    "f89242456066d5b2ff2c284334906169"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қир-ариқ",
+   "latitude": 41.4111108,
+   "longitude": 69.2278894,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-09-04T10:10:30.242846+05:00",
+   "updated_at": "2025-09-04T10:10:30.242846+05:00"
+  },
+  {
+   "id": 11361,
+   "initiative_id": "8bda3226-3807-475b-89e9-80205b44a6ee",
+   "comment": "1. Qurilish ishlari boshlangan, pardozlash ishlari olib borilmoqda.Qurilish jarayonida\n2. Loyiha-smeta ishlari tugallangan\n3. Ekspertiza xulosasi olingan",
+   "images": [
+    "fc6298bb738fa772fd18c308efc171a6",
+    "fd86d90b3ff75e25fdbc2298b9118814",
+    "fe791451d1960a83fb4e165847a1350c",
+    "fb79a88e42935a55f8229d44c3e17394",
+    "f8bd5d9f01a136e2fa24212037ce43de"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қир-ариқ",
+   "latitude": 41.410593996570306,
+   "longitude": 69.22914311698017,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-08-08T09:58:27.801966+05:00",
+   "updated_at": "2025-08-08T09:58:27.801966+05:00"
+  },
+  {
+   "id": 9154,
+   "initiative_id": "8bda3226-3807-475b-89e9-80205b44a6ee",
+   "comment": "1. Qurilish ishlari hali boshlanmagan\n2. Loyiha-smeta ishlari tugallangan\n3. Ekspertiza xulosasi olish jarayonida",
+   "images": [
+    "fbb958c2a8069801fe88a86af7809d81",
+    "fd6f4b21fc654db9f85caf0b767026af",
+    "fd3f516c01bd6965f832e9e9d694afd4"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қир-ариқ",
+   "latitude": 41.409990530810816,
+   "longitude": 69.22936584153727,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-07-08T12:30:30.214619+05:00",
+   "updated_at": "2025-07-08T12:30:30.214619+05:00"
+  },
+  {
+   "id": 6766,
+   "initiative_id": "8bda3226-3807-475b-89e9-80205b44a6ee",
+   "comment": "1. Qurilish ishlari hali boshlanmagan.\n2. Loyihachi tashkilot aniqlangan.\n3. Hozirda loyiha-smeta ishlari olib borilmoqda",
+   "images": [
+    "fb53ad946398b208fc5b247fb0db73f6",
+    "f98bfd38a0fcee70fafa2571ff0ace95",
+    "f8f35ddf13119fdeff130a01165f8338"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қир-ариқ",
+   "latitude": 41.4103346,
+   "longitude": 69.2287348,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-06-03T16:20:07.025912+05:00",
+   "updated_at": "2025-06-03T16:20:07.025912+05:00"
+  },
+  {
+   "id": 5140,
+   "initiative_id": "8bda3226-3807-475b-89e9-80205b44a6ee",
+   "comment": "1. Qurilish ishlari hali boshlanmagan.\n2. Loyihachi tashkilot aniqlash bo'yicha e'lomda turibdi.",
+   "images": [
+    "fdbffae4b194f07cff5ef1559164610c",
+    "f8cb7c93a22589b7fa159ef087365500",
+    "fa8ac7eff9327620fe7536cb0bdfa6c1"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қир-ариқ",
+   "latitude": 41.4101445,
+   "longitude": 69.2288625,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-05-12T17:09:52.724933+05:00",
+   "updated_at": "2025-05-12T17:09:52.724933+05:00"
+  },
+  {
+   "id": 3419,
+   "initiative_id": "8bda3226-3807-475b-89e9-80205b44a6ee",
+   "comment": "1.Ushbu obyektda qurilish ishlari hali boshlanmagan. Hozirda loyihachi tashkilot aniqlash bo'yicha tenderga berilgan.",
+   "images": [
+    "fd493deab8567a71fbb3d09761c0ed5a",
+    "fddb932de321b445fc0a887b8b362662",
+    "fb65bf7b2f78027af95d2fc34ba0c38c"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Қир-ариқ",
+   "latitude": 41.4099385,
+   "longitude": 69.2294638,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2025-04-22T17:44:07.837633+05:00",
+   "updated_at": "2025-04-22T17:44:07.837633+05:00"
+  }
+ ]
+}

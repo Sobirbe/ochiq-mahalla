@@ -1,0 +1,207 @@
+{
+ "count": 9,
+ "monitorings": [
+  {
+   "id": 50276,
+   "initiative_id": "1419a831-f363-46db-9c9c-8354fe199695",
+   "comment": "Dalolatnoma joylanishi zarur, Ishlar tugallangan",
+   "images": [
+    "fc0a80ad1a289ad1fb959d49d9e1df49",
+    "ff8931e79f59ccadfda0ef626edaac17"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳалимкўп",
+   "latitude": 41.434743,
+   "longitude": 69.2060306,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Dalolatnoma joylanishi zarur, Ishlar tugallangan",
+   "expected_completion": "2026.12.12",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-12-02T10:35:31.185314+05:00",
+   "updated_at": "2026-12-02T10:35:31.185314+05:00"
+  },
+  {
+   "id": 46931,
+   "initiative_id": "1419a831-f363-46db-9c9c-8354fe199695",
+   "comment": "Ishlar tugatilgan dalolatnoma yuklash jarayonida",
+   "images": [
+    "fe97719afa32ed34f92fdfb991a6fa12",
+    "fa02e99f21bed51ff9311aebfca7fde6"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳалимкўп",
+   "latitude": 41.4345999,
+   "longitude": 69.2063381,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Ishlar tugatilgan dalolatnoma yuklash jarayonida",
+   "expected_completion": "2026.11.12",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-11-03T10:46:26.179629+05:00",
+   "updated_at": "2026-11-03T10:46:26.179629+05:00"
+  },
+  {
+   "id": 44376,
+   "initiative_id": "1419a831-f363-46db-9c9c-8354fe199695",
+   "comment": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "ff741c1b01bf80bffe7489e3a5493200",
+    "f94de62cee5be024f96fbafd88fe1a40"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳалимкўп",
+   "latitude": 41.4347311,
+   "longitude": 69.2060144,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.10.20",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "",
+   "created_at": "2026-10-07T17:30:55.510209+05:00",
+   "updated_at": "2026-10-07T17:30:55.510209+05:00"
+  },
+  {
+   "id": 40583,
+   "initiative_id": "1419a831-f363-46db-9c9c-8354fe199695",
+   "comment": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "fa514209bf7ccaa5fb04c6f6d9ff407f",
+    "fc07ed24ba6e1390fc29cdffb37a75cc",
+    "fd4e6218974463f8f8950e795395788a"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳалимкўп",
+   "latitude": 41.4346346,
+   "longitude": 69.2064592,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.08.09",
+   "issues_found": "Aniqlangan muammolar yo'q",
+   "not_started_reason": "Sabab yo'q",
+   "created_at": "2026-09-09T11:04:03.474564+05:00",
+   "updated_at": "2026-09-09T11:04:03.474564+05:00"
+  },
+  {
+   "id": 38137,
+   "initiative_id": "1419a831-f363-46db-9c9c-8354fe199695",
+   "comment": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "images": [
+    "fb898ba5f6a3eaf9fc0cf6e608309182",
+    "fa738ab4437dc42afb2cf35e70aa14d8"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳалимкўп",
+   "latitude": 41.43456437925334,
+   "longitude": 69.20626375345601,
+   "address_title": "",
+   "construction_status": "FINISHED",
+   "current_work": "Hozirda qurilish ishlari tugallangan hujjatlashtirish ishlari amalga oshirilmoqda",
+   "expected_completion": "2026.08.07",
+   "issues_found": "Aniqlangan muamolar mavjud emas",
+   "not_started_reason": "",
+   "created_at": "2026-08-07T11:39:45.553384+05:00",
+   "updated_at": "2026-08-07T11:39:45.553384+05:00"
+  },
+  {
+   "id": 36369,
+   "initiative_id": "1419a831-f363-46db-9c9c-8354fe199695",
+   "comment": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlari yakunlangan\n3.Quruvchi aniqlangan \n4.Hozirda asfalt qilish ishlari olib borilmoqda",
+   "images": [
+    "fa226ad68b2fbaeff9f7714f8a196a2c",
+    "fcbd5b45389c3b77fe79477910aec51a"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳалимкўп",
+   "latitude": 41.43451868150094,
+   "longitude": 69.20686895379079,
+   "address_title": "",
+   "construction_status": "STARTED",
+   "current_work": "1.Loyihachi aniqlangan\n2.Loyiha smeta ishlari yakunlangan\n3.Quruvchi aniqlangan \n4.Hozirda asfalt qilish ishlari olib borilmoqda",
+   "expected_completion": "2026-07-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "",
+   "created_at": "2026-07-09T17:27:08.528369+05:00",
+   "updated_at": "2026-07-09T17:27:08.528369+05:00"
+  },
+  {
+   "id": 32753,
+   "initiative_id": "1419a831-f363-46db-9c9c-8354fe199695",
+   "comment": "1.Loyiha smeta ishlari qilindi.\n2 Ekspertiza ishlari qilindi \n3.Quruvchi aniqlandi",
+   "images": [
+    "fe0bf96524ddab55fc861c265dd323b6",
+    "f8a6db59b6f13523fc5e0d7135fdd8ea",
+    "f973f935648f5e64fa9787a2225aa362"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳалимкўп",
+   "latitude": 41.43478716461418,
+   "longitude": 69.20612448889335,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "1.Loyiha smeta ishlari qilindi.\n2 Ekspertiza ishlari qilindi \n3.Quruvchi aniqlandi",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Hozirda muamo aniqlanmadi",
+   "not_started_reason": "Quruvchi ish boshlamagan",
+   "created_at": "2026-06-01T19:05:27.914384+05:00",
+   "updated_at": "2026-06-01T19:05:27.914384+05:00"
+  },
+  {
+   "id": 30324,
+   "initiative_id": "1419a831-f363-46db-9c9c-8354fe199695",
+   "comment": "Loyiha smeta ishlari qilinmoqda",
+   "images": [
+    "fe4acb09080ea121ff0c3ca6b5faca17",
+    "fb9388244fe4b9e5fb27d4b9943ea904",
+    "f8791b992c970984fd8ef4fb3fb2cc06"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳалимкўп",
+   "latitude": 41.43460541670955,
+   "longitude": 69.20606385782375,
+   "address_title": "",
+   "construction_status": "NOT_STARTED",
+   "current_work": "Loyiha smeta ishlari qilinmoqda",
+   "expected_completion": "2026-08-30",
+   "issues_found": "Muammo yòq",
+   "not_started_reason": "Loyiha smeta ishlari qilinmoqda",
+   "created_at": "2026-05-04T13:16:52.728363+05:00",
+   "updated_at": "2026-05-04T13:16:52.728363+05:00"
+  },
+  {
+   "id": 27377,
+   "initiative_id": "1419a831-f363-46db-9c9c-8354fe199695",
+   "comment": "1.Hali ishlar boshlanmagan xisobraqam ochilmagan",
+   "images": [
+    "fbe624c4da93a801fb40b7c6ff9c333e",
+    "fa3d72da61649a1dfd4a8ccdf5dc6435",
+    "f89e4b62cf7559a2feb21cdef747adb9"
+   ],
+   "region": "Тошкент вилояти",
+   "district": "Тошкент тумани",
+   "quarter": "Ҳалимкўп",
+   "latitude": 41.434635186668494,
+   "longitude": 69.20625793623843,
+   "address_title": null,
+   "construction_status": "NOT_STARTED",
+   "current_work": "",
+   "expected_completion": "",
+   "issues_found": "",
+   "not_started_reason": "",
+   "created_at": "2026-04-02T15:04:00.462929+05:00",
+   "updated_at": "2026-04-02T15:04:00.462929+05:00"
+  }
+ ]
+}

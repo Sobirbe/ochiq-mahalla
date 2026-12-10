@@ -1,0 +1,1670 @@
+{
+ "checked_at": "2026-12-10T14:03:49.745833+00:00",
+ "requests": [
+  {
+   "url": "https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "id",
+    "matcher",
+    "matcher.dynamic",
+    "matcher.static",
+    "matcher.wildcard",
+    "prerendered",
+    "timestamp"
+   ],
+   "sample": {
+    "id": "1d205f4c-d378-4026-9ff6-efd08a65830c",
+    "timestamp": 1796906405667,
+    "matcher": {
+     "static": {},
+     "wildcard": {},
+     "dynamic": {}
+    },
+    "prerendered": []
+   },
+   "bytes": 151
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/regions",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "count",
+    "regions",
+    "regions.[].id",
+    "regions.[].title",
+    "regions[] (len 14)"
+   ],
+   "sample": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     }
+    ],
+    "count": 14
+   },
+   "full": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     },
+     {
+      "id": 13,
+      "title": "Buxoro viloyati"
+     },
+     {
+      "id": 4,
+      "title": "Jizzax viloyati"
+     },
+     {
+      "id": 5,
+      "title": "Qashqadaryo viloyati"
+     },
+     {
+      "id": 6,
+      "title": "Navoiy viloyati"
+     },
+     {
+      "id": 7,
+      "title": "Namangan viloyati"
+     },
+     {
+      "id": 8,
+      "title": "Samarqand viloyati"
+     },
+     {
+      "id": 9,
+      "title": "Surxondaryo viloyati"
+     },
+     {
+      "id": 10,
+      "title": "Sirdaryo viloyati"
+     },
+     {
+      "id": 14,
+      "title": "Toshkent viloyati"
+     },
+     {
+      "id": 11,
+      "title": "Fargʼona viloyati"
+     },
+     {
+      "id": 12,
+      "title": "Xorazm viloyati"
+     },
+     {
+      "id": 1,
+      "title": "Toshkent shahri"
+     }
+    ],
+    "count": 14
+   },
+   "bytes": 628
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/survey/public/changes/summary?source=WEB",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "query": "source=WEB",
+   "post": "",
+   "keys": [],
+   "sample": {},
+   "bytes": 2
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/contact-info",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "address",
+    "email",
+    "latitude",
+    "longitude",
+    "phone",
+    "pressure_phone",
+    "social_links",
+    "social_links.[].name",
+    "social_links.[].url",
+    "social_links[] (len 6)",
+    "transport",
+    "website",
+    "working_hours"
+   ],
+   "sample": {
+    "phone": "<redacted>",
+    "pressure_phone": "<redacted>",
+    "email": "<redacted>",
+    "website": "https://new.openbudget.uz/oz",
+    "social_links": [
+     {
+      "name": "X",
+      "url": "https://x.com/minecofinuz"
+     },
+     {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/minfinuzb"
+     }
+    ],
+    "address": "100017, Toşkent ş., Istiqlol köçasi 29",
+    "transport": "Mustaqillik maydoni metro bekati,\nMustaqillik maydoni, Avtobus №97, №58, №37, №44, №155, №148, №28\nMarşrut: 8, 129",
+    "working_hours": "Duşanba-Juma: 09:00 - 18:00\nTuşlik: 13:00 - 14:00\nDam oliş kunlari: şanba-yakşanba, bayram kunlari",
+    "latitude": 41.316664,
+    "longitude": 69.271778
+   },
+   "bytes": 998
+  },
+  {
+   "url": "https://chatbot.imv.uz/anim/bot_icon.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
+   "query": "",
+   "post": "",
+   "keys": [
+    "assets",
+    "ddd",
+    "fr",
+    "h",
+    "ip",
+    "layers",
+    "layers.[].ao",
+    "layers.[].bm",
+    "layers.[].ddd",
+    "layers.[].ind",
+    "layers.[].ip",
+    "layers.[].ks",
+    "layers.[].ks.a",
+    "layers.[].ks.a.a",
+    "layers.[].ks.a.ix",
+    "layers.[].ks.a.k",
+    "layers.[].ks.a.k[] (len 3)",
+    "layers.[].ks.a.l",
+    "layers.[].ks.o",
+    "layers.[].ks.o.a",
+    "layers.[].ks.o.ix",
+    "layers.[].ks.o.k",
+    "layers.[].ks.p",
+    "layers.[].ks.p.a",
+    "layers.[].ks.p.ix",
+    "layers.[].ks.p.k",
+    "layers.[].ks.p.k[] (len 3)",
+    "layers.[].ks.p.l",
+    "layers.[].ks.r",
+    "layers.[].ks.r.a",
+    "layers.[].ks.r.ix",
+    "layers.[].ks.r.k",
+    "layers.[].ks.s",
+    "layers.[].ks.s.a",
+    "layers.[].ks.s.ix",
+    "layers.[].ks.s.k",
+    "layers.[].ks.s.k[] (len 3)",
+    "layers.[].ks.s.l",
+    "layers.[].nm",
+    "layers.[].op",
+    "layers.[].shapes",
+    "layers.[].shapes.[].bm",
+    "layers.[].shapes.[].cix",
+    "layers.[].shapes.[].hd",
+    "layers.[].shapes.[].it",
+    "layers.[].shapes.[].it.[].hd",
+    "layers.[].shapes.[].it.[].ind",
+    "layers.[].shapes.[].it.[].ix",
+    "layers.[].shapes.[].it.[].ks",
+    "layers.[].shapes.[].it.[].ks.a",
+    "layers.[].shapes.[].it.[].ks.ix",
+    "layers.[].shapes.[].it.[].ks.k",
+    "layers.[].shapes.[].it.[].ks.k.c",
+    "layers.[].shapes.[].it.[].ks.k.i",
+    "layers.[].shapes.[].it.[].ks.k.i.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.i[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.o",
+    "layers.[].shapes.[].it.[].ks.k.o.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.o[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.v",
+    "layers.[].shapes.[].it.[].ks.k.v.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.v[] (len 4)",
+    "layers.[].shapes.[].it.[].mn",
+    "layers.[].shapes.[].it.[].nm",
+    "layers.[].shapes.[].it.[].ty",
+    "layers.[].shapes.[].it[] (len 3)",
+    "layers.[].shapes.[].ix",
+    "layers.[].shapes.[].mn",
+    "layers.[].shapes.[].nm",
+    "layers.[].shapes.[].np",
+    "layers.[].shapes.[].ty",
+    "layers.[].shapes[] (len 1)",
+    "layers.[].sr",
+    "layers.[].st",
+    "layers.[].ty",
+    "layers[] (len 6)",
+    "markers",
+    "nm",
+    "op",
+    "v",
+    "w"
+   ],
+   "sample": {
+    "v": "5.8.1",
+    "fr": 30,
+    "ip": 0,
+    "op": 240,
+    "w": 660,
+    "h": 660,
+    "nm": "Comp 1",
+    "ddd": 0,
+    "assets": [],
+    "layers": [
+     {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Shape Layer 5",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 100,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         278.166,
+         383.847
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         -50.834,
+         53.847
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 0,
+        "k": [
+         130.585,
+         130.585
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "shapes": [
+       {
+        "ty": "gr",
+        "it": [
+         {
+          "ind": 0,
+          "ty": "sh",
+          "ix": 1,
+          "ks": {
+           "a": 0,
+           "k": {
+            "i": [
+             [
+              19.364,
+              0
+             ],
+             [
+              0,
+              -19.364
+             ]
+            ],
+            "o": [
+             [
+              -19.364,
+              0
+             ],
+             [
+              0,
+              19.364
+             ]
+            ],
+            "v": [
+             [
+              0,
+              -35.062
+             ],
+             [
+              -35.062,
+              0
+             ]
+            ],
+            "c": true
+           },
+           "ix": 2
+          },
+          "nm": "Path 1",
+          "mn": "ADBE Vector Shape - Group",
+          "hd": false
+         },
+         {
+          "ty": "fl",
+          "c": {
+           "a": 0,
+           "k": [
+            0.725490196078,
+            0.846274521772
+           ],
+           "ix": 4
+          },
+          "o": {
+           "a": 0,
+           "k": 100,
+           "ix": 5
+          },
+          "r": 1,
+          "bm": 0,
+          "nm": "Fill 1",
+          "mn": "ADBE Vector Graphic - Fill",
+          "hd": false
+         }
+        ],
+        "nm": "Ellipse 1",
+        "np": 3,
+        "cix": 2,
+        "bm": 0,
+        "ix": 1,
+        "mn": "ADBE Vector Group",
+        "hd": false
+       }
+      ],
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     },
+     {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 3,
+      "nm": "Null 1",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 0,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         330,
+         330
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         50,
+         50
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 1,
+        "k": [
+         {
+          "i": {
+           "x": [
+            0.833,
+            0.833
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.196,
+            0.204
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 0,
+          "s": [
+           100,
+           100
+          ]
+         },
+         {
+          "i": {
+           "x": [
+            0,
+            0
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.098,
+            0.102
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 3.156,
+          "s": [
+           100,
+           100
+          ]
+         }
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     }
+    ],
+    "markers": []
+   },
+   "bytes": 19217
+  },
+  {
+   "url": "https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+   "query": "",
+   "post": "",
+   "keys": [
+    "id",
+    "matcher",
+    "matcher.dynamic",
+    "matcher.static",
+    "matcher.wildcard",
+    "prerendered",
+    "timestamp"
+   ],
+   "sample": {
+    "id": "1d205f4c-d378-4026-9ff6-efd08a65830c",
+    "timestamp": 1796906405667,
+    "matcher": {
+     "static": {},
+     "wildcard": {},
+     "dynamic": {}
+    },
+    "prerendered": []
+   },
+   "bytes": 151
+  },
+  {
+   "url": "https://chatbot.imv.uz/anim/bot_icon.json",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+   "query": "",
+   "post": "",
+   "keys": [
+    "assets",
+    "ddd",
+    "fr",
+    "h",
+    "ip",
+    "layers",
+    "layers.[].ao",
+    "layers.[].bm",
+    "layers.[].ddd",
+    "layers.[].ind",
+    "layers.[].ip",
+    "layers.[].ks",
+    "layers.[].ks.a",
+    "layers.[].ks.a.a",
+    "layers.[].ks.a.ix",
+    "layers.[].ks.a.k",
+    "layers.[].ks.a.k[] (len 3)",
+    "layers.[].ks.a.l",
+    "layers.[].ks.o",
+    "layers.[].ks.o.a",
+    "layers.[].ks.o.ix",
+    "layers.[].ks.o.k",
+    "layers.[].ks.p",
+    "layers.[].ks.p.a",
+    "layers.[].ks.p.ix",
+    "layers.[].ks.p.k",
+    "layers.[].ks.p.k[] (len 3)",
+    "layers.[].ks.p.l",
+    "layers.[].ks.r",
+    "layers.[].ks.r.a",
+    "layers.[].ks.r.ix",
+    "layers.[].ks.r.k",
+    "layers.[].ks.s",
+    "layers.[].ks.s.a",
+    "layers.[].ks.s.ix",
+    "layers.[].ks.s.k",
+    "layers.[].ks.s.k[] (len 3)",
+    "layers.[].ks.s.l",
+    "layers.[].nm",
+    "layers.[].op",
+    "layers.[].shapes",
+    "layers.[].shapes.[].bm",
+    "layers.[].shapes.[].cix",
+    "layers.[].shapes.[].hd",
+    "layers.[].shapes.[].it",
+    "layers.[].shapes.[].it.[].hd",
+    "layers.[].shapes.[].it.[].ind",
+    "layers.[].shapes.[].it.[].ix",
+    "layers.[].shapes.[].it.[].ks",
+    "layers.[].shapes.[].it.[].ks.a",
+    "layers.[].shapes.[].it.[].ks.ix",
+    "layers.[].shapes.[].it.[].ks.k",
+    "layers.[].shapes.[].it.[].ks.k.c",
+    "layers.[].shapes.[].it.[].ks.k.i",
+    "layers.[].shapes.[].it.[].ks.k.i.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.i[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.o",
+    "layers.[].shapes.[].it.[].ks.k.o.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.o[] (len 4)",
+    "layers.[].shapes.[].it.[].ks.k.v",
+    "layers.[].shapes.[].it.[].ks.k.v.[][] (len 2)",
+    "layers.[].shapes.[].it.[].ks.k.v[] (len 4)",
+    "layers.[].shapes.[].it.[].mn",
+    "layers.[].shapes.[].it.[].nm",
+    "layers.[].shapes.[].it.[].ty",
+    "layers.[].shapes.[].it[] (len 3)",
+    "layers.[].shapes.[].ix",
+    "layers.[].shapes.[].mn",
+    "layers.[].shapes.[].nm",
+    "layers.[].shapes.[].np",
+    "layers.[].shapes.[].ty",
+    "layers.[].shapes[] (len 1)",
+    "layers.[].sr",
+    "layers.[].st",
+    "layers.[].ty",
+    "layers[] (len 6)",
+    "markers",
+    "nm",
+    "op",
+    "v",
+    "w"
+   ],
+   "sample": {
+    "v": "5.8.1",
+    "fr": 30,
+    "ip": 0,
+    "op": 240,
+    "w": 660,
+    "h": 660,
+    "nm": "Comp 1",
+    "ddd": 0,
+    "assets": [],
+    "layers": [
+     {
+      "ddd": 0,
+      "ind": 1,
+      "ty": 4,
+      "nm": "Shape Layer 5",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 100,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         278.166,
+         383.847
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         -50.834,
+         53.847
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 0,
+        "k": [
+         130.585,
+         130.585
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "shapes": [
+       {
+        "ty": "gr",
+        "it": [
+         {
+          "ind": 0,
+          "ty": "sh",
+          "ix": 1,
+          "ks": {
+           "a": 0,
+           "k": {
+            "i": [
+             [
+              19.364,
+              0
+             ],
+             [
+              0,
+              -19.364
+             ]
+            ],
+            "o": [
+             [
+              -19.364,
+              0
+             ],
+             [
+              0,
+              19.364
+             ]
+            ],
+            "v": [
+             [
+              0,
+              -35.062
+             ],
+             [
+              -35.062,
+              0
+             ]
+            ],
+            "c": true
+           },
+           "ix": 2
+          },
+          "nm": "Path 1",
+          "mn": "ADBE Vector Shape - Group",
+          "hd": false
+         },
+         {
+          "ty": "fl",
+          "c": {
+           "a": 0,
+           "k": [
+            0.725490196078,
+            0.846274521772
+           ],
+           "ix": 4
+          },
+          "o": {
+           "a": 0,
+           "k": 100,
+           "ix": 5
+          },
+          "r": 1,
+          "bm": 0,
+          "nm": "Fill 1",
+          "mn": "ADBE Vector Graphic - Fill",
+          "hd": false
+         }
+        ],
+        "nm": "Ellipse 1",
+        "np": 3,
+        "cix": 2,
+        "bm": 0,
+        "ix": 1,
+        "mn": "ADBE Vector Group",
+        "hd": false
+       }
+      ],
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     },
+     {
+      "ddd": 0,
+      "ind": 2,
+      "ty": 3,
+      "nm": "Null 1",
+      "sr": 1,
+      "ks": {
+       "o": {
+        "a": 0,
+        "k": 0,
+        "ix": 11
+       },
+       "r": {
+        "a": 0,
+        "k": 0,
+        "ix": 10
+       },
+       "p": {
+        "a": 0,
+        "k": [
+         330,
+         330
+        ],
+        "ix": 2,
+        "l": 2
+       },
+       "a": {
+        "a": 0,
+        "k": [
+         50,
+         50
+        ],
+        "ix": 1,
+        "l": 2
+       },
+       "s": {
+        "a": 1,
+        "k": [
+         {
+          "i": {
+           "x": [
+            0.833,
+            0.833
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.196,
+            0.204
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 0,
+          "s": [
+           100,
+           100
+          ]
+         },
+         {
+          "i": {
+           "x": [
+            0,
+            0
+           ],
+           "y": [
+            1,
+            1
+           ]
+          },
+          "o": {
+           "x": [
+            0.098,
+            0.102
+           ],
+           "y": [
+            0,
+            0
+           ]
+          },
+          "t": 3.156,
+          "s": [
+           100,
+           100
+          ]
+         }
+        ],
+        "ix": 6,
+        "l": 2
+       }
+      },
+      "ao": 0,
+      "ip": 0,
+      "op": 240,
+      "st": 0,
+      "bm": 0
+     }
+    ],
+    "markers": []
+   },
+   "bytes": 19217
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/regions",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+   "query": "",
+   "post": "",
+   "keys": [
+    "count",
+    "regions",
+    "regions.[].id",
+    "regions.[].title",
+    "regions[] (len 14)"
+   ],
+   "sample": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     }
+    ],
+    "count": 14
+   },
+   "full": {
+    "regions": [
+     {
+      "id": 2,
+      "title": "Qоraqalpog'iston Respublikasi"
+     },
+     {
+      "id": 3,
+      "title": "Аndijon viloyati"
+     },
+     {
+      "id": 13,
+      "title": "Buxoro viloyati"
+     },
+     {
+      "id": 4,
+      "title": "Jizzax viloyati"
+     },
+     {
+      "id": 5,
+      "title": "Qashqadaryo viloyati"
+     },
+     {
+      "id": 6,
+      "title": "Navoiy viloyati"
+     },
+     {
+      "id": 7,
+      "title": "Namangan viloyati"
+     },
+     {
+      "id": 8,
+      "title": "Samarqand viloyati"
+     },
+     {
+      "id": 9,
+      "title": "Surxondaryo viloyati"
+     },
+     {
+      "id": 10,
+      "title": "Sirdaryo viloyati"
+     },
+     {
+      "id": 14,
+      "title": "Toshkent viloyati"
+     },
+     {
+      "id": 11,
+      "title": "Fargʼona viloyati"
+     },
+     {
+      "id": 12,
+      "title": "Xorazm viloyati"
+     },
+     {
+      "id": 1,
+      "title": "Toshkent shahri"
+     }
+    ],
+    "count": 14
+   },
+   "bytes": 628
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v2/info/survey/public/changes/summary?source=WEB",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+   "query": "source=WEB",
+   "post": "",
+   "keys": [],
+   "sample": {},
+   "bytes": 2
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/contact-info",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+   "query": "",
+   "post": "",
+   "keys": [
+    "address",
+    "email",
+    "latitude",
+    "longitude",
+    "phone",
+    "pressure_phone",
+    "social_links",
+    "social_links.[].name",
+    "social_links.[].url",
+    "social_links[] (len 6)",
+    "transport",
+    "website",
+    "working_hours"
+   ],
+   "sample": {
+    "phone": "<redacted>",
+    "pressure_phone": "<redacted>",
+    "email": "<redacted>",
+    "website": "https://new.openbudget.uz/oz",
+    "social_links": [
+     {
+      "name": "X",
+      "url": "https://x.com/minecofinuz"
+     },
+     {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/minfinuzb"
+     }
+    ],
+    "address": "100017, Toşkent ş., Istiqlol köçasi 29",
+    "transport": "Mustaqillik maydoni metro bekati,\nMustaqillik maydoni, Avtobus №97, №58, №37, №44, №155, №148, №28\nMarşrut: 8, 129",
+    "working_hours": "Duşanba-Juma: 09:00 - 18:00\nTuşlik: 13:00 - 14:00\nDam oliş kunlari: şanba-yakşanba, bayram kunlari",
+    "latitude": 41.316664,
+    "longitude": 69.271778
+   },
+   "bytes": 998
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/districts?region_id=14",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14",
+   "query": "region_id=14",
+   "post": "",
+   "keys": [
+    "count",
+    "districts",
+    "districts.[].id",
+    "districts.[].region_id",
+    "districts.[].title",
+    "districts[] (len 22)"
+   ],
+   "sample": {
+    "districts": [
+     {
+      "id": 181,
+      "title": "Bekobod shahri",
+      "region_id": 14
+     },
+     {
+      "id": 184,
+      "title": "Bekobod tumani",
+      "region_id": 14
+     }
+    ],
+    "count": 22
+   },
+   "full": {
+    "districts": [
+     {
+      "id": 181,
+      "title": "Bekobod shahri",
+      "region_id": 14
+     },
+     {
+      "id": 184,
+      "title": "Bekobod tumani",
+      "region_id": 14
+     },
+     {
+      "id": 185,
+      "title": "Boʼka tumani",
+      "region_id": 14
+     },
+     {
+      "id": 195,
+      "title": "Boʼstonliq tumani",
+      "region_id": 14
+     },
+     {
+      "id": 191,
+      "title": "Chinoz tumani",
+      "region_id": 14
+     },
+     {
+      "id": 194,
+      "title": "Chirchiq shahri",
+      "region_id": 14
+     },
+     {
+      "id": 203,
+      "title": "Nurafshon shahri",
+      "region_id": 14
+     },
+     {
+      "id": 179,
+      "title": "Ohangaron shahri",
+      "region_id": 14
+     },
+     {
+      "id": 183,
+      "title": "Ohangaron tumani",
+      "region_id": 14
+     },
+     {
+      "id": 178,
+      "title": "Olmaliq shahri",
+      "region_id": 14
+     },
+     {
+      "id": 182,
+      "title": "Oqqoʼrqon tumani",
+      "region_id": 14
+     },
+     {
+      "id": 190,
+      "title": "Oʼrtachirchiq tumani",
+      "region_id": 14
+     },
+     {
+      "id": 188,
+      "title": "Parkent tumani",
+      "region_id": 14
+     },
+     {
+      "id": 189,
+      "title": "Piskent tumani",
+      "region_id": 14
+     },
+     {
+      "id": 186,
+      "title": "Qibray tumani",
+      "region_id": 14
+     },
+     {
+      "id": 187,
+      "title": "Quyichirchiq tumani",
+      "region_id": 14
+     },
+     {
+      "id": 197,
+      "title": "Toshkent tumani",
+      "region_id": 14
+     },
+     {
+      "id": 202,
+      "title": "Yangiyo'l shaxri",
+      "region_id": 14
+     },
+     {
+      "id": 193,
+      "title": "Yangiyoʼl tumani",
+      "region_id": 14
+     },
+     {
+      "id": 192,
+      "title": "Yuqorichirchiq tumani",
+      "region_id": 14
+     },
+     {
+      "id": 196,
+      "title": "Zangiota tumani",
+      "region_id": 14
+     },
+     {
+      "id": 180,
+      "title": "Аngren shahri",
+      "region_id": 14
+     }
+    ],
+    "count": 22
+   },
+   "bytes": 1343
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/quarters?district_id=197",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197",
+   "query": "district_id=197",
+   "post": "",
+   "keys": [
+    "count",
+    "quarters",
+    "quarters.[].additional_quarter",
+    "quarters.[].additional_quarter_id",
+    "quarters.[].district_id",
+    "quarters.[].financial_status",
+    "quarters.[].id",
+    "quarters.[].status",
+    "quarters.[].title",
+    "quarters.[].updated_at",
+    "quarters[] (len 63)"
+   ],
+   "sample": {
+    "quarters": [
+     {
+      "id": 6945,
+      "title": "Авлиё ота",
+      "district_id": 197,
+      "financial_status": "GOOD",
+      "status": "ACTIVE",
+      "additional_quarter": null,
+      "additional_quarter_id": null,
+      "updated_at": "2026-12-07T11:32:45.993893+05:00"
+     },
+     {
+      "id": 6934,
+      "title": "Айриота",
+      "district_id": 197,
+      "financial_status": "GOOD",
+      "status": "ACTIVE",
+      "additional_quarter": null,
+      "additional_quarter_id": null,
+      "updated_at": "2026-12-07T11:32:45.993893+05:00"
+     }
+    ],
+    "count": 63
+   },
+   "bytes": 15711
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/quarters/6945/summary",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945",
+   "query": "",
+   "post": "",
+   "keys": [
+    "balance_source",
+    "current_balance",
+    "initiative_count",
+    "quarter_id"
+   ],
+   "sample": {
+    "quarter_id": 6945,
+    "current_balance": 3301153528,
+    "initiative_count": 21,
+    "balance_source": "clickhouse"
+   },
+   "bytes": 107
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/quarter-payments/portal?limit=10&offset=0&pay_type=03&region_id=14&district_id=197&quarter_id=6945",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945",
+   "query": "limit=10&offset=0&pay_type=03&region_id=14&district_id=197&quarter_id=6945",
+   "post": "",
+   "keys": [
+    "amount",
+    "count",
+    "payments",
+    "payments.[].category",
+    "payments.[].created_at",
+    "payments.[].description",
+    "payments.[].district",
+    "payments.[].event_info",
+    "payments.[].event_info.data",
+    "payments.[].event_info.data.absid",
+    "payments.[].event_info.data.acc",
+    "payments.[].event_info.data.action",
+    "payments.[].event_info.data.asboId",
+    "payments.[].event_info.data.bankDay",
+    "payments.[].event_info.data.clAcc",
+    "payments.[].event_info.data.clInn",
+    "payments.[].event_info.data.clMfo",
+    "payments.[].event_info.data.clName",
+    "payments.[].event_info.data.coAcc",
+    "payments.[].event_info.data.coInn",
+    "payments.[].event_info.data.coMfo",
+    "payments.[].event_info.data.coName",
+    "payments.[].event_info.data.contractId",
+    "payments.[].event_info.data.docDate",
+    "payments.[].event_info.data.docNumb",
+    "payments.[].event_info.data.finYear",
+    "payments.[].event_info.data.id",
+    "payments.[].event_info.data.kls",
+    "payments.[].event_info.data.memoId",
+    "payments.[].event_info.data.oper",
+    "payments.[].event_info.data.parentId",
+    "payments.[].event_info.data.payDate",
+    "payments.[].event_info.data.payTime",
+    "payments.[].event_info.data.payType",
+    "payments.[].event_info.data.purpose",
+    "payments.[].event_info.data.state",
+    "payments.[].event_info.data.sumPay",
+    "payments.[].event_info.eventId",
+    "payments.[].event_info.eventSource",
+    "payments.[].event_info.eventSubject",
+    "payments.[].event_info.eventType",
+    "payments.[].event_info.publisher",
+    "payments.[].event_info.timestamp",
+    "payments.[].files_details",
+    "payments.[].id",
+    "payments.[].income_type",
+    "payments.[].is_checked",
+    "payments.[].outcome_type",
+    "payments.[].project_id",
+    "payments.[].project_title",
+    "payments.[].quarter",
+    "payments.[].quarter_id",
+    "payments.[].region",
+    "payments.[].updated_at",
+    "payments[] (len 10)"
+   ],
+   "sample": {
+    "count": 31,
+    "amount": 21427556928,
+    "payments": [
+     {
+      "id": 616100,
+      "quarter_id": 6945,
+      "quarter": "Авлиё ота",
+      "region": "Тошкент вилояти",
+      "district": "Тошкент тумани",
+      "is_checked": true,
+      "project_id": null,
+      "project_title": null,
+      "outcome_type": null,
+      "income_type": "TAX",
+      "category": null,
+      "files_details": null,
+      "description": null,
+      "event_info": {
+       "data": {
+        "id": 1394164440,
+        "acc": "402022860272657019911236002",
+        "kls": "100022860272657019911236001",
+        "oper": "102-14*",
+        "absid": null,
+        "clAcc": "23402000300100001010",
+        "clInn": "<redacted>",
+        "clMfo": "00014",
+        "coAcc": "23402000300100001010",
+        "coInn": "<redacted>",
+        "coMfo": "00014",
+        "state": 4,
+        "action": 4,
+        "asboId": 88644313,
+        "clName": "O?ZBEKISTON MAHALLALARI UYUSHMASINING TOSHKENT TUMAN BO?LIMI",
+        "coName": "O?ZBEKISTON MAHALLALARI UYUSHMASI TOSHKENT TUMAN BO?LIMI",
+        "memoId": 329300200,
+        "sumPay": 647534224,
+        "bankDay": "09.11.2026",
+        "docDate": "09.11.2026",
+        "docNumb": "3805401857",
+        "finYear": 2026,
+        "payDate": "",
+        "payTime": "",
+        "payType": "03",
+        "purpose": "09510~100022860272657019911236001~207361443~O?ZBEKISTON MAHALLALARI UYUSHMASINING TOSHKENT TUMAN BO?LIMI~УЗБ Рес През 26,12,2022 йилдаги ПК-458 сон карори ва 22.01.2024й 04/36-2-1375 малумотнома ва 01.11.2026й 9 илова № 443 махаллага ер ва мол мулк солиги Август ойи 2026 йил учун Авлиё ота МФЙ; Ст. …",
+        "parentId": null,
+        "contractId": null
+       },
+       "eventId": 1624092016,
+       "eventType": "PayDocExecuteEvent",
+       "publisher": "kafkaOutProducer",
+       "timestamp": "2026-11-09T12:02:35Z",
+       "eventSource": "DMBAT",
+       "eventSubject": "PayDoc"
+      },
+      "created_at": "2026-11-09T12:02:39.798159+05:00",
+      "updated_at": "2026-11-09T12:02:39.798159+05:00"
+     },
+     {
+      "id": 602932,
+      "quarter_id": 6945,
+      "quarter": "Авлиё ота",
+      "region": "Тошкент вилояти",
+      "district": "Тошкент тумани",
+      "is_checked": true,
+      "project_id": null,
+      "project_title": null,
+      "outcome_type": null,
+      "income_type": "TAX",
+      "category": null,
+      "files_details": null,
+      "description": null,
+      "event_info": {
+       "data": {
+        "id": 1380225789,
+        "acc": "402022860272657019911236002",
+        "kls": "100022860272657019911236001",
+        "oper": "102-14*",
+        "absid": null,
+        "clAcc": "23402000300100001010",
+        "clInn": "<redacted>",
+        "clMfo": "00014",
+        "coAcc": "23402000300100001010",
+        "coInn": "<redacted>",
+        "coMfo": "00014",
+        "state": 4,
+        "action": 4,
+        "asboId": 86178873,
+        "clName": "O?ZBEKISTON MAHALLALARI UYUSHMASINING TOSHKENT TUMAN BO?LIMI",
+        "coName": "O?ZBEKISTON MAHALLALARI UYUSHMASI TOSHKENT TUMAN BO?LIMI",
+        "memoId": 324677335,
+        "sumPay": 2539681034,
+        "bankDay": "16.10.2026",
+        "docDate": "15.10.2026",
+        "docNumb": "3805401763",
+        "finYear": 2026,
+        "payDate": "",
+        "payTime": "",
+        "payType": "03",
+        "purpose": "09510~100022860272657019911236001~207361443~O?ZBEKISTON MAHALLALARI UYUSHMASINING TOSHKENT TUMAN BO?LIMI~УЗБ Рес През 26,12,2022 йилдаги ПК-458 сон карори ва 22.01.2024й 04/36-2-1375  асосан махаллага ер ва мол мулк солиги июн июл ойи 2026 йил учун  Авлиё ота   МФЙ; Ст.  46.42320-25396810.34",
+        "parentId": null,
+        "contractId": null
+       },
+       "eventId": 1576257516,
+       "eventType": "PayDocExecuteEvent",
+       "publisher": "kafkaOutProducer",
+       "timestamp": "2026-10-16T09:44:39Z",
+       "eventSource": "DMBAT",
+       "eventSubject": "PayDoc"
+      },
+      "created_at": "2026-10-16T09:44:45.362884+05:00",
+      "updated_at": "2026-10-16T09:44:45.362884+05:00"
+     }
+    ]
+   },
+   "bytes": 22985
+  },
+  {
+   "url": "https://new.openbudget.uz/api/v1/quarter-payments/portal?limit=10&offset=0&pay_type=01&region_id=14&district_id=197&quarter_id=6945",
+   "method": "GET",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "from_page": "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood?region_id=14&district_id=197&quarter_id=6945",
+   "query": "limit=10&offset=0&pay_type=01&region_id=14&district_id=197&quarter_id=6945",
+   "post": "",
+   "keys": [
+    "amount",
+    "count",
+    "payments",
+    "payments.[].category",
+    "payments.[].created_at",
+    "payments.[].description",
+    "payments.[].district",
+    "payments.[].event_info",
+    "payments.[].event_info.data",
+    "payments.[].event_info.data.acc",
+    "payments.[].event_info.data.action",
+    "payments.[].event_info.data.asboId",
+    "payments.[].event_info.data.bankDay",
+    "payments.[].event_info.data.clAcc",
+    "payments.[].event_info.data.clInn",
+    "payments.[].event_info.data.clMfo",
+    "payments.[].event_info.data.clName",
+    "payments.[].event_info.data.coAcc",
+    "payments.[].event_info.data.coInn",
+    "payments.[].event_info.data.coMfo",
+    "payments.[].event_info.data.coName",
+    "payments.[].event_info.data.contractId",
+    "payments.[].event_info.data.docDate",
+    "payments.[].event_info.data.docNumb",
+    "payments.[].event_info.data.expenses",
+    "payments.[].event_info.data.expenses.[].code",
+    "payments.[].event_info.data.expenses.[].sumPay",
+    "payments.[].event_info.data.expenses[] (len 1)",
+    "payments.[].event_info.data.finYear",
+    "payments.[].event_info.data.id",
+    "payments.[].event_info.data.kls",
+    "payments.[].event_info.data.memoId",
+    "payments.[].event_info.data.oper",
+    "payments.[].event_info.data.parentId",
+    "payments.[].event_info.data.payDate",
+    "payments.[].event_info.data.payTime",
+    "payments.[].event_info.data.payType",
+    "payments.[].event_info.data.purpose",
+    "payments.[].event_info.data.state",
+    "payments.[].event_info.data.sumPay",
+    "payments.[].event_info.eventId",
+    "payments.[].event_info.eventSource",
+    "payments.[].event_info.eventSubject",
+    "payments.[].event_info.eventType",
+    "payments.[].event_info.publisher",
+    "payments.[].event_info.timestamp",
+    "payments.[].files_details",
+    "payments.[].files_details.[].content_type",
+    "payments.[].files_details.[].id",
+    "payments.[].files_details.[].name",
+    "payments.[].files_details.[].size",
+    "payments.[].files_details[] (len 1)",
+    "payments.[].id",
+    "payments.[].income_type",
+    "payments.[].is_checked",
+    "payments.[].outcome_type",
+    "payments.[].project_id",
+    "payments.[].project_title",
+    "payments.[].quarter",
+    "payments.[].quarter_id",
+    "payments.[].region",
+    "payments.[].updated_at",
+    "payments[] (len 10)"
+   ],
+   "sample": {
+    "count": 17,
+    "amount": 7596873500,
+    "payments": [
+     {
+      "id": 476575,
+      "quarter_id": 6945,
+      "quarter": "Авлиё ота",
+      "region": "Тошкент вилояти",
+      "district": "Тошкент тумани",
+      "is_checked": true,
+      "project_id": null,
+      "project_title": null,
+      "outcome_type": "BUY",
+      "income_type": null,
+      "category": "OTHERS",
+      "files_details": [
+       {
+        "id": "ff966c1a348a4a2afe5f02bd0c06a1ba",
+        "name": "1776429312668-294.pdf",
+        "size": 5769212,
+        "content_type": "application/pdf"
+       }
+      ],
+      "description": "электр хисоблагич",
+      "event_info": {
+       "data": {
+        "id": 1274520459,
+        "acc": "402022860272657019911236002",
+        "kls": "700110860262947950600262003",
+        "oper": "33*-102",
+        "clAcc": "23402000300100001010",
+        "clInn": "<redacted>",
+        "clMfo": "00014",
+        "coAcc": "23402000300100001010",
+        "coInn": "<redacted>",
+        "coMfo": "00014",
+        "state": 4,
+        "action": 4,
+        "asboId": null,
+        "clName": "Узбекистон Махалла уюшмаси Тошкент туман булими",
+        "coName": "Ракамли трасформация маркази ДК (Кооперация) (100 фоизлик тулов)",
+        "memoId": 289543820,
+        "sumPay": 320700000,
+        "bankDay": "10.04.2026",
+        "docDate": "10.04.2026",
+        "docNumb": "B1259912",
+        "finYear": 2026,
+        "payDate": "",
+        "payTime": "",
+        "payType": "01",
+        "purpose": "09510~402022860272657019911236002~207361443~Махалла уюшмаси Тошкент туман булими оплата 100% по договору №B1259912 от 10/АПР/26 от 207361443(Махалла уюшмаси Тошкент туман булими)",
+        "expenses": [
+         {
+          "code": "4354930",
+          "sumPay": 320700000
+         }
+        ],
+        "parentId": null,
+        "contractId": 54899409
+       },
+       "eventId": 1239069906,
+       "eventType": "PayDocExecuteEvent",
+       "publisher": "kafkaOutProducer",
+       "timestamp": "2026-04-10T11:38:10Z",
+       "eventSource": "DMBAT",
+       "eventSubject": "PayDoc"
+      },
+      "created_at": "2026-04-10T11:42:24.27076+05:00",
+      "updated_at": "2026-04-17T17:35:14.706118+05:00"
+     },
+     {
+      "id": 470823,
+      "quarter_id": 6945,
+      "quarter": "Авлиё ота",
+      "region": "Тошкент вилояти",
+      "district": "Тошкент тумани",
+      "is_checked": true,
+      "project_id": null,
+      "project_title": null,
+      "outcome_type": "BUY",
+      "income_type": null,
+      "category": "OTHERS",
+      "files_details": [
+       {
+        "id": "ff966c1a348a4a2afe5f02bd0c06a1ba",
+        "name": "1776429312668-294.pdf",
+        "size": 5769212,
+        "content_type": "application/pdf"
+       }
+      ],
+      "description": "биржада иштирок этиш учун",
+      "event_info": {
+       "data": {
+        "id": 1272690645,
+        "acc": "402022860272657019911236002",
+        "kls": "700110860262947950600262003",
+        "oper": "33*-102",
+        "clAcc": "23402000300100001010",
+        "clInn": "<redacted>",
+        "clMfo": "00014",
+        "coAcc": "23402000300100001010",
+        "coInn": "<redacted>",
+        "coMfo": "00014",
+        "state": 4,
+        "action": 4,
+        "asboId": null,
+        "clName": "Узбекистон Махалла уюшмаси Тошкент туман булими",
+        "coName": "Ракамли трасформация маркази ДК (Кооперация) (100 фоизлик тулов)",
+        "memoId": 288874370,
+        "sumPay": 23000000,
+        "bankDay": "07.04.2026",
+        "docDate": "07.04.2026",
+        "docNumb": "B1255186",
+        "finYear": 2026,
+        "payDate": "",
+        "payTime": "",
+        "payType": "01",
+        "purpose": "09510~402022860272657019911236002~207361443~Махалла уюшмаси Тошкент туман булими оплата 100% по договору №B1255186 от 07-APR-26 от 207361443(Махалла уюшмаси Тошкент туман булими)",
+        "expenses": [
+         {
+          "code": "4299990",
+          "sumPay": 23000000
+         }
+        ],
+        "parentId": null,
+        "contractId": 54851240
+       },
+       "eventId": 1232417989,
+       "eventType": "PayDocExecuteEvent",
+       "publisher": "kafkaOutProducer",
+       "timestamp": "2026-04-07T15:23:54Z",
+       "eventSource": "DMBAT",
+       "eventSubject": "PayDoc"
+      },
+      "created_at": "2026-04-07T15:25:59.936143+05:00",
+      "updated_at": "2026-04-17T17:35:29.031489+05:00"
+     }
+    ]
+   },
+   "bytes": 26561
+  }
+ ],
+ "counts": {
+  "GET https://new.openbudget.uz/_nuxt/builds/meta/1d205f4c-d378-4026-9ff6-efd08a65830c.json": 2,
+  "GET https://new.openbudget.uz/api/v1/regions": 2,
+  "GET https://new.openbudget.uz/api/v2/info/survey/public/changes/summary": 2,
+  "GET https://new.openbudget.uz/api/v1/contact-info": 2,
+  "GET https://chatbot.imv.uz/anim/bot_icon.json": 2,
+  "GET https://new.openbudget.uz/api/v1/districts": 1,
+  "GET https://new.openbudget.uz/api/v1/quarters": 1,
+  "GET https://new.openbudget.uz/api/v1/quarters/6945/summary": 1,
+  "GET https://new.openbudget.uz/api/v1/quarter-payments/portal": 2
+ }
+}
