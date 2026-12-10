@@ -1,0 +1,89 @@
+"""Open Budget mahallas (quarters) → Ochiq Mahalla polygons, within one district (pilot).
+
+Matching, in order, always inside the same district (never by name alone):
+  verified_name   exact match after spelling normalisation (Latin/Cyrillic, apostrophes, o'/u, q/k, h/x, MFY suffixes)
+                  to exactly one polygon of the district
+  merged_into     the Open Budget mahalla receives polygons that a 2025 council decision merged into it
+                  (research/mergers): listed with the predecessor polygons, which keep their historical IDs
+  probable        one close spelling (similarity >= 0.85, same first three letters); needs manual review
+  ambiguous       the name fits several polygons
+  unmatched       no polygon fits
+Only verified_name rows may carry mahalla-level money on the site; the others stay in the review list.
+
+Usage: python3 research/openbudget/crosswalk.py NAMES_JSON MERGERS_JSON OB_DISTRICT_ID OM_DISTRICT_CODE
+       (names.json and mergers.json from a site build: web/atlas/)
+"""
+import csv, difflib, json, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mergers"))
+from match import norm as _norm  # noqa: E402  spelling key of the merger matcher
+
+
+def norm(s):
+    """Open Budget titles are Cyrillic: write ў as u (Latin o' becomes u in the shared key), then the shared key."""
+    return _norm(s.replace("ў", "u").replace("Ў", "U"))
+
+HERE = Path(__file__).resolve().parent
+
+
+def main(names_path, mergers_path, ob_district, om_code):
+    names = json.loads(Path(names_path).read_text())
+    mg = json.loads(Path(mergers_path).read_text())
+    quarters = json.loads((HERE / "pilot" / "quarters.json").read_text())["quarters"]
+    # Mahallas named by older projects but missing from today's list (merged or renamed since): historical units.
+    current = {str(q["id"]) for q in quarters}
+    with (HERE / "pilot" / "projects.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["ob_quarter_id"] and r["ob_quarter_id"] not in current:
+                current.add(r["ob_quarter_id"])
+                quarters.append({"id": int(r["ob_quarter_id"]), "title": r["ob_quarter"], "status": "HISTORICAL (named by a " + r["year"] + "-" + r["season"] + " project)"})
+    polys = [(str(i), n) for i, n, c in names if c == om_code]
+    key = {}
+    for i, n in polys:
+        key.setdefault(norm(n), []).append((i, n))
+    receivers = {}  # receiving polygon -> predecessor polygons merged into it (by the 2025 decision)
+    for pid, row in mg["ids"].items():
+        if any(pid == i for i, _ in polys):
+            for to in row[0]:
+                for i, n in key.get(norm(to), []):
+                    receivers.setdefault(i, []).append(pid)
+    rows = []
+    for q in sorted(quarters, key=lambda q: q["title"]):
+        k = norm(q["title"])
+        hit = key.get(k, [])
+        method, conf, ids, note = "unmatched", "none", [], ""
+        if len(hit) == 1:
+            method, conf, ids = "verified_name", "high", [hit[0][0]]
+            if hit[0][0] in receivers:
+                note = "2025 merger: predecessors " + ",".join(receivers[hit[0][0]]) + " keep their own historical IDs"
+        elif len(hit) > 1:
+            method, conf, ids = "ambiguous", "low", [i for i, _ in hit]
+        else:
+            near = difflib.get_close_matches(k, list(key), n=2, cutoff=0.8)
+            if len(near) == 1 and near[0][:3] == k[:3] and len(key[near[0]]) == 1:
+                method, conf, ids, note = "probable", "medium", [key[near[0]][0][0]], "spelling differs: " + key[near[0]][0][1]
+        rows.append({"ob_quarter_id": q["id"], "ob_title": q["title"], "ob_district_id": ob_district, "ob_status": q.get("status"),
+                     "om_district_code": om_code, "om_mahalla_ids": ";".join(ids),
+                     "om_names": ";".join(n for i, n in polys if i in ids), "method": method, "confidence": conf,
+                     "valid_for": "Open Budget list of " + (q.get("updated_at") or "")[:10], "verification": "automatic" if method != "verified_name" else "automatic, exact",
+                     "note": note})
+    used = {i for r in rows for i in r["om_mahalla_ids"].split(";") if i}
+    for i, n in polys:
+        if i not in used:
+            gone = mg["ids"].get(i)
+            rows.append({"ob_quarter_id": "", "ob_title": "", "ob_district_id": ob_district, "ob_status": "", "om_district_code": om_code,
+                         "om_mahalla_ids": i, "om_names": n, "method": "polygon_without_ob_quarter", "confidence": "",
+                         "valid_for": "", "verification": "",
+                         "note": ("merged in 2025 into " + ", ".join(gone[0])) if gone else "no Open Budget quarter of this name"})
+    out = HERE / "openbudget_mahalla_crosswalk.csv"
+    with out.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader(); w.writerows(rows)
+    from collections import Counter
+    c = Counter(r["method"] for r in rows)
+    print(dict(c), "OB quarters", len(quarters), "OM polygons", len(polys))
+    return c
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:5])
