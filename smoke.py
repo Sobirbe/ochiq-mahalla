@@ -153,7 +153,7 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 32_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/atlas/trade.json': 60_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 32_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 8_000, 'web/atlas/trade.json': 60_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))
@@ -254,6 +254,8 @@ for _u in list(_tr['districts'].values()) + list(_tr['regions'].values()):
         assert (_t is None) == (_e is None or _i is None) and (_t is None or abs(_t - (_e + _i)) < 1e-6 and abs(_b - (_e - _i)) < 1e-6)
 assert client.get('/tuman/1718236').status_code == 200 and client.get('/assets/trade.js').status_code == 200
 print('foreign trade ok')
+assert client.get('/imkoniyatlar').status_code == 200 and b'data-page="features"' in client.get('/imkoniyatlar').data
+print('features page ok')
 assert client.get('/qollanma').status_code == 200 and b'data-page="guide"' in client.get('/qollanma').data
 print('guide page ok')
 _c = json.loads(Path('web/atlas/centres.json').read_text())
