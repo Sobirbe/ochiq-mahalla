@@ -1,0 +1,27 @@
+{
+ "last_attempt": "2026-12-10T05:43:38+00:00",
+ "outcome": "unchanged",
+ "release": "20261210T054338Z-521600abbc",
+ "latest": {
+  "exp": "2025",
+  "imp": "2025",
+  "common": "2025"
+ },
+ "warnings": [],
+ "revised": 0,
+ "last_success": "2026-12-10T05:43:38+00:00",
+ "checks": [
+  {
+   "at": "2026-12-10T05:43:33+00:00",
+   "outcome": "published",
+   "release": "20261210T054338Z-521600abbc",
+   "note": "- published release 20261210T054338Z-521600abbc (previous: None)"
+  },
+  {
+   "at": "2026-12-10T05:43:38+00:00",
+   "outcome": "unchanged",
+   "release": "20261210T054338Z-521600abbc",
+   "note": "- latest reporting year unchanged: {'exp': '2025', 'imp': '2025', 'common': '2025'}"
+  }
+ ]
+}
