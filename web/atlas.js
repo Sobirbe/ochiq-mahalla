@@ -1,4 +1,5 @@
 'use strict';
+const OY=+'{{OY}}'||2026;
 // National map explorer: /xarita. Every mahalla coloured by one layer at a time, aggregated to
 // district or region on request, with a year slider for the layers that have annual series.
 (function(){
@@ -56,9 +57,9 @@ async function ensure(lay){if(lay.ready||!lay.load)return;if(!lay.loading)lay.lo
 function buildLayers(){
  const L=[],n=V.ids.length,area=V.area;
  const years16=Array.from({length:21},(_,i)=>2015+i);
- L.push({id:'wp_pop',group:'demo',label:['Aholi soni, 1-yanvar','Население на 1 января','Population, 1 January'],unit:'people',ramp:'blue',kind:'allocated',years:years16,proj:2026,
-  load:async function(){this.series=await seriesFile('wp')},period:'2015–2035',source:['2015–2026: Statistika agentligining tuman bo‘yicha rasmiy ma’lumoti mahallalarga taqsimlangan; 2027–2035: BMT WPP 2024 asosidagi prognoz','2015–2026: официальные итоги районов (Агентство статистики), распределённые по махаллям; 2027–2035: прогноз на основе WPP 2024 ООН','2015–2026: official district totals (Statistics Agency) allocated to mahallas; 2027–2035: projection based on UN WPP 2024'],agg:'sum',changePct:true});
- L.push({id:'wp_density',group:'demo',label:['Aholi zichligi','Плотность населения','Population density'],unit:'km2',ramp:'blue',kind:'allocated',years:years16,proj:2026,
+ L.push({id:'wp_pop',group:'demo',label:['Aholi soni, 1-yanvar','Население на 1 января','Population, 1 January'],unit:'people',ramp:'blue',kind:'allocated',years:years16,proj:OY,
+  load:async function(){this.series=await seriesFile('wp')},period:'2015–2035',source:['2015–{{OY}}: Statistika agentligining tuman bo‘yicha rasmiy ma’lumoti mahallalarga taqsimlangan; {{OY1}}–2035: BMT WPP 2024 asosidagi prognoz','2015–{{OY}}: официальные итоги районов (Агентство статистики), распределённые по махаллям; {{OY1}}–2035: прогноз на основе WPP 2024 ООН','2015–{{OY}}: official district totals (Statistics Agency) allocated to mahallas; {{OY1}}–2035: projection based on UN WPP 2024'],agg:'sum',changePct:true});
+ L.push({id:'wp_density',group:'demo',label:['Aholi zichligi','Плотность населения','Population density'],unit:'km2',ramp:'blue',kind:'allocated',years:years16,proj:OY,
   load:async function(){const wp=await seriesFile('wp');this.series=wp.map(col=>col.map((v,i)=>v==null||!area[i]?null:v/area[i]));this.num=wp},den:area,period:'2015–2035',source:['Yillik aholi bahosi ÷ mahalla maydoni','Годовая оценка населения ÷ площадь махалли','Annual population estimate ÷ mahalla area'],agg:'ratio',changePct:true});
  M.indicators.forEach((ind,i)=>{
   // population_2026_conditional is the 2026 year of wp_pop, so the map shows it once.
@@ -73,11 +74,11 @@ function buildLayers(){
   if(key==='annual_hot_days_2025'){const hm=M.history.find(x=>x.key==='rain_mm');
    L.push({id:'rain_mm',group:'climate',label:hm.label,unit:'mm',ramp:'blue',kind:'model',years:hm.years,load:async function(){this.series=await seriesFile('hist_rain_mm')},period:hm.years[0]+'–'+hm.years.at(-1),source:hm.source,agg:'median'})}
  });
- // Kindergartens: children aged 3-5 = official SIAT district count (2026) x mahalla share of the district (built in prepare_atlas.py).
+ // Kindergartens: children aged 3-5 = official SIAT district count (latest year) x mahalla share of the district (built in prepare_atlas.py).
  L.push({id:'kg_children',group:'kids',points:'kg',label:['3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'],unit:'people',ramp:'orange',kind:'allocated',
-  values:V.kids,period:'2026',source:['SIAT: tuman bo‘yicha 3–5 yoshli bolalar (2026), mahallalarga aholi ulushiga qarab taqsimlangan','SIAT: дети 3–5 лет по районам (2026), распределены по махаллям пропорционально населению','SIAT: children aged 3–5 by district (2026), allocated to mahallas by population share'],agg:'sum',points:true});
+  values:V.kids,period:'{{KY}}',source:['SIAT: tuman bo‘yicha 3–5 yoshli bolalar ({{KY}}), mahallalarga aholi ulushiga qarab taqsimlangan','SIAT: дети 3–5 лет по районам ({{KY}}), распределены по махаллям пропорционально населению','SIAT: children aged 3–5 by district ({{KY}}), allocated to mahallas by population share'],agg:'sum',points:true});
  L.push({id:'kg_density',group:'kids',points:'kg',label:['3–5 yoshli bolalar, 1 km² ga','Дети 3–5 лет на км²','Children aged 3–5 per km²'],unit:'km2',ramp:'orange',kind:'allocated',
-  values:V.kids.map((x,i)=>x==null||!V.area[i]?null:x/V.area[i]),num:[V.kids],den:V.area,period:'2026',source:['SIAT (3–5 yosh, 2026) ÷ mahalla maydoni','SIAT (3–5 лет, 2026) ÷ площадь махалли','SIAT (ages 3–5, 2026) ÷ mahalla area'],agg:'ratio',points:true,glossary:'kg_children'});
+  values:V.kids.map((x,i)=>x==null||!V.area[i]?null:x/V.area[i]),num:[V.kids],den:V.area,period:'{{KY}}',source:['SIAT (3–5 yosh, {{KY}}) ÷ mahalla maydoni','SIAT (3–5 лет, {{KY}}) ÷ площадь махалли','SIAT (ages 3–5, {{KY}}) ÷ mahalla area'],agg:'ratio',points:true,glossary:'kg_children'});
  // Stage 8 walking-access layers are no longer shown: the facility maps behind them are too incomplete (see Methodology).
  // Stage 13.6: walking route to the nearest mapped school for children aged 7-13 (shown where >=80% routed).
  for(const [km,lab] of [[1,['1 km','1 км','1 km']],[2,['2 km','2 км','2 km']]])L.push({id:'edu_school_'+km+'km',glossary:'edu_school',group:'schools',points:'school',load:async function(){this.values=await file('edu_school_'+km+'km')},
@@ -386,7 +387,7 @@ let sheetMin=false;
 let pending=0;
 async function chooseLayer(l){if(l.group==='health'&&!healthFilter){healthFilter='all';placeKind='none'}else if(l.points&&!healthFilter&&placeKind==='none'){placeKind=null}const ticket=++pending;if(!l.ready&&l.load){els.legend.classList.add('is-loading');try{await ensure(l)}catch(err){console.error(err);els.legend.classList.remove('is-loading');return}els.legend.classList.remove('is-loading');if(ticket!==pending)return}
  if(l.official&&level==='mahalla'){level='tuman';groupCache.clear();outline(null)}
- layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(l.proj===2026?2026:2025);if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh()}
+ layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(l.proj===OY?OY:2025);if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh()}
 
 function renderLegend(){
  const lay=layer,cols=lay.colors,u=unitFor(lay),isChange=mode==='change'&&lay.years;
@@ -402,7 +403,7 @@ function renderLegend(){
    h('div',{class:'om-slider'},h('input',{type:'range',min:String(mode==='change'?1:0),max:String(yrs.length-1),value:String(year),'aria-label':t('Yil','Год','Year'),'aria-valuetext':String(yrs[year]),oninput:e=>{year=+e.target.value;refresh()}}),
     h('div',{class:'om-ticks'},yrs.map((y,j)=>(yrs.length<8||j%5===0||j===yrs.length-1)?h('span',{style:`left:${100*j/(yrs.length-1)}%`,class:lay.proj&&y>lay.proj?'is-proj':''},String(y)):null))),
    h('div',{class:'om-mode',role:'group'},['value','change'].map(m=>h('button',{type:'button','aria-pressed':String(mode===m),onclick:()=>{mode=m;if(m==='change'&&year===0)year=yrs.length-1;refresh()}},m==='value'?t('Qiymat','Значение','Value'):t(`${yrs[0]}-yildan o‘zgarish`,`Изменение с ${yrs[0]}`,`Change since ${yrs[0]}`))))));
-  if(proj)parts.push(h('p',{class:'om-proj'},t('2027–2035: prognoz, kuzatuv natijasi emas','2027–2035: прогноз, не наблюдение','2027–2035: projection, not observation')));
+  if(proj)parts.push(h('p',{class:'om-proj'},t('{{OY1}}–2035: prognoz, kuzatuv natijasi emas','{{OY1}}–2035: прогноз, не наблюдение','{{OY1}}–2035: projection, not observation')));
  }
  if(healthFilter)parts.push(h('p',{class:'om-legend-pts'},OMGlyph.icon('health','#1B64BE'),t(' poliklinika, oilaviy tibbiyot, klinika  ',' поликлиника, семейная медицина, клиника  ',' polyclinic, family medicine, clinic  '),OMGlyph.icon('health','#B42318'),t(' kasalxona',' больница',' hospital')));
  if(ptsKind()==='school')parts.push(h('p',{class:'om-legend-pts'},OMGlyph.icon('school','#C62828'),OMGlyph.icon('school','#7F1D1D'),t(' Maktablar (Giga, 10 438 ta davlat maktabi; to‘q qizil — ixtisoslashtirilgan maktablar va internatlar). Belgilar yaqinlashtirilganda ko‘rinadi.',' Школы (Giga, 10 438 государственных школ; тёмно-красные — специализированные и интернаты). Значки видны при приближении.',' Schools (Giga, 10,438 public schools; dark red: specialised and boarding). Symbols appear when you zoom in.')));
@@ -445,7 +446,8 @@ function aggPhrase(lay,i){const place=groupName(i),T=level==='tuman';
  if(lay.agg==='mean')return t(`${place}: mahallalar o‘rtachasi`,`Среднее по махаллям: ${place}`,`Mean across mahallas in ${place}`);
  return t(`${place}: mahallalar medianasi`,`Медиана по махаллям: ${place}`,`Median across mahallas in ${place}`);}
 function mahallaValue(lay,i){const keep=level;level='mahalla';const v=displayed(lay,year??0)[i];level=keep;return v}
-function densityOf(i){const l=layers.find(x=>x.id==='wp_density');if(!l)return null;if(!l.ready){ensure(l).then(()=>renderDetail()).catch(()=>{});return undefined}if(!l.series)return null;const k=l.years.indexOf(2026);return k<0?null:l.series[k][i]}
+function seriesAt(id,i){const l=layers.find(x=>x.id===id);if(!l)return null;if(!l.ready){ensure(l).then(()=>renderDetail()).catch(()=>{});return undefined}if(!l.series)return null;const k=l.years.indexOf(OY);return k<0?null:l.series[k][i]}
+function densityOf(i){return seriesAt('wp_density',i)}
 function renderDetail(){
  const d=els.detail;
  if(selected==null){d.replaceChildren(h('div',{class:'om-detail-empty'},h('h2',null,t('Mahallani tanlang','Выберите махаллю','Select a mahalla')),
@@ -475,8 +477,8 @@ function renderDetail(){
    mode==='value'?h('small',null,pick(lay.label)+': '+valueText(mahallaValue(lay,i),lay)):null,
    h('button',{type:'button',class:'om-linkbtn',onclick:()=>{level='mahalla';groupCache.clear();outline(i);renderPanel();refresh()}},t('Mahallalar bo‘yicha ko‘rish','Показать на уровне махалли','View at mahalla level'))):'',
   h('div',{class:'om-minis'},level!=='mahalla'?h('p',{class:'om-minis-head'},t(`${V.name[i]} mahallasi bo‘yicha`,`По махалле ${V.name[i]}`,`For ${V.name[i]} mahalla`)):null,
-   kp(t('Taxminiy aholi, 2026','Оценка населения, 2026','Estimated population, 2026'),fmt(ind('population_2026_conditional'),'people')),
-   kp(t('Aholi zichligi, 2026','Плотность, 2026','Density, 2026'),fmt(densityOf(i),'km2')),
+   kp(t('Taxminiy aholi, {{OY}}','Оценка населения, {{OY}}','Estimated population, {{OY}}'),fmt(seriesAt('wp_pop',i)??ind('population_2026_conditional'),'people')),
+   kp(t('Aholi zichligi, {{OY}}','Плотность, {{OY}}','Density, {{OY}}'),fmt(densityOf(i),'km2')),
    kp(t('O‘simlik qoplami','Растительность','Vegetation cover'),fmt(ind('sentinel_vegetation_fraction'),'fraction')),
    kp(t('Signallar','Сигналы','Signals'),sig+' / 5'),
    lay.group==='kids'?[kp(t('3–5 yoshli bolalar','Дети 3–5 лет','Children aged 3–5'),fmt(layers.find(x=>x.id==='kg_children').values[i],'people')),
@@ -565,7 +567,7 @@ async function main(){
  buildLayers();prepareGeometry();
  layer=layers.find(l=>l.id===Q.get('layer'))||layers[0];if(layer.group==='health'&&!healthFilter)healthFilter='all';
  await ensure(layer);
- if(layer.years){const y=layer.years.indexOf(+Q.get('year'));year=y>=0?y:Math.max(0,layer.years.indexOf(layer.proj===2026?2026:2025))}
+ if(layer.years){const y=layer.years.indexOf(+Q.get('year'));year=y>=0?y:Math.max(0,layer.years.indexOf(layer.proj===OY?OY:2025))}
  if(!['mahalla','tuman','hudud'].includes(level))level='mahalla';
  if(layer.official&&level==='mahalla')level='tuman';  // trade is published per district/city and region only
  const mid=Q.get('m');if(mid){const i=V.ids.indexOf(mid);if(i>=0)selected=i}

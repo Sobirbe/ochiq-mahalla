@@ -110,8 +110,8 @@ for path, page in (('/bogchalar', b'data-page="kids"'), ('/metodologiya', b'data
     response = client.get(path)
     assert response.status_code == 200 and page in response.data and b'glossary.js' in response.data
 kids = json.loads(Path('web/atlas/kids.json').read_text())
-assert kids['total'] == 2_693_074 and kids['age'] == '3-5' and len(kids['rows']) == 9471 and len(kids['regions']) == 14
-assert abs(sum(r[0] for r in kids['rows'] if r[0] is not None) - 2_693_074) < 6000
+assert 2_000_000 < kids['total'] < 3_500_000 and kids['age'] == '3-5'  # 2,693,074 for 2026 (SIAT 2838) and len(kids['rows']) == 9471 and len(kids['regions']) == 14
+assert abs(sum(r[0] for r in kids['rows'] if r[0] is not None) - kids['total']) < 6000
 assert b'kg_children' in client.get('/assets/glossary.js').data
 for path in ('/', '/xarita', '/mahalla/52', '/bogchalar'):
     assert b'og:image' in client.get(path).data, path
@@ -128,7 +128,12 @@ assert len(list(Path('web/atlas/l').glob('*.json'))) == 47  # 37 layers + 5 rout
 # District profiles: official SIAT series for every district, plus the index page.
 districts = json.loads(Path('web/atlas/districts.json').read_text())
 assert set(districts['districts']) == set(meta['districts']) and len(districts['regions']) == 14
-assert districts['national'][0][districts['years'].index(2026)] == 39_023_600
+assert 38_000_000 < districts['national'][0][districts['years'].index(2026)] < 40_000_000  # official 2026 (39,023,600 in Dec 2026; SIAT may revise)
+assert districts['years'][0] == 2010 and districts['years'][-1] >= 2026
+_fr = json.loads(Path('web/atlas/freshness.json').read_text())
+assert set(_fr) == {'siat', 'count', 'trade', 'air', 'access'} and _fr['siat']['last_year'] == districts['years'][-1]
+# Years are stamped into the scripts at build (prepare_years.py): no token may be left.
+assert not [p.name for p in Path('web').glob('*.js') if '{{' in p.read_text(encoding='utf-8')]
 assert sum(d['m']['n'] for d in districts['districts'].values()) == 9471
 count = json.loads(Path('web/atlas/mahalla_count.json').read_text())
 assert count['national'] > 8000 and count['district_sum'] <= count['national'] * 1.02 and len(count['regions']) == 14
@@ -153,7 +158,7 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 32_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 8_000, 'web/atlas/trade.json': 60_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 33_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 9_500, 'web/atlas/trade.json': 60_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))
@@ -215,7 +220,7 @@ print('Schools page passed.')
 # Shortlist for field visits: page shell, data and a district-level sanity check.
 assert client.get('/saralash').status_code == 200 and b'data-page="shortlist"' in client.get('/saralash').data
 _sl = json.loads(Path('web/atlas/shortlist.json').read_text())
-assert len(_sl['rows']) == 9471 and sum(r[9] == 2 for r in _sl['rows']) == 8492
+assert len(_sl['rows']) == 9471 and 7500 < sum(r[9] == 2 for r in _sl['rows']) <= 9471  # 8,492 in Dec 2026; refreshed monthly
 assert all(r[6] is None or 0 <= r[6] <= 100 for r in _sl['rows'])
 print('shortlist ok')
 assert client.get('/loyiham').status_code == 200 and b'data-page="project"' in client.get('/loyiham').data

@@ -116,16 +116,27 @@ def _dictionary():
 
 
 # name: (titles uz/ru/en, descriptions uz/ru/en, builder, sources)
+def _official_years():
+    """Latest official population year and the date of the SIAT files in use (from the built districts.json)."""
+    try:
+        d = json.loads(Path('web/atlas/districts.json').read_text())
+        return d['years'][-1], 'as of ' + (d.get('as_of') or '2026-12-08')
+    except (OSError, ValueError, KeyError):
+        return 2026, 'as of 2026-12-08'
+
+
+OY, AS_OF = _official_years()
+
 DATASETS = {
     'mahalla_population': (('Mahalla aholisi, 2015–2035', 'Население махаллей, 2015–2035', 'Mahalla population, 2015–2035'),
-                           ('Tumanning rasmiy aholisi (SIAT, 1-yanvar) mahallalarga taqsimlangan, 2015–2026; 2027–2035 — BMT WPP 2024 asosidagi prognoz. Mahallalar yig‘indisi tuman jamiga teng.', 'Официальное население района (SIAT, на 1 января), распределённое по махаллям, 2015–2026; 2027–2035 — прогноз на основе WPP 2024 ООН. Сумма махаллей равна итогу района.', 'Official district population (SIAT, 1 January) allocated to each mahalla, 2015–2026; projection based on UN WPP 2024, 2027–2035. Mahallas add up to the district.'),
+                           (f'Tumanning rasmiy aholisi (SIAT, 1-yanvar) mahallalarga taqsimlangan, 2015–{OY}; {OY + 1}–2035 — BMT WPP 2024 asosidagi prognoz. Mahallalar yig‘indisi tuman jamiga teng.', f'Официальное население района (SIAT, на 1 января), распределённое по махаллям, 2015–{OY}; {OY + 1}–2035 — прогноз на основе WPP 2024 ООН. Сумма махаллей равна итогу района.', f'Official district population (SIAT, 1 January) allocated to each mahalla, 2015–{OY}; projection based on UN WPP 2024, {OY + 1}–2035. Mahallas add up to the district.'),
                            _population, 'SIAT dataset 246; UN WPP 2024; WorldPop; GHSL'),
     'district_statistics': (('Tuman statistikasi, 2010–2035', 'Статистика районов, 2010–2035', 'District statistics, 2010–2035'),
                             ('205 ta tuman va shahar bo‘yicha 19 ta rasmiy SIAT ko‘rsatkichi (uzun format); 2035-yilgacha aholi prognozi.', '19 официальных показателей SIAT по 205 районам и городам (длинный формат); прогноз населения до 2035 г.', '19 official SIAT indicators for 205 districts and cities, long format; population projection to 2035.'),
-                            lambda: _area_rows('district'), 'SIAT (stat.uz), snapshot 2026-12-08; UN WPP 2024'),
+                            lambda: _area_rows('district'), f'SIAT (stat.uz), {AS_OF}; UN WPP 2024'),
     'region_statistics': (('Hudud statistikasi, 2010–2035', 'Статистика регионов, 2010–2035', 'Region statistics, 2010–2035'),
                           ('Xuddi shu ko‘rsatkichlar 14 hudud bo‘yicha (uzun format); 2035-yilgacha aholi prognozi.', 'Те же показатели по 14 регионам (длинный формат); прогноз населения до 2035 г.', 'The same indicators for the 14 regions, long format; population projection to 2035.'),
-                          lambda: _area_rows('region'), 'SIAT (stat.uz), snapshot 2026-12-08; UN WPP 2024'),
+                          lambda: _area_rows('region'), f'SIAT (stat.uz), {AS_OF}; UN WPP 2024'),
     'national_statistics': (('Respublika statistikasi, 2010–2035', 'Статистика по стране, 2010–2035', 'National statistics, 2010–2035'),
                             ('Xuddi shu ko‘rsatkichlar respublika bo‘yicha (uzun format); 2035-yilgacha aholi prognozi.', 'Те же показатели по стране (длинный формат); прогноз населения до 2035 г.', 'The same indicators for Uzbekistan, long format; population projection to 2035.'),
                             lambda: _area_rows('national'), 'SIAT (stat.uz); UN WPP 2024'),

@@ -114,7 +114,7 @@ function historyTranslate(){
  historyTitle.textContent=tx('Mahalla aholisi dinamikasi','Динамика населения махаллей','Mahalla population change');
  metric.replaceChildren(new Option(tx('Yillik o‘zgarish, kishi','Изменение за год, человек','Annual change, residents'),'1'),new Option(tx('Aholi soni','Численность населения','Population'),'0'),new Option(tx('Yillik o‘sish, %','Годовой прирост, %','Annual growth, %'),'2'));
  metric.value=prev;slider.min=prev==='0'?'2015':'2016';metric.setAttribute('aria-label',historyTitle.textContent);slider.setAttribute('aria-label',tx('Yil','Год','Year'));
- method.textContent=tx('2015–2026: Statistika agentligining rasmiy tuman jami (1-yanvar) mahallalarga taqsimlangan; 2027–2035: BMT WPP 2024 asosidagi prognoz. Barcha yillar uchun bir xil chegaralar.','2015–2026: официальные итоги районов (Агентство статистики, на 1 января), распределённые по махаллям; 2027–2035: прогноз на основе WPP 2024 ООН. Единые границы для всех лет.','2015–2026: official district totals (Statistics Agency, 1 January) allocated to mahallas; 2027–2035: projection based on UN WPP 2024. Same boundaries every year.');
+ method.textContent=tx('2015–{{OY}}: Statistika agentligining rasmiy tuman jami (1-yanvar) mahallalarga taqsimlangan; {{OY1}}–2035: BMT WPP 2024 asosidagi prognoz. Barcha yillar uchun bir xil chegaralar.','2015–{{OY}}: официальные итоги районов (Агентство статистики, на 1 января), распределённые по махаллям; {{OY1}}–2035: прогноз на основе WPP 2024 ООН. Единые границы для всех лет.','2015–{{OY}}: official district totals (Statistics Agency, 1 January) allocated to mahallas; {{OY1}}–2035: projection based on UN WPP 2024. Same boundaries every year.');
  historyDraw();
 }
 function stopHistory(){clearInterval(timer);timer=null;}

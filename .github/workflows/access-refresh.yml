@@ -1,0 +1,96 @@
+name: Walking access refresh (schools, health care)
+# Monthly: reruns the school and health walking-access studies on the latest OpenStreetMap extract
+# (Geofabrik) and publishes the results if research/access_refresh.py finds them plausible and the whole
+# site still builds (all build checks and smoke.py). Otherwise the results go to a review branch and an issue.
+on:
+  schedule:
+    - cron: '37 1 9 * *'      # the 9th of every month, 01:37 UTC (06:37 Tashkent)
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: access-refresh
+  cancel-in-progress: false
+jobs:
+  study:
+    strategy:
+      matrix:
+        include:
+          - script: education_accessibility
+            out: accessibility_audit
+          - script: health_accessibility
+            out: health_audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy rasterio shapely osmium
+      - run: python -u research/${{ matrix.script }}.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.out }}
+          path: ${{ matrix.out }}/
+          retention-days: 30
+  publish:
+    needs: study
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/out
+      - name: Check the new results
+        id: run
+        run: |
+          set +e
+          python3 research/access_refresh.py "$RUNNER_TEMP/out/accessibility_audit" "$RUNNER_TEMP/out/health_audit" > "$RUNNER_TEMP/report.md"
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the site with the new results
+        id: build
+        if: steps.run.outputs.code == '10'
+        run: |
+          set +e
+          # 1) map completeness by district needs the built boundaries and district statistics
+          docker build -t om-check . > "$RUNNER_TEMP/build.log" 2>&1 \
+            && docker run --rm -v "$PWD/research/health_accessibility:/app/research/health_accessibility" om-check \
+                 sh -c "pip install --quiet shapely >/dev/null 2>&1; python research/health_accessibility/completeness.py" >> "$RUNNER_TEMP/build.log" 2>&1 \
+            && docker build -t om-check . >> "$RUNNER_TEMP/build.log" 2>&1   # 2) the site with every new file, smoke.py included
+          code=$?
+          set -e
+          tail -40 "$RUNNER_TEMP/build.log"
+          echo "ok=$([ $code = 0 ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        if: steps.build.outputs.ok == 'yes'
+        run: |
+          git config user.name "access-refresh-bot"
+          git config user.email "access-refresh-bot@users.noreply.github.com"
+          git add research/education_accessibility research/health_accessibility
+          git commit -F "$RUNNER_TEMP/report.md"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
+      - name: Hold for review
+        if: steps.run.outputs.code == '20' || steps.build.outputs.ok == 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "access-refresh-bot"
+          git config user.email "access-refresh-bot@users.noreply.github.com"
+          branch="access-review-$(date -u +%Y%m%d)-$GITHUB_RUN_ID"
+          git checkout -- research/education_accessibility research/health_accessibility
+          mkdir -p research/access_pending
+          cp -r "$RUNNER_TEMP/out/accessibility_audit" "$RUNNER_TEMP/out/health_audit" research/access_pending/
+          rm -f research/access_pending/*/mahalla_accessibility.csv   # full tables stay in the run's artifacts
+          if [ "${{ steps.build.outputs.ok }}" = "no" ]; then { echo; echo "The site build failed with these results:"; echo '```'; tail -30 "$RUNNER_TEMP/build.log"; echo '```'; } >> "$RUNNER_TEMP/report.md"; fi
+          git checkout -b "$branch"
+          git add research/access_pending
+          git commit -F "$RUNNER_TEMP/report.md"
+          git push origin "$branch"
+          { cat "$RUNNER_TEMP/report.md"; echo; echo "Results are on branch \`$branch\` and in this run's artifacts: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "Walking access: results held for review ($(date -u +%Y-%m-%d))" --body-file "$RUNNER_TEMP/issue.md"

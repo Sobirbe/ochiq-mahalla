@@ -15,11 +15,19 @@ import csv
 import math
 from pathlib import Path
 
-SIAT = Path("research/siat/20261208/raw/sdmx_data_246.csv")
+SIAT = Path("research/siat/current/raw/sdmx_data_246.csv")
 WPP = Path("research/projections/wpp2024_uzbekistan.csv")
-OFFICIAL_LAST = 2026
+
+
+def _last_year():
+    with open(SIAT, encoding="utf-8-sig") as f:
+        return max(int(c) for c in next(csv.reader(f)) if c.strip().isdigit())
+
+
+OFFICIAL_LAST = _last_year()   # the latest year SIAT has published (2026 in December 2026)
 YEARS = list(range(2010, 2036))
-TREND = range(2023, 2027)  # after the last district re-boundings (Ko‘kdala, 2023)
+# Share trend over the last four official years, never before 2023 (the last district re-boundings, Ko‘kdala).
+TREND = range(max(2023, OFFICIAL_LAST - 3), OFFICIAL_LAST + 1)
 
 
 def _official():

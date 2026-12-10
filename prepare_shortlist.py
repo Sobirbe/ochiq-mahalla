@@ -3,7 +3,7 @@
 Inputs (built earlier in the Dockerfile)
   web/atlas/values.json, web/atlas/kids.json      ids, names, districts, conditional 2026 population, centre points
   web/passport/meta.json                           indicator keys, districts, regions
-  research/siat/20261208/raw/sdmx_data_2837.csv    official children aged 7-13 per district (SIAT 2837, 2026)
+  research/siat/current/raw/sdmx_data_2837.csv     official children aged 7-13 per district (SIAT 2837, latest year)
   research/education_accessibility/mahalla_school_access.csv, schools_inside.csv   Stage 13.6 walking routes
 
 Output
@@ -22,7 +22,7 @@ from pathlib import Path
 
 OUT = Path('web/atlas/shortlist.json')
 EDU = Path('research/education_accessibility')
-AGE = Path('research/siat/20261208/raw/sdmx_data_2837.csv')
+AGE = Path('research/siat/current/raw/sdmx_data_2837.csv')
 
 
 def main():
@@ -34,7 +34,8 @@ def main():
 
     with open(AGE, encoding='utf-8-sig') as f:
         age = {r['Code']: r for r in csv.DictReader(f)}
-    district_age = {code: sum(float(age[c]['2026']) for c in code.split('+')) for code in meta['districts']}
+    year = max(y for y in age['1700'] if y.isdigit() and age['1700'][y].strip())
+    district_age = {code: sum(float(age[c][year]) for c in code.split('+')) for code in meta['districts']}
     district_pop = {}
     for code, p in zip(v['dist'], pop):
         district_pop[code] = district_pop.get(code, 0) + (p or 0)
@@ -57,14 +58,16 @@ def main():
                      num(a and a['network_within_1000_routed_pct']), num(a and a['network_within_2000_routed_pct']),
                      num(a and a['mean_network_m_routed'], 0), status, inside.get(str(mid))])
 
-    national = float(age['1700']['2026'])
+    national = float(age['1700'][year])
     total = sum(r[5] for r in rows if r[5] is not None)
     assert abs(total - national) < 0.002 * national, (total, national)
-    assert sum(r[9] == 2 for r in rows) == 8492, sum(r[9] == 2 for r in rows)
+    eligible = sum(r['screen_status'] == 'eligible_research' and r['network_within_1000_routed_pct'] != '' for r in access.values())
+    assert sum(r[9] == 2 for r in rows) == eligible, (sum(r[9] == 2 for r in rows), eligible)
     report = json.loads((EDU / 'report.json').read_text())
     OUT.write_text(json.dumps({
         'release': v.get('version'), 'boundary': report['boundary_revision'][:12],
-        'sources': {'children': 'SIAT 2837 (2026), allocated by conditional 2026 population',
+        'year': int(year),
+        'sources': {'children': f'SIAT 2837 ({year}), allocated by conditional 2026 population',
                     'access': 'Stage 13.6 walking routes (Giga schools, OpenStreetMap network, WorldPop 2026 child proxy)'},
         'cols': ['id', 'name', 'district', 'lat', 'lon', 'children_7_13', 'within_1km_pct', 'within_2km_pct',
                  'mean_route_m', 'status', 'schools_inside'],

@@ -19,8 +19,7 @@ RUN python prepare_lite.py
 # Digital passports and early-warning signals from the Stage 12.2 research database export.
 COPY research/stage12 research/stage12
 COPY research/stage12_4 research/stage12_4
-COPY research/siat/20261207 research/siat/20261207
-COPY research/siat/20261208 research/siat/20261208
+COPY research/siat/current research/siat/current
 COPY research/siat/mahallas research/siat/mahallas
 COPY research/boundary_audit/overlaps.json research/boundary_audit/overlaps.json
 COPY research/projections research/projections
@@ -49,6 +48,8 @@ COPY prepare_trade.py .
 RUN python prepare_trade.py
 COPY prepare_health_check.py .
 RUN python prepare_health_check.py
+COPY prepare_years.py .
+RUN python prepare_years.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
 RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' -o -name '*.svg' \) -size +2k -exec gzip -9 -k -n {} +
 COPY smoke.py .

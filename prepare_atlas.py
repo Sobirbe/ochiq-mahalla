@@ -290,9 +290,10 @@ def hero(v, geoms):
     (OUT / "hero.json").write_text(json.dumps({"breaks": [round(b) for b in breaks]}))
 
 
-# Official SIAT snapshot (reviewed): children aged 3-5 by district (dataset 2838, 2026) and
-# regional preschool coverage (767), enrolment (1413) and places (1420).
-SIAT = Path("research/siat/20261207/raw")
+# Official SIAT files (research/siat/current, kept up to date by research/siat_publish.py): children aged 3-5
+# by district (dataset 2838, latest year) and regional preschool coverage (767), enrolment (1413) and places (1420).
+SIAT = Path("research/siat/current/raw")
+MODEL_YEAR = 2026  # year of the Stage 13.4 allocation models in research/kids_models
 SUSPECT = 25_000
 
 
@@ -300,6 +301,11 @@ def siat(dataset):
     import csv
     with open(SIAT / f"sdmx_data_{dataset}.csv", encoding="utf-8-sig") as f:
         return {r["Code"]: r for r in csv.DictReader(f)}
+
+
+def latest(rows):
+    """Latest year with a value for the whole country."""
+    return max(y for y in rows["1700"] if y.isdigit() and rows["1700"][y].strip())
 
 
 def kids(v, geoms):
@@ -310,7 +316,8 @@ def kids(v, geoms):
     meta = json.loads(Path("web/passport/meta.json").read_text())
     pop = v["ind"][[x["key"] for x in meta["indicators"]].index("population_2026_conditional")]
     age = siat(2838)
-    district_kids = {code: sum(float(age[c]["2026"]) for c in code.split("+")) for code in meta["districts"]}
+    year = latest(age)
+    district_kids = {code: sum(float(age[c][year]) for c in code.split("+")) for code in meta["districts"]}
     district_pop = {}
     for code, p in zip(v["dist"], pop):
         district_pop[code] = district_pop.get(code, 0) + (p or 0)
@@ -334,22 +341,25 @@ def kids(v, geoms):
         models = {int(r["mahalla_id"]): [int(r[k]) for k in ("soato_2026", "worldpop_2025", "ghsl_2025") if r[k] != ""] for r in csv.DictReader(f)}
     for i, row in enumerate(rows):
         m = models.get(int(v["ids"][i]), [])
-        assert not m or row[0] is None or abs(m[0] - row[0]) <= 1, v["ids"][i]
+        if int(year) != MODEL_YEAR:
+            m = m[:1]  # the method range belongs to the model year; a newer official count stands alone
+        assert int(year) != MODEL_YEAR or not m or row[0] is None or abs(m[0] - row[0]) <= 1, v["ids"][i]
         row += [min(m), max(m), len(m)] if len(m) > 1 else [None, None, len(m)]
         row.append(v["svc_st"][j][i])  # [8] kindergarten routing check: 0 none, 1 below, 2 passed
-    national = float(age["1700"]["2026"])
+    national = float(age["1700"][year])
     assert abs(sum(r[0] for r in rows if r[0] is not None) - national) < 0.002 * national
     assert sum(r[4] for r in rows) < 100
     # Regional preschool coverage (% of children 3-7), enrolment and places: official SIAT series.
     region_of = {code[:4]: d[1] for code, d in meta["districts"].items()}
     cov, enr, plc = siat(767), siat(1413), siat(1420)
     years = [y for y in cov["1700"] if y.isdigit()]
+    ey = min(latest(enr), latest(plc))
     series = lambda d, c: [float(d[c][y]) if d[c].get(y) else None for y in years]
-    regions = {region_of[c]: {"coverage": series(cov, c), "enrolment": float(enr[c]["2025"]), "places": float(plc[c]["2025"])}
+    regions = {region_of[c]: {"coverage": series(cov, c), "enrolment": float(enr[c][ey]), "places": float(plc[c][ey])}
                for c in cov if len(c) == 4 and c in region_of}
     assert len(regions) == 14
     (OUT / "kids.json").write_text(json.dumps({
-        "total": round(national), "age": "3-5", "year": 2026, "suspect": SUSPECT, "years": [int(y) for y in years],
+        "total": round(national), "age": "3-5", "year": int(year), "enrol_year": int(ey), "suspect": SUSPECT, "years": [int(y) for y in years],
         "national": series(cov, "1700"), "regions": regions, "rows": rows}, separators=(",", ":")))
     return rows
 

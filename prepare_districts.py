@@ -1,7 +1,7 @@
 """District profiles (/tuman/<code>): official SIAT district series, 2010-2026, plus a mahalla summary.
 
 Inputs
-  research/siat/20261208/raw/sdmx_data_<id>.csv   reviewed SIAT snapshot (22 district datasets)
+  research/siat/current/raw/sdmx_data_<id>.csv    current SIAT files (kept up to date by research/siat_publish.py)
   web/passport/meta.json, web/passport/warning.json, web/atlas/{names,kids,overlaps}.json  (built earlier)
 Output
   web/atlas/districts.json
@@ -15,10 +15,20 @@ import csv
 import json
 from pathlib import Path
 
-RAW = Path("research/siat/20261208/raw")
+RAW = Path("research/siat/current/raw")
 MAHALLAS = Path("research/siat/mahallas")
 OUT = Path("web/atlas")
-YEARS = list(range(2010, 2027))
+
+
+def _last_year(ds=246):
+    """Latest year in the population file: the district series run from 2010 to it."""
+    with open(RAW / f"sdmx_data_{ds}.csv", encoding="utf-8-sig") as f:
+        head = next(csv.reader(f))
+    return max(int(c) for c in head if c.strip().isdigit())
+
+
+LAST = _last_year()
+YEARS = list(range(2010, LAST + 1))
 
 # key, kind, datasets, factor, decimals, direction (+1 higher is better, -1 lower is better, 0 neutral), review
 #   sum    : factor * sum(a)
@@ -91,6 +101,12 @@ def series(codes):
 
 
 CACHE = {}
+
+
+def _as_of():
+    """Date of the newest SIAT file in use (research/siat/current/published.json, written by siat_publish.py)."""
+    p = RAW.parent / "published.json"
+    return json.loads(p.read_text())["published"] if p.exists() else None
 
 
 def main():
@@ -200,15 +216,15 @@ def main():
     # Population projection 2027-2035 (population.py: official to 2026, then UN WPP 2024-based).
     import population as POP
     pops = POP.build()
-    PY = list(range(2027, 2036))
-    proj = {"years": PY, "source": "UN World Population Prospects 2024 (medium variant) national growth; districts follow their official 2023-2026 share trend",
+    PY = list(range(LAST + 1, 2036))
+    proj = {"years": PY, "source": f"UN World Population Prospects 2024 (medium variant) national growth; districts follow their official {POP.TREND[0]}-{LAST} share trend",
             "national": [round(pops["1700"][y]) for y in PY],
             "regions": {k: [round(pops[rc][y]) for y in PY] for k, rc in region_code.items()},
             "districts": {c: [round(POP.code_series(pops, c)[y]) for y in PY] for c in meta["districts"]}}
-    assert abs(round(pops["1700"][2026]) - national[0][YEARS.index(2026)]) < 1000
+    assert abs(round(pops["1700"][LAST]) - national[0][YEARS.index(LAST)]) < 1000
 
     (OUT / "districts.json").write_text(json.dumps({
-        "source": "SIAT (stat.uz), snapshot 2026-12-08",
+        "source": "SIAT (stat.uz)", "as_of": _as_of(),
         "years": YEARS,
         "ind": [{"key": k, "dec": dec, "dir": dr, "review": rv, "ds": list(ds)} for k, _, ds, _, dec, dr, rv in INDICATORS],
         "national": national, "regions": regions, "districts": districts,

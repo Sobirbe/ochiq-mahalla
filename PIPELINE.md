@@ -60,8 +60,9 @@ Neither gridded model matches official district totals everywhere. Against the c
 The map loads `web/atlas/core.json` (names, districts, areas, signals, children), coarse shapes `shapes_lo.json` (~200 m) and only the layer on screen (`web/atlas/l/*.json`; annual series stored relative to each column's last known value). Detailed shapes (`shapes.json`, ~30 m) replace the coarse ones in the background. On a simulated 1.6 Mbps link the first coloured map appears after about 5 s (previously 13 s); `values.json` is still built as a full download of every layer.
 
 ## District profiles (`/tuman`, `/tuman/<code>`)
-`prepare_districts.py` builds `web/atlas/districts.json` from the reviewed SIAT snapshot in
-`research/siat/20261208` (22 district datasets, 2010–2026). Every indicator is recomputed from its
+`prepare_districts.py` builds `web/atlas/districts.json` from the SIAT files in use, `research/siat/current/raw`
+(22 district datasets, 2010 to the latest published year; started from the reviewed snapshots `research/siat/20261207`
+and `20261208`). Every indicator is recomputed from its
 components (sums, ratios of sums, weighted means), so merged "a+b" districts are handled correctly, and
 the build checks that district populations add up to the national total. Datasets 1905 (housing) and
 1907 (school places) were flagged `review_required` by the snapshot audit: they are shown with an
@@ -117,3 +118,28 @@ Six badges are used on the map, passports, PDFs and the methodology page: Rasmiy
 2. Weak and strong points: each indicator with a known unfavourable direction (`DIRECTION` in `web/mahalla.js`) is placed by its national percentile; up to five in the least favourable 20% and four in the most favourable 20% are listed with the district median (national median for district-level indicators). Early-warning signals follow. Screening only, not causes.
 3. Detailed indicators, unchanged in content, grouped by the themes development programmes use to select mahallas (e.g. the World Bank's second Rural Infrastructure Development Program selects mahallas on infrastructure gaps, poverty and vulnerability, and economic potential): People and settlement · Basic services · Climate risk and resilience · Environmental hazards · Economic conditions · Sources.
 4. Choose another mahalla (search, region → district → mahalla, previous/next in the district).
+
+## Automatic updates
+Every source that publishes on a schedule is checked by a GitHub Actions workflow. A plausible change is rebuilt
+into the whole site (Docker build, all build checks and `smoke.py`) and committed to `main` only if that build
+passes; Railway then deploys it. Anything unusual goes to a review branch and an issue, and the site keeps what it has.
+
+| Data | Workflow | When | Script and checks |
+|---|---|---|---|
+| Air pollution now (PM2.5) | — (`/api/air-now`) | every 30 min | CAMS via Open-Meteo, cached |
+| Official SIAT statistics (26 files: district/region indicators, population, children 3–5 and 7–13, preschool coverage) | `siat-publish.yml` | weekly, Wednesday | `research/siat_publish.py` (tests: `research/test_siat_publish.py`) |
+| Number of mahallas (SIAT 4620), SOATO boundary check | `mahalla-count.yml` | weekly, Monday | `research/mahalla_count.py` |
+| Foreign trade (SIAT 2360/2361) | `trade-refresh.yml` | quarterly | `research/trade_refresh.py` |
+| Annual PM2.5 by mahalla (ACAG) | `air-quality.yml` | monthly | `research/air_quality/pm25.py` (opens a PR) |
+| Walking access to schools and health care (OpenStreetMap) | `access-refresh.yml` | monthly, 9th | `research/access_refresh.py` (tests: `research/test_access_refresh.py`) |
+
+A new SIAT year flows through on its own: `population.py` takes the latest official population year (projection
+starts the year after), the district series run to it, children counts use the latest year, and
+`prepare_years.py` stamps those years and the walking-access counts into the page scripts (tokens such as `{{OY}}`;
+`smoke.py` fails if one is left) and writes `web/atlas/freshness.json`, shown on `/imkoniyatlar`.
+
+Not automatic, by design: the Stage 7–12 research release (satellite and climate indicators, screening signals,
+2035 scenarios, the conditional 2026 mahalla population that allocates district totals), mahalla boundaries
+(a newer SOATO revision opens an issue), the 2025 merger lists and the “og‘ir” district list (legal documents),
+the Giga school list and the UN WPP projection. These change with a new research release or document and are
+updated by hand.
