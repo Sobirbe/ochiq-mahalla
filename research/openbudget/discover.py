@@ -13,19 +13,15 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 OUT = pathlib.Path("research/openbudget/discovery"); OUT.mkdir(parents=True, exist_ok=True)
-SUFFIX = "_2"
+SUFFIX = "_3"
 PAGES = [
-    "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53/73983503-49a7-448e-9267-e5b83ee804ed",
-    "https://new.openbudget.uz/uz/initiative-budget/execution-budget",
-    "https://new.openbudget.uz/uz/initiative-budget/reports",
-    "https://new.openbudget.uz/uz/initiative-budget/moderation-result/53",
-    "https://new.openbudget.uz/uz/neighborhood-budget/general-info",
-    "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
-    "https://new.openbudget.uz/uz/neighborhood-budget/fund-expenditure-reports",
     "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
+    "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood",
+    "https://new.openbudget.uz/robots.txt",
+    "https://new.openbudget.uz/uz/about/legal-documents",
 ]
-# On the season page, choose a region and district through the page's own filters, as a reader would.
-FILTERS = {"https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53": ["Toshkent viloyati", "Toshkent tumani"]}
+FILTERS = {"https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53": ["Toshkent viloyati", "Toshkent tumani"],
+           "https://new.openbudget.uz/uz/neighborhood-budget/my-neighborhood": ["Toshkent viloyati", "Toshkent tumani"]}
 PII = re.compile(r"phone|tel|passport|pinfl|jshshir|inn|email|token|password|author|fio|full_?name|first_?name|last_?name|middle|birth|address_?home|voter|user", re.I)
 
 
@@ -80,22 +76,24 @@ def main():
             try:
                 pg.goto(u, wait_until="networkidle", timeout=60000)
                 time.sleep(4)
-                for label in FILTERS.get(u, []):
+                try:
+                    visited.append({"page": u, "form_html": pg.eval_on_selector("main", "e=>e.innerHTML")[:6000]})
+                except Exception as e:
+                    visited.append({"page": u, "form_html_error": str(e)[:200]})
+                for label, ph in zip(FILTERS.get(u, []), ["Viloyatni tanlang", "Tuman/Shahar"]):
                     try:
-                        boxes = pg.locator("input[role=combobox], .multiselect, [class*=select] input, [class*=Select]")
-                        clicked = False
-                        for i in range(min(boxes.count(), 6)):
-                            try:
-                                boxes.nth(i).click(timeout=3000); time.sleep(1)
-                                opt = pg.get_by_text(label, exact=True)
-                                if opt.count():
-                                    opt.first.click(timeout=3000); clicked = True; time.sleep(4); break
-                                pg.keyboard.press("Escape")
-                            except Exception:
-                                pass
-                        visited.append({"filter": label, "clicked": clicked, "url": pg.url})
+                        pg.get_by_text(ph, exact=False).first.click(timeout=5000); time.sleep(1.5)
+                        opt = pg.get_by_text(label, exact=False)
+                        n = opt.count()
+                        target = None
+                        for i in range(n):
+                            if opt.nth(i).is_visible():
+                                target = opt.nth(i)
+                        if target is not None:
+                            target.click(timeout=5000); time.sleep(5)
+                        visited.append({"filter": label, "options_found": n, "clicked": target is not None, "url": pg.url})
                     except Exception as e:
-                        visited.append({"filter": label, "error": str(e)[:200]})
+                        visited.append({"filter": label, "error": str(e)[:300]})
                 for tab in ["G'oliblar", "Tanlovdan o'tmaganlar", "Ovoz berish", "2 - bosqich"]:
                     try:
                         t_ = pg.get_by_text(tab, exact=False)
