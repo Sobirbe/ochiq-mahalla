@@ -45,9 +45,23 @@ for d, v in by.items():
         if d in D['districts']:
             D['districts'][d]['m']['air'] = summ[d]
 (W / 'districts.json').write_text(json.dumps(D, ensure_ascii=False, separators=(',', ':')))
+# population-weighted (what residents breathe), by region and nationally; population 2026 estimate per mahalla
+pop = json.loads((W / 'l/ind_population_2026_conditional.json').read_text())
+meta = json.loads(Path('web/passport/meta.json').read_text())
+reg_of = {k: v[1] for k, v in meta['districts'].items()}
+acc = {}
+for i, d, p in zip(ids, dist, pop):
+    v0, v1 = first(i), last(i)
+    if v1 is None or not p:
+        continue
+    for k in (reg_of.get(d), '_all'):
+        a = acc.setdefault(k, [0.0, 0.0, 0.0, 0.0, 0.0])  # pop, pop*last, pop*first, pop above 35, pop above 25
+        a[0] += p; a[1] += p * v1; a[2] += p * (v0 if v0 is not None else v1); a[3] += p if v1 > 35 else 0; a[4] += p if v1 > 25 else 0
+popw = {k: [round(a[1] / a[0], 1), round(a[2] / a[0], 1), round(100 * a[3] / a[0], 1), round(100 * a[4] / a[0], 1)] for k, a in acc.items() if k}
 allx = [last(i) for i in ids if last(i) is not None]
 srt = sorted(allx)
 (W / 'air.json').write_text(json.dumps(dict(years=years, source=rep['source'], files={str(k): v.get('key') for k, v in rep['files'].items()},
     who=5, interim=[35, 25, 15, 10], national=[round(sum(allx) / len(allx), 1), round(srt[len(srt) // 10], 1), round(srt[len(srt) * 9 // 10], 1)],
-    districts=summ, single_cell=rep.get('single_cell')), separators=(',', ':')))
+    districts=summ, single_cell=rep.get('single_cell'), popw_keys=['latest', 'first', 'pct_pop_above_35', 'pct_pop_above_25'],
+    popw_national=popw.get('_all'), popw_regions={k: v for k, v in popw.items() if k != '_all'}), separators=(',', ':')))
 print('air:', len(allx), 'mahallas,', len(summ), 'districts, years', years[0], '-', years[-1], ', national mean', round(sum(allx) / len(allx), 1))

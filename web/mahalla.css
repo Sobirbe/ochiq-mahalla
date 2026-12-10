@@ -185,3 +185,4 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Source Serif 4',Georg
 @media(max-width:700px){.omg-ballbox{height:120px;width:96px}}
 .om-route-key{display:inline-block;width:18px;height:0;border-top:4px solid #1C2526;vertical-align:middle;margin-left:2px}
 .om-legend.om-route-note{margin:4px 0 2px;font-style:normal}.om-route-note:empty{display:none}.om-route-note small{color:var(--muted)}
+.om-air-fact{position:relative}.om-air-fact .om-air-more{position:absolute;right:0;top:14px;font-size:13px}

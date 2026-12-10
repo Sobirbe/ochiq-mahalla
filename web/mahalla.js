@@ -122,9 +122,16 @@ function lineChart(values,years,unit,split){
  return svg;
 }
 // Stage 14 air quality: yearly PM2.5 for this mahalla from /assets/atlas/air/<district>.json.
-let AIR=null,AIRM=null;
+let AIR=null,AIRM=null,AIRP=null;
+const loadAir=()=>AIRP||(AIRP=Promise.all([fetch('/assets/atlas/air.json').then(r=>r.json()),fetch('/assets/atlas/air/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(r=>r.json())]).then(([a,m])=>{AIR=a;AIRM=m}).catch(()=>{AIR={error:true}}));
+// Header tile: this mahalla's PM2.5 next to population, so a first visit sees it without opening a tab.
+function airFact(fact){const slot=h('div',{class:'om-facts-row om-air-fact'});
+ loadAir().then(()=>{const rec=AIRM&&AIRM[ID];if(AIR.error||!rec)return slot.remove();const v=rec[0][rec[0].length-1],yr=AIR.years[AIR.years.length-1];
+  slot.replaceChildren(fact(t(`Havodagi PM2.5, ${yr}`,`PM2.5 в воздухе, ${yr}`,`PM2.5 in the air, ${yr}`),num(v,1)+' µg/m³',t(`JSST tavsiyasidan ${num(v/AIR.who,0)} baravar yuqori · sun’iy yo‘ldosh bahosi`,`в ${num(v/AIR.who,0)} раз выше рекомендации ВОЗ · спутниковая оценка`,`${num(v/AIR.who,0)} times the WHO guideline · satellite estimate`)),
+   h('a',{class:'om-air-more',href:'#tab=hazard',onclick:e=>{e.preventDefault();tab='hazard';render();document.querySelector('.om-tabs')?.scrollIntoView({behavior:'smooth'})}},t('2015–2024 →','2015–2024 →','2015–2024 →')))});
+ return slot}
 function airCard(){
- if(!AIR){Promise.all([fetch('/assets/atlas/air.json').then(r=>r.json()),fetch('/assets/atlas/air/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(r=>r.json())]).then(([a,m])=>{AIR=a;AIRM=m;if(tab==='hazard')render()}).catch(()=>{AIR={error:true};if(tab==='hazard')render()});
+ if(!AIR){loadAir().then(()=>{if(tab==='hazard')render()});
   return h('article',{class:'om-card'},h('p',{class:'om-loading'},'…'))}
  const rec=AIRM&&AIRM[ID];if(AIR.error||!rec)return null;
  const v=rec[0],yrs=AIR.years,last=v[v.length-1],d=AIR.districts[CODE.split('+')[0]]||AIR.districts[CODE];
@@ -301,6 +308,7 @@ function overview(){
    h('div',{class:'om-facts-row'},
     fact(t('O‘zgarish, 2021–2026','Изменение, 2021–2026','Change, 2021–2026'),ch==null?'—':(ch>=0?'+':'')+num(ch)+'%'),
     fact(t('Prognoz, 2035','Прогноз, 2035','Projection, 2035'),p35==null?'—':num(p35,0),t('kishi','человек','people'))),
+   airFact(fact),
    h('p',{class:'om-facts-src'},t('Aholi: Statistika agentligining tuman bo‘yicha rasmiy ma’lumoti, mahallalarga taqsimlangan; 2035 — BMT WPP 2024 asosida. ','Население: официальный итог района (Агентство статистики), распределённый по махаллям; 2035 — на основе WPP 2024 ООН. ','Population: official district total (Statistics Agency) allocated to mahallas; 2035 based on UN WPP 2024. '),
     h('a',{href:'#tab=sources',onclick:e=>{e.preventDefault();tab='sources';render();document.querySelector('.om-tabs')?.scrollIntoView({behavior:'smooth'})}},t('Manbalar →','Источники →','Sources →')))));
 }

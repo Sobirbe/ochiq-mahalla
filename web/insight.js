@@ -378,7 +378,7 @@ function renderHome(){
  const hero=h('section',{class:'om-home-hero','aria-labelledby':'homeQ'},
   h('div',{class:'om-home-copy'},
    h('h1',{id:'homeQ'},t('Mahallamda nimalar bor?','Что есть в моей махалле?','What’s in my mahalla?')),
-   h('p',{class:'om-lead'},t('Mahallangizni toping: aholi soni, yaqin atrofdagi maktab, bog‘cha va tibbiyot muassasalari, iqlim va xavflar — tuman va butun mamlakat bilan solishtirilgan holda.','Найдите свою махаллю: население, ближайшие школы, детские сады и медучреждения, климат и риски — в сравнении с районом и страной.','Find your mahalla: its population, nearby schools, kindergartens and health facilities, climate and hazards, each compared with the district and the country.')),
+   h('p',{class:'om-lead'},t('Mahallangizni toping: aholi soni, yaqin atrofdagi maktab, bog‘cha va tibbiyot muassasalari, havo sifati, iqlim va xavflar — tuman va butun mamlakat bilan solishtirilgan holda.','Найдите свою махаллю: население, ближайшие школы, детские сады и медучреждения, качество воздуха, климат и риски — в сравнении с районом и страной.','Find your mahalla: its population, nearby schools, kindergartens and health facilities, air quality, climate and hazards, each compared with the district and the country.')),
    h('div',{class:'om-home-find'},
     h('label',{for:'homeSearch',class:'om-home-label'},t('Mahalla yoki tuman nomi','Название махалли или района','Mahalla or district name')),
     h('div',{class:'om-search om-home-search'},input,results),
@@ -394,10 +394,27 @@ function renderHome(){
    h('a',{class:'om-home-map',href:'/xarita?lang='+lang+'&layer=wp_density'},
     h('img',{src:'/assets/atlas/hero.svg',alt:t('O‘zbekiston mahallalari aholi zichligi bo‘yicha. Xaritani ochish','Махалли Узбекистана по плотности населения. Открыть карту','Uzbekistan’s mahallas by population density. Open the map'),width:'1000',height:'651'})),
    legend));
- app.replaceChildren(hero,purposeSection(),boundaryNotice(),
+ app.replaceChildren(hero,airSection(),purposeSection(),boundaryNotice(),
   h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
    h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Cheklovlar →','Ограничения →','Limitations →'))));
 }
+// Home: air quality (PM2.5) band, from /assets/atlas/air.json (Stage 14, population-weighted by region).
+let AIRH=null;
+function airSection(){
+ const box=h('section',{class:'om-air','aria-labelledby':'airQ'});
+ const fill=a=>{const n=a.popw_national,yr=a.years[a.years.length-1],who=a.who,R=Object.entries(a.popw_regions).sort((x,y)=>y[1][0]-x[1][0]),mx=Math.max(...R.map(r=>r[1][0]),40);
+  box.replaceChildren(
+   h('div',{class:'om-air-copy'},
+    h('h2',{id:'airQ'},t('Havo: mayda zarrachalar (PM2.5)','Воздух: мелкие частицы (PM2.5)','Air: fine particles (PM2.5)')),
+    h('p',{class:'om-air-big'},h('strong',null,num(n[0],0)+' µg/m³'),' ',h('span',null,t(`— aholi nafas oladigan havoning o‘rtacha darajasi, ${yr}. Bu JSST tavsiyasidan (${who} µg/m³) ${num(n[0]/who,0)} baravar ko‘p.`,`— средний уровень в воздухе, которым дышат жители, ${yr}. Это в ${num(n[0]/who,0)} раз выше рекомендации ВОЗ (${who} мкг/м³).`,`— the average level in the air people breathe, ${yr}. That is ${num(n[0]/who,0)} times the WHO guideline (${who} µg/m³).`))),
+    h('p',null,t(`Mamlakatdagi barcha mahallalarda daraja tavsiyadan yuqori. Aholining ${num(n[2],0)}% JSSTning eng yumshoq oraliq maqsadidan (35 µg/m³) ham yuqori havoda yashaydi.`,`Во всех махаллях страны уровень выше рекомендации. ${num(n[2],0)}% жителей живут там, где превышена даже самая мягкая промежуточная цель ВОЗ (35 мкг/м³).`,`Every mahalla in the country is above the guideline. ${num(n[2],0)}% of people live where even the WHO’s loosest interim target (35 µg/m³) is exceeded.`)),
+    h('div',{class:'om-air-actions'},h('a',{class:'om-btn om-btn-primary',href:'/xarita?lang='+lang+'&layer=air_pm25'},t('Xaritada mahallangizni ko‘ring','Посмотрите свою махаллю на карте','See your mahalla on the map')),
+     h('button',{type:'button',class:'om-btn',onclick:()=>{const i=document.getElementById('homeSearch');i.scrollIntoView({behavior:'smooth',block:'center'});i.focus({preventScroll:true})}},t('Mahallam qiymatini bilish','Узнать значение для своей махалли','Look up my mahalla'))),
+    h('p',{class:'om-fine'},t('Sun’iy yo‘ldosh, model va stansiyalar asosidagi yillik o‘rtacha baho (ACAG V6.GL.03, ~1 km), o‘lchov emas. Qisqa chang va tuz bo‘ronlari — masalan, Orolbo‘yida — yillik o‘rtachada sezilmasligi mumkin.','Среднегодовая оценка по спутникам, модели и станциям (ACAG V6.GL.03, ~1 км), а не измерение. Короткие пыльные и солевые бури — например, в Приаралье — могут не отражаться в среднегодовом значении.','An annual-mean estimate from satellites, a model and ground monitors (ACAG V6.GL.03, ~1 km), not a measurement. Short dust and salt storms, for example near the Aral Sea, can be hidden in an annual mean.'))),
+   h('figure',{class:'om-air-fig'},h('figcaption',null,t(`Hududlar, aholiga tortilgan o‘rtacha, ${yr} · chiziq — JSST tavsiyasi`,`Регионы, средневзвешенное по населению, ${yr} · линия — рекомендация ВОЗ`,`Regions, population-weighted mean, ${yr} · line: WHO guideline`)),
+    h('ul',{class:'om-air-bars'},R.map(([k,v])=>h('li',null,h('span',{class:'om-air-name'},M.regions[k]||k),h('span',{class:'om-air-track'},h('i',{style:`width:${(100*v[0]/mx).toFixed(1)}%`}),h('b',{style:`left:${(100*who/mx).toFixed(1)}%`,'aria-hidden':'true'})),h('span',{class:'om-air-val'},num(v[0],1)))))))};
+ if(AIRH)fill(AIRH);else get('/assets/atlas/air.json').then(a=>{AIRH=a;fill(a)}).catch(()=>box.remove());
+ return box}
 // Home "Find by my location": ask the browser, then hand the point to the map in sessionStorage (never in the URL or to the server).
 function homeLocate(btn){const st=document.getElementById('homeGeoStatus'),say=m=>{if(st)st.textContent=m};
  if(!navigator.geolocation){say(t('Brauzeringiz joylashuvni aniqlay olmaydi.','Ваш браузер не умеет определять местоположение.','Your browser cannot determine location.'));return}
