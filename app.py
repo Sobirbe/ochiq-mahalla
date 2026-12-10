@@ -8,6 +8,10 @@ import re
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
+import os
+import threading
+import time
+import urllib.request
 from flask import Flask, abort, jsonify, redirect, request, send_file, send_from_directory
 import stats
 from werkzeug.security import safe_join
@@ -38,6 +42,120 @@ def headers(response):
         response.headers['Cache-Control'] = 'private, no-store'
     stats.record(request, response)
     return response
+
+
+# ---- Current PM2.5 ("now") ----
+# CAMS global atmospheric composition forecast (~45 km, updated every 12 h by ECMWF) read through the Open-Meteo
+# air-quality API. The server asks at most once per 30 minutes per place and caches the answer, so visitors see a
+# value for the current hour without each browser calling the provider; the visitor's location is rounded to 0.1
+# degrees (about 10 km) and never stored. OPEN_METEO_KEY, if set, uses the commercial endpoint.
+AIR_TTL = 1800
+AIR_CACHE = {}
+AIR_FAIL = {}  # cache key -> time of the last failed fetch; retried after 5 minutes
+AIR_LOCK = threading.Lock()
+REGION_CENTRES = {  # regional centres: (latitude, longitude)
+    'toshkent_city': (41.31, 69.28), 'qoraqalpogiston': (42.46, 59.60), 'andijon': (40.78, 72.34), 'buxoro': (39.77, 64.42),
+    'jizzax': (40.12, 67.84), 'qashqadaryo': (38.86, 65.79), 'navoiy': (40.10, 65.37), 'namangan': (41.00, 71.67),
+    'samarqand': (39.65, 66.98), 'surxondaryo': (37.22, 67.28), 'sirdaryo': (40.49, 68.78), 'toshkent_region': (41.04, 69.36),
+    'fargona': (40.39, 71.79), 'xorazm': (41.55, 60.63)}
+
+
+def _air_fetch(points):
+    key = os.environ.get('OPEN_METEO_KEY', '')
+    host = 'customer-air-quality-api.open-meteo.com' if key else 'air-quality-api.open-meteo.com'
+    q = dict(latitude=','.join(f'{p[0]:.2f}' for p in points), longitude=','.join(f'{p[1]:.2f}' for p in points),
+             current='pm2_5,pm10', hourly='pm2_5', forecast_days=2, timezone='Asia/Tashkent', domains='cams_global')
+    if key:
+        q['apikey'] = key
+    req = urllib.request.Request(f'https://{host}/v1/air-quality?{urlencode(q)}', headers={'User-Agent': 'OchiqMahalla/1.0 (ochiq-mahalla)'})
+    with urllib.request.urlopen(req, timeout=5) as r:
+        data = json.load(r)
+    data = data if isinstance(data, list) else [data]
+    out = []
+    for d in data:
+        cur = d.get('current') or {}
+        now_t = cur.get('time') or ''
+        hrs = d.get('hourly') or {}
+        nxt = [v for t, v in zip(hrs.get('time') or [], hrs.get('pm2_5') or []) if v is not None and t >= now_t[:13]][:24]
+        out.append(dict(time=now_t, pm25=cur.get('pm2_5'), pm10=cur.get('pm10'),
+                        day_max=round(max(nxt), 1) if nxt else None, day_mean=round(sum(nxt) / len(nxt), 1) if nxt else None))
+    return out
+
+
+AIR_BUSY = set()
+
+
+def _air_refresh(cache_key, points):
+    try:
+        res = _air_fetch(points)
+        val = dict(time=res[0]['time'] if res else '', fetched=int(time.time()), places=res,
+                   source='CAMS global forecast (ECMWF Copernicus) via Open-Meteo; ~45 km grid', ttl=AIR_TTL)
+        with AIR_LOCK:
+            AIR_CACHE[cache_key] = (time.time(), val)
+            AIR_FAIL.pop(cache_key, None)
+            if len(AIR_CACHE) > 3000:
+                for k in sorted(AIR_CACHE, key=lambda k: AIR_CACHE[k][0])[:1000]:
+                    AIR_CACHE.pop(k, None)
+    except Exception as exc:
+        app.logger.warning('air-now fetch failed: %s', exc)
+        AIR_FAIL[cache_key] = time.time()
+    finally:
+        AIR_BUSY.discard(cache_key)
+
+
+def air_now(cache_key, points, wait=3.0):
+    """Fresh value (under 30 min) if cached; otherwise refresh in a background thread and wait at most `wait`
+    seconds, so a slow provider never holds a page. Falls back to the last value (up to 6 h, marked stale)."""
+    now = time.time()
+    with AIR_LOCK:
+        hit = AIR_CACHE.get(cache_key)
+    if hit and now - hit[0] < AIR_TTL:
+        return hit[1]
+    th = None
+    if now - AIR_FAIL.get(cache_key, 0) >= 300 and cache_key not in AIR_BUSY:
+        AIR_BUSY.add(cache_key)
+        th = threading.Thread(target=_air_refresh, args=(cache_key, points), daemon=True)
+        th.start()
+    if th and wait:
+        th.join(wait)
+    with AIR_LOCK:
+        hit = AIR_CACHE.get(cache_key)
+    if hit and time.time() - hit[0] < AIR_TTL:
+        return hit[1]
+    return dict(hit[1], stale=True) if hit and now - hit[0] < 6 * 3600 else None
+
+
+def _air_keeper():
+    # keep the regional centres fresh: refresh every 30 minutes whether or not anyone visits
+    while True:
+        air_now('regions', [REGION_CENTRES[k] for k in REGION_CENTRES], wait=10)
+        time.sleep(AIR_TTL)
+
+
+if os.environ.get('AIR_KEEPER', '1') == '1' and not os.environ.get('SMOKE'):
+    threading.Thread(target=_air_keeper, daemon=True).start()
+
+
+@app.get('/api/air-now')
+def air_now_api():
+    if request.args.get('regions'):
+        keys = list(REGION_CENTRES)
+        val = air_now('regions', [REGION_CENTRES[k] for k in keys])
+        if val:
+            val = dict(val, places=[dict(p, key=k) for k, p in zip(keys, val['places'])])
+    else:
+        try:
+            lat, lon = round(float(request.args['lat']), 1), round(float(request.args['lon']), 1)
+        except (KeyError, ValueError):
+            abort(400)
+        if not (37 <= lat <= 46 and 55.5 <= lon <= 73.5):
+            abort(400)
+        val = air_now(f'{lat},{lon}', [(lat, lon)])
+    if not val:
+        return jsonify(error='unavailable'), 503
+    resp = jsonify(val)
+    resp.headers['Cache-Control'] = 'public, max-age=600'
+    return resp
 
 
 @app.post('/api/contact')

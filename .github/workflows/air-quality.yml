@@ -1,11 +1,16 @@
 name: Stage 14 air quality (PM2.5) by mahalla
+# Runs monthly: when ACAG publishes a new year of V6.GL.03, the results are pushed to air-quality-results and a pull
+# request is opened for review. Also runs on push to air-quality-run and by hand.
 on:
+  schedule:
+    - cron: '17 3 2 * *'
   push:
     branches: [air-quality-run]
     paths: ['research/air_quality/pm25.py', '.github/workflows/air-quality.yml']
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 jobs:
   model:
     runs-on: ubuntu-latest
@@ -15,12 +20,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Years already on the site
+        id: have
+        run: echo "last=$(head -1 research/air_quality/mahalla_pm25.csv 2>/dev/null | grep -o 'pm25_[0-9]*' | tail -1 | cut -c6-)" >> "$GITHUB_OUTPUT"
       - run: pip install numpy shapely netCDF4
       - run: python -u research/air_quality/pm25.py
-      - if: always()
+      - name: Publish results
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          new=$(head -1 research/air_quality/mahalla_pm25.csv | grep -o 'pm25_[0-9]*' | tail -1 | cut -c6-)
+          echo "site has ${{ steps.have.outputs.last }}, source has $new"
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
-          git add research/air_quality/*.csv research/air_quality/*.json research/air_quality/*.txt || true
-          git commit -m "Stage 14: PM2.5 by mahalla (workflow output)" || echo nothing
-          git push origin HEAD:air-quality-results --force
+          git checkout -B air-quality-results
+          git add research/air_quality/*.csv research/air_quality/*.json research/air_quality/*.txt
+          git commit -m "Stage 14: PM2.5 by mahalla through $new (workflow output)" || { echo nothing; exit 0; }
+          git push origin air-quality-results --force
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$new" ] && [ "$new" != "${{ steps.have.outputs.last }}" ]; then
+            gh pr create --base main --head air-quality-results --title "Air quality: PM2.5 data through $new" \
+              --body "ACAG V6.GL.03 now includes $new. Workflow output from run ${{ github.run_id }}; please review before merging." || true
+          fi

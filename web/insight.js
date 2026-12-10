@@ -378,7 +378,7 @@ function renderHome(){
  const hero=h('section',{class:'om-home-hero','aria-labelledby':'homeQ'},
   h('div',{class:'om-home-copy'},
    h('h1',{id:'homeQ'},t('Mahallamda nimalar bor?','Что есть в моей махалле?','What’s in my mahalla?')),
-   h('p',{class:'om-lead'},t('Mahallangizni toping: aholi soni, yaqin atrofdagi maktab, bog‘cha va tibbiyot muassasalari, iqlim va xavflar — tuman va butun mamlakat bilan solishtirilgan holda.','Найдите свою махаллю: население, ближайшие школы, детские сады и медучреждения, климат и риски — в сравнении с районом и страной.','Find your mahalla: its population, nearby schools, kindergartens and health facilities, climate and hazards, each compared with the district and the country.')),
+   h('p',{class:'om-lead'},t('Mahallangizni toping: aholi soni, yaqin atrofdagi maktab, bog‘cha va tibbiyot muassasalari, havo sifati, iqlim va xavflar — tuman va butun mamlakat bilan solishtirilgan holda.','Найдите свою махаллю: население, ближайшие школы, детские сады и медучреждения, качество воздуха, климат и риски — в сравнении с районом и страной.','Find your mahalla: its population, nearby schools, kindergartens and health facilities, air quality, climate and hazards, each compared with the district and the country.')),
    h('div',{class:'om-home-find'},
     h('label',{for:'homeSearch',class:'om-home-label'},t('Mahalla yoki tuman nomi','Название махалли или района','Mahalla or district name')),
     h('div',{class:'om-search om-home-search'},input,results),
@@ -394,10 +394,46 @@ function renderHome(){
    h('a',{class:'om-home-map',href:'/xarita?lang='+lang+'&layer=wp_density'},
     h('img',{src:'/assets/atlas/hero.svg',alt:t('O‘zbekiston mahallalari aholi zichligi bo‘yicha. Xaritani ochish','Махалли Узбекистана по плотности населения. Открыть карту','Uzbekistan’s mahallas by population density. Open the map'),width:'1000',height:'651'})),
    legend));
- app.replaceChildren(hero,purposeSection(),boundaryNotice(),
+ app.replaceChildren(hero,airSection(),purposeSection(),boundaryNotice(),
   h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
    h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Cheklovlar →','Ограничения →','Limitations →'))));
 }
+// Home: air quality (PM2.5) band, from /assets/atlas/air.json (Stage 14, population-weighted by region).
+let AIRH=null;
+function airSection(){
+ const box=h('section',{class:'om-air','aria-labelledby':'airQ'}),UG=t('mkg/m³','мкг/м³','µg/m³');
+ const fill=a=>{const n=a.popw_national,yr=a.years[a.years.length-1],who=a.who,R=Object.entries(a.popw_regions).sort((x,y)=>y[1][0]-x[1][0]),mx=Math.max(...R.map(r=>r[1][0]),40);
+  const live=h('div',{class:'om-air-now',role:'status','aria-live':'polite'});
+  box.replaceChildren(
+   h('div',{class:'om-air-copy'},
+    h('h2',{id:'airQ'},t('Atmosfera havosining ifloslanish darajasi','Уровень загрязнения атмосферного воздуха','Air pollution level')),
+    h('p',{class:'om-air-sub'},t('PM2.5 — diametri 2,5 mikrometrdan kichik, o‘pkaga chuqur kiradigan zarrachalar','PM2.5 — частицы диаметром меньше 2,5 микрометра, проникающие глубоко в лёгкие','PM2.5: particles smaller than 2.5 micrometres that reach deep into the lungs')),
+    live,
+    h('p',{class:'om-air-big'},h('strong',null,num(n[0],0)+' '+UG),' ',h('span',null,t(`— ${yr}-yilda aholi nafas olgan havodagi PM2.5 ning o‘rtacha miqdori. Bu JSST tavsiya etgan yillik me’yordan (${who} mkg/m³) ${num(n[0]/who,0)} baravar yuqori.`,`— среднее содержание PM2.5 в воздухе, которым дышали жители в ${yr} г. Это в ${num(n[0]/who,0)} раз выше годовой нормы, рекомендованной ВОЗ (${who} мкг/м³).`,`— the average PM2.5 in the air people breathed in ${yr}. That is ${num(n[0]/who,0)} times the WHO annual guideline (${who} µg/m³).`))),
+    h('p',null,t(`Mamlakatning barcha mahallalarida ko‘rsatkich me’yordan yuqori. Aholining ${num(n[2],0)} foizi JSSTning eng yumshoq oraliq chegarasi (35 mkg/m³) ham oshib ketgan hududlarda yashaydi.`,`Во всех махаллях страны показатель выше нормы. ${num(n[2],0)}% жителей живут там, где превышена даже самая мягкая промежуточная цель ВОЗ (35 мкг/м³).`,`Every mahalla in the country is above the guideline. ${num(n[2],0)}% of people live where even the WHO’s loosest interim target (35 µg/m³) is exceeded.`)),
+    h('div',{class:'om-air-actions'},h('a',{class:'om-btn om-btn-primary',href:'/xarita?lang='+lang+'&layer=air_pm25'},t('Mahallangizni xaritada ko‘ring','Посмотрите свою махаллю на карте','See your mahalla on the map')),
+     h('button',{type:'button',class:'om-btn',onclick:()=>{const i=document.getElementById('homeSearch');i.scrollIntoView({behavior:'smooth',block:'center'});i.focus({preventScroll:true})}},t('Mahallam ko‘rsatkichini bilish','Узнать показатель своей махалли','Look up my mahalla'))),
+    h('p',{class:'om-fine'},t('Yillik ko‘rsatkich — sun’iy yo‘ldosh, model va kuzatuv stansiyalari ma’lumotlari asosidagi baho (ACAG V6.GL.03, ~1 km), bevosita o‘lchov emas. Qisqa muddatli chang va tuz bo‘ronlari — masalan, Orolbo‘yida — yillik o‘rtachada sezilmasligi mumkin.','Годовой показатель — оценка по данным спутников, модели и станций наблюдения (ACAG V6.GL.03, ~1 км), а не прямое измерение. Кратковременные пыльные и солевые бури — например, в Приаралье — могут не отражаться в среднегодовом значении.','The annual figure is an estimate from satellites, a model and monitoring stations (ACAG V6.GL.03, ~1 km), not a direct measurement. Short dust and salt storms, for example near the Aral Sea, can be hidden in an annual mean.'))),
+   h('figure',{class:'om-air-fig'},h('figcaption',null,t(`Hududlar bo‘yicha o‘rtacha (aholi soniga ko‘ra), ${yr}-yil · vertikal chiziq — JSST me’yori`,`Регионы, среднее с учётом численности населения, ${yr} · вертикальная линия — норма ВОЗ`,`Regions, population-weighted mean, ${yr} · vertical line: WHO guideline`)),
+    h('ul',{class:'om-air-bars'},R.map(([k,v])=>h('li',null,h('span',{class:'om-air-name'},M.regions[k]||k),h('span',{class:'om-air-track'},h('i',{style:`width:${(100*v[0]/mx).toFixed(1)}%`}),h('b',{style:`left:${(100*who/mx).toFixed(1)}%`,'aria-hidden':'true'})),h('span',{class:'om-air-val'},num(v[0],1)))))));
+  airNowBlock(live)};
+ if(AIRH)fill(AIRH);else get('/assets/atlas/air.json').then(a=>{AIRH=a;fill(a)}).catch(()=>box.remove());
+ return box}
+// Current PM2.5 in the regional centres (/api/air-now?regions=1: CAMS global forecast via Open-Meteo, refreshed on the server every 30 minutes).
+function airNowBlock(el){
+ fetch('/api/air-now?regions=1').then(r=>r.json()).then(j=>{if(!j||!j.places)return el.remove();
+  const P=j.places.filter(p=>p.pm25!=null);if(!P.length)return el.remove();
+  let k=P.findIndex(p=>p.key==='toshkent_city');if(k<0)k=0;
+  const UG=t('mkg/m³','мкг/м³','µg/m³'),hhmm=s=>String(s||'').slice(11,16);
+  const sel=h('select',{'aria-label':t('Viloyat markazi','Областной центр','Regional centre')},P.map((p,i)=>{const o=h('option',{value:i},M.regions[p.key]||p.key);if(i===k)o.selected=true;return o}));
+  const out=h('span',{class:'om-air-nowval'});
+  const show=()=>{const p=P[+sel.value],x=p.pm25/15;
+   out.replaceChildren(h('strong',null,num(p.pm25,0)+' '+UG),' ',x>1?t(`— JSSTning sutkalik me’yoridan (15 mkg/m³) ${num(x,1)} baravar yuqori`,`— в ${num(x,1)} раза выше суточной нормы ВОЗ (15 мкг/м³)`,`— ${num(x,1)} times the WHO 24-hour guideline (15 µg/m³)`):t('— JSSTning sutkalik me’yori (15 mkg/m³) doirasida','— в пределах суточной нормы ВОЗ (15 мкг/м³)','— within the WHO 24-hour guideline (15 µg/m³)'),
+    p.day_max!=null?h('small',null,t(`Keyingi 24 soatda eng yuqori: ${num(p.day_max,0)}`,`Максимум в ближайшие 24 часа: ${num(p.day_max,0)}`,`Highest in the next 24 hours: ${num(p.day_max,0)}`)):null)};
+  sel.addEventListener('change',show);show();
+  el.replaceChildren(h('p',{class:'om-air-nowhead'},h('span',{class:'om-air-dot','aria-hidden':'true'}),t(`Hozir (Toshkent vaqti bilan ${hhmm(j.time)})`,`Сейчас (${hhmm(j.time)} по Ташкенту)`,`Now (${hhmm(j.time)} Tashkent time)`)),
+   h('div',{class:'om-air-nowrow'},sel,out),
+   h('small',{class:'om-air-nowsrc'},t('CAMS global prognozi (Open-Meteo orqali, ~45 km katak), har 30 daqiqada yangilanadi. Bu model bahosi; ko‘chadagi holat farq qilishi mumkin.','Глобальный прогноз CAMS (через Open-Meteo, ячейка ~45 км), обновляется каждые 30 минут. Это модельная оценка; на улице может отличаться.','CAMS global forecast (via Open-Meteo, ~45 km grid), refreshed every 30 minutes. A model estimate; street level can differ.')))}).catch(()=>el.remove())}
 // Home "Find by my location": ask the browser, then hand the point to the map in sessionStorage (never in the URL or to the server).
 function homeLocate(btn){const st=document.getElementById('homeGeoStatus'),say=m=>{if(st)st.textContent=m};
  if(!navigator.geolocation){say(t('Brauzeringiz joylashuvni aniqlay olmaydi.','Ваш браузер не умеет определять местоположение.','Your browser cannot determine location.'));return}
@@ -555,7 +591,7 @@ function renderDistrict(){
  const stats=h('div',{class:'om-dtop'},popGrowth(name,d.s[P],D.proj&&D.proj.districts[code])||'',h('div',{class:'om-stats om-dfacts'},
   h('div',{class:'om-stat'},h('strong',null,num(m.n,0)),h('span',null,t('Mahallalar (xaritada)','Махалли (на карте)','Mahallas (mapped)')),h('small',null,t(`Rasmiy (SIAT, ${MC?MC.year:''}): ${m.official}`,`Официально (SIAT, ${MC?MC.year:''}): ${m.official}`,`Official (SIAT, ${MC?MC.year:''}): ${m.official}`)),h('small',null,m.ovl?t(`${m.ovl} tasining chegarasi boshqasi bilan ustma-ust`,`у ${m.ovl} границы перекрываются`,`${m.ovl} with overlapping boundaries`):t('Ustma-ust chegaralar yo‘q','Границы без перекрытий','No boundary overlaps'))),
   m.health&&m.health[1]?h('div',{class:'om-stat'},h('strong',null,num(m.health[2],0)+'%'),h('span',null,t('Tibbiyot muassasalari xaritasining to‘liqligi','Полнота карты медучреждений','Health facility map completeness'),info('health_map',t('Tibbiyot muassasalari xaritasi','Карта медучреждений','Health facility map'))),h('small',null,t(`${m.health[1]} ta rasmiy ambulator muassasadan ${m.health[0]} tasi xaritada`,`${m.health[0]} из ${m.health[1]} офиц. амбулаторных учреждений`,`${m.health[0]} of ${m.health[1]} official outpatient facilities`),' · ',h('a',{href:'/tibbiyot-xaritasi?lang='+lang+'&region='+reg},t('yetishmayotganlar','пробелы','gaps')))):null,
-  m.air?h('div',{class:'om-stat'},h('strong',null,num(m.air[0],1)+' µg/m³'),h('span',null,t('Havodagi PM2.5 (mahallalar o‘rtachasi, sun’iy yo‘ldosh)','PM2.5 в воздухе (среднее махаллей, спутник)','PM2.5 in the air (mean of mahallas, satellite)')),h('small',null,t(`Mahallalarda ${num(m.air[1],1)}–${num(m.air[2],1)}; JSST tavsiyasi 5`,`В махаллях ${num(m.air[1],1)}–${num(m.air[2],1)}; рекомендация ВОЗ 5`,`Mahallas ${num(m.air[1],1)}–${num(m.air[2],1)}; WHO guideline 5`))):'',
+  m.air?h('div',{class:'om-stat'},h('strong',null,num(m.air[0],1)+' '+t('mkg/m³','мкг/м³','µg/m³')),h('span',null,t('Havodagi PM2.5 miqdori (mahallalar bo‘yicha o‘rtacha, sun’iy yo‘ldosh bahosi)','PM2.5 в воздухе (среднее по махаллям, спутниковая оценка)','PM2.5 in the air (mean of mahallas, satellite estimate)')),h('small',null,t(`Mahallalarda ${num(m.air[1],1)}–${num(m.air[2],1)}; JSST me’yori — 5`,`В махаллях ${num(m.air[1],1)}–${num(m.air[2],1)}; норма ВОЗ — 5`,`Mahallas ${num(m.air[1],1)}–${num(m.air[2],1)}; WHO guideline 5`))):'',
   h('div',{class:'om-stat'},h('strong',null,num(m.any,0)),h('span',null,t('Signal berilgan mahallalar','Махалли с сигналами','Mahallas with signals')),h('small',null,t(`${m.multi} tasida 2 va undan ortiq signal`,`в ${m.multi} — 2+ сигнала`,`${m.multi} with 2+ signals`)))));
  const sections=groupSections(dCard,code);
  const li=(c,l)=>h('span',null,h('i',{class:c}),l);
