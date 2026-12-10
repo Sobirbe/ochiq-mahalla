@@ -123,7 +123,7 @@ core = json.loads(Path('web/atlas/core.json').read_text())
 lo = json.loads(Path('web/atlas/shapes_lo.json').read_text())
 assert core['ids'] == lo['ids'] == atlas_values['ids']
 assert json.loads(Path('web/atlas/l/ind_ghsl_population_2025.json').read_text()) == atlas_values['ind'][0]
-assert len(list(Path('web/atlas/l').glob('*.json'))) == 45  # 37 layers + 5 routing-check states + 2 school-route layers + health map
+assert len(list(Path('web/atlas/l').glob('*.json'))) == 47  # 37 layers + 5 routing-check states + 2 school-route layers + health map + 2 air-quality layers
 # District profiles: official SIAT series for every district, plus the index page.
 districts = json.loads(Path('web/atlas/districts.json').read_text())
 assert set(districts['districts']) == set(meta['districts']) and len(districts['regions']) == 14
@@ -152,7 +152,7 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 30_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 32_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))
@@ -225,6 +225,10 @@ _hc = json.loads(Path('web/atlas/health_check.json').read_text())
 assert len(_hc['rows']) == len(json.loads(Path('web/health-points.json').read_text())) and len(_hc['coverage']) == 205
 assert sum(1 for r in _hc['rows'] if r[8]) > 3000
 print('pilot pages ok')
+_air = json.loads(Path('web/atlas/l/air_pm25.json').read_text()); _core = json.loads(Path('web/atlas/core.json').read_text())
+assert len(_air) == len(_core['ids']) and sum(x is not None for x in _air) > 9000 and all(x is None or 0 < x < 300 for x in _air)
+_aj = json.loads(Path('web/atlas/air.json').read_text()); assert _aj['who'] == 5 and len(_aj['years']) >= 5
+print('air quality ok')
 assert client.get('/qollanma').status_code == 200 and b'data-page="guide"' in client.get('/qollanma').data
 print('guide page ok')
 _c = json.loads(Path('web/atlas/centres.json').read_text())

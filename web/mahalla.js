@@ -121,6 +121,21 @@ function lineChart(values,years,unit,split){
  [0,Math.floor((values.length-1)/2),values.length-1].forEach(i=>svg.append(s('text',{x:X(i),y:H-4,'text-anchor':'middle',class:'om-axis'},String(years[i]))));
  return svg;
 }
+// Stage 14 air quality: yearly PM2.5 for this mahalla from /assets/atlas/air/<district>.json.
+let AIR=null,AIRM=null;
+function airCard(){
+ if(!AIR){Promise.all([fetch('/assets/atlas/air.json').then(r=>r.json()),fetch('/assets/atlas/air/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(r=>r.json())]).then(([a,m])=>{AIR=a;AIRM=m;if(tab==='hazard')render()}).catch(()=>{AIR={error:true};if(tab==='hazard')render()});
+  return h('article',{class:'om-card'},h('p',{class:'om-loading'},'…'))}
+ const rec=AIRM&&AIRM[ID];if(AIR.error||!rec)return null;
+ const v=rec[0],yrs=AIR.years,last=v[v.length-1],d=AIR.districts[CODE.split('+')[0]]||AIR.districts[CODE];
+ const n=v.filter(x=>x!=null),mean5=k=>{const s=v.slice(k,k+5).filter(x=>x!=null);return s.length?s.reduce((a,b)=>a+b,0)/s.length:null},early=mean5(0),late=mean5(v.length-5);
+ return h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,t('Havodagi mayda zarrachalar (PM2.5)','Мелкие частицы в воздухе (PM2.5)','Fine particles in the air (PM2.5)')),badge('satellite')),
+  h('p',{class:'om-value'},num(last,1)+' µg/m³'),
+  h('p',{class:'om-meta'},t(`${yrs[yrs.length-1]}-yil o‘rtachasi · JSST tavsiyasidan (5 µg/m³) ${num(last/AIR.who,1)} baravar yuqori`,`среднее за ${yrs[yrs.length-1]} г. · в ${num(last/AIR.who,1)} раза выше рекомендации ВОЗ (5 мкг/м³)`,`${yrs[yrs.length-1]} annual mean · ${num(last/AIR.who,1)} times the WHO guideline (5 µg/m³)`)),
+  d?h('p',{class:'om-meta'},t(`Tuman mahallalari: ${num(d[1],1)}–${num(d[2],1)}, o‘rtacha ${num(d[0],1)}. Mamlakat: o‘rtacha ${num(AIR.national[0],1)}.`,`Махалли района: ${num(d[1],1)}–${num(d[2],1)}, в среднем ${num(d[0],1)}. Страна: в среднем ${num(AIR.national[0],1)}.`,`Mahallas in the district: ${num(d[1],1)}–${num(d[2],1)}, mean ${num(d[0],1)}. Country: mean ${num(AIR.national[0],1)}.`)):null,
+  lineChart(v,yrs,'ug/m3'),
+  early!=null&&late!=null&&yrs.length>=10?h('p',{class:'om-meta'},t(`${yrs[0]}–${yrs[4]} o‘rtachasi ${num(early,1)}, ${yrs[yrs.length-5]}–${yrs[yrs.length-1]} o‘rtachasi ${num(late,1)}. Chang bo‘ronlari yillar orasidagi farqni oshiradi.`,`Среднее ${yrs[0]}–${yrs[4]}: ${num(early,1)}, ${yrs[yrs.length-5]}–${yrs[yrs.length-1]}: ${num(late,1)}. Пыльные бури усиливают разброс между годами.`,`${yrs[0]}–${yrs[4]} average ${num(early,1)}; ${yrs[yrs.length-5]}–${yrs[yrs.length-1]} average ${num(late,1)}. Dust storms make single years swing.`)):null,
+  h('p',{class:'om-legend'},t('Sun’iy yo‘ldosh, model va stansiyalar asosidagi baho (ACAG V6.GL.03, ~1 km katak; CC BY 4.0), o‘lchov emas. Qo‘shni mahallalar o‘xshash ko‘rinadi; yo‘l va pech kabi mahalliy manbalar to‘liq aks etmaydi.','Оценка по спутникам, модели и станциям (ACAG V6.GL.03, ячейка ~1 км; CC BY 4.0), а не измерение. Соседние махалли выглядят похоже; местные источники (дороги, печи) отражены не полностью.','An estimate from satellites, a model and ground monitors (ACAG V6.GL.03, ~1 km grid; CC BY 4.0), not a measurement. Neighbouring mahallas look alike; local sources such as roads and stoves are not fully resolved.')+(rec[1]?' '+t('Mahalla kichik: bitta katak qiymati.','Махалля маленькая: значение одной ячейки.','Small mahalla: a single grid cell.'):'')))}
 function seriesCard(title,values,years,unit,note,split,kind){
  return h('article',{class:'om-card'},h('div',{class:'om-card-head'},h('h3',null,title),badge(kind)),lineChart(values,years,unit,split),h('p',{class:'om-legend'},note));
 }
@@ -249,7 +264,7 @@ function tabContent(){
  if(tab==='climate')return [grid(...list('climate').map(i=>card(i)),seriesCard(pick(M.history[0].label)+' · 2021–2025',r.hist[0],M.history[0].years,'days',M.history[0].source,null,'model'),seriesCard(pick(M.history[2].label)+' · 2021–2025',r.hist[2],M.history[2].years,'mm',M.history[2].source,null,'model'))];
  if(tab==='kids')return kidsTab();
  if(tab==='schools')return schoolsTab();
- if(tab==='hazard')return [grid(...list('hazard').map(i=>card(i)))];
+ if(tab==='hazard')return [grid(airCard(),...list('hazard').map(i=>card(i)))];
  if(tab==='district')return [h('p',{class:'om-note'},t('Bu ko‘rsatkichlar tuman bo‘yicha bitta qiymat va tumandagi barcha mahallalarda bir xil. Bu mahalla statistikasi emas.','Это одно значение на район, одинаковое для всех его махаллей. Не статистика махалли.','One value per district, identical for every mahalla in it. Not mahalla statistics.')),grid(...list('district').map(i=>card(i)))];
  if(tab==='future')return [h('p',{class:'om-note'},t('Aholi prognozi: tumanning rasmiy aholisi (2026-yil 1-yanvar) BMTning “World Population Prospects 2024” (o‘rta variant) bo‘yicha respublika o‘sishi va tumandagi 2023–2026-yillar rasmiy tendensiyasiga qarab davom ettirilgan, so‘ng mahallalarga taqsimlangan. Iqlim ko‘rsatkichlari — ssenariy, aniq prognoz emas.','Прогноз населения: официальная численность района (1 января 2026 г.) продлена по темпам роста страны из «World Population Prospects 2024» ООН (средний вариант) и официальной тенденции района за 2023–2026 гг., затем распределена по махаллям. Климатические показатели — сценарии, а не точный прогноз.','Population projection: the district’s official population (1 January 2026) is carried forward along the national growth path of the UN World Population Prospects 2024 (medium variant) and the district’s official 2023–2026 trend, then allocated to mahallas. Climate indicators are scenarios, not forecasts.')),
   grid(r.wp&&projCard(2030),r.wp&&projCard(2035),...list('future').map(i=>card(i)))];

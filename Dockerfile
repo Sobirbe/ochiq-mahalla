@@ -26,6 +26,7 @@ COPY research/boundary_audit/overlaps.json research/boundary_audit/overlaps.json
 COPY research/projections research/projections
 COPY research/education_accessibility research/education_accessibility
 COPY research/health_accessibility research/health_accessibility
+COPY research/air_quality/mahalla_pm25.csv research/air_quality/report.json research/air_quality/
 COPY population.py prepare_passports.py ./
 RUN python prepare_passports.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.
@@ -41,6 +42,8 @@ COPY prepare_schools.py .
 RUN python prepare_schools.py
 COPY prepare_shortlist.py .
 RUN python prepare_shortlist.py
+COPY prepare_air.py .
+RUN python prepare_air.py
 COPY prepare_health_check.py .
 RUN python prepare_health_check.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
