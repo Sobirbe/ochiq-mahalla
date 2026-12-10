@@ -188,3 +188,5 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Source Serif 4',Georg
 .om-air-fact{position:relative}.om-air-fact .om-air-more{position:absolute;right:0;top:14px;font-size:13px}
 .om-air-nowfact:empty{display:none}.om-air-nowfact{grid-column:1/-1;padding:0 0 10px}.om-air-nowfact p{margin:0;font-size:14px}.om-air-nowfact small{color:var(--muted);font-size:12px}
 .om-air-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#C2410C;margin-right:6px;vertical-align:1px}
+.om-tr-mini{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0}.om-tr-mini dt{font-size:12.5px;color:var(--muted)}.om-tr-mini dd{margin:0;font:600 19px/1.2 var(--serif);font-variant-numeric:tabular-nums}
+.om-tr-mini dd.is-neg{color:#9A3412}

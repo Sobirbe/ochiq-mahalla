@@ -551,6 +551,10 @@ function groupSections(cardFn,key){return DGROUPS().map(([g,lab],k)=>{const inds
   h('div',{class:'om-dgrid'},inds.map(([,i])=>cardFn(i,key))))})}
 function openHash(){const id=location.hash.slice(1),el=id&&document.getElementById(id);if(el&&el.tagName==='DETAILS')el.open=true;if(el)setTimeout(()=>el.scrollIntoView({block:'start'}),0)}
 addEventListener('hashchange',()=>{if(['district','region'].includes(PAGE))openHash()});
+// Foreign trade (SIAT 2360/2361) section, from the lazy module trade.js; hash #trade opens it.
+function tradeSlot(kind,key,name){const slot=h('div',{class:'om-tr-slot'});
+ lazy('/assets/trade.js','OMTrade').then(()=>{slot.replaceWith(OMTrade.section({h,t,lang,kind,key,name}));if(location.hash==='#trade')setTimeout(()=>document.getElementById('trade')?.scrollIntoView({block:'start'}),300)}).catch(()=>slot.remove());
+ return slot}
 function popGrowth(name,series,proj){if(!window.OMGrowth||!D.proj)return null;const P=dIdx('population'),py=lastYear(P);
  return OMGrowth({years:[...D.years.slice(0,py+1),...D.proj.years],values:[...series.slice(0,py+1),...(proj||[])],official:D.years[py],title:t(`${name}: aholi soni, ${D.years[0]}–${D.proj.years.at(-1)}`,`${name}: население, ${D.years[0]}–${D.proj.years.at(-1)}`,`${name}: population, ${D.years[0]}–${D.proj.years.at(-1)}`),t,num,
   note:t('Manba: Statistika agentligi; prognoz BMT WPP 2024 asosida.','Источник: Агентство статистики; прогноз на основе WPP 2024 ООН.','Source: Statistics Agency; projection based on UN WPP 2024.')})}
@@ -612,14 +616,14 @@ function renderDistrict(){
    h('tbody',null,peers.map(c=>h('tr',{class:c===code?'is-current':null},h('td',null,c===code?h('strong',null,dName(c)):h('a',{href:'/tuman/'+c+'?lang='+lang},dName(c))),
     h('td',null,num(D.districts[c].s[P][py],0)),h('td',null,dFmt(D.districts[c].s[W2][lastYear(W2)],W2)),h('td',null,dFmt(D.districts[c].s[U][lastYear(U)],U)),h('td',null,dFmt(D.districts[c].s[DR][lastYear(DR)],DR,true))))))));
  const shareBtn=h('button',{type:'button',class:'om-btn',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share'));
- const toc=h('nav',{class:'om-toc','aria-label':t('Mundarija','Содержание','Contents')},DGROUPS().map(([g,lab])=>h('a',{href:'#g-'+g},lab)),h('a',{href:'#mahallas'},t('Mahallalar','Махалли','Mahallas')),h('a',{href:'#peers'},t('Hududdagi tumanlar','Районы региона','Districts in region')));
+ const toc=h('nav',{class:'om-toc','aria-label':t('Mundarija','Содержание','Contents')},DGROUPS().map(([g,lab])=>h('a',{href:'#g-'+g},lab)),h('a',{href:'#trade'},t('Tashqi savdo','Внешняя торговля','Foreign trade')),h('a',{href:'#mahallas'},t('Mahallalar','Махалли','Mahallas')),h('a',{href:'#peers'},t('Hududdagi tumanlar','Районы региона','Districts in region')));
  app.replaceChildren(
   h('section',{class:'om-hero'},h('p',{class:'om-crumbs'},h('a',{href:'/hudud?lang='+lang},t('Hududlar','Регионы','Regions')),' / ',h('a',{href:'/hudud/'+reg+'?lang='+lang},M.regions[reg]),' / ',h('a',{href:'/tuman?lang='+lang+'&region='+reg},t('tumanlar','районы','districts'))),
    h('h1',null,name),m.ogir?h('p',{class:'om-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman. ','Район категории «тяжёлые». ','Classified as a “difficult” district. ')),t('Tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman ro‘yxatiga kiritilgan.','Район включён в перечень 37 «тяжёлых» районов, утверждённый постановлением Президента ПП-49 от 5 февраля 2026 г.','The district is one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',info('ogir_district',t('“Og‘ir” toifadagi tumanlar','Районы категории «тяжёлые»','“Difficult” districts')),' ',h('a',{href:'https://lex.uz/uz/docs/-8038302',target:'_blank',rel:'noopener'},'lex.uz')):null,
    h('p',{class:'om-lead'},t('Tuman bo‘yicha rasmiy statistika (SIAT), 2010–2026: asosiy ko‘rsatkichlar dinamikasi, hudud va respublika bilan taqqoslash hamda mahallalar kesimidagi ogohlantirish signallari.','Официальная статистика района (SIAT), 2010–2026: динамика основных показателей, положение относительно региона и страны, результаты скрининга по махаллям.','Official district statistics (SIAT), 2010–2026: trends in key indicators, the district’s position relative to its region and the country, and screening results for its mahallas.')),
    h('div',{class:'om-actions'},h('a',{class:'om-btn om-btn-primary',href:'/xarita?'+new URLSearchParams({lang,layer:'wp',m:m.first||''})},t('Xaritada ochish','Открыть на карте','Open on map')),
     h('a',{class:'om-btn',href:'/download/pdf?'+new URLSearchParams({district:code,lang})},'PDF'),h('button',{type:'button',class:'om-btn',onclick:()=>dCsv(code)},'CSV'),shareBtn)),
-  stats,growthMapSlot('region',reg,code),toc,legend,...sections,mah,peerTable,
+  stats,growthMapSlot('region',reg,code),toc,legend,...sections,tradeSlot('district',code,name),mah,peerTable,
   h('p',{class:'om-fine'},t(`Manba: ${D.source}. “a+b” ko‘rinishidagi tumanlar uchun yig‘indi yoki tortilgan o‘rtacha olingan. Uy-joy va maktab o‘rinlari so‘nggi yangilanishda o‘zgargan — tekshirilmoqda.`,`Источник: ${D.source}. Для районов «a+b» — суммы или взвешенные средние. Ввод жилья и мест в школах изменились в последнем обновлении — на проверке.`,`Source: ${D.source}. For “a+b” districts, sums or weighted means. Housing and school places changed in the latest refresh and are under review.`),' ',h('a',{href:'/metodologiya?lang='+lang+'#g-tuman'},t('Metodologiya','Методология','Methodology'))));
  openHash();
 }
@@ -735,7 +739,7 @@ function renderRegion(){
    h('p',{class:'om-lead'},t('Hudud bo‘yicha rasmiy statistika (SIAT), 2010–2026, 2035-yilgacha aholi prognozi, hududdagi barcha tuman va shaharlar.','Официальная статистика региона (SIAT), 2010–2026, прогноз населения до 2035 г., все районы и города региона.','Official regional statistics (SIAT), 2010–2026, a population projection to 2035, and every district and city in the region.')),
    h('div',{class:'om-actions'},h('a',{class:'om-btn om-btn-primary',href:'/xarita?'+new URLSearchParams({lang,layer:'wp',m:dists.length?D.districts[dists[0]].m.first||'':''})},t('Xaritada ochish','Открыть на карте','Open on map')),h('a',{class:'om-btn',href:'/tuman?'+new URLSearchParams({lang,region:key})},t('Tumanlarni solishtirish','Сравнить районы','Compare districts')),h('a',{class:'om-btn',href:'/download/pdf?'+new URLSearchParams({region:key,lang})},'PDF'),h('button',{type:'button',class:'om-btn',onclick:()=>rCsv(key)},'CSV'),shareBtn)),
   stats,growthMapSlot('region',key,null),h('nav',{class:'om-toc','aria-label':t('Mundarija','Содержание','Contents')},DGROUPS().map(([g,lab])=>h('a',{href:'#g-'+g},lab)),h('a',{href:'#districts'},t('Tumanlar','Районы','Districts'))),
-  ...sections,table,
+  ...sections,tradeSlot('region',key,name),table,
   h('p',{class:'om-fine'},t(`Manba: ${D.source}. Prognoz: ${D.proj?D.proj.source:''}.`,`Источник: ${D.source}. Прогноз: ${D.proj?D.proj.source:''}.`,`Source: ${D.source}. Projection: ${D.proj?D.proj.source:''}.`),' ',h('a',{href:'/metodologiya?lang='+lang+'#population'},t('Hisoblash usuli →','Метод →','Method →'))));
  openHash();
 }

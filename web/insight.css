@@ -465,3 +465,19 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:15px}
 .om-air-nowrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}.om-air-nowrow select{min-height:36px;border:1px solid #857D6A;border-radius:3px;padding:0 6px;font:inherit;background:#fff}
 .om-air-nowval strong{font:600 24px/1.1 var(--serif);color:#9A3412}.om-air-nowval small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .om-air-nowsrc{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+/* foreign trade section (trade.js) */
+.om-tr-yr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 14px}.om-tr-yr label{font-weight:600}
+.om-tr-yr select{min-height:40px;border:1px solid #857D6A;border-radius:3px;padding:0 8px;font:inherit;background:#fff}.om-tr-yr small{color:var(--muted);font-size:12.5px}
+.om-tr-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.om-tr-fig1{background:#fff;border:1px solid var(--line);border-radius:3px;padding:10px 12px}.om-tr-fig1 span{display:block;font-size:13px;color:var(--muted)}
+.om-tr-fig1 strong{display:block;font:600 26px/1.15 var(--serif);font-variant-numeric:tabular-nums}.om-tr-fig1 small{display:block;color:var(--muted);font-size:12px}
+.om-tr-fig1.is-neg strong,.om-tr-table td.is-neg,.om-tr-mini dd.is-neg{color:#9A3412}
+.om-tr-fig{margin:0 0 8px}.om-tr-chart{width:100%;height:auto;max-height:280px;display:block}
+.om-tr-grid{stroke:#E4DED1;stroke-width:1}.om-tr-ax{font:11px Inter,system-ui,sans-serif;fill:#55605D}.om-tr-sel{stroke:#1C2526;stroke-dasharray:3 3}
+.om-tr-l{fill:none;stroke-width:2.5;stroke-linejoin:round}.om-tr-e{stroke:#0F5A4A}.om-tr-i{stroke:#3A73A8;stroke-dasharray:7 4}.om-tr-e-dot{fill:#0F5A4A}.om-tr-i-dot{fill:#3A73A8}
+.om-tr-key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}.om-tr-key i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.om-tr-ke{border-color:#0F5A4A!important}.om-tr-ki{border-color:#3A73A8!important;border-top-style:dashed!important}
+.om-tr-tablebox summary{cursor:pointer;font-weight:600;margin:8px 0}.om-tr-table td,.om-tr-table th{text-align:right;font-variant-numeric:tabular-nums}.om-tr-table th:first-child{text-align:left}
+.om-tr-src p{margin:8px 0 0}
+.om-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.om-tr-ax{font-size:19px}.om-tr-figs{grid-template-columns:1fr 1fr}.om-tr-fig1 strong{font-size:21px}}

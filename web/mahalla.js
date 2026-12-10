@@ -138,6 +138,11 @@ function airFact(fact){const slot=h('div',{class:'om-facts-row om-air-fact'}),no
    ' · '+(x>1?t(`sutkalik me’yordan (15) ${num(x,1)} baravar yuqori`,`в ${num(x,1)} раза выше суточной нормы (15)`,`${num(x,1)} times the 24-hour guideline (15)`):t('sutkalik me’yor (15) doirasida','в пределах суточной нормы (15)','within the 24-hour guideline (15)'))),
    h('small',null,t('CAMS prognozi, ~45 km katak; har 30 daqiqada yangilanadi','прогноз CAMS, ячейка ~45 км; обновляется каждые 30 минут','CAMS forecast, ~45 km grid; refreshed every 30 minutes')))}).catch(()=>{});
  return slot}
+// Parent territory's foreign trade (SIAT 2360/2361) from the lazy module trade.js.
+function tradeCard(){const slot=h('div');
+ const go=()=>slot.replaceWith(OMTrade.card({h,t,lang,key:CODE}));
+ if(window.OMTrade)go();else{const s=document.createElement('script');s.src='/assets/trade.js';s.onload=go;s.onerror=()=>slot.remove();document.head.append(s)}
+ return slot}
 function airCard(){
  if(!AIR){loadAir().then(()=>{if(tab==='hazard')render()});
   return h('article',{class:'om-card'},h('p',{class:'om-loading'},'…'))}
@@ -280,7 +285,7 @@ function tabContent(){
  if(tab==='kids')return kidsTab();
  if(tab==='schools')return schoolsTab();
  if(tab==='hazard')return [grid(airCard(),...list('hazard').map(i=>card(i)))];
- if(tab==='district')return [h('p',{class:'om-note'},t('Bu ko‘rsatkichlar tuman bo‘yicha bitta qiymat va tumandagi barcha mahallalarda bir xil. Bu mahalla statistikasi emas.','Это одно значение на район, одинаковое для всех его махаллей. Не статистика махалли.','One value per district, identical for every mahalla in it. Not mahalla statistics.')),grid(...list('district').map(i=>card(i)))];
+ if(tab==='district')return [h('p',{class:'om-note'},t('Bu ko‘rsatkichlar tuman bo‘yicha bitta qiymat va tumandagi barcha mahallalarda bir xil. Bu mahalla statistikasi emas.','Это одно значение на район, одинаковое для всех его махаллей. Не статистика махалли.','One value per district, identical for every mahalla in it. Not mahalla statistics.')),grid(tradeCard(),...list('district').map(i=>card(i)))];
  if(tab==='future')return [h('p',{class:'om-note'},t('Aholi prognozi: tumanning rasmiy aholisi (2026-yil 1-yanvar) BMTning “World Population Prospects 2024” (o‘rta variant) bo‘yicha respublika o‘sishi va tumandagi 2023–2026-yillar rasmiy tendensiyasiga qarab davom ettirilgan, so‘ng mahallalarga taqsimlangan. Iqlim ko‘rsatkichlari — ssenariy, aniq prognoz emas.','Прогноз населения: официальная численность района (1 января 2026 г.) продлена по темпам роста страны из «World Population Prospects 2024» ООН (средний вариант) и официальной тенденции района за 2023–2026 гг., затем распределена по махаллям. Климатические показатели — сценарии, а не точный прогноз.','Population projection: the district’s official population (1 January 2026) is carried forward along the national growth path of the UN World Population Prospects 2024 (medium variant) and the district’s official 2023–2026 trend, then allocated to mahallas. Climate indicators are scenarios, not forecasts.')),
   grid(r.wp&&projCard(2030),r.wp&&projCard(2035),...list('future').map(i=>card(i)))];
  return [h('p',{class:'om-note'},t('E’lon qilingan 28 ta ko‘rsatkich manbalari. Yana 7 ta tajribaviy ko‘rsatkich tekshiruv yakunlangunga qadar e’lon qilinmaydi.','Источники 28 опубликованных показателей. Ещё 7 экспериментальных показателей не публикуются до завершения валидации.','Sources for the 28 published indicators. A further seven experimental indicators are withheld pending validation.')),

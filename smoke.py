@@ -153,7 +153,7 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 32_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 32_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/atlas/trade.json': 60_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))
@@ -246,6 +246,14 @@ _appmod._air_fetch = _down; _appmod.AIR_CACHE.clear(); _appmod.AIR_FAIL.clear()
 assert client.get('/api/air-now?lat=40.1&lon=65.3').status_code == 503
 _appmod._air_fetch = _orig; _appmod.AIR_CACHE.clear(); _appmod.AIR_FAIL.clear()
 print('air now ok')
+_tr = json.loads(Path('web/atlas/trade.json').read_text())
+assert _tr['years'][0] == 2010 and len(_tr['regions']) == 14 and len(_tr['districts']) == len(json.loads(Path('web/passport/meta.json').read_text())['districts'])
+for _u in list(_tr['districts'].values()) + list(_tr['regions'].values()):
+    for _k in range(len(_tr['years'])):
+        _e, _i, _t, _b = (_u['v'][j][_k] for j in range(4))
+        assert (_t is None) == (_e is None or _i is None) and (_t is None or abs(_t - (_e + _i)) < 1e-6 and abs(_b - (_e - _i)) < 1e-6)
+assert client.get('/tuman/1718236').status_code == 200 and client.get('/assets/trade.js').status_code == 200
+print('foreign trade ok')
 assert client.get('/qollanma').status_code == 200 and b'data-page="guide"' in client.get('/qollanma').data
 print('guide page ok')
 _c = json.loads(Path('web/atlas/centres.json').read_text())

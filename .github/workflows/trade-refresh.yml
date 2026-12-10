@@ -1,0 +1,57 @@
+name: Foreign trade source check (SIAT 2360, 2361)
+# Quarterly check of the official annual export and import tables: 1 January, 1 April, 1 July and 1 October at
+# 09:00 Asia/Tashkent (04:00 UTC; GitHub schedules are UTC). The same command runs by hand (Run workflow) to apply a
+# known SIAT correction between checks, and locally: python3 research/trade_refresh.py
+# A valid change is committed to main (Railway rebuilds the site from it); a candidate that fails validation is
+# kept on a review branch with an issue; a failed request fails the job (GitHub e-mails the failure) and only the
+# "last attempted" time in status.json changes.
+on:
+  schedule:
+    - cron: '0 4 1 1,4,7,10 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: trade-refresh
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the sources (shared refresh command)
+        id: run
+        run: |
+          set +e
+          python3 research/trade_refresh.py > "$RUNNER_TEMP/report.md"
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/report.md" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Commit the result (release or status)
+        if: steps.run.outputs.code == '0' || steps.run.outputs.code == '1'
+        run: |
+          git config user.name "trade-refresh-bot"
+          git config user.email "trade-refresh-bot@users.noreply.github.com"
+          git add research/siat/trade
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -F "$RUNNER_TEMP/report.md"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
+      - name: Hold an invalid candidate for review
+        if: steps.run.outputs.code == '20'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="trade-review-$(date -u +%Y%m%d)-$GITHUB_RUN_ID"
+          git config user.name "trade-refresh-bot"
+          git config user.email "trade-refresh-bot@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add research/siat/trade/status.json
+          git commit -F "$RUNNER_TEMP/report.md" || true
+          git push origin "$branch"
+          gh issue create --title "Foreign trade: source change held for review ($(date -u +%Y-%m-%d))" --body-file "$RUNNER_TEMP/report.md"
+      - name: Fail the job on a failed refresh
+        if: steps.run.outputs.code == '1'
+        run: exit 1
