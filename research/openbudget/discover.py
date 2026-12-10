@@ -13,8 +13,9 @@ from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 OUT = pathlib.Path("research/openbudget/discovery"); OUT.mkdir(parents=True, exist_ok=True)
-SUFFIX = "_4"
+SUFFIX = "_5"
 PAGES = [
+    "https://new.openbudget.uz/uz/initiative-budget?type=INITIATIVE",
     "https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53",
 ]
 FILTERS = {"https://new.openbudget.uz/uz/initiative-budget/active-initiatives/53": ["Toshkent viloyati", "Toshkent tumani"]}
@@ -96,12 +97,11 @@ def main():
                         visited.append({"filter": label, "error": str(e)[:300]})
                 for tab in ["1 - bosqich", "2 - bosqich", "Moderatsiya natijalari", "3 - bosqich", "4 - bosqich", "G'oliblar"]:
                     try:
-                        t_ = pg.get_by_text(tab, exact=False)
-                        if t_.count():
-                            t_.first.click(timeout=3000); time.sleep(4); visited.append({"tab": tab, "url": pg.url})
-                    except Exception:
-                        pass
-                # Follow the first two project links on a board page, as a reader would.
+                        n = pg.evaluate("""t=>{const els=[...document.querySelectorAll('button,a,div,span,li,p')].filter(e=>e.children.length<4&&(e.textContent||'').trim().startsWith(t));
+                          const el=els.sort((a,b)=>a.textContent.length-b.textContent.length)[0];if(!el)return 0;(el.closest('button,a,[role=tab],li,div[class*=step],div[class*=stage]')||el).click();return els.length}""", tab)
+                        time.sleep(4); visited.append({"tab": tab, "matches": n, "url": pg.url})
+                    except Exception as e:
+                        visited.append({"tab": tab, "error": str(e)[:200]})
                 links = [a for a in pg.eval_on_selector_all("a[href]", "els=>els.map(e=>e.href)") if "openbudget.uz" in a]
                 visited.append({"page": u, "final": pg.url, "title": pg.title(), "links": sorted(set(links))[:80],
                                 "text": pg.inner_text("body")[:1500]})
