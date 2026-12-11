@@ -1,0 +1,209 @@
+ob_district_id,ob_district,ob_region,om_district_code,om_district,district_match,winners,granted_uzs,projects_matched,projects_open,mahallas_to_review,duplicates,envelope,status,reason,map_district_status
+1,Бектемир тумани,Тошкент шаҳри,1726264,Bektemir tumani,verified_name,79,89014721942,76,3,1,0,not available,held,3 projects in 1 mahallas not matched,held
+198,Мирзо Улуғбек тумани,Тошкент шаҳри,1726269,Mirzo Ulugʻbek tumani,verified_name,174,169799224600,162,12,4,0,not available,held,12 projects in 4 mahallas not matched,held
+9,Миробод тумани,Тошкент шаҳри,1726273,Mirobod tumani,verified_name,149,126555437000,145,4,1,0,not available,held,4 projects in 1 mahallas not matched,held
+2,Олмазор тумани,Тошкент шаҳри,1726280,Olmazor tumani,verified_name,186,173107472788,182,4,2,0,not available,held,4 projects in 2 mahallas not matched,held
+200,Сергели тумани,Тошкент шаҳри,1726283,Sirgʻali tumani,verified_by_mahallas,132,117270602558,111,21,5,0,not available,held,21 projects in 5 mahallas not matched,held
+5,Учтепа тумани,Тошкент шаҳри,1726262,Uchtepa tumani,verified_name,142,130628243207,142,0,0,0,not available,live,,live
+6,Чилонзор тумани,Тошкент шаҳри,1726294,Chilonzor tumani,verified_name,185,181375013143,177,8,1,0,not available,held,8 projects in 1 mahallas not matched,held
+10,Шайхонтоҳур тумани,Тошкент шаҳри,1726277,Shayxontoxur tumani,verified_name,149,139846398163,144,5,1,0,not available,held,5 projects in 1 mahallas not matched,held
+4,Юнусобод тумани,Тошкент шаҳри,1726266,Yunusobod tumani,verified_name,205,173033287783,204,1,1,0,not available,held,1 projects in 1 mahallas not matched,held
+7,Яккасарой тумани,Тошкент шаҳри,1726287,Yakkasaroy tumani,verified_name,137,127960780601,137,0,0,0,not available,live,,live
+201,Янгиҳаёт тумани,Тошкент шаҳри,1726292,Yangihayot tumani,verified_name,162,105665409904,162,0,0,0,not available,live,,live
+3,Яшнобод тумани,Тошкент шаҳри,1726290,Yashnobod tumani,verified_name,138,157342450468,137,1,1,0,not available,held,1 projects in 1 mahallas not matched,held
+23,Амударё тумани,Қорақалпоғистон Республикаси,1735204,Amudaryo tumani,verified_name,112,136755654864,97,15,7,0,not available,held,15 projects in 7 mahallas not matched,held
+12,Беруний тумани,Қорақалпоғистон Республикаси,1735207,Beruniy tumani,verified_name,104,106080220294,80,24,10,0,not available,held,24 projects in 10 mahallas not matched,held
+209,Бўзатов тумани,Қорақалпоғистон Республикаси,1735209,Boʻzatov tumani,verified_name,59,47069942530,2,57,4,0,not available,held,57 projects in 4 mahallas not matched,held
+15,Кегейли тумани,Қорақалпоғистон Республикаси,1735212,Kegeyli tumani,verified_name,87,67820975462,75,12,2,0,not available,held,12 projects in 2 mahallas not matched,held
+24,Мўйноқ тумани,Қорақалпоғистон Республикаси,1735222,Moʻynoq tumani,verified_name,76,51176545933,14,62,10,0,not available,held,62 projects in 10 mahallas not matched,held
+17,Нукус тумани,Қорақалпоғистон Республикаси,1735225,Nukus tumani,verified_name,63,61017190168,26,37,5,0,not available,held,37 projects in 5 mahallas not matched,held
+11,Нукус шаҳри,Қорақалпоғистон Республикаси,1735401,Nukus shahri,verified_name,175,186107395226,101,74,17,0,not available,held,74 projects in 17 mahallas not matched,held
+210,Тахиатош тумани,Қорақалпоғистон Республикаси,1735228,Taxiatosh tumani,verified_name,74,61202531771,28,46,9,0,not available,held,46 projects in 9 mahallas not matched,held
+18,Тахтакўпир тумани,Қорақалпоғистон Республикаси,1735230,Taxtakoʻpir tumani,verified_name,60,55604089662,28,32,7,0,not available,held,32 projects in 7 mahallas not matched,held
+19,Тўрткўл тумани,Қорақалпоғистон Республикаси,1735233,Toʻrtkoʻl tumani,verified_name,110,117308977950,92,18,5,0,not available,held,18 projects in 5 mahallas not matched,held
+20,Хўжайли тумани,Қорақалпоғистон Республикаси,1735236,Xoʻjayli tumani,verified_name,83,84608316804,58,25,9,0,not available,held,25 projects in 9 mahallas not matched,held
+21,Чимбой тумани,Қорақалпоғистон Республикаси,1735240,Chimboy tumani,verified_name,95,83789482082,61,34,7,0,not available,held,34 projects in 7 mahallas not matched,held
+25,Шуманай тумани,Қорақалпоғистон Республикаси,1735243,Shumanay tumani,verified_name,75,60025151406,67,8,2,0,not available,held,8 projects in 2 mahallas not matched,held
+22,Элликқалъа тумани,Қорақалпоғистон Республикаси,1735250,Yellikkala tumani,verified_by_mahallas,86,104205653814,62,24,5,0,not available,held,24 projects in 5 mahallas not matched,held
+13,Қонликўл тумани,Қорақалпоғистон Республикаси,1735218,Qanlikoʻl tumani,unmatched,63,56107018766,0,63,0,0,not available,held,district match: unmatched,held
+14,Қораўзак тумани,Қорақалпоғистон Республикаси,1735211,Qoraoʻzak tumani,verified_name,65,58324358761,40,25,6,0,not available,held,25 projects in 6 mahallas not matched,held
+16,Қўнғирот тумани,Қорақалпоғистон Республикаси,1735215,Qoʻngʻirot tumani,verified_name,94,104831783556,53,41,19,0,not available,held,41 projects in 19 mahallas not matched,held
+29,Андижон тумани,Андижон вилояти,1703203,Andijon tumani,verified_name,151,185615750008,140,11,3,0,not available,held,11 projects in 3 mahallas not matched,held
+26,Андижон шаҳри,Андижон вилояти,1703401,Andijon shahri,verified_name,208,219919195244,206,2,1,0,not available,held,2 projects in 1 mahallas not matched,held
+39,Асака тумани,Андижон вилояти,1703224,Asaka tumani,verified_name,188,214854193695,167,21,6,0,not available,held,21 projects in 6 mahallas not matched,held
+30,Балиқчи тумани,Андижон вилояти,1703206,Baliqchi tumani,verified_name,117,139977681041,100,17,8,0,not available,held,17 projects in 8 mahallas not matched,held
+32,Булоқбоши тумани,Андижон вилояти,1703210,Buloqboshi tumani,verified_name,81,102633297086,78,3,1,0,not available,held,3 projects in 1 mahallas not matched,held
+31,Бўстон тумани,Андижон вилояти,1703209,Boʻston tumani,verified_name,74,71464276143,64,10,3,0,not available,held,10 projects in 3 mahallas not matched,held
+40,Жалақудуқ тумани,Андижон вилояти,1703211,Jalaquduq tumani,verified_name,103,129866290053,90,13,8,0,not available,held,13 projects in 8 mahallas not matched,held
+33,Избоскан тумани,Андижон вилояти,1703214,Izboskan tumani,verified_name,130,145581989621,117,13,3,0,not available,held,13 projects in 3 mahallas not matched,held
+35,Марҳамат тумани,Андижон вилояти,1703227,Marxamat tumani,verified_name,113,130464817809,107,6,2,0,not available,held,6 projects in 2 mahallas not matched,held
+28,Олтинкўл тумани,Андижон вилояти,1703202,Oltinkoʻl tumani,verified_name,128,139388886925,113,15,6,0,not available,held,15 projects in 6 mahallas not matched,held
+36,Пахтаобод тумани,Андижон вилояти,1703232,Paxtaobod tumani,verified_name,128,144398165062,128,0,0,0,not available,live,,live
+37,Улуғнор тумани,Андижон вилояти,1703217,Ulugʻnor tumani,verified_name,80,71979380164,80,0,0,0,not available,live,,live
+27,Хонобод шаҳри,Андижон вилояти,1703408,Xonobod shahri,verified_name,64,55113573239,58,6,2,0,not available,held,6 projects in 2 mahallas not matched,held
+38,Хўжаобод тумани,Андижон вилояти,1703236,Xoʻjaobod tumani,verified_name,77,98523226468,77,0,0,0,not available,live,,live
+41,Шаҳрихон тумани,Андижон вилояти,1703230,Shaxrixon tumani,verified_name,162,192221278535,135,27,8,0,not available,held,27 projects in 8 mahallas not matched,held
+34,Қўрғонтепа тумани,Андижон вилояти,1703220,Qoʻrgʻontepa tumani,verified_name,113,147235356001,87,26,12,0,not available,held,26 projects in 12 mahallas not matched,held
+43,Арнасой тумани,Жиззах вилояти,1708201,Arnasoy tumani,verified_name,75,59331821022,46,29,3,0,not available,held,29 projects in 3 mahallas not matched,held
+44,Бахмал тумани,Жиззах вилояти,1708204,Baxmal tumani,verified_name,96,107935238462,94,2,1,0,not available,held,2 projects in 1 mahallas not matched,held
+54,Дўстлик тумани,Жиззах вилояти,1708215,Doʻstlik tumani,verified_name,97,64933006903,76,21,1,0,not available,held,21 projects in 1 mahallas not matched,held
+42,Жиззах шаҳри,Жиззах вилояти,1708401,Jizzax shahri,verified_name,121,139267471654,112,9,3,0,not available,held,9 projects in 3 mahallas not matched,held
+48,Зарбдор тумани,Жиззах вилояти,1708220,Zarbdor tumani,verified_name,62,74174780725,57,5,1,0,not available,held,5 projects in 1 mahallas not matched,held
+49,Зафаробод тумани,Жиззах вилояти,1708225,Zafarobod tumani,verified_name,68,63047900255,68,0,0,0,not available,live,,live
+47,Зомин тумани,Жиззах вилояти,1708218,Zomin tumani,verified_name,90,110070213980,89,1,1,0,not available,held,1 projects in 1 mahallas not matched,held
+50,Мирзачўл тумани,Жиззах вилояти,1708223,Mirzachoʻl tumani,verified_name,68,63334353216,59,9,1,0,not available,held,9 projects in 1 mahallas not matched,held
+51,Пахтакор тумани,Жиззах вилояти,1708228,Paxtakor tumani,verified_name,64,74279739660,64,0,0,0,not available,live,,live
+52,Фориш тумани,Жиззах вилояти,1708235,Forish tumani,verified_name,71,85969032021,71,0,0,0,not available,live,,live
+205,Шароф Рашидов тумани,Жиззах вилояти,1708212,Sharof Rashidov tumani,verified_name,130,165087239985,127,3,3,0,not available,held,3 projects in 3 mahallas not matched,held
+53,Янгиобод тумани,Жиззах вилояти,1708237,Yangiobod tumani,verified_name,58,52226738947,58,0,0,0,not available,live,,live
+45,Ғаллаорол тумани,Жиззах вилояти,1708209,Gʻallaorol tumani,verified_name,97,121609148726,97,0,0,0,not available,live,,live
+57,Деҳқонобод тумани,Қашқадарё вилояти,1710212,Dehqonobod tumani,verified_name,95,114596822634,94,1,1,0,not available,held,1 projects in 1 mahallas not matched,held
+60,Касби тумани,Қашқадарё вилояти,1710237,Kasbi tumani,verified_name,122,128846692064,119,3,2,0,not available,held,3 projects in 2 mahallas not matched,held
+61,Китоб тумани,Қашқадарё вилояти,1710232,Kitob tumani,verified_name,140,157189020329,140,0,0,0,not available,live,,live
+68,Косон тумани,Қашқадарё вилояти,1710229,Koson tumani,verified_name,151,172857126434,142,9,5,0,not available,held,9 projects in 5 mahallas not matched,held
+214,Кўкдала тумани,Қашқадарё вилояти,1710240,Koʻkdala tumani,verified_name,83,110870689182,83,0,0,0,not available,live,,live
+62,Миришкор тумани,Қашқадарё вилояти,1710233,Mirishkor tumani,verified_name,91,99895522595,87,4,1,0,not available,held,4 projects in 1 mahallas not matched,held
+63,Муборак тумани,Қашқадарё вилояти,1710234,Muborak tumani,verified_name,77,79202581105,71,6,2,0,not available,held,6 projects in 2 mahallas not matched,held
+64,Нишон тумани,Қашқадарё вилояти,1710235,Nishon tumani,verified_name,112,102604649375,112,0,0,0,not available,live,,live
+65,Чироқчи тумани,Қашқадарё вилояти,1710242,Chiroqchi tumani,verified_name,125,161504307110,117,8,4,0,not available,held,8 projects in 4 mahallas not matched,held
+66,Шаҳрисабз тумани,Қашқадарё вилояти,1710245,Shahrisabz tumani,verified_name,133,156288481550,133,0,0,0,not available,live,,live
+67,Шаҳрисабз шаҳри,Қашқадарё вилояти,1710405,Shahrisabz shahri,verified_name,90,105223521675,80,10,2,0,not available,held,10 projects in 2 mahallas not matched,held
+69,Яккабоғ тумани,Қашқадарё вилояти,1710250,Yakkabogʻ tumani,verified_name,157,187961352078,139,18,6,0,not available,held,18 projects in 6 mahallas not matched,held
+56,Ғузор тумани,Қашқадарё вилояти,1710207,Gʻuzor tumani,verified_name,113,139212224388,100,13,4,0,not available,held,13 projects in 4 mahallas not matched,held
+58,Қамаши тумани,Қашқадарё вилояти,1710220,Qamashi tumani,verified_name,130,167120280080,123,7,3,0,not available,held,7 projects in 3 mahallas not matched,held
+59,Қарши тумани,Қашқадарё вилояти,1710224,Qarshi tumani,verified_name,157,153463119821,156,1,1,0,not available,held,1 projects in 1 mahallas not matched,held
+55,Қарши шаҳри,Қашқадарё вилояти,1710401,Qarshi shahri,verified_name,139,155382348079,124,15,3,0,not available,held,15 projects in 3 mahallas not matched,held
+71,Зарафшон шаҳри,Навоий вилояти,1712408,Zarafshon shahri,verified_name,118,82841766405,118,0,0,0,not available,live,,live
+74,Кармана тумани,Навоий вилояти,1712234,Karmana tumani,verified_name,97,98675307060,92,5,2,0,not available,held,5 projects in 2 mahallas not matched,held
+73,Конимех тумани,Навоий вилояти,1712211,Konimex tumani,verified_name,65,62928848475,57,8,3,0,not available,held,8 projects in 3 mahallas not matched,held
+76,Навбаҳор тумани,Навоий вилояти,1712230,Navbahor tumani,verified_name,120,109314199198,100,20,3,0,not available,held,20 projects in 3 mahallas not matched,held
+72,Навоий шаҳри,Навоий вилояти,1712401,Navoiy shahri,verified_name,152,140215697535,152,0,0,0,not available,live,,live
+77,Нурота тумани,Навоий вилояти,1712238,Nurota tumani,verified_name,82,80035771045,80,2,2,0,not available,held,2 projects in 2 mahallas not matched,held
+78,Томди тумани,Навоий вилояти,1712244,Tomdi tumani,verified_name,72,52704231429,58,14,2,0,not available,held,14 projects in 2 mahallas not matched,held
+79,Учқудуқ тумани,Навоий вилояти,1712248,Uchquduq tumani,verified_name,98,63108072894,98,0,0,0,not available,live,,live
+80,Хатирчи тумани,Навоий вилояти,1712251,Xatirchi tumani,verified_name,168,141682790048,168,0,0,0,not available,live,,live
+70,Ғозғон шаҳри,Навоий вилояти,1712412,Gʻozgʻon shahri,verified_name,55,42766053049,55,0,0,0,not available,live,,live
+75,Қизилтепа тумани,Навоий вилояти,1712216,Qiziltepa tumani,verified_name,121,112123037545,121,0,0,0,not available,live,,live
+213,Давлатобод тумани,Наманган вилояти,1714401+1714212,Namangan shahri; Namangan tumani,verified_by_mahallas,103,100720550534,101,2,2,0,not available,held,2 projects in 2 mahallas not matched,held
+83,Косонсой тумани,Наманган вилояти,1714207,Kosonsoy tumani,verified_name,134,150702316198,129,5,1,0,not available,held,5 projects in 1 mahallas not matched,held
+85,Мингбулоқ тумани,Наманган вилояти,1714204,Mingbuloq tumani,verified_name,109,112527537584,105,4,3,0,not available,held,4 projects in 3 mahallas not matched,held
+86,Наманган тумани,Наманган вилояти,1714401+1714212,Namangan shahri; Namangan tumani,verified_name,157,126696389428,137,20,8,0,not available,held,20 projects in 8 mahallas not matched,held
+82,Наманган шаҳри,Наманган вилояти,1714401+1714212,Namangan shahri; Namangan tumani,verified_name,269,247223321248,248,21,6,0,not available,held,21 projects in 6 mahallas not matched,held
+88,Норин тумани,Наманган вилояти,1714216,Norin tumani,verified_name,129,138388741619,124,5,3,0,not available,held,5 projects in 3 mahallas not matched,held
+90,Поп тумани,Наманган вилояти,1714219,Pop tumani,verified_name,157,200339447291,152,5,2,0,not available,held,5 projects in 2 mahallas not matched,held
+92,Тўрақўрғон тумани,Наманган вилояти,1714224,Toʻraqoʻrgʻon tumani,verified_name,180,159087118422,170,10,6,0,not available,held,10 projects in 6 mahallas not matched,held
+89,Уйчи тумани,Наманган вилояти,1714229,Uychi tumani,verified_name,130,147360191560,128,2,2,0,not available,held,2 projects in 2 mahallas not matched,held
+87,Учқўрғон тумани,Наманган вилояти,1714234,Uchqoʻrgʻon tumani,verified_name,131,150564181734,122,9,4,0,not available,held,9 projects in 4 mahallas not matched,held
+91,Чортоқ тумани,Наманган вилояти,1714236,Chortoq tumani,verified_name,124,130659907382,97,27,4,0,not available,held,27 projects in 4 mahallas not matched,held
+84,Чуст тумани,Наманган вилояти,1714237,Chust tumani,verified_name,180,173603356497,166,14,5,0,not available,held,14 projects in 5 mahallas not matched,held
+212,Янги Наманган тумани,Наманган вилояти,1714401+1714212,Namangan shahri; Namangan tumani,verified_by_mahallas,83,75683960107,82,1,1,0,not available,held,1 projects in 1 mahallas not matched,held
+81,Янгиқўрғон тумани,Наманган вилояти,1714242,Yangiqoʻrgʻon tumani,verified_name,157,185182874570,141,16,4,0,not available,held,16 projects in 4 mahallas not matched,held
+107,Булунғур тумани,Самарқанд вилояти,1718206,Bulungʻur tumani,verified_name,128,149729569842,118,10,3,0,not available,held,10 projects in 3 mahallas not matched,held
+101,Жомбой тумани,Самарқанд вилояти,1718209,Jomboy tumani,verified_name,96,121697015636,91,5,1,0,not available,held,5 projects in 1 mahallas not matched,held
+100,Иштихон тумани,Самарқанд вилояти,1718212,Ishtixon tumani,verified_name,145,167154362103,141,4,2,0,not available,held,4 projects in 2 mahallas not matched,held
+106,Каттақўрғон тумани,Самарқанд вилояти,1718215,Kattaqoʻrgʻon tumani,verified_name,162,187431472217,157,5,2,0,not available,held,5 projects in 2 mahallas not matched,held
+108,Каттақўрғон шаҳри,Самарқанд вилояти,1718406,Kattaqoʻrgʻon shahar,verified_name,145,87620438958,137,8,2,0,not available,held,8 projects in 2 mahallas not matched,held
+98,Нарпай тумани,Самарқанд вилояти,1718218,Narpay tumani,verified_name,126,145840516178,121,5,3,0,not available,held,5 projects in 3 mahallas not matched,held
+97,Нуробод тумани,Самарқанд вилояти,1718235,Nurobod tumani,verified_name,115,145013539164,110,5,1,0,not available,held,5 projects in 1 mahallas not matched,held
+102,Оқдарё тумани,Самарқанд вилояти,1718203,Oqdaryo tumani,verified_name,87,104125350829,80,7,2,0,not available,held,7 projects in 2 mahallas not matched,held
+105,Пайариқ тумани,Самарқанд вилояти,1718224,Payariq tumani,verified_name,147,173371806062,147,0,0,0,not available,live,,live
+96,Пастдарғом тумани,Самарқанд вилояти,1718227,Pastdargʻom tumani,verified_name,171,211465751735,164,7,4,0,not available,held,7 projects in 4 mahallas not matched,held
+95,Пахтачи тумани,Самарқанд вилояти,1718230,Paxtachi tumani,verified_name,114,121882733285,113,1,1,0,not available,held,1 projects in 1 mahallas not matched,held
+104,Самарқанд тумани,Самарқанд вилояти,1718233,Samarqand tumani,verified_name,167,180817975920,144,23,4,0,not available,held,23 projects in 4 mahallas not matched,held
+103,Самарқанд шаҳри,Самарқанд вилояти,1718401,Samarqand shahri,verified_name,285,300097287472,244,41,19,0,not available,held,41 projects in 19 mahallas not matched,held
+94,Тойлоқ тумани,Самарқанд вилояти,1718238,Tayloq tumani,verified_by_mahallas,128,134772147700,128,0,0,0,not available,live,,live
+93,Ургут тумани,Самарқанд вилояти,1718236,Urgut tumani,verified_name,198,248428613175,194,4,1,0,not available,held,4 projects in 1 mahallas not matched,held
+99,Қўшрабод тумани,Самарқанд вилояти,1718216,Qoʻshrabot tumani,verified_by_mahallas,93,119154718961,61,32,6,0,not available,held,32 projects in 6 mahallas not matched,held
+122,Ангор тумани,Сурхондарё вилояти,1722202,Angor tumani,verified_name,103,106600562408,87,16,7,0,not available,held,16 projects in 7 mahallas not matched,held
+207,Бандихон тумани,Сурхондарё вилояти,1722203,Bandixon tumani,verified_name,71,75324863735,65,6,3,0,not available,held,6 projects in 3 mahallas not matched,held
+118,Бойсун тумани,Сурхондарё вилояти,1722204,Boysun tumani,verified_name,97,88918268287,85,12,6,0,not available,held,12 projects in 6 mahallas not matched,held
+117,Денов тумани,Сурхондарё вилояти,1722210,Denov tumani,verified_name,192,233736852531,184,8,5,0,not available,held,8 projects in 5 mahallas not matched,held
+116,Жарқўрғон тумани,Сурхондарё вилояти,1722212,Jarqoʻrgʻon tumani,verified_name,119,143241988212,108,11,4,0,not available,held,11 projects in 4 mahallas not matched,held
+113,Музработ тумани,Сурхондарё вилояти,1722207,Muzrabot tumani,verified_name,92,98817746087,91,1,1,0,not available,held,1 projects in 1 mahallas not matched,held
+119,Олтинсой тумани,Сурхондарё вилояти,1722201,Oltinsoy tumani,verified_name,151,156809951575,139,12,4,0,not available,held,12 projects in 4 mahallas not matched,held
+121,Сариосиё тумани,Сурхондарё вилояти,1722217,Sariosiyo tumani,verified_name,135,150254865421,113,22,9,0,not available,held,22 projects in 9 mahallas not matched,held
+112,Термиз тумани,Сурхондарё вилояти,1722220,Termiz tumani,verified_name,85,82744562209,80,5,3,0,not available,held,5 projects in 3 mahallas not matched,held
+120,Термиз шаҳри,Сурхондарё вилояти,1722401,Termiz shahri,verified_name,126,121616119045,119,7,3,0,not available,held,7 projects in 3 mahallas not matched,held
+111,Узун тумани,Сурхондарё вилояти,1722221,Uzun tumani,verified_name,118,112900067789,114,4,1,0,not available,held,4 projects in 1 mahallas not matched,held
+110,Шеробод тумани,Сурхондарё вилояти,1722223,Sherobod tumani,verified_name,121,139031265000,121,0,0,0,not available,live,,live
+109,Шўрчи тумани,Сурхондарё вилояти,1722226,Shoʻrchi tumani,verified_name,115,134099301138,111,4,3,0,not available,held,4 projects in 3 mahallas not matched,held
+115,Қизириқ тумани,Сурхондарё вилояти,1722215,Qiziriq tumani,verified_name,80,89181216494,77,3,1,0,not available,held,3 projects in 1 mahallas not matched,held
+114,Қумқўрғон тумани,Сурхондарё вилояти,1722214,Qumqoʻrgʻon tumani,verified_name,121,140041650546,111,10,4,0,not available,held,10 projects in 4 mahallas not matched,held
+128,Боёвут тумани,Сирдарё вилояти,1724212,Boyovut tumani,verified_name,87,95903183084,74,13,4,0,not available,held,13 projects in 4 mahallas not matched,held
+127,Гулистон тумани,Сирдарё вилояти,1724220,Guliston tumani,verified_name,77,62434199121,70,7,2,0,not available,held,7 projects in 2 mahallas not matched,held
+133,Гулистон шаҳри,Сирдарё вилояти,1724401,Guliston shahri,verified_name,110,74824255180,110,0,0,0,not available,live,,live
+126,Мирзаобод тумани,Сирдарё вилояти,1724228,Mirzaobod tumani,verified_name,93,52403758808,84,9,2,0,not available,held,9 projects in 2 mahallas not matched,held
+129,Оқолтин тумани,Сирдарё вилояти,1724206,Oqoltin tumani,verified_name,67,50250120659,61,6,1,0,not available,held,6 projects in 1 mahallas not matched,held
+132,Сайхунобод тумани,Сирдарё вилояти,1724216,Sayxunobod tumani,verified_name,78,53335641599,78,0,0,0,not available,live,,live
+125,Сардоба тумани,Сирдарё вилояти,1724226,Sardoba tumani,verified_name,79,54492881793,79,0,0,0,not available,live,,live
+124,Сирдарё тумани,Сирдарё вилояти,1724231,Sirdaryo tumani,verified_name,168,78449702301,168,0,0,0,not available,live,,live
+123,Ховос тумани,Сирдарё вилояти,1724235,Xovos tumani,verified_name,97,69453543961,86,11,2,0,not available,held,11 projects in 2 mahallas not matched,held
+131,Ширин шаҳри,Сирдарё вилояти,1724410,Shirin shahri,verified_name,100,39556890615,77,23,1,0,not available,held,23 projects in 1 mahallas not matched,held
+130,Янгиер шаҳри,Сирдарё вилояти,1724413,Yangiyer shahri,verified_by_mahallas,123,47520435018,63,60,4,0,not available,held,60 projects in 4 mahallas not matched,held
+140,Ёзёвон тумани,Фарғона вилояти,1730242,Yozyovon tumani,verified_name,101,97351650525,98,3,1,0,not available,held,3 projects in 1 mahallas not matched,held
+144,Ўзбекистон тумани,Фарғона вилояти,1730230,Oʻzbekiston tumani,verified_name,171,206627347166,140,31,12,0,not available,held,31 projects in 12 mahallas not matched,held
+134,Бешариқ тумани,Фарғона вилояти,1730215,Beshariq tumani,verified_name,133,149816919218,118,15,4,0,not available,held,15 projects in 4 mahallas not matched,held
+135,Боғдод тумани,Фарғона вилояти,1730209,Bogʻdod tumani,verified_name,156,182767822437,138,18,4,0,not available,held,18 projects in 4 mahallas not matched,held
+151,Бувайда тумани,Фарғона вилояти,1730212,Buvayda tumani,verified_name,131,151406966943,127,4,1,0,not available,held,4 projects in 1 mahallas not matched,held
+150,Данғара тумани,Фарғона вилояти,1730236,Dangʻara tumani,verified_name,114,135712933559,104,10,3,0,not available,held,10 projects in 3 mahallas not matched,held
+138,Марғилон шаҳри,Фарғона вилояти,1730412,Margʻilon shahri,verified_name,156,146750695527,139,17,5,0,not available,held,17 projects in 5 mahallas not matched,held
+136,Олтиариқ тумани,Фарғона вилояти,1730203,Oltiariq tumani,verified_name,129,162513663123,129,0,0,0,not available,live,,live
+147,Риштон тумани,Фарғона вилояти,1730224,Rishton tumani,verified_name,139,167141407393,126,13,6,0,not available,held,13 projects in 6 mahallas not matched,held
+146,Сўх тумани,Фарғона вилояти,1730226,Soʻx tumani,verified_name,63,71662213344,63,0,0,0,not available,live,,live
+145,Тошлоқ тумани,Фарғона вилояти,1730227,Toshloq tumani,verified_name,125,140099230054,123,2,1,0,not available,held,2 projects in 1 mahallas not matched,held
+143,Учкўприк тумани,Фарғона вилояти,1730221,Uchkoʻprik tumani,verified_name,129,156843183604,122,7,2,0,not available,held,7 projects in 2 mahallas not matched,held
+142,Фарғона тумани,Фарғона вилояти,1730233,Fargʻona tumani,verified_name,140,163337651948,137,3,2,0,not available,held,3 projects in 2 mahallas not matched,held
+137,Фарғона шаҳри,Фарғона вилояти,1730401,Fargʻona shahri,verified_name,233,204943019681,229,4,2,0,not available,held,4 projects in 2 mahallas not matched,held
+141,Фурқат тумани,Фарғона вилояти,1730238,Furqat tumani,verified_name,102,109357310525,102,0,0,0,not available,live,,live
+149,Қува тумани,Фарғона вилояти,1730218,Quva tumani,verified_name,151,185679487493,142,9,2,0,not available,held,9 projects in 2 mahallas not matched,held
+152,Қувасой шаҳри,Фарғона вилояти,1730408,Quvasoy shahri,verified_name,98,113376831896,86,12,4,0,not available,held,12 projects in 4 mahallas not matched,held
+148,Қўштепа тумани,Фарғона вилояти,1730206,Qoʻshtepa tumani,verified_name,140,156162020528,137,3,2,0,not available,held,3 projects in 2 mahallas not matched,held
+139,Қўқон шаҳри,Фарғона вилояти,1730405,Qoʻqon shahri,verified_name,172,191246271706,147,25,6,0,not available,held,25 projects in 6 mahallas not matched,held
+162,Боғот тумани,Хоразм вилояти,1733204,Bogʻot tumani,verified_name,104,105055612358,104,0,0,0,not available,live,,live
+161,Гурлан тумани,Хоразм вилояти,1733208,Gurlan tumani,verified_name,120,119815196977,120,0,0,0,not available,live,,live
+206,Тупроққалъа тумани,Хоразм вилояти,1733221,Tuproqqalʼa tumani,verified_name,59,69175206660,46,13,2,0,not available,held,13 projects in 2 mahallas not matched,held
+159,Урганч тумани,Хоразм вилояти,1733217,Urganch tumani,verified_name,139,129216440982,134,5,4,0,not available,held,5 projects in 4 mahallas not matched,held
+163,Урганч шаҳри,Хоразм вилояти,1733401,Urganch shahri,verified_name,144,129485671180,134,10,3,0,not available,held,10 projects in 3 mahallas not matched,held
+156,Хива тумани,Хоразм вилояти,1733226,Xiva tumani,verified_name,102,98205702458,99,3,2,0,not available,held,3 projects in 2 mahallas not matched,held
+204,Хива шаҳри,Хоразм вилояти,1733406,Xiva shahri,verified_name,81,75656294651,71,10,2,0,not available,held,10 projects in 2 mahallas not matched,held
+157,Хонқа тумани,Хоразм вилояти,1733223,Xonqa tumani,verified_name,143,116479662586,140,3,1,0,not available,held,3 projects in 1 mahallas not matched,held
+155,Шовот тумани,Хоразм вилояти,1733230,Shovot tumani,verified_name,133,132635859805,128,5,2,0,not available,held,5 projects in 2 mahallas not matched,held
+154,Янгиариқ тумани,Хоразм вилояти,1733233,Yangiariq tumani,verified_name,115,101484868387,93,22,3,0,not available,held,22 projects in 3 mahallas not matched,held
+153,Янгибозор тумани,Хоразм вилояти,1733236,Yangibozor tumani,verified_name,87,77077664900,87,0,0,0,not available,live,,live
+160,Қўшкўпир тумани,Хоразм вилояти,1733212,Qoʻshkoʻpir tumani,verified_name,136,138178440530,127,9,4,0,not available,held,9 projects in 4 mahallas not matched,held
+158,Ҳазорасп тумани,Хоразм вилояти,1733220,Xazorasp tumani,verified_name,112,123939274428,106,6,3,0,not available,held,6 projects in 3 mahallas not matched,held
+171,Бухоро тумани,Бухоро вилояти,1706207,Buxoro tumani,verified_name,115,106225557125,106,9,2,0,not available,held,9 projects in 2 mahallas not matched,held
+176,Бухоро шаҳри,Бухоро вилояти,1706401,Buxoro shahri,verified_name,210,198719851962,105,105,27,0,not available,held,105 projects in 27 mahallas not matched,held
+170,Вобкент тумани,Бухоро вилояти,1706212,Vobkent tumani,verified_name,111,109325114703,101,10,4,0,not available,held,10 projects in 4 mahallas not matched,held
+168,Жондор тумани,Бухоро вилояти,1706246,Jondor tumani,verified_name,113,133276992983,110,3,1,0,not available,held,3 projects in 1 mahallas not matched,held
+167,Когон тумани,Бухоро вилояти,1706219,Kogon tumani,verified_name,88,71167611305,86,2,1,0,not available,held,2 projects in 1 mahallas not matched,held
+175,Когон шаҳри,Бухоро вилояти,1706403,Kogon shahri,verified_name,106,62530159314,65,41,4,0,not available,held,41 projects in 4 mahallas not matched,held
+172,Олот тумани,Бухоро вилояти,1706204,Olot tumani,verified_name,87,103648311847,83,4,2,0,not available,held,4 projects in 2 mahallas not matched,held
+174,Пешку тумани,Бухоро вилояти,1706240,Peshku tumani,verified_name,99,94937691817,88,11,3,0,not available,held,11 projects in 3 mahallas not matched,held
+164,Ромитан тумани,Бухоро вилояти,1706242,Romitan tumani,verified_name,134,123402687310,132,2,1,0,not available,held,2 projects in 1 mahallas not matched,held
+173,Шофиркон тумани,Бухоро вилояти,1706258,Shofirkon tumani,verified_name,129,142029983759,117,12,3,0,not available,held,12 projects in 3 mahallas not matched,held
+169,Ғиждувон тумани,Бухоро вилояти,1706215,Gʻijduvon tumani,verified_name,216,224408327177,197,19,5,0,not available,held,19 projects in 5 mahallas not matched,held
+166,Қоракўл тумани,Бухоро вилояти,1706230,Qorakoʻl tumani,verified_name,130,125106817349,120,10,2,0,not available,held,10 projects in 2 mahallas not matched,held
+165,Қоровулбозор тумани,Бухоро вилояти,1706232,Qorovulbozor tumani,verified_name,88,60160389689,88,0,0,0,not available,live,,live
+190,Ўртачирчиқ тумани,Тошкент вилояти,1727253,Oʻrtachirchiq tumani,verified_name,77,89609691902,70,7,2,0,not available,held,7 projects in 2 mahallas not matched,held
+180,Ангрен шаҳри,Тошкент вилояти,1727407,Angren shahri,verified_name,152,138568045692,138,14,3,0,not available,held,14 projects in 3 mahallas not matched,held
+184,Бекобод тумани,Тошкент вилояти,1727220,Bekobod tumani,verified_name,101,115632547891,101,0,0,0,not available,live,,live
+181,Бекобод шаҳри,Тошкент вилояти,1727413,Bekobod shahri,verified_name,126,94446811392,117,9,3,0,not available,held,9 projects in 3 mahallas not matched,held
+185,Бўка тумани,Тошкент вилояти,1727228,Boʻka tumani,verified_name,90,106819855068,78,12,2,0,not available,held,12 projects in 2 mahallas not matched,held
+195,Бўстонлиқ тумани,Тошкент вилояти,1727224,Boʻstonliq tumani,verified_name,131,130337741436,111,20,7,0,not available,held,20 projects in 7 mahallas not matched,held
+196,Зангиота тумани,Тошкент вилояти,1727237,Zangiota tumani,verified_name,107,126443168194,106,1,1,0,not available,held,1 projects in 1 mahallas not matched,held
+203,Нурафшон шаҳри,Тошкент вилояти,1727401,Nurafshon shahri,verified_name,116,87330843043,97,19,2,0,not available,held,19 projects in 2 mahallas not matched,held
+178,Олмалиқ шаҳри,Тошкент вилояти,1727404,Olmaliq shahri,verified_name,144,115419300912,131,13,5,0,not available,held,13 projects in 5 mahallas not matched,held
+182,Оққўрғон тумани,Тошкент вилояти,1727206,Oqqoʻrgʻon tumani,verified_name,81,91437261541,77,4,2,0,not available,held,4 projects in 2 mahallas not matched,held
+183,Оҳангарон тумани,Тошкент вилояти,1727212,Ohangaron tumani,verified_name,88,108738373833,83,5,1,0,not available,held,5 projects in 1 mahallas not matched,held
+179,Оҳангарон шаҳри,Тошкент вилояти,1727415,Ohangaron shahri,verified_name,99,68790749932,90,9,1,0,not available,held,9 projects in 1 mahallas not matched,held
+188,Паркент тумани,Тошкент вилояти,1727249,Parkent tumani,verified_name,107,133755605588,103,4,3,0,not available,held,4 projects in 3 mahallas not matched,held
+189,Пискент тумани,Тошкент вилояти,1727250,Piskent tumani,verified_name,93,109407432044,90,3,1,0,not available,held,3 projects in 1 mahallas not matched,held
+197,Тошкент тумани,Тошкент вилояти,1727265,Toshkent tumani,verified_name,103,127629644985,103,0,0,0,not available,live,,live
+191,Чиноз тумани,Тошкент вилояти,1727256,Chinoz tumani,verified_name,118,107132950175,109,9,2,0,not available,held,9 projects in 2 mahallas not matched,held
+194,Чирчиқ шаҳри,Тошкент вилояти,1727419,Chirchiq shahri,verified_name,141,131307223125,134,7,2,0,not available,held,7 projects in 2 mahallas not matched,held
+192,Юқоричирчиқ тумани,Тошкент вилояти,1727239,Yuqorichirchiq tumani,verified_name,93,114042446614,80,13,8,0,not available,held,13 projects in 8 mahallas not matched,held
+193,Янгийўл тумани,Тошкент вилояти,1727259,Yangiyoʻl tumani,verified_name,106,116173414352,89,17,10,0,not available,held,17 projects in 10 mahallas not matched,held
+202,Янгийўл шаҳри,Тошкент вилояти,1727424,Yangiyoʻlshahri,verified_name,109,73498093777,89,20,4,0,not available,held,20 projects in 4 mahallas not matched,held
+186,Қибрай тумани,Тошкент вилояти,1727248,Qibray tumani,verified_name,124,136255745790,109,15,5,0,not available,held,15 projects in 5 mahallas not matched,held
+187,Қуйичирчиқ тумани,Тошкент вилояти,1727233,Quyichirchiq tumani,verified_name,90,100786939461,83,7,2,0,not available,held,7 projects in 2 mahallas not matched,held

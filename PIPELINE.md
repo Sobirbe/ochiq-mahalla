@@ -181,6 +181,18 @@ data on the `openbudget-data` branch, one request per second, personal and banki
 `prepare_budget.py` builds `web/atlas/budget/coverage.json` and one file per collected district; the mahalla profile
 loads `web/budget.js`, which shows granted, paid, project status and monitoring for the selected mahalla, with
 separate states for "district not collected", "not in the Open Budget list", "match not verified" and "no winning
-project" (losing initiatives are not published, so participation is unknown). Only the pilot district is collected
-for the site so far; `smoke.py` checks that every collected project is either on a verified mahalla or listed as
-unassigned.
+project" (losing initiatives are not published, so participation is unknown).
+
+Nationwide rollout (`national_match.py`, run on the collection from the `openbudget-data` branch, outputs committed to
+main through a reviewed PR): Open Budget districts are matched to SOATO districts by region and name
+(`openbudget_district_map.csv`; confirmations by a person in `district_map_manual.csv`), mahallas are matched inside
+each district with the pilot rules (`crosswalk_manual.csv` for confirmations), and each district is checked: verified
+district match, every winning project on a one-to-one verified mahalla, no duplicate IDs, at least one winner, and,
+where the official envelope is published, deputies' winners equal to the quota and the other winners within the
+general envelope. Districts that pass are "live" (`openbudget_district_status.csv`); the rest are "held" with the
+reason, their open items in `openbudget_review.csv`, and the profile says the district is being checked, with no
+figures. `published/` holds gzipped copies of the official lists the build reads. Project status, contracts and
+payments arrive in stages as the collector works through the details; the profile says how many are collected so
+far and never reads a missing status as zero. Tests: `research/test_openbudget_national.py`. `smoke.py` checks that
+held districts have no figures, every live project is on a verified mahalla or listed as unassigned, and each district
+file stays under 250 kB compressed. Without `published/`, the build falls back to the pilot.

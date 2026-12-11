@@ -1,10 +1,13 @@
 """Tashabbusli budjet (Open Budget) files for the mahalla profile: web/atlas/budget/coverage.json and one file per
 collected district, web/atlas/budget/<district>.json.
 
-Input: research/openbudget/pilot/ (official records of winning initiatives, execution chronology, monitoring
-visits; see research/openbudget/OPENBUDGET_DATA_DICTIONARY.md) and research/openbudget/openbudget_mahalla_crosswalk.csv.
-Only crosswalk rows with method "verified_name" attach projects to a mahalla; every other project of the district
-is kept in "unassigned" with the reason, so district figures still add up. Amounts stay in so'm as published;
+Input, nationwide: research/openbudget/published/ (official lists of winning initiatives and, as collection proceeds,
+their details, execution chronology and monitoring visits; written by research/openbudget/national_match.py) with
+openbudget_district_status.csv: only districts that passed every check ("live") get a file; held districts are listed
+in coverage.json with their status so the profile can say so. Before the national files exist, the pilot
+(research/openbudget/pilot/, Toshkent tumani) is used. See research/openbudget/OPENBUDGET_DATA_DICTIONARY.md.
+Only crosswalk rows verified by name or confirmed by a person attach projects to a mahalla; every other project of
+the district is kept in "unassigned" with the reason, so district figures still add up. Amounts stay in so'm as published;
 missing values stay null. Nothing is invented: no coordinates, shares or statuses beyond the official fields.
 """
 import csv
@@ -41,58 +44,128 @@ def load(name):
         return list(csv.DictReader(f))
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    projects = load("pilot/projects.csv")
-    if not projects:
-        (OUT / "coverage.json").write_text(json.dumps({"districts": {}}))
-        print("budget: no data")
-        return
-    ex = {r["official_id"]: r for r in load("pilot/execution.csv")}
-    mon = defaultdict(list)
-    for r in load("pilot/monitoring.csv"):
-        mon[r["official_id"]].append(r)
-    cw = {r["ob_quarter_id"]: r for r in load("openbudget_mahalla_crosswalk.csv") if r["ob_quarter_id"]}
-    polys = [r for r in load("openbudget_mahalla_crosswalk.csv") if r["method"] == "polygon_without_ob_quarter"]
-    seasons = json.loads((SRC / "pilot/seasons.json").read_text())
-    log = json.loads((SRC / "pilot/fetch_log.json").read_text())
+# Official category titles (Cyrillic, as published) -> plain category, for projects whose detail is not collected yet.
+CAT_WORDS = [("мактабгача", "preschools"), ("умумтаълим", "schools"), ("бошқа таълим", "education_other"), ("соғлиқ", "health"),
+             ("спорт", "sports"), ("болалар майдон", "playgrounds"), ("дам олиш", "recreation"), ("ободон", "landscaping"),
+             ("ичимлик суви", "water"), ("электр", "electricity"), ("газ", "gas"), ("чироқ", "lighting"), ("йўл", "roads"),
+             ("ариқ", "drainage"), ("зовур", "drainage"), ("гузар", "community"), ("қабристон", "cemeteries")]
+
+
+def cat_of(cid, title):
+    if num(cid) in CAT:
+        return CAT[num(cid)]
+    t = (title or "").lower()
+    return next((k for w, k in CAT_WORDS if w in t), "other")
+
+
+def load_gz(name):
+    import gzip
+    p = SRC / "published" / name
+    if not p.exists():
+        return []
+    with gzip.open(p, "rt", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def record(p, d, e, m):
+    """One project for the site: official list fields, plus detail/execution/monitoring when collected (None otherwise)."""
+    last = m[-1] if m else None
+    return {"id": p["official_id"], "y": int(p["year"]), "s": int(p["season"]), "cat": cat_of(d.get("category_id"), p["category"]), "cat_o": p["category"],
+            "text": p["description"], "votes": num(p["vote_count"]), "req": num(p["requested_amount_uzs"]), "grant": num(p["granted_amount_uzs"]) or None,  # a winner listed with 0 granted: amount not published, not zero
+            "status": d.get("project_status") or None, "det": bool(d), "deputy": p["deputy_project"] == "True", "partner": p["is_partnership"] == "True",
+            "contract": num(e.get("contract_sum_uzs")), "paid": num(e.get("treasury_paid_uzs")), "payments": num(e.get("payments_sum_uzs")),
+            "last_pay": e.get("last_payment_date") or None, "in_use": e.get("date_put_into_use") or None, "chron": bool(e.get("invest_object_id")),
+            "mon": {"n": len(m), "date": (last["visit_date"] or "")[:10], "status": last["construction_status"], "expected": last["expected_completion"] or None} if last else None,
+            "org": d.get("organization") or None, "q": p["ob_quarter"], "url": p["official_url"]}
+
+
+def build(districts, winners, details, ex, mon, cw, polys, seasons, env, retrieved, scope):
     coverage = {}
-    for ob_d, code in PILOT.items():
+    for code, obs in districts.items():  # one map district may hold several Open Budget districts (e.g. Namangan)
         mah, unassigned = defaultdict(list), []
-        for p in (x for x in projects if x["district_id"] == ob_d):
-            e, m = ex.get(p["official_id"], {}), sorted(mon.get(p["official_id"], []), key=lambda v: v["visit_date"] or "")
-            last = m[-1] if m else None
-            rec = {"id": p["official_id"], "y": int(p["year"]), "s": int(p["season"]), "cat": CAT.get(num(p["category_id"]) or 0, "other"), "cat_o": p["category"],
-                   "text": p["description"], "votes": num(p["vote_count"]), "req": num(p["requested_amount_uzs"]), "grant": num(p["granted_amount_uzs"]),
-                   "status": p["project_status"] or None, "deputy": p["deputy_project"] == "True", "partner": p["is_partnership"] == "True",
-                   "contract": num(e.get("contract_sum_uzs")), "paid": num(e.get("treasury_paid_uzs")), "payments": num(e.get("payments_sum_uzs")),
-                   "last_pay": e.get("last_payment_date") or None, "in_use": e.get("date_put_into_use") or None, "chron": bool(e.get("invest_object_id")),
-                   "mon": {"n": len(m), "date": (last["visit_date"] or "")[:10], "status": last["construction_status"], "expected": last["expected_completion"] or None} if last else None,
-                   "org": p["organization"] or None, "q": p["ob_quarter"], "url": p["official_url"]}
-            c = cw.get(p["ob_quarter_id"])
+        for p in (x for x in winners if str(x["district_id"]) in obs):
+            ob_d = str(p["district_id"])
+            rec = record(p, details.get(p["official_id"], {}), ex.get(p["official_id"], {}), sorted(mon.get(p["official_id"], []), key=lambda v: v["visit_date"] or ""))
+            c = cw.get((ob_d, str(p["ob_quarter_id"])))
             if c and c["method"] in VERIFIED and c["om_mahalla_ids"] and ";" not in c["om_mahalla_ids"]:
                 mah[c["om_mahalla_ids"]].append(rec)
             else:
                 rec["why"] = (c["method"] if c else "unmatched") + (": " + c["om_names"] if c and c["om_names"] else "")
                 unassigned.append(rec)
         link = {}
-        for q, c in cw.items():
-            if c["om_district_code"] == code and c["om_mahalla_ids"]:
+        for (d, q), c in cw.items():
+            if d in obs and c["om_mahalla_ids"]:
                 for i in c["om_mahalla_ids"].split(";"):
                     link[i] = {"ob": int(q), "title": c["ob_title"], "m": c["method"], "note": c["note"]}
         for c in polys:
-            if c["om_district_code"] == code:
+            if str(c["ob_district_id"]) in obs:
                 link[c["om_mahalla_ids"]] = {"ob": None, "title": None, "m": "none", "note": c["note"]}
-        env = {f"{s['year']}-{s['season']}": s["district_totals"] for s in seasons if s["district_totals"] and s["district_totals"].get("totalBudgetSum")}
-        (OUT / f"{code}.json").write_text(json.dumps({"code": code, "ob_district": int(ob_d), "link": link, "projects": mah, "unassigned": unassigned, "envelope": env},
-                                                     ensure_ascii=False, separators=(",", ":")))
+        all_p = [r for v in mah.values() for r in v] + unassigned
+        (OUT / f"{code}.json").write_text(json.dumps({"code": code, "ob_districts": [int(o) for o in obs], "link": link, "projects": mah, "unassigned": unassigned,
+                                                     "envelope": {o: env.get(o, {}) for o in obs}}, ensure_ascii=False, separators=(",", ":")))
         coverage[code] = {"seasons": [f"{s['year']}-{s['season']}" for s in seasons], "first": min(s["year"] for s in seasons), "last": max(s["year"] for s in seasons),
-                          "retrieved": log["retrieved_at"][:10], "scope": "pilot", "winners": sum(len(v) for v in mah.values()) + len(unassigned),
-                          "matched": sum(len(v) for v in mah.values())}
-    (OUT / "coverage.json").write_text(json.dumps({"districts": coverage, "source": "https://new.openbudget.uz/uz/initiative-budget",
-                                                   "publisher": "O‘zbekiston Respublikasi Iqtisodiyot va moliya vazirligi — Ochiq budjet portali"},
-                                                  ensure_ascii=False, separators=(",", ":")))
-    print("budget:", {k: (v["winners"], v["matched"]) for k, v in coverage.items()})
+                          "retrieved": retrieved, "scope": scope, "winners": len(all_p), "matched": sum(len(v) for v in mah.values()),
+                          "details": sum(1 for r in all_p if r["det"])}
+    return coverage
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for f in OUT.glob("*.json"):
+        f.unlink()
+    meta = {"source": "https://new.openbudget.uz/uz/initiative-budget",
+            "publisher": "O‘zbekiston Respublikasi Iqtisodiyot va moliya vazirligi — Ochiq budjet portali"}
+    cw_rows = load("openbudget_mahalla_crosswalk.csv")
+    cw = {(str(r["ob_district_id"]), str(r["ob_quarter_id"])): r for r in cw_rows if r["ob_quarter_id"]}
+    polys = [r for r in cw_rows if r["method"] == "polygon_without_ob_quarter"]
+    status = load("openbudget_district_status.csv")
+    if status and (SRC / "published" / "winners.csv.gz").exists():
+        winners = load_gz("winners.csv.gz")
+        details = {r["official_id"]: r for r in load_gz("projects.csv.gz")}
+        ex = {r["official_id"]: r for r in load_gz("execution.csv.gz")}
+        mon = defaultdict(list)
+        for r in load_gz("monitoring.csv.gz"):
+            mon[r["official_id"]].append(r)
+        # The pilot (same portal, collected first) fills details the national collector has not reached yet.
+        for r in load("pilot/projects.csv"):
+            details.setdefault(r["official_id"], r)
+        for r in load("pilot/execution.csv"):
+            ex.setdefault(r["official_id"], r)
+        for r in load("pilot/monitoring.csv"):
+            if r["official_id"] not in mon or not any(v.get("visit_date") == r["visit_date"] for v in mon[r["official_id"]]):
+                mon[r["official_id"]].append(r)
+        seasons = json.loads((SRC / "published/seasons.json").read_text())
+        ep = SRC / "published/envelope.json"
+        env = json.loads(ep.read_text())["districts"] if ep.exists() else {}
+        st = json.loads((SRC / "published/status.json").read_text())
+        live = defaultdict(list)
+        for s in status:
+            if s.get("map_district_status", s["status"]) == "live":
+                live[s["om_district_code"]].append(s["ob_district_id"])
+        coverage = build(live, winners, details, ex, mon, cw, polys, seasons, env, st["last_run"][:10], "live")
+        for s in status:  # held districts: listed, no figures
+            if s["om_district_code"] and s["om_district_code"] not in live:
+                c = coverage.setdefault(s["om_district_code"], {"scope": "held", "winners": 0, "retrieved": st["last_run"][:10]})
+                c["winners"] += int(s["winners"])
+        meta["national"] = {"districts_live": len(live), "districts_held": len({s["om_district_code"] for s in status if s["om_district_code"] and s["om_district_code"] not in live}),
+                            "details_remaining": st.get("remaining")}
+    else:
+        projects = load("pilot/projects.csv")
+        if not projects:
+            (OUT / "coverage.json").write_text(json.dumps({"districts": {}, **meta}))
+            print("budget: no data")
+            return
+        ex = {r["official_id"]: r for r in load("pilot/execution.csv")}
+        mon = defaultdict(list)
+        for r in load("pilot/monitoring.csv"):
+            mon[r["official_id"]].append(r)
+        seasons = json.loads((SRC / "pilot/seasons.json").read_text())
+        log = json.loads((SRC / "pilot/fetch_log.json").read_text())
+        details = {p["official_id"]: p for p in projects}
+        env = {ob: {f"{s['year']}-{s['season']}": s["district_totals"] for s in seasons if s["district_totals"] and s["district_totals"].get("totalBudgetSum")} for ob in PILOT}
+        coverage = build({c: [o] for o, c in PILOT.items()}, projects, details, ex, mon, cw, polys, seasons, env, log["retrieved_at"][:10], "pilot")
+    (OUT / "coverage.json").write_text(json.dumps({"districts": coverage, **meta}, ensure_ascii=False, separators=(",", ":")))
+    print("budget:", {k: (v["winners"], v.get("matched")) for k, v in coverage.items()})
 
 
 if __name__ == "__main__":

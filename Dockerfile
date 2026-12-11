@@ -48,8 +48,8 @@ COPY prepare_trade.py .
 RUN python prepare_trade.py
 COPY prepare_health_check.py .
 RUN python prepare_health_check.py
-COPY research/openbudget/pilot research/openbudget/pilot
-COPY research/openbudget/openbudget_mahalla_crosswalk.csv research/openbudget/
+# Open Budget: the national files (published/, district status) once checked; the pilot before that.
+COPY research/openbudget research/openbudget
 COPY prepare_budget.py .
 RUN python prepare_budget.py
 COPY prepare_years.py .
