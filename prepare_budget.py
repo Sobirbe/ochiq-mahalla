@@ -96,6 +96,8 @@ def build(districts, winners, details, ex, mon, cw, polys, seasons, env, retriev
         for (d, q), c in cw.items():
             if d in obs and c["om_mahalla_ids"]:
                 for i in c["om_mahalla_ids"].split(";"):
+                    if link.get(i, {}).get("m") in VERIFIED and c["method"] not in VERIFIED:
+                        continue  # a suggestion from a neighbouring Open Budget district never replaces a verified link
                     link[i] = {"ob": int(q), "title": c["ob_title"], "m": c["method"], "note": c["note"]}
         for c in polys:
             if str(c["ob_district_id"]) in obs:
@@ -143,6 +145,12 @@ def main():
             if s.get("map_district_status", s["status"]) == "live":
                 live[s["om_district_code"]].append(s["ob_district_id"])
         coverage = build(live, winners, details, ex, mon, cw, polys, seasons, env, st["last_run"][:10], "live")
+        for s in status:  # winners above the published envelope: shown with the district, with their size
+            if s["om_district_code"] in coverage and s.get("envelope_over"):
+                over = coverage[s["om_district_code"]].setdefault("over", {})
+                for part in s["envelope_over"].strip(";").split(";"):
+                    season, pct = part.split(":")
+                    over[season] = max(over.get(season, 0), float(pct))
         for s in status:  # held districts: listed, no figures
             if s["om_district_code"] and s["om_district_code"] not in live:
                 c = coverage.setdefault(s["om_district_code"], {"scope": "held", "winners": 0, "retrieved": st["last_run"][:10]})

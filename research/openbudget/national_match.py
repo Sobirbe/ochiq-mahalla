@@ -8,15 +8,17 @@ Steps (all offline, from the collection on the openbudget-data branch, research/
     district_map_manual.csv (who, when, why), which is applied first.
  2. Mahallas. crosswalk.match() inside every matched district (the same rules as the pilot, manual confirmations in
     crosswalk_manual.csv applied first).
- 3. Check per district. A district goes live only if all of these hold:
-      - the district match is verified (by name or by a person);
-      - every winning project names a mahalla that is matched one-to-one (verified or confirmed by a person);
-      - no official project ID appears twice with different contents (identical repeats from overlapping list pages
-        count once), and the district has at least one listed winner;
-      - where the official district envelope is published (two latest seasons): the deputies' winners add up to the
-        deputies' quota (0.1 % tolerance) and the other winners stay within the general envelope plus partnership
-        funds (0.5 % tolerance). Seasons with no published envelope are reported as "not available", not as passed.
-    Every other district is held, with the reason, and its open items go to the review list.
+ 3. Check per district. A district is published unless its own match is not verified (by name, by its mahallas
+    or by a person), an official project ID repeats with different contents (identical repeats from overlapping
+    list pages count once), or it lists no winner. Two further checks are reported with it and do not hold it back
+    (decision of the project lead, 2026-12-11):
+      - a winning project whose mahalla is not matched one-to-one is listed as "not linked", with no money on any
+        mahalla;
+      - where the official envelope is published (two latest seasons), the general winners are compared with the
+        general envelope plus partnership funds and the deputies' winners with their quota (both ceilings, 0.5 % and
+        0.1 % tolerance); an overshoot is shown on the profile with its size. Seasons with no published envelope are
+        reported as "not available".
+    Open items go to the review list.
  4. Files: openbudget_district_map.csv, openbudget_mahalla_crosswalk.csv (all districts),
     openbudget_district_status.csv, openbudget_review.csv and published/ (gzipped copies of the official lists the
     build reads; no personal or banking fields, which the collector never stores).
@@ -208,8 +210,8 @@ def main(names_path, mergers_path, nat=None, meta_path=None):
         W = by_d.get(did, [])
         st = {"ob_district_id": did, "ob_district": dm["ob_district"], "ob_region": dm["ob_region"], "om_district_code": code, "om_district": dm["om_district"],
               "district_match": dm["method"], "winners": len(W), "granted_uzs": sum(int(float(w["granted_amount_uzs"])) for w in W if w["granted_amount_uzs"]),
-              "projects_matched": 0, "projects_open": 0, "mahallas_to_review": 0, "duplicates": 0, "envelope": "", "status": "held", "reason": ""}
-        reasons = []
+              "projects_matched": 0, "projects_open": 0, "mahallas_to_review": 0, "duplicates": 0, "envelope": "", "envelope_over": "", "status": "held", "reason": "", "notes": ""}
+        reasons, notes = [], []
         dup = [k for k, v in Counter(w["official_id"] for w in W).items() if v > 1]
         st["duplicates"] = len(dup)
         if dup:
@@ -234,9 +236,9 @@ def main(names_path, mergers_path, nat=None, meta_path=None):
                                    "ob_title": r["ob_title"], "projects": n_q[q], "suggested_om_id": r["om_mahalla_ids"], "suggested_om_name": r["om_names"],
                                    "why": r["method"] + (": " + r["note"] if r["note"] else "")})
             if n_q.get(""):
-                reasons.append(f"{n_q['']} projects name no mahalla")
+                notes.append(f"{n_q['']} projects name no mahalla")
             if st["projects_open"]:
-                reasons.append(f"{st['projects_open']} projects in {st['mahallas_to_review']} mahallas not matched")
+                notes.append(f"{st['projects_open']} projects in {st['mahallas_to_review']} mahallas not matched (shown as not linked)")
         # Envelope reconciliation where the official envelope is published.
         checks = []
         for season, e in (env["districts"].get(did) or {}).items():
@@ -244,7 +246,7 @@ def main(names_path, mergers_path, nat=None, meta_path=None):
                 checks.append(season + ": not available"); continue
             S = [w for w in W if f"{w['year']}-{w['season']}" == season]
             if any(not w["granted_amount_uzs"] for w in S):
-                checks.append(season + ": granted amount missing"); reasons.append(season + " envelope: granted amount missing"); continue
+                checks.append(season + ": granted amount missing"); continue
             dep = sum(float(w["granted_amount_uzs"]) for w in S if w["deputy_project"] == "True")
             gen = sum(float(w["granted_amount_uzs"]) for w in S if w["deputy_project"] != "True")
             cap = (e.get("budgetSum") or 0) + (e.get("partnershipBudgetSum") or 0)
@@ -252,13 +254,15 @@ def main(names_path, mergers_path, nat=None, meta_path=None):
             good = gen <= cap * 1.005 and dep <= dq * 1.001
             checks.append(f"{season}: {'ok' if good else 'MISMATCH'} (general {gen:.0f} of {cap:.0f}; deputies {dep:.0f} of {dq:.0f})")
             if not good:
-                reasons.append(season + " envelope does not reconcile")
+                notes.append(season + " winners above the published envelope")
+                st["envelope_over"] = (st.get("envelope_over") or "") + f"{season}:{(gen / cap - 1) * 100 if cap else 0:.1f};"
                 review.append({"kind": "envelope", "ob_district_id": did, "ob_district": dm["ob_district"], "ob_region": dm["ob_region"], "ob_quarter_id": "", "ob_title": "",
                                "projects": len(S), "suggested_om_id": code, "suggested_om_name": dm["om_district"], "why": checks[-1]})
         if not W:
             reasons.append("no winning projects listed")
         st["envelope"] = "; ".join(checks) or "not available"
         st["reason"] = "; ".join(reasons)
+        st["notes"] = "; ".join(notes)
         st["status"] = "held" if reasons else "live"
         status.append(st)
 

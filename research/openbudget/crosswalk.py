@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mergers"))
 from match import norm as _norm  # noqa: E402  spelling key of the merger matcher
 
 
-KAA = str.maketrans({"ı": "i", "ә": "a", "Ә": "a", "ө": "o", "Ө": "o", "ү": "u", "Ү": "u", "ң": "n", "Ң": "n", "қ": "q", "ғ": "g"})
+KAA = str.maketrans({"ı": "i", "ә": "a", "Ә": "a", "ө": "o", "Ө": "o", "ү": "u", "Ү": "u", "ң": "n", "Ң": "n", "қ": "q", "ғ": "g", "ѕ": "q", "Ѕ": "q"})  # ѕ: қ in some Karakalpak titles
 
 
 def norm(s):

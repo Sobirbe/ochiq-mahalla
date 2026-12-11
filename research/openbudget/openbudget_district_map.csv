@@ -27,7 +27,7 @@ ob_district_id,ob_district,ob_region_id,ob_region,om_district_code,om_district,m
 22,Элликқалъа тумани,2,Қорақалпоғистон Республикаси,1735250,Yellikkala tumani,verified_by_mahallas,0.80,name differs; its mahallas are in this district
 13,Қонликўл тумани,2,Қорақалпоғистон Республикаси,1735218,Qanlikoʻl tumani,unmatched,0.36,"no district of this name, and its mahallas do not point to one district"
 14,Қораўзак тумани,2,Қорақалпоғистон Республикаси,1735211,Qoraoʻzak tumani,verified_name,0.54,
-16,Қўнғирот тумани,2,Қорақалпоғистон Республикаси,1735215,Qoʻngʻirot tumani,verified_name,0.38,few mahalla names match (spelling); each mahalla is checked on its own
+16,Қўнғирот тумани,2,Қорақалпоғистон Республикаси,1735215,Qoʻngʻirot tumani,verified_name,0.59,
 29,Андижон тумани,3,Андижон вилояти,1703203,Andijon tumani,verified_name,0.95,
 26,Андижон шаҳри,3,Андижон вилояти,1703401,Andijon shahri,verified_name,0.99,
 39,Асака тумани,3,Андижон вилояти,1703224,Asaka tumani,verified_name,0.91,

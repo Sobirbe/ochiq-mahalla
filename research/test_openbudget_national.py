@@ -49,7 +49,9 @@ def run(winners, envelope, quarters):
     (tmp / "meta.json").write_text(json.dumps({"districts": {"1727265": ["Toshkent tumani", "toshkent_region", 12],
                                                              "1727259": ["Yangiyoʻl tumani", "toshkent_region", 12]}}))
     NM.OUT_DIR = tmp
-    summ = NM.main(tmp / "names.json", tmp / "mergers.json", nat, tmp / "meta.json")
+    import contextlib, io
+    with contextlib.redirect_stdout(io.StringIO()):
+        summ = NM.main(tmp / "names.json", tmp / "mergers.json", nat, tmp / "meta.json")
     with (tmp / "openbudget_district_status.csv").open() as f:
         st = {r["ob_district_id"]: r for r in csv.DictReader(f)}
     with (tmp / "openbudget_review.csv").open() as f:
@@ -68,12 +70,12 @@ ok("clean district goes live", st["197"]["status"] == "live", st["197"])
 ok("district absent from Ochiq Mahalla is held for review", st["999"]["status"] == "held" and any(r["kind"] == "district" for r in rv))
 
 s, st, rv = run(good, {"seasons": ["2026-1"], "districts": {"197": {"2026-1": {"budgetSum": 800, "deputyBudgetSum": 100, "partnershipBudgetSum": 0, "totalBudgetSum": 900}}}}, Q)
-ok("winners above the envelope: held", st["197"]["status"] == "held" and "envelope" in st["197"]["reason"])
+ok("winners above the envelope: published with the overshoot noted", st["197"]["status"] == "live" and "2026-1:" in st["197"]["envelope_over"] and any(r["kind"] == "envelope" for r in rv))
 
 s, st, rv = run(good, {"seasons": ["2026-1"], "districts": {"197": {"2026-1": {"budgetSum": 1000, "deputyBudgetSum": 150, "partnershipBudgetSum": 0, "totalBudgetSum": 1150}}}}, Q)
 ok("deputies within their quota: live", st["197"]["status"] == "live")
 s, st, rv = run(good, {"seasons": ["2026-1"], "districts": {"197": {"2026-1": {"budgetSum": 1000, "deputyBudgetSum": 50, "partnershipBudgetSum": 0, "totalBudgetSum": 1050}}}}, Q)
-ok("deputies above their quota: held", st["197"]["status"] == "held")
+ok("deputies above their quota: noted, listed for review", st["197"]["status"] == "live" and "MISMATCH" in st["197"]["envelope"])
 
 s, st, rv = run(good, {"seasons": [], "districts": {}}, Q)
 ok("no published envelope: reported, not a failure", st["197"]["status"] == "live" and st["197"]["envelope"] == "not available")
@@ -85,10 +87,10 @@ ok("same ID with different contents: held", st["197"]["status"] == "held" and st
 
 odd = good + [dict(base, official_id="a3", ob_quarter_id="3", ob_quarter="Янги ҳаёт", granted_amount_uzs="0", deputy_project="False")]
 s, st, rv = run(odd, env_ok, Q)
-ok("project in an unmatched mahalla: held, listed for review", st["197"]["status"] == "held" and any(r["ob_quarter_id"] == "3" for r in rv))
+ok("project in an unmatched mahalla: district published, project not linked, listed for review", st["197"]["status"] == "live" and st["197"]["projects_open"] == "1" and any(r["ob_quarter_id"] == "3" for r in rv))
 
 s, st, rv = run(good[:1] + [dict(good[1], granted_amount_uzs="")], env_ok, Q)
-ok("missing granted amount is not taken as zero", st["197"]["status"] == "held" and "missing" in st["197"]["reason"])
+ok("missing granted amount is not taken as zero", "granted amount missing" in st["197"]["envelope"] and "MISMATCH" not in st["197"]["envelope"])
 
 s, st, rv = run([], env_ok, Q)
 ok("no listed winners: held", st["197"]["status"] == "held")
