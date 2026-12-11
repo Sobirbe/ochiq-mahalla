@@ -39,7 +39,7 @@ def norm(s):
 
 def dnorm(s):
     """District names keep their kind: Ohangaron shahri and Ohangaron tumani are different districts."""
-    kind = "s" if re.search(r"shah", s.lower()) else "t"
+    kind = "s" if re.search(r"(shahri|shahar|shaxri|shaxar)\b", s.lower()) else "t"  # not "Shahrisabz tumani"
     return norm(s) + "#" + kind
 
 
@@ -49,13 +49,17 @@ def main():
     sources = {r["key"]: r for r in csv.DictReader(open(HERE / "sources.csv", encoding="utf-8"))}
     by_region_district = {}
     for code, d in meta["districts"].items():
-        by_region_district.setdefault(d[1], {})[dnorm(d[0])] = code
+        for part in d[0].split(";"):  # combined districts ("Namangan shahri; Namangan tumani") answer to each name
+            by_region_district.setdefault(d[1], {})[dnorm(part.strip())] = code
     polys = {}
     for mid, name, code in names:
         polys.setdefault(code, {}).setdefault(norm(name), []).append(str(mid))
     out, report, receiving, ambiguous = {}, [], {}, {}
+    # Entries a later decision withdrew (research/mergers/revoked.csv names the decision): those mahallas stay.
+    rv = HERE / "revoked.csv"
+    revoked = {(r["key"], r["entry"]) for r in csv.DictReader(open(rv, encoding="utf-8"))} if rv.exists() else set()
     for key, src in sources.items():
-        rows = list(csv.DictReader(open(HERE / f"{key}.csv", encoding="utf-8")))
+        rows = [r for r in csv.DictReader(open(HERE / f"{key}.csv", encoding="utf-8")) if (key, r["entry"]) not in revoked]
         districts = by_region_district[src["region"]]
         gone = {}
         for r in rows:
