@@ -6,18 +6,18 @@
  "map_districts_live": 204,
  "winners": 24631,
  "winners_live": 24568,
- "review_items": 409,
+ "review_items": 312,
  "district_match": {
   "verified_name": 200,
   "verified_by_mahallas": 7,
   "unmatched": 1
  },
  "mahalla_match": {
-  "polygon_without_ob_quarter": 579,
-  "verified_name": 8439,
-  "unmatched": 338,
-  "ambiguous": 46,
-  "manually_verified": 245,
-  "probable": 145
+  "polygon_without_ob_quarter": 577,
+  "verified_name": 8440,
+  "unmatched": 335,
+  "ambiguous": 33,
+  "manually_verified": 343,
+  "probable": 62
  }
 }
