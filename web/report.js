@@ -1,3 +1,5 @@
+// Empty parts (null/false) are skipped, never printed as the word "null".
+if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 // "Report an error": a small dialog that sends what is wrong, with the mahalla and indicator filled in, to /api/contact
 // (topic "error"). Name and e-mail are optional for error reports. Used by the passport and the map.
 (function(){

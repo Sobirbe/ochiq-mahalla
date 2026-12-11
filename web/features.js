@@ -1,3 +1,5 @@
+// Empty parts (null/false) are skipped, never printed as the word "null".
+if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 'use strict';
 // "Bu saytda nimalarni ko‘rish mumkin?" (/imkoniyatlar): what a first-time visitor can do here, and a catalogue of
 // every indicator with its level, period, kind of evidence and a link that opens it. Mahalla indicators come from

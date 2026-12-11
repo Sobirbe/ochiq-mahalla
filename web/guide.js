@@ -1,3 +1,5 @@
+// Empty parts (null/false) are skipped, never printed as the word "null".
+if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 'use strict';
 // Guide for first-time visitors (/qollanma): what the site is for, how to read a mahalla passport, key terms
 // in plain language, what the site is not, and common questions. Loaded only on that page by insight.js.

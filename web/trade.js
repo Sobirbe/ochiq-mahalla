@@ -1,3 +1,5 @@
+// Empty parts (null/false) are skipped, never printed as the word "null".
+if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 'use strict';
 // Foreign trade (SIAT 2360 exports, 2361 imports; annual, million current US dollars) for district/city and region
 // profiles and the mahalla card. Data: /assets/atlas/trade.json (prepare_trade.py). Observation frequency is annual;

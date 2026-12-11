@@ -1,3 +1,5 @@
+// Empty parts (null/false) are skipped, never printed as the word "null".
+if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 'use strict';
 // One site menu for every page (insight.js, atlas.js, mahalla.js call OMNav.render).
 // Five entries: Mahalla · Xarita · Hududlar · Mavzular ▾ · Ma'lumotlar ▾.

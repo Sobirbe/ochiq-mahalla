@@ -1,3 +1,5 @@
+// Empty parts (null/false) are skipped, never printed as the word "null".
+if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 'use strict';
 // Programme tools: shortlist for field visits (/saralash) and Map my project (/loyiham).
 // Loaded only on those two pages by insight.js, so the script every other page downloads stays small.

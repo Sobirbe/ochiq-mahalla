@@ -1,3 +1,5 @@
+// Empty parts (null/false) are skipped, never printed as the word "null".
+if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 'use strict';
 // Early-warning screening (/ogohlantirish) and side-by-side comparison (/taqqoslash).
 // Comparison logic follows the upstream compare.html draft: same benchmarks, scale rules and limits.
