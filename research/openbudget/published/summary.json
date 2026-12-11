@@ -1,0 +1,23 @@
+{
+ "exact_duplicates_dropped": 214,
+ "districts": 208,
+ "live": 37,
+ "held": 171,
+ "map_districts_live": 37,
+ "winners": 24631,
+ "winners_live": 3992,
+ "review_items": 641,
+ "district_match": {
+  "verified_name": 200,
+  "verified_by_mahallas": 7,
+  "unmatched": 1
+ },
+ "mahalla_match": {
+  "polygon_without_ob_quarter": 584,
+  "verified_name": 8434,
+  "unmatched": 343,
+  "ambiguous": 46,
+  "probable": 388,
+  "manually_verified": 2
+ }
+}
