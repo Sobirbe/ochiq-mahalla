@@ -154,6 +154,22 @@ assert client.get('/assets/atlas/mahalla_count.json').status_code == 200
 mergers = json.loads(Path('web/atlas/mergers.json').read_text())
 assert len(mergers['ids']) >= 200 and all(v[1] in mergers['sources'] for v in mergers['ids'].values())
 assert sum(len(d['m']['merged']) for d in districts['districts'].values()) == len(mergers['ids'])
+# Merged mahallas drawn as one (research/mergers/unions.py): parts are abolished mahallas, people add up exactly.
+_un = json.loads(Path('web/atlas/unions.json').read_text())['unions']
+_meta = json.loads(Path('web/passport/meta.json').read_text())
+_pi = next(i for i, x in enumerate(_meta['indicators']) if x['key'] == 'ghsl_population_2025')
+assert len(_un) >= 200 and len(Path('web/atlas/unions.json').read_bytes()) < 300_000
+for _k, _u in _un.items():
+    assert _k not in mergers['ids'] and all(f in mergers['ids'] for f in _u['from']) and len(_u['v']) == len(_meta['indicators'])
+for _code in {x[2] for x in json.loads(Path('web/atlas/names.json').read_text())}:
+    _uf = Path(f"web/boundaries/u/{_code.replace('+', '_')}.json")
+    if not _uf.exists():
+        continue
+    _pp = json.loads(Path(f"web/passport/d/{_code.replace('+', '_')}.json").read_text())['mahallas']
+    for _f in json.loads(_uf.read_text())['features']:
+        _u = _un[_f['properties']['id']]
+        _parts = [_pp[m][1][_pi] for m in [_f['properties']['id']] + _u['from']]
+        assert (_u['v'][_pi] is None) if None in _parts else abs(sum(_parts) - _u['v'][_pi]) < 0.01, _f['properties']['id']
 for path in ('/tuman', '/tuman/1718236', '/tuman/1714401+1714212', '/haqida'):
     response = client.get(path)
     assert response.status_code == 200 and b'og:image' in response.data and b'insight.js' in response.data, path
@@ -168,7 +184,7 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 37_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 9_500, 'web/budget.js': 9_000, 'web/atlas/trade.json': 60_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 39_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 9_500, 'web/budget.js': 9_000, 'web/atlas/trade.json': 60_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))

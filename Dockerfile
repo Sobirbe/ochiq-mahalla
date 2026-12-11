@@ -36,6 +36,7 @@ RUN python prepare_atlas.py
 COPY research/mergers research/mergers
 COPY research/official research/official
 RUN python research/mergers/match.py > research/mergers/match_report.txt
+RUN python research/mergers/unions.py >> research/mergers/match_report.txt
 COPY prepare_districts.py .
 RUN python prepare_districts.py
 COPY prepare_schools.py .
