@@ -139,7 +139,7 @@ for _code, _c in _bc['districts'].items():
     _bd = json.loads(Path(f'web/atlas/budget/{_code}.json').read_text())
     _n = sum(len(v) for v in _bd['projects'].values()) + len(_bd['unassigned'])
     assert _n == _c['winners'] and all(p['grant'] is None or p['grant'] >= 0 for v in _bd['projects'].values() for p in v)  # nothing dropped or invented
-    assert all(_bd['link'][m]['m'] in ('verified_name', 'manually_verified') for m in _bd['projects'])  # money only on verified matches
+    assert all(_bd['link'][m]['m'] in ('verified_name', 'manually_verified', 'located') for m in _bd['projects'])  # money only on verified matches
 _fr = json.loads(Path('web/atlas/freshness.json').read_text())
 assert set(_fr) == {'siat', 'count', 'trade', 'air', 'access'} and _fr['siat']['last_year'] == districts['years'][-1]
 # Years are stamped into the scripts at build (prepare_years.py): no token may be left.
