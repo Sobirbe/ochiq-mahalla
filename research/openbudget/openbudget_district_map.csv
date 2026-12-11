@@ -11,23 +11,23 @@ ob_district_id,ob_district,ob_region_id,ob_region,om_district_code,om_district,m
 7,Яккасарой тумани,1,Тошкент шаҳри,1726287,Yakkasaroy tumani,verified_name,1.00,
 201,Янгиҳаёт тумани,1,Тошкент шаҳри,1726292,Yangihayot tumani,verified_name,1.00,
 3,Яшнобод тумани,1,Тошкент шаҳри,1726290,Yashnobod tumani,verified_name,0.99,
-23,Амударё тумани,2,Қорақалпоғистон Республикаси,1735204,Amudaryo tumani,verified_name,0.86,
+23,Амударё тумани,2,Қорақалпоғистон Республикаси,1735204,Amudaryo tumani,verified_name,0.88,
 12,Беруний тумани,2,Қорақалпоғистон Республикаси,1735207,Beruniy tumani,verified_name,0.78,
 209,Бўзатов тумани,2,Қорақалпоғистон Республикаси,1735209,Boʻzatov tumani,verified_name,0.20,few mahalla names match (spelling); each mahalla is checked on its own
-15,Кегейли тумани,2,Қорақалпоғистон Республикаси,1735212,Kegeyli tumani,verified_name,0.81,
-24,Мўйноқ тумани,2,Қорақалпоғистон Республикаси,1735222,Moʻynoq tumani,verified_name,0.17,few mahalla names match (spelling); each mahalla is checked on its own
-17,Нукус тумани,2,Қорақалпоғистон Республикаси,1735225,Nukus tumani,verified_name,0.62,
-11,Нукус шаҳри,2,Қорақалпоғистон Республикаси,1735401,Nukus shahri,verified_name,0.66,
+15,Кегейли тумани,2,Қорақалпоғистон Республикаси,1735212,Kegeyli tumani,verified_name,0.94,
+24,Мўйноқ тумани,2,Қорақалпоғистон Республикаси,1735222,Moʻynoq tumani,verified_name,0.58,
+17,Нукус тумани,2,Қорақалпоғистон Республикаси,1735225,Nukus tumani,verified_name,0.77,
+11,Нукус шаҳри,2,Қорақалпоғистон Республикаси,1735401,Nukus shahri,verified_name,0.93,
 210,Тахиатош тумани,2,Қорақалпоғистон Республикаси,1735228,Taxiatosh tumani,verified_name,0.36,few mahalla names match (spelling); each mahalla is checked on its own
-18,Тахтакўпир тумани,2,Қорақалпоғистон Республикаси,1735230,Taxtakoʻpir tumani,verified_name,0.41,few mahalla names match (spelling); each mahalla is checked on its own
-19,Тўрткўл тумани,2,Қорақалпоғистон Республикаси,1735233,Toʻrtkoʻl tumani,verified_name,0.80,
-20,Хўжайли тумани,2,Қорақалпоғистон Республикаси,1735236,Xoʻjayli tumani,verified_name,0.64,
-21,Чимбой тумани,2,Қорақалпоғистон Республикаси,1735240,Chimboy tumani,verified_name,0.68,
-25,Шуманай тумани,2,Қорақалпоғистон Республикаси,1735243,Shumanay tumani,verified_name,0.85,
-22,Элликқалъа тумани,2,Қорақалпоғистон Республикаси,1735250,Yellikkala tumani,verified_by_mahallas,0.80,name differs; its mahallas are in this district
-13,Қонликўл тумани,2,Қорақалпоғистон Республикаси,1735218,Qanlikoʻl tumani,unmatched,0.36,"no district of this name, and its mahallas do not point to one district"
-14,Қораўзак тумани,2,Қорақалпоғистон Республикаси,1735211,Qoraoʻzak tumani,verified_name,0.54,
-16,Қўнғирот тумани,2,Қорақалпоғистон Республикаси,1735215,Qoʻngʻirot tumani,verified_name,0.59,
+18,Тахтакўпир тумани,2,Қорақалпоғистон Республикаси,1735230,Taxtakoʻpir tumani,verified_name,0.82,
+19,Тўрткўл тумани,2,Қорақалпоғистон Республикаси,1735233,Toʻrtkoʻl tumani,verified_name,0.88,
+20,Хўжайли тумани,2,Қорақалпоғистон Республикаси,1735236,Xoʻjayli tumani,verified_name,0.79,
+21,Чимбой тумани,2,Қорақалпоғистон Республикаси,1735240,Chimboy tumani,verified_name,0.86,
+25,Шуманай тумани,2,Қорақалпоғистон Республикаси,1735243,Shumanay tumani,verified_name,0.92,
+22,Элликқалъа тумани,2,Қорақалпоғистон Республикаси,1735250,Yellikkala tumani,verified_by_mahallas,0.82,name differs; its mahallas are in this district
+13,Қонликўл тумани,2,Қорақалпоғистон Республикаси,1735218,Qanlikoʻl tumani,unmatched,0.55,"no district of this name, and its mahallas do not point to one district"
+14,Қораўзак тумани,2,Қорақалпоғистон Республикаси,1735211,Qoraoʻzak tumani,verified_name,0.69,
+16,Қўнғирот тумани,2,Қорақалпоғистон Республикаси,1735215,Qoʻngʻirot tumani,verified_name,0.69,
 29,Андижон тумани,3,Андижон вилояти,1703203,Andijon tumani,verified_name,0.95,
 26,Андижон шаҳри,3,Андижон вилояти,1703401,Andijon shahri,verified_name,0.99,
 39,Асака тумани,3,Андижон вилояти,1703224,Asaka tumani,verified_name,0.91,

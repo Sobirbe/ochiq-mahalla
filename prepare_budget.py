@@ -21,7 +21,7 @@ OUT = Path("web/atlas/budget")
 CAT = {11: "roads", 9: "lighting", 12: "water", 20: "electricity", 18: "gas", 2: "schools", 1: "preschools", 19: "preschools",
        3: "education_other", 4: "education_other", 17: "education_other", 6: "health", 5: "sports", 7: "playgrounds",
        8: "recreation", 15: "landscaping", 10: "drainage", 13: "community", 14: "cemeteries", 16: "other"}
-VERIFIED = ("verified_name", "manually_verified")  # crosswalk methods that may carry money
+VERIFIED = ("verified_name", "manually_verified", "located")  # crosswalk methods that may carry money
 # Pilot coverage: Open Budget district id -> Ochiq Mahalla district code.
 PILOT = {"197": "1727265"}
 

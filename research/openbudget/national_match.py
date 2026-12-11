@@ -155,7 +155,80 @@ def district_map(ob, meta, quarters, polys):
 DOK = ("verified_name", "verified_by_mahallas", "manually_verified")
 
 
-def main(names_path, mergers_path, nat=None, meta_path=None):
+def points(nat):
+    """Project locations: monitoring visits (recorded on site) and the portal's project point, where not 0,0.
+    The pilot's records count too. official_id -> [(lon, lat)]."""
+    pts = defaultdict(list)
+    for src in (nat / "monitoring.csv", HERE / "pilot" / "monitoring.csv", nat / "projects.csv", HERE / "pilot" / "projects.csv"):
+        for r in read_csv(src):
+            try:
+                x, y = float(r.get("longitude") or 0), float(r.get("latitude") or 0)
+            except ValueError:
+                continue
+            if 55 < x < 74 and 37 < y < 46:  # inside Uzbekistan's bounding box; 0,0 and swapped pairs drop out
+                pts[r["official_id"]].append((x, y))
+    return pts
+
+
+def locate(rows_by, dmap, by_d, polys, bdir, nat):
+    """Place Open Budget mahallas that no name matches by where their projects are.
+
+    Only the map mahallas of the Open Budget district's own map district are considered: a point elsewhere does not
+    vote. Each located project votes once, for the map mahalla holding most of its points. An Open Budget mahalla is
+    placed ("located") when at least two thirds of its located projects vote for one map mahalla that no Open Budget
+    mahalla is matched to yet. Checked on the pilot: the voted mahalla was the name-verified one for 26 of 29 Open
+    Budget mahallas, and each of the 3 misses was a neighbour that already had its own match, which the "not matched
+    yet" condition rules out."""
+    from shapely.geometry import Point, shape
+    from shapely.strtree import STRtree
+    geo = {}
+    for f in bdir.glob("*.json"):
+        if f.name == "extents.json":
+            continue
+        for ft in json.loads(f.read_text())["features"]:
+            geo[str(ft["properties"]["id"])] = shape(ft["geometry"])
+    pts = points(nat)
+    ok_m = ("verified_name", "manually_verified")
+    code_of = {str(d["ob_district_id"]): d["om_district_code"] for d in dmap}
+    taken = defaultdict(set)
+    for did, rs in rows_by.items():
+        for r in rs:
+            if r["method"] in ok_m:
+                taken[code_of[did]].update(str(r["om_mahalla_ids"]).split(";"))
+    picks = defaultdict(list)
+    for did, rs in rows_by.items():
+        code = code_of[did]
+        cand = [i for i, _ in polys.get(code, []) if i in geo]
+        if not cand:
+            continue
+        tree = STRtree([geo[i] for i in cand])
+        for r in rs:
+            if r["method"] in ok_m or not r["ob_quarter_id"]:
+                continue
+            votes, n = Counter(), 0
+            for w in by_d.get(did, []):
+                if str(w["ob_quarter_id"]) != str(r["ob_quarter_id"]):
+                    continue
+                hit = Counter(cand[k] for x, y in pts.get(w["official_id"], []) for k in tree.query(Point(x, y), predicate="within"))
+                if hit:
+                    n += 1
+                    votes[hit.most_common(1)[0][0]] += 1
+            if not n:
+                continue
+            top, k = votes.most_common(1)[0]
+            if k / n >= 2 / 3 and top not in taken[code]:
+                picks[(code, top)].append((r, k, n))
+    names = {i: n for v in polys.values() for i, n in v}
+    for (code, top), rs in picks.items():
+        if len(rs) > 1:  # two Open Budget mahallas located in one map mahalla: left for review
+            continue
+        r, k, n = rs[0]
+        r["note"] = (r["note"] + "; " if r["note"] else "") + f"was {r['method']}"
+        r.update({"om_mahalla_ids": top, "om_names": names.get(top, ""), "method": "located", "confidence": "medium",
+                  "verification": f"project locations: {k} of {n} located projects in this mahalla"})
+
+
+def main(names_path, mergers_path, nat=None, meta_path=None, boundaries=None):
     nat = Path(nat) if nat else HERE / "national"
     meta = json.loads(Path(meta_path or Path(names_path).parents[1] / "passport" / "meta.json").read_text())["districts"]
     names = json.loads(Path(names_path).read_text())
@@ -195,6 +268,9 @@ def main(names_path, mergers_path, nat=None, meta_path=None):
         for r in rs:
             if r["method"] == "verified_name" and claims[r["om_mahalla_ids"]] > 1:
                 r["method"], r["confidence"], r["verification"], r["note"] = "ambiguous", "low", "automatic", "claimed by two Open Budget mahallas"
+    bdir = Path(boundaries) if boundaries else Path(names_path).parents[1] / "boundaries"
+    if bdir.exists():
+        locate(rows_by, dmap, by_d, polys, bdir, nat)
     cw_all, status, review = [], [], []
     for code in sorted({dm["om_district_code"] for dm in dmap if dm["method"] in DOK}):
         dids = [str(dm["ob_district_id"]) for dm in dmap if dm["om_district_code"] == code and dm["method"] in DOK]
@@ -224,7 +300,7 @@ def main(names_path, mergers_path, nat=None, meta_path=None):
         else:
             rows = rows_by[did]
             cw_all += rows
-            ok = {str(r["ob_quarter_id"]) for r in rows if r["method"] in ("verified_name", "manually_verified") and r["om_mahalla_ids"] and ";" not in str(r["om_mahalla_ids"])}
+            ok = {str(r["ob_quarter_id"]) for r in rows if r["method"] in ("verified_name", "manually_verified", "located") and r["om_mahalla_ids"] and ";" not in str(r["om_mahalla_ids"])}
             n_q = Counter(w["ob_quarter_id"] for w in W)
             st["projects_matched"] = sum(v for q, v in n_q.items() if q in ok)
             st["projects_open"] = len(W) - st["projects_matched"]
@@ -266,6 +342,8 @@ def main(names_path, mergers_path, nat=None, meta_path=None):
         st["status"] = "held" if reasons else "live"
         status.append(st)
 
+    open_q = {(r["ob_district_id"], str(r["ob_quarter_id"])) for r in cw_all if r["ob_quarter_id"] and r["method"] not in ("verified_name", "manually_verified", "located")}
+    (OUT_DIR / "openbudget_priority.txt").write_text("".join(w["official_id"] + "\n" for w in winners if (str(w["district_id"]), str(w["ob_quarter_id"])) in open_q))
     # A map district is published only when every Open Budget district mapped to it passed.
     held_codes = {s["om_district_code"] for s in status if s["status"] != "live"}
     for s in status:
