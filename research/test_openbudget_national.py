@@ -71,7 +71,9 @@ s, st, rv = run(good, {"seasons": ["2026-1"], "districts": {"197": {"2026-1": {"
 ok("winners above the envelope: held", st["197"]["status"] == "held" and "envelope" in st["197"]["reason"])
 
 s, st, rv = run(good, {"seasons": ["2026-1"], "districts": {"197": {"2026-1": {"budgetSum": 1000, "deputyBudgetSum": 150, "partnershipBudgetSum": 0, "totalBudgetSum": 1150}}}}, Q)
-ok("deputy quota not matched: held", st["197"]["status"] == "held")
+ok("deputies within their quota: live", st["197"]["status"] == "live")
+s, st, rv = run(good, {"seasons": ["2026-1"], "districts": {"197": {"2026-1": {"budgetSum": 1000, "deputyBudgetSum": 50, "partnershipBudgetSum": 0, "totalBudgetSum": 1050}}}}, Q)
+ok("deputies above their quota: held", st["197"]["status"] == "held")
 
 s, st, rv = run(good, {"seasons": [], "districts": {}}, Q)
 ok("no published envelope: reported, not a failure", st["197"]["status"] == "live" and st["197"]["envelope"] == "not available")

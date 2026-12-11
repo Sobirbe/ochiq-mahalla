@@ -249,7 +249,7 @@ def main(names_path, mergers_path, nat=None, meta_path=None):
             gen = sum(float(w["granted_amount_uzs"]) for w in S if w["deputy_project"] != "True")
             cap = (e.get("budgetSum") or 0) + (e.get("partnershipBudgetSum") or 0)
             dq = e.get("deputyBudgetSum") or 0
-            good = gen <= cap * 1.005 and (abs(dep - dq) <= dq * 0.001 if dq else dep == 0)
+            good = gen <= cap * 1.005 and dep <= dq * 1.001
             checks.append(f"{season}: {'ok' if good else 'MISMATCH'} (general {gen:.0f} of {cap:.0f}; deputies {dep:.0f} of {dq:.0f})")
             if not good:
                 reasons.append(season + " envelope does not reconcile")
