@@ -11,7 +11,7 @@ Files in research/openbudget/national/ (kept on the openbudget-data branch, not 
   envelope.json                                              (official district budget envelope of the two latest
                                                               seasons, /api/v2/info/statistics/board-budget-sum; used
                                                               to reconcile winners before a district is published)
-  projects.csv, execution.csv, monitoring.csv                (phase 2, appended)
+  projects.csv, execution.csv, monitoring.csv                (phase 2, appended; projects in priority.txt first)
   done.txt                                                   (public IDs finished)
   raw/<utc>.jsonl.gz                                         (cleaned official responses of the run)
 
@@ -108,11 +108,21 @@ def details(now, budget):
     done = set(done_p.read_text().split()) if done_p.exists() else set()
     with (OUT / "winners.csv").open(encoding="utf-8") as f:
         todo = [r for r in csv.DictReader(f) if r["official_id"] not in done]
+    # priority.txt (official IDs, one per line): projects whose details are needed first, e.g. winners whose mahalla
+    # is not matched yet, so their monitoring locations can place them. Written by national_match.py.
+    pr = OUT / "priority.txt"
+    first = set(pr.read_text().split()) if pr.exists() else set()
+    todo.sort(key=lambda r: r["official_id"] not in first)
     print("to do", len(todo), "done", len(done), flush=True)
     proj, execu, moni, fin = [], [], [], []
+    left = len(first & {r["official_id"] for r in todo})
     for x in todo:
         if time.time() - t0 > budget:
             break
+        if left == 0 and first and fin and fin[-1] in first:
+            print("priority projects done: stopping early so they are committed now", flush=True)
+            break
+        left -= x["official_id"] in first
         d = P.get(f"/v1/initiatives/{x['uuid']}") or {}
         keep("initiative_" + x["uuid"], d)
         fs = d.get("initiative_final_sum_statistics") or {}
