@@ -375,7 +375,8 @@ function zoomTo(ids,maxZoom){const ph=isPhone()&&els.detail&&!els.detail.hidden?
 let exact=null;
 function outline(i){if(exact){exact.remove();exact=null}if(i==null)return;const code=V.dist[i],id=V.ids[i];
  get('/assets/boundaries/lo/'+encodeURIComponent(code.replaceAll('+','_'))+'.json').then(fc=>{if(selected!==i)return;const f=fc.features.find(x=>String(x.properties.id)===id);if(!f)return;
-  exact=L.layerGroup([L.geoJSON(f,{interactive:false,style:{color:'#fff',weight:6.5,opacity:.95,fill:false}}),L.geoJSON(f,{interactive:false,style:{color:'#A3213D',weight:3.2,fill:false}})]).addTo(map);choro.draw()}).catch(()=>{})}
+  exact=L.layerGroup([L.geoJSON(f,{interactive:false,style:{color:'#fff',weight:6.5,opacity:.95,fill:false}}),L.geoJSON(f,{interactive:false,style:{color:'#A3213D',weight:3.2,fill:false}})]).addTo(map);
+  get('/assets/boundaries/u/'+encodeURIComponent(code.replaceAll('+','_'))+'.json').then(u=>{if(selected!==i||!exact)return;const g=u.features.find(x=>x.properties.id===id||x.properties.from.includes(id));if(g)exact.addLayer(L.geoJSON(g,{interactive:false,style:{color:'#1C2526',weight:2,dashArray:'6 5',fill:false}}))}).catch(()=>{});choro.draw()}).catch(()=>{})}
 function select(i,fly){selected=i;sheetMin=false;chrome();outline(level==='mahalla'?i:null);choro.draw();renderDetail();
  if(fly&&i!=null)zoomTo([i],14);else if(i!=null&&isPhone())keepVisible(i);setState(true)}
 // Phones: the profile is a sheet over the lower map, so pan until the chosen place sits above it.

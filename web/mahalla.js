@@ -38,7 +38,7 @@ const SERVICE=[['Maktab','Школа','School'],['Bog‘cha','Детский с�
 let M,D,row,geometry,tab=(location.hash.match(/tab=(\w+)/)||[])[1]||'demo';
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 // Boundary overlaps from research/boundary_audit: same land mapped to two mahallas.
-let OVERLAP=[],MERGED=null,OGIR=false,MG=null;
+let OVERLAP=[],MERGED=null,OGIR=false,MG=null,UN=null,UNK=null,UNG=null;
 // Mahallas that a regional council decision abolished or merged into another (research/mergers).
 // Boundary vintage and current administrative identity (window.OMEv), with the name to verify with the district.
 function identityNote(){if(!MG)return null;const x=OMEv.identityFor(MG,ID,region()),I=OMEv.identity(t,x);
@@ -57,6 +57,15 @@ function budgetSlot(){
  if(!budLoading){budLoading=true;const s=document.createElement('script');s.src='/assets/budget.js';s.onload=()=>render();document.head.append(s)}
  return h('section',{class:'om-panel om-bud'},h('p',{class:'om-loading'},'…'));
 }
+// The mahalla as it is after the 2025 mergers (research/mergers/unions.py): one shape, figures of all its parts.
+function unionPanel(){if(!UN)return null;const nm=(UN.names||[]).join(', ');
+ if(UNK!==ID){const rn=D.mahallas[UNK]?D.mahallas[UNK][0]:UNK;return h('p',{class:'om-note om-note-merged'},t('2025-yildan bu hudud ','С 2025 г. эта территория — часть махалли ','Since 2025 this area is part of '),h('a',{href:'/mahalla/'+UNK+'?lang='+lang+'#union'},rn),t(' mahallasining bir qismi. Birlashgan mahalla ko‘rsatkichlari o‘sha sahifada.','. Показатели объединённой махалли — на её странице.',' mahalla. The merged mahalla\'s figures are on its page.'))}
+ const r=R(),rows=M.indicators.map((ind,i)=>[ind,i]).filter(([ind,i])=>UN.v[i]!=null&&!/district/.test(ind.scope));
+ return h('section',{class:'om-panel om-union',id:'union'},h('h2',null,t('Birlashgan mahalla (2025)','Объединённая махалля (2025)','Merged mahalla (2025)')),
+  h('p',null,t(`Kengash qarori bilan ${nm} shu mahallaga qo‘shilgan. Xaritada birlashgan hudud uzuq chiziq bilan ko‘rsatilgan. Maydoni: ${num(UN.area,2)} km².`,`Решением совета к этой махалле присоединены: ${nm}. На карте объединённая территория показана пунктиром. Площадь: ${num(UN.area,2)} км².`,`By council decision, ${nm} was merged into this mahalla. The map shows the merged area with a dashed line. Area: ${num(UN.area,2)} km².`)),
+  h('div',{class:'om-table-wrap'},h('table',{class:'om-table'},h('thead',null,h('tr',null,h('th',null,t('Ko‘rsatkich','Показатель','Indicator')),h('th',null,t('Birlashgan hudud','Объединённая','Merged area')),h('th',null,t('Eski chegara','Прежняя граница','Old boundary')))),
+   h('tbody',null,rows.map(([ind,i])=>h('tr',null,h('td',null,pick(ind.label)),h('td',null,fmt(UN.v[i],ind.unit)),h('td',null,fmt(r.v[i],ind.unit))))))),
+  h('p',{class:'om-fine'},t('Aholi va qurilish maydoni qismlar bo‘yicha qo‘shib hisoblangan; aholi va qurilish o‘zgarishi aholi/qurilishga, qolganlari maydonga tortilgan o‘rtacha. Biror qismda qiymat bo‘lmasa, bo‘sh qoldirilgan. Tuman ko‘rsatkichlari o‘zgarmaydi.','Население и площадь застройки сложены по частям; изменение населения и застройки взвешено по населению/застройке, прочие — по площади. Если у какой-либо части нет значения, ячейка пустая. Районные показатели не меняются.','Population and built-up area are added up over the parts; population and built-up change are weighted by population / built-up area, the rest by area. A figure missing in any part is left empty. District figures do not change.')))}
 function mergedNote(){if(!MERGED)return null;const [to,key,entry,fuzzy]=MERGED.row,src=MERGED.sources[key];
  const norm=x=>(window.UZS?UZS.fold(x):String(x).toLocaleLowerCase()).replace(/[ʻʼ‘’'`\s.-]/g,'');
  const link=n=>{const hit=Object.entries(D.mahallas).find(([id,r])=>id!==ID&&norm(r[0])===norm(n));return hit?h('a',{href:'/mahalla/'+hit[0]+'?lang='+lang},n):n};
@@ -92,6 +101,8 @@ async function load(){
  get('/assets/atlas/overlaps.json').then(o=>{OVERLAP=o[ID]||[];if(OVERLAP.length)render()}).catch(()=>{});
  get('/assets/atlas/official_flags.json').then(o=>{if(o.ogir_districts.includes(CODE)){OGIR=true;render()}}).catch(()=>{});
  get('/assets/atlas/mergers.json').then(o=>{MG=o;if(o.ids[ID])MERGED={row:o.ids[ID],sources:o.sources};render()}).catch(()=>{});
+ get('/assets/atlas/unions.json').then(o=>{const u=o.unions;UNK=u[ID]?ID:Object.keys(u).find(k=>u[k].from.includes(ID))||null;if(!UNK)return;UN=u[UNK];render();
+  get('/assets/boundaries/u/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{UNG=fc.features.find(f=>f.properties.id===UNK)||null;drawMap();drawBigMap()}).catch(()=>{})}).catch(()=>{});
  render();
 }
 const R=()=>({name:row[0],v:row[1],st:row[2],hist:row[3],scale:row[4],area:row[5],repaired:row[6],flags:row[7],pct:row[8],peers:row[9],svc:row[10],wp:row[11]});
@@ -454,7 +465,8 @@ function drawBigMap(){
   onEachFeature:(f,l)=>{const id=String(f.properties.id);if(id===ID){mine=l;return}
    l.bindTooltip(f.properties.name||id,{sticky:true});l.on('mouseover',()=>l.setStyle({fillOpacity:.22}));l.on('mouseout',()=>l.setStyle({fillOpacity:.06}));
    l.on('click',()=>{location.href='/mahalla/'+id+'?lang='+lang})}}).addTo(bigMap);
- if(mine){mine.bringToFront();mine.bindTooltip(R().name,{permanent:true,direction:'center',className:'om-bigmap-label'});bigMap.fitBounds(mine.getBounds(),{padding:[60,60],maxZoom:16})}
+ const ul=UNG?L.geoJSON(UNG,{interactive:false,style:{color:'#1C2526',weight:2.5,dashArray:'6 5',fill:false}}).addTo(bigMap):null;
+ if(mine){mine.bringToFront();mine.bindTooltip(R().name,{permanent:true,direction:'center',className:'om-bigmap-label'});bigMap.fitBounds((ul||mine).getBounds(),{padding:[60,60],maxZoom:16})}
  bigMap.once('focus',()=>bigMap.scrollWheelZoom.enable());el.addEventListener('click',()=>bigMap.scrollWheelZoom.enable(),{once:true});
 }
 function side(){
@@ -536,7 +548,7 @@ function render(){
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
    h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),
     window.OMReport?h('button',{type:'button',class:'om-btn om-report-btn',onclick:e=>OMReport.open({place:r.name+', '+dname,id:ID,returnFocus:e.currentTarget})},t('Xato haqida xabar berish','Сообщить об ошибке','Report an error')):null,qr)),
-  overview(),budgetSlot(),
+  overview(),unionPanel(),budgetSlot(),
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
   mergedNote()||'',identityNote()||'',overlapNote()||'',signalsPanel(),districtContext(),
   h('h2',{class:'om-detail-head'},t('Batafsil ko‘rsatkichlar','Подробные показатели','Detailed indicators')),
@@ -580,7 +592,8 @@ function drawMap(){
  miniMap=L.map(el,{zoomControl:false,attributionControl:true,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,touchZoom:false});
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(miniMap);
  const layer=L.geoJSON(geometry,{style:{color:'#A3213D',weight:3,fillColor:'#A3213D',fillOpacity:.12}}).addTo(miniMap);
- miniMap.fitBounds(layer.getBounds(),{padding:[16,16]});
+ const ul=UNG?L.geoJSON(UNG,{interactive:false,style:{color:'#1C2526',weight:2,dashArray:'6 5',fill:false}}).addTo(miniMap):null;
+ miniMap.fitBounds((ul||layer).getBounds(),{padding:[16,16]});
 }
 for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);if(M)(ID?render:renderChooser)()});
 window.addEventListener('hashchange',()=>{const k=(location.hash.match(/tab=(\w+)/)||[])[1];if(k&&k!==tab){tab=k;render()}});
