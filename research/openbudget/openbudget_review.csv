@@ -120,17 +120,21 @@ mahalla,166,Қоракўл тумани,Бухоро вилояти,1197,Ком�
 mahalla,43,Арнасой тумани,Жиззах вилояти,1436,Бобур,13,,,unmatched
 mahalla,43,Арнасой тумани,Жиззах вилояти,1434,Ғофур Ғулом,12,801006,Gʻ.Gʻulom,probable: initials: Gʻ.Gʻulom
 mahalla,43,Арнасой тумани,Жиззах вилояти,1435,Олтин водий,4,801005,O.Vodiy,probable: initials: O.Vodiy
+envelope,44,Бахмал тумани,Жиззах вилояти,,,8,1708204,Baxmal tumani,2026-2: MISMATCH (general 9871965565 of 9787000000; deputies 1912064578 of 1912064578)
 mahalla,44,Бахмал тумани,Жиззах вилояти,1477,Файзабод,2,802032,Fayzobod,probable: spelling differs: Fayzobod
 mahalla,54,Дўстлик тумани,Жиззах вилояти,1563,Ғ.Ғулом,21,,,unmatched
 mahalla,42,Жиззах шаҳри,Жиззах вилояти,1721,Сайхан,5,812020,Sayxon,probable: spelling differs: Sayxon
 mahalla,42,Жиззах шаҳри,Жиззах вилояти,1712,Улуғбек,2,,,unmatched
 mahalla,42,Жиззах шаҳри,Жиззах вилояти,1726,Халқаобод,2,812008,Xalqobod,probable: spelling differs: Xalqobod
 mahalla,48,Зарбдор тумани,Жиззах вилояти,1634,Тошкескан,5,806017,Toshkesgan,probable: spelling differs: Toshkesgan
+envelope,47,Зомин тумани,Жиззах вилояти,,,12,1708218,Zomin tumani,2026-2: MISMATCH (general 11345132340 of 11124000000; deputies 1396057300 of 1396057300)
 mahalla,47,Зомин тумани,Жиззах вилояти,1589,Пeшоғор,1,,,unmatched
 mahalla,50,Мирзачўл тумани,Жиззах вилояти,1648,Ержар,9,,,unmatched
+envelope,205,Шароф Рашидов тумани,Жиззах вилояти,,,12,1708212,Sharof Rashidov tumani,2026-2: MISMATCH (general 16500888873 of 16166000000; deputies 1647810131 of 1647810131)
 mahalla,205,Шароф Рашидов тумани,Жиззах вилояти,1526,Куёвбоши,1,804039;804049,Kuyovboshi;Kuyovboshi,ambiguous
 mahalla,205,Шароф Рашидов тумани,Жиззах вилояти,1560,Работ (Уч-қиз),1,,,unmatched
 mahalla,205,Шароф Рашидов тумани,Жиззах вилояти,1542,Соунгарлик,1,,,unmatched
+envelope,45,Ғаллаорол тумани,Жиззах вилояти,,,10,1708209,Gʻallaorol tumani,2026-2: MISMATCH (general 11535531652 of 11394000000; deputies 1345744939 of 1345744939)
 mahalla,74,Кармана тумани,Навоий вилояти,3245,Хончорбоғ,4,1211021,Xoncharbogʻ,probable: spelling differs: Xoncharbogʻ
 mahalla,74,Кармана тумани,Навоий вилояти,3258,Янги варқ,1,1211037,Yangi ariq,probable: spelling differs: Yangi ariq
 mahalla,73,Конимех тумани,Навоий вилояти,3147,Уштобe,4,,,unmatched
@@ -143,6 +147,7 @@ mahalla,77,Нурота тумани,Навоий вилояти,3078,Алише
 mahalla,77,Нурота тумани,Навоий вилояти,3084,Сайдато,1,1210006,Sayidato,probable: spelling differs: Sayidato
 mahalla,78,Томди тумани,Навоий вилояти,3277,Керегетов,10,,,unmatched
 mahalla,78,Томди тумани,Навоий вилояти,3278,Шиели,4,,,unmatched
+envelope,75,Қизилтепа тумани,Навоий вилояти,,,14,1712216,Qiziltepa tumani,2026-2: MISMATCH (general 15640800000 of 14938000000; deputies 1648000000 of 1648000000)
 mahalla,213,Давлатобод тумани,Наманган вилояти,3373,Елхон,1,,,unmatched
 mahalla,213,Давлатобод тумани,Наманган вилояти,3376,Наврўз,1,1409039;1418009,Navroʻz;Navroʻz,ambiguous
 mahalla,83,Косонсой тумани,Наманган вилояти,3501,Гўрмирон,5,1408032,Goʻrimiron,probable: spelling differs: Goʻrimiron
@@ -197,6 +202,7 @@ mahalla,81,Янгиқўрғон тумани,Наманган вилояти,407
 mahalla,107,Булунғур тумани,Самарқанд вилояти,4396,Ўроқли,5,1809008;1809014,Oʻroqli;Oʻroqli,ambiguous
 mahalla,107,Булунғур тумани,Самарқанд вилояти,4389,Исори ўроқли,4,,,unmatched
 mahalla,107,Булунғур тумани,Самарқанд вилояти,4424,Фозил Йщлдош (Соҳибкор),1,1809029,Fozil Yoʻldosh,probable: spelling differs: Fozil Yoʻldosh
+envelope,101,Жомбой тумани,Самарқанд вилояти,,,10,1718209,Jomboy tumani,2026-2: MISMATCH (general 13181882500 of 12814000000; deputies 507150000 of 507150000)
 mahalla,101,Жомбой тумани,Самарқанд вилояти,4452,Нўш,5,,,unmatched
 mahalla,100,Иштихон тумани,Самарқанд вилояти,4501,Қўчкор Қаршиев,3,1812039,Qoʻchqor Qarshiyev,probable: spelling differs: Qoʻchqor Qarshiyev
 mahalla,100,Иштихон тумани,Самарқанд вилояти,4512,Ғафур Ғулом,1,,,unmatched
@@ -255,6 +261,7 @@ mahalla,126,Мирзаобод тумани,Сирдарё вилояти,5382,�
 mahalla,126,Мирзаобод тумани,Сирдарё вилояти,5374,Хақийқат,2,2405012,Xaqiqat,probable: spelling differs: Xaqiqat
 mahalla,129,Оқолтин тумани,Сирдарё вилояти,5410,Алишер Навоий,6,2401004,A.Navoiy,probable: initials: A.Navoiy
 mahalla,123,Ховос тумани,Сирдарё вилояти,5403,Янгиер,8,2408001,Yangiyer,probable: spelling differs: Yangiyer
+envelope,123,Ховос тумани,Сирдарё вилояти,,,7,1724235,Xovos tumani,2026-2: MISMATCH (general 9694080000 of 9579000000; deputies 0 of 0)
 mahalla,123,Ховос тумани,Сирдарё вилояти,5388,Етти гузар,3,,,unmatched
 mahalla,131,Ширин шаҳри,Сирдарё вилояти,5250,Амир Темур,23,,,unmatched
 mahalla,130,Янгиер шаҳри,Сирдарё вилояти,5256,Темур Малик,23,2413002,T.Malik,probable: initials: T.Malik
@@ -303,10 +310,12 @@ mahalla,121,Сариосиё тумани,Сурхондарё вилояти,59
 mahalla,112,Термиз тумани,Сурхондарё вилояти,5947,Янгиер,3,2212028,Yangi yer,probable: spelling differs: Yangi yer
 mahalla,112,Термиз тумани,Сурхондарё вилояти,5949,Мухиддин Эштемиров,1,2212025,M.Eshtemirov,probable: initials: M.Eshtemirov
 mahalla,112,Термиз тумани,Сурхондарё вилояти,5956,Шароф Рашидов,1,,,unmatched
+envelope,120,Термиз шаҳри,Сурхондарё вилояти,,,9,1722401,Termiz shahri,2026-2: MISMATCH (general 12536000000 of 12437000000; deputies 500000000 of 500000000)
 mahalla,120,Термиз шаҳри,Сурхондарё вилояти,5493,Алишер Навоий,3,2201005,A.Navoiy,probable: initials: A.Navoiy
 mahalla,120,Термиз шаҳри,Сурхондарё вилояти,5496,Абдулла Авлоний,2,2201023,A.Avloniy,probable: initials: A.Avloniy
 mahalla,120,Термиз шаҳри,Сурхондарё вилояти,5479,Абдураҳмон Жомий,2,2201031,A.Jomiy,probable: initials: A.Jomiy
 mahalla,111,Узун тумани,Сурхондарё вилояти,5991,Хатиб Қаҳрамон,4,2215012,X.Qaxramon,probable: initials: X.Qaxramon
+envelope,110,Шеробод тумани,Сурхондарё вилояти,,,19,1722223,Sherobod tumani,2026-2: MISMATCH (general 16733550000 of 16588000000; deputies 598000000 of 598000000)
 mahalla,109,Шўрчи тумани,Сурхондарё вилояти,6070,Алишер Навоий,2,,,unmatched
 mahalla,109,Шўрчи тумани,Сурхондарё вилояти,6065,Савжиронбобо,1,,,unmatched
 mahalla,109,Шўрчи тумани,Сурхондарё вилояти,6071,Хайработ,1,,,unmatched
@@ -342,6 +351,7 @@ mahalla,178,Олмалиқ шаҳри,Тошкент вилояти,6330,Хўж�
 mahalla,178,Олмалиқ шаҳри,Тошкент вилояти,6328,Ғ.Ғулом,1,,,unmatched
 mahalla,182,Оққўрғон тумани,Тошкент вилояти,6783,Собир Рахимов,2,2707019,S.Raximov,probable: initials: S.Raximov
 mahalla,182,Оққўрғон тумани,Тошкент вилояти,6768,Ҳамид Олимжон,2,2707002,X.Olimjon,probable: initials: X.Olimjon
+envelope,183,Оҳангарон тумани,Тошкент вилояти,,,15,1727212,Ohangaron tumani,2026-2: MISMATCH (general 16300700000 of 15481000000; deputies 1352900000 of 1352900000)
 mahalla,183,Оҳангарон тумани,Тошкент вилояти,6809,Чет сув,5,,,unmatched
 mahalla,179,Оҳангарон шаҳри,Тошкент вилояти,6351,Охунбобоев номли,9,,,unmatched
 mahalla,188,Паркент тумани,Тошкент вилояти,6863,Нуробод,2,,,unmatched
@@ -394,6 +404,7 @@ mahalla,200,Сергели тумани,Тошкент шаҳри,7420,Фаро�
 mahalla,200,Сергели тумани,Тошкент шаҳри,7403,Хонобод,4,2607012,Xonobod-1,probable: spelling differs: Xonobod-1
 mahalla,200,Сергели тумани,Тошкент шаҳри,7434,Ноғой қўрғон,3,,,unmatched
 mahalla,200,Сергели тумани,Тошкент шаҳри,7416,Кўҳна Қумариқ (Қумариқ),2,2607008;2607043,Kuxna Kumarik;Qumariq,ambiguous
+envelope,5,Учтепа тумани,Тошкент шаҳри,,,17,1726262,Uchtepa tumani,2026-2: MISMATCH (general 21367300000 of 21224000000; deputies 1648000000 of 1648000000)
 mahalla,6,Чилонзор тумани,Тошкент шаҳри,7531,Чилонзор-Оқтепа,8,,,unmatched
 mahalla,10,Шайхонтоҳур тумани,Тошкент шаҳри,7591,Олим Хўжаев,5,2605045,Olim Xoʻjayev,probable: spelling differs: Olim Xoʻjayev
 mahalla,4,Юнусобод тумани,Тошкент шаҳри,7663,Шайх Шивли,1,2603061,Shayx Shibli,probable: spelling differs: Shayx Shibli
@@ -428,6 +439,7 @@ mahalla,138,Марғилон шаҳри,Фарғона вилояти,7962,Хў�
 mahalla,138,Марғилон шаҳри,Фарғона вилояти,7994,Бурҳониддин Марғилоний,3,3004033,B.Margʻiloniy,probable: initials: B.Margʻiloniy
 mahalla,138,Марғилон шаҳри,Фарғона вилояти,7967,Аҳмад Яссавий,2,3004029,A.Yassaviy,probable: initials: A.Yassaviy
 mahalla,138,Марғилон шаҳри,Фарғона вилояти,7954,Ватан,1,,,unmatched
+envelope,136,Олтиариқ тумани,Фарғона вилояти,,,15,1730203,Oltiariq tumani,2026-2: MISMATCH (general 23830325908 of 22500000000; deputies 0 of 0)
 mahalla,147,Риштон тумани,Фарғона вилояти,8436,Чек жалаер,5,3014047,Chek-Jalayer,probable: spelling differs: Chek-Jalayer
 mahalla,147,Риштон тумани,Фарғона вилояти,8422,Жалаер,3,3014004,Jalayer,probable: spelling differs: Jalayer
 mahalla,147,Риштон тумани,Фарғона вилояти,8417,Дашт Пандигон,2,,,unmatched
@@ -496,6 +508,7 @@ mahalla,65,Чироқчи тумани,Қашқадарё вилояти,2177,Н
 mahalla,65,Чироқчи тумани,Қашқадарё вилояти,2212,Қуш Анҳор,3,,,unmatched
 mahalla,65,Чироқчи тумани,Қашқадарё вилояти,0,,1,,,unmatched
 mahalla,65,Чироқчи тумани,Қашқадарё вилояти,2166,Чоршанба,1,1014084,Chorshanbi,probable: spelling differs: Chorshanbi
+envelope,67,Шаҳрисабз шаҳри,Қашқадарё вилояти,,,8,1710405,Shahrisabz shahri,2026-2: MISMATCH (general 12932765600 of 11607000000; deputies 0 of 0)
 mahalla,67,Шаҳрисабз шаҳри,Қашқадарё вилояти,2374,Катта Новқат,7,1002036,K.Novqat,probable: initials: K.Novqat
 mahalla,67,Шаҳрисабз шаҳри,Қашқадарё вилояти,2348,Аммоғон,3,,,unmatched
 mahalla,69,Яккабоғ тумани,Қашқадарё вилояти,2324,Фаровонлик,7,1016024,Faravonlik,probable: spelling differs: Faravonlik
@@ -504,6 +517,7 @@ mahalla,69,Яккабоғ тумани,Қашқадарё вилояти,9892,Б
 mahalla,69,Яккабоғ тумани,Қашқадарё вилояти,2328,Чайдари,1,,,unmatched
 mahalla,69,Яккабоғ тумани,Қашқадарё вилояти,2331,Шар-шарбоғот,1,1016018,Shar-sharbagʻot,probable: spelling differs: Shar-sharbagʻot
 mahalla,69,Яккабоғ тумани,Қашқадарё вилояти,2297,Қатағон,1,,,unmatched
+envelope,56,Ғузор тумани,Қашқадарё вилояти,,,9,1710207,Gʻuzor tumani,2026-2: MISMATCH (general 13182480000 of 12512000000; deputies 1648000000 of 1648000000)
 mahalla,56,Ғузор тумани,Қашқадарё вилояти,1742,Даштобод,5,1004052,Dashtabod,probable: spelling differs: Dashtabod
 mahalla,56,Ғузор тумани,Қашқадарё вилояти,1777,Шакарбулоқ,5,1004037,Shakabuloq,probable: spelling differs: Shakabuloq
 mahalla,56,Ғузор тумани,Қашқадарё вилояти,1776,Совлиғор,2,1004035,Sovligʻar,probable: spelling differs: Sovligʻar
