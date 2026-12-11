@@ -374,7 +374,7 @@ function overview(){
  const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${x[0]}-o‘rin`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district`):null;
  return h('section',{class:'om-overview'},
   h('div',{class:'om-bigmap-wrap'},h('div',{id:'omBigMap',class:'om-bigmap',role:'img','aria-label':t('Mahalla va tumandagi qo‘shni mahallalar xaritasi','Карта махалли и соседних махаллей района','Map of the mahalla and neighbouring mahallas in the district')}),
-   h('p',{class:'om-bigmap-hint'},t('Qizil chegara — shu mahalla. Qo‘shni mahallani bosib, uning pasportini oching.','Красная граница — эта махалля. Нажмите на соседнюю махаллю, чтобы открыть её паспорт.','Red outline: this mahalla. Click a neighbouring mahalla to open its passport.'))),
+   h('p',{class:'om-bigmap-hint'},t('Qizil chegara — shu mahalla. Qo‘shni mahallani bosib, uning pasportini oching.','Красная граница — эта махалля. Нажмите на соседнюю махаллю, чтобы открыть её паспорт.','Red outline: this mahalla. Click a neighbouring mahalla to open its passport.')),h('p',{class:'om-bigmap-hint om-pieces',id:'omPieces',hidden:true})),
   h('div',{class:'om-facts-col'},
    fact(t('Mahallaning taxminiy aholisi, {{OY}}','Оценка населения махалли, {{OY}}','Estimated mahalla population, {{OY}}'),p26==null?'—':num(p26,0),t('kishi · tumanning rasmiy aholisidan','человек · из официального итога района','people · from the official district total')+(rk.pop?' · '+rankNote(rk.pop):''),true),
    h('div',{class:'om-facts-row'},
@@ -457,6 +457,15 @@ function signalsPanel(){
    flags.length?h('span',null,flags.map(([sg])=>pick(sg.label)).join(' · ')):h('span',null,t(`${M.signals.length} ta ekologik ogohlantirish signalidan birortasi ham yo‘q.`,`Ни один из ${M.signals.length} сигналов экологической нагрузки не наблюдается.`,`None of the ${M.signals.length} environmental pressure signals is present.`)),
    h('a',{href:'/ogohlantirish?lang='+lang},t('Signallar haqida →','О сигналах →','About the signals →'))));
 }
+// Label goes on the largest piece; pieces of at least 5% of its size lying over ~300 m away are counted as separate.
+function pieces(g){const polys=g.type==='MultiPolygon'?g.coordinates:[g.coordinates];
+ const ar=r=>{let a=0;for(let k=0,j=r.length-1;k<r.length;j=k++)a+=(r[j][0]+r[k][0])*(r[j][1]-r[k][1]);return Math.abs(a/2)};
+ const bb=r=>r.reduce((b,[x,y])=>[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)],[1e9,1e9,-1e9,-1e9]);
+ const P=polys.map(q=>({a:ar(q[0]),b:bb(q[0])})).sort((x,y)=>y.a-x.a),m=P[0];
+ const gap=(u,v)=>Math.max(0,Math.max(u[0],v[0])-Math.min(u[2],v[2]),Math.max(u[1],v[1])-Math.min(u[3],v[3]));
+ const far=P.slice(1).filter(q=>q.a>=.05*m.a&&gap(q.b,m.b)>.003).length;
+ const r=polys.find(q=>ar(q[0])===m.a)[0];let cx=0,cy=0,A=0;for(let k=0,j=r.length-1;k<r.length;j=k++){const c=r[j][0]*r[k][1]-r[k][0]*r[j][1];A+=c;cx+=(r[j][0]+r[k][0])*c;cy+=(r[j][1]+r[k][1])*c}
+ return {at:A?[cy/(3*A),cx/(3*A)]:[(m.b[1]+m.b[3])/2,(m.b[0]+m.b[2])/2],far}}
 function drawBigMap(){
  const el=document.getElementById('omBigMap');if(!el||!window.L||!FC)return;
  if(bigMap)bigMap.remove();
@@ -468,7 +477,8 @@ function drawBigMap(){
    l.bindTooltip(f.properties.name||id,{sticky:true});l.on('mouseover',()=>l.setStyle({fillOpacity:.22}));l.on('mouseout',()=>l.setStyle({fillOpacity:.06}));
    l.on('click',()=>{location.href='/mahalla/'+id+'?lang='+lang})}}).addTo(bigMap);
  const ul=UNG?L.geoJSON(UNG,{interactive:false,style:{color:'#1C2526',weight:2.5,dashArray:'6 5',fill:false}}).addTo(bigMap):null;
- if(mine){mine.bringToFront();mine.bindTooltip(R().name,{permanent:true,direction:'center',className:'om-bigmap-label'});bigMap.fitBounds((ul||mine).getBounds(),{padding:[60,60],maxZoom:16})}
+ if(mine){mine.bringToFront();const pc=pieces(geometry.geometry||geometry);L.tooltip({permanent:true,direction:'center',className:'om-bigmap-label',interactive:false}).setLatLng(pc.at).setContent(R().name).addTo(bigMap);
+  const pe=document.getElementById('omPieces');if(pe){pe.hidden=!pc.far;pe.textContent=pc.far?t(`Chegara ${pc.far+1} ta alohida bo‘lakdan iborat: manba ma’lumotida mahallaga bir-biridan uzoq yerlar ham kiritilgan. Xato deb o‘ylasangiz, «Xato haqida xabar berish» tugmasi orqali yozing.`,`Граница состоит из ${pc.far+1} отдельных частей: в исходных данных к махалле отнесены и удалённые участки. Если это ошибка, сообщите через «Сообщить об ошибке».`,`This boundary has ${pc.far+1} separate pieces: the source data assigns land some distance away to this mahalla. If that looks wrong, use “Report an error”.`):''}bigMap.fitBounds((ul||mine).getBounds(),{padding:[60,60],maxZoom:16})}
  bigMap.once('focus',()=>bigMap.scrollWheelZoom.enable());el.addEventListener('click',()=>bigMap.scrollWheelZoom.enable(),{once:true});
 }
 function side(){
