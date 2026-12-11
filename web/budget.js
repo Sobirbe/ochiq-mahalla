@@ -1,3 +1,5 @@
+// Empty parts (null/false) are skipped, never printed as the word "null".
+if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 'use strict';
 // Tashabbusli budjet (Open Budget) on the mahalla profile. Loaded by mahalla.js; data from /assets/atlas/budget/
 // (prepare_budget.py: official records of winning initiatives, execution chronology and monitoring visits, matched to

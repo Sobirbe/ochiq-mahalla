@@ -1,3 +1,5 @@
+// Empty parts (null/false) are skipped, never printed as the word "null".
+if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 'use strict';
 const OY=+'{{OY}}'||2026;
 // Stand-alone digital mahalla passport: /mahalla/<id>. Data: Stage 12.2 database (values, sources),
@@ -58,7 +60,7 @@ function budgetSlot(){
  return h('section',{class:'om-panel om-bud'},h('p',{class:'om-loading'},'…'));
 }
 // The mahalla as it is after the 2025 mergers (research/mergers/unions.py): one shape, figures of all its parts.
-function unionPanel(){if(!UN)return null;const nm=(UN.names||[]).join(', ');
+function unionPanel(){if(!UN)return '';const nm=(UN.names||[]).join(', ');
  if(UNK!==ID){const rn=D.mahallas[UNK]?D.mahallas[UNK][0]:UNK;return h('p',{class:'om-note om-note-merged'},t('2025-yildan bu hudud ','С 2025 г. эта территория — часть махалли ','Since 2025 this area is part of '),h('a',{href:'/mahalla/'+UNK+'?lang='+lang+'#union'},rn),t(' mahallasining bir qismi. Birlashgan mahalla ko‘rsatkichlari o‘sha sahifada.','. Показатели объединённой махалли — на её странице.',' mahalla. The merged mahalla\'s figures are on its page.'))}
  const r=R(),rows=M.indicators.map((ind,i)=>[ind,i]).filter(([ind,i])=>UN.v[i]!=null&&!/district/.test(ind.scope));
  return h('section',{class:'om-panel om-union',id:'union'},h('h2',null,t('Birlashgan mahalla (2025)','Объединённая махалля (2025)','Merged mahalla (2025)')),
