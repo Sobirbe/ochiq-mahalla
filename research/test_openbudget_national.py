@@ -95,5 +95,47 @@ ok("missing granted amount is not taken as zero", "granted amount missing" in st
 s, st, rv = run([], env_ok, Q)
 ok("no listed winners: held", st["197"]["status"] == "held")
 
+# Location: projects whose monitoring points fall in a map mahalla with no match of its own place their Open Budget
+# mahalla there; points outside the district, or in a mahalla that already has a match, do not.
+def run_loc(points_by_id, taken_name="Chigʻatoy"):
+    import contextlib, io
+    tmp = Path(tempfile.mkdtemp()); nat = tmp / "national"; nat.mkdir(); bd = tmp / "boundaries"; bd.mkdir()
+    sq = lambda x0, y0: {"type": "Polygon", "coordinates": [[[x0, y0], [x0 + .01, y0], [x0 + .01, y0 + .01], [x0, y0 + .01], [x0, y0]]]}
+    (bd / "1727265.json").write_text(json.dumps({"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"id": "900001"}, "geometry": sq(69.20, 41.20)},
+        {"type": "Feature", "properties": {"id": "900002"}, "geometry": sq(69.21, 41.20)}]}))
+    (nat / "districts.json").write_text(json.dumps({"regions": {"regions": [{"id": 14, "title": "Toshkent viloyati"}]},
+                                                    "districts": [{"id": 197, "title": "Toshkent tumani", "region_id": 14}]}))
+    (nat / "quarters.json").write_text(json.dumps({"197": [{"id": 1, "title": "Чиғатой"}, {"id": 5, "title": "Янги номли"}]}))
+    W = [dict(base, official_id="a1", ob_quarter_id="1", ob_quarter="Чиғатой", granted_amount_uzs="9", deputy_project="False")]
+    W += [dict(base, official_id=f"n{i}", ob_quarter_id="5", ob_quarter="Янги номли", granted_amount_uzs="9", deputy_project="False") for i in range(3)]
+    with (nat / "winners.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=W_F, lineterminator="\n"); w.writeheader(); [w.writerow({k: r.get(k, "") for k in W_F}) for r in W]
+    with (nat / "monitoring.csv").open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n"); w.writerow(["official_id", "latitude", "longitude"])
+        for oid, ps in points_by_id.items():
+            for x, y in ps:
+                w.writerow([oid, y, x])
+    (nat / "seasons.json").write_text("[]"); (nat / "envelope.json").write_text(json.dumps({"seasons": [], "districts": {}}))
+    (tmp / "names.json").write_text(json.dumps([["900001", taken_name, "1727265"], ["900002", "Boshqa", "1727265"]]))
+    (tmp / "mergers.json").write_text(json.dumps({"ids": {}}))
+    (tmp / "meta.json").write_text(json.dumps({"districts": {"1727265": ["Toshkent tumani", "toshkent_region", 12]}}))
+    NM.OUT_DIR = tmp
+    with contextlib.redirect_stdout(io.StringIO()):
+        NM.main(tmp / "names.json", tmp / "mergers.json", nat, tmp / "meta.json", bd)
+    with (tmp / "openbudget_mahalla_crosswalk.csv").open() as f:
+        return {r["ob_quarter_id"]: r for r in csv.DictReader(f) if r["ob_quarter_id"]}
+
+
+inside2 = (69.215, 41.205); inside1 = (69.205, 41.205); away = (70.5, 40.5)
+cw = run_loc({"n0": [inside2], "n1": [inside2, inside2], "n2": [inside1]})
+ok("2 of 3 projects in a free mahalla: located", cw["5"]["method"] == "located" and cw["5"]["om_mahalla_ids"] == "900002", cw["5"])
+cw = run_loc({"n0": [inside2], "n1": [inside1], "n2": [away]})
+ok("split votes: not located", cw["5"]["method"] != "located")
+cw = run_loc({"n0": [inside1], "n1": [inside1]})
+ok("points in a mahalla that already has a match: not located", cw["5"]["method"] != "located")
+cw = run_loc({"n0": [away], "n1": [away]})
+ok("points outside the district: not located", cw["5"]["method"] != "located")
+
 print("FAILED", fails) if fails else print("ALL PASS")
 sys.exit(1 if fails else 0)

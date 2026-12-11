@@ -37,7 +37,7 @@ window.OMBudget={panel(E){
   h('p',null,t('Faqat g‘olib loyihalar ochiq e’lon qilinadi; taqdim etilgan, lekin g‘olib bo‘lmagan tashabbuslar ro‘yxati yo‘q. Mahallaga bog‘lash Ochiq Mahalla tomonidan nom bo‘yicha, tuman ichida bajarilgan.','Публикуются только проекты-победители; списка поданных, но не победивших инициатив нет. Привязку к махалле выполнил Ochiq Mahalla по названию внутри района.','Only winning projects are published; there is no list of initiatives that were submitted but did not win. Ochiq Mahalla matched them to mahallas by name within the district.')),
   h('p',null,t('Ochiq Mahalla mustaqil tahliliy sayt; rasmiy ma’lumot va ovoz berish — Ochiq budjet portalida.','Ochiq Mahalla — независимый аналитический сайт; официальные данные и голосование — на портале «Открытый бюджет».','Ochiq Mahalla is an independent analysis site; official records and voting are on the Open Budget portal.'),' ',portal));
  if(L.m==='none')return wrap(h('p',null,t('Bu mahalla Ochiq budjetning hozirgi ro‘yxatida yo‘q','Этой махалли нет в текущем списке «Открытого бюджета»','This mahalla is not in Open Budget’s current list'),(m=>m?': '+t(`2025-yilda ${m[1]} mahallasiga qo‘shilgan.`,`в 2025 г. присоединена к махалле ${m[1]}.`,`merged into ${m[1]} in 2025.`):': '+t('shu nomli mahalla topilmadi.','махалля с таким названием не найдена.','no mahalla of this name was found.'))((L.note||'').match(/merged in 2025 into (.+)/)),' ',t('Shu nom bilan e’lon qilingan eski loyihalar bo‘lsa, ular quyida yoki tuman ro‘yxatida.','Если есть старые проекты под этим названием, они ниже или в списке района.','Older projects under this name, if any, appear below or in the district list.')),src);
- if(L.m!=='verified_name'&&L.m!=='manually_verified'){const n=d.unassigned.filter(p=>p.q===L.title).length;
+ if(L.m!=='verified_name'&&L.m!=='manually_verified'&&L.m!=='located'){const n=d.unassigned.filter(p=>p.q===L.title).length;
   return wrap(h('p',null,t(`Ochiq budjetdagi “${L.title}” mahallasi bilan mosligi hali tasdiqlanmagan`,`Соответствие махалле «${L.title}» в «Открытом бюджете» ещё не подтверждено`,`The match with “${L.title}” in Open Budget is not verified yet`)+(n?t(` (${n} ta g‘olib loyiha). Tekshirilgunicha summalar ko‘rsatilmaydi.`,` (${n} проектов-победителей). До проверки суммы не показываются.`,` (${n} winning projects). Amounts are not shown until it is checked.`):'.')),src)}
  const P=(d.projects[ID]||[]).slice().sort((a,b)=>b.y-a.y||b.s-a.s);
  if(!P.length)return wrap(h('p',{class:'om-bud-none'},h('strong',null,t(`${period}: g‘olib loyiha yo‘q.`,`${period}: проектов-победителей нет.`,`${period}: no winning project.`))),
@@ -47,7 +47,7 @@ window.OMBudget={panel(E){
  const sum=f=>P.reduce((a,p)=>a+(p[f]||0),0),grantN=P.filter(p=>p.grant!=null).length,grant=grantN?sum('grant'):null,paidN=P.filter(p=>p.paid!=null).length,paid=sum('paid');
  const by=k=>P.filter(p=>(p.status||'')===k).length,fin=by('FINISHED'),going=by('BUILDING_PROCESS')+by('DESIGNING_PROCESS')+by('NOT_STARTED'),unk=P.filter(p=>!p.status).length;
  const pop=r=>r&&r[11]?r[11][OY-2015]:null,me=pop(D.mahallas[ID]);
- const per=Object.entries(d.link).filter(([id,l])=>(l.m==='verified_name'||l.m==='manually_verified')&&D.mahallas[id]&&pop(D.mahallas[id])).map(([id])=>(d.projects[id]||[]).reduce((a,p)=>a+(p.grant||0),0)/pop(D.mahallas[id])).sort((a,b)=>a-b);
+ const per=Object.entries(d.link).filter(([id,l])=>(l.m==='verified_name'||l.m==='manually_verified'||l.m==='located')&&D.mahallas[id]&&pop(D.mahallas[id])).map(([id])=>(d.projects[id]||[]).reduce((a,p)=>a+(p.grant||0),0)/pop(D.mahallas[id])).sort((a,b)=>a-b);
  const med=per.length?per[Math.floor(per.length/2)]:null,mine=me&&grant!=null?grant/me:null;
  const stat=(v,l,s)=>h('div',{class:'om-stat'},h('strong',null,v),h('span',null,l),s?h('small',null,s):null);
  const last=P[0];
@@ -72,7 +72,7 @@ window.OMBudget={panel(E){
  draw();
  const sel=(label,opts,set)=>h('label',{class:'om-sl-field'},h('span',{class:'om-sl-label'},label),h('select',{onchange:e=>{set(e.target.value);draw()}},opts.map(([v,l])=>h('option',{value:v},l))));
  return wrap(
-  h('p',{class:'om-fine'},period+' · '+t('mahalla nomi Ochiq budjetdagi ','название в «Открытом бюджете»: ','name in Open Budget: ')+'“'+L.title+'”'),
+  h('p',{class:'om-fine'},period+' · '+t('mahalla nomi Ochiq budjetdagi ','название в «Открытом бюджете»: ','name in Open Budget: ')+'“'+L.title+'”'+(L.m==='located'?t(' · loyihalar joylashuvi bo‘yicha bog‘langan',' · сопоставлено по местоположению проектов',' · matched by where its projects are'):'')),
   h('div',{class:'om-stats'},
    stat(money(grant),t('g‘olib loyihalarga ajratilgan','выделено проектам-победителям','granted to winning projects'),t('jami, ','всего, ','total, ')+period+(grantN<P.length?t(` · ${P.length-grantN} ta loyiha summasi e’lon qilinmagan`,` · у ${P.length-grantN} проектов сумма не опубликована`,` · amount not published for ${P.length-grantN} projects`):'')),
    stat(num(P.length,0),t('ta g‘olib loyiha','проектов-победителей','winning projects'),t(`${fin} yakunlangan · ${going} jarayonda · ${unk} holati noma’lum`,`${fin} завершено · ${going} в работе · ${unk} статус неизвестен`,`${fin} completed · ${going} in progress · ${unk} status unknown`)),
