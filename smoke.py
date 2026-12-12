@@ -371,3 +371,9 @@ for key, rule in [('heat_green', 0), ('growth_walk', 2)]:
     ids = client.get('/assets/atlas/core.json').get_json()['ids']
     assert set(values) == {None, 0, 100} and len(ids) == len(values)
     assert {i for i, v in zip(ids, values) if v == 100} == {r[0] for r in living['rows'] if rule in r[6]}
+
+assert b'data-page="simulator"' in client.get('/joy').data
+grid = client.get('/assets/grid/meta.json').get_json()
+assert 37e6 < grid['total'] < 38e6
+assert all((Path('web/grid')/(k+'.bin')).stat().st_size == 28800 for k in grid['tiles'])
+assert client.get('/assets/grid/58_38.bin').status_code == 200

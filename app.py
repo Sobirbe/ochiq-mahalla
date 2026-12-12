@@ -502,7 +502,7 @@ PAGE_META = {
 def insight_page(page, meta=None, district=''):
     title, description = (escape(x) for x in (meta or PAGE_META.get(page, ('Ochiq Mahalla', ''))))
     head = f'<title>{title}</title>' + preview_tags(title, description)
-    if page == 'care':
+    if page in ('care','simulator'):
         head += ('<link rel="stylesheet" href="/assets/leaflet/leaflet.css">'
                  '<script defer src="/assets/leaflet/leaflet.js"></script>')
     html = (Path('web/insight.html').read_text()
@@ -538,6 +538,10 @@ def guide_page():
 @app.get('/loyiham')
 def project_page():
     return insight_page('project')
+
+@app.get('/joy')
+def simulator_page():
+    return insight_page('simulator', ('Yangi obyekt joyi · Ochiq Mahalla', 'Yangi maktab yoki klinika joyini xaritada solishtiring.'))
 
 @app.get('/muhit')
 def living_page():
@@ -600,7 +604,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/muhit', '/investitsiya', '/saralash', '/loyiham', '/hamkorlik', '/tibbiyot-tekshiruv', '/imkoniyatlar', '/qollanma', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/joy', '/muhit', '/investitsiya', '/saralash', '/loyiham', '/hamkorlik', '/tibbiyot-tekshiruv', '/imkoniyatlar', '/qollanma', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]

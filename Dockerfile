@@ -8,6 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-co
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY web web
+COPY research/site_grid.py research/site_grid.py
+COPY research/site_grid research/site_grid
+RUN python research/site_grid.py --unpack
 COPY --from=assets /build/node_modules/leaflet/dist/ web/leaflet/
 # SheetJS (Apache-2.0) reads partners' Excel files in the browser on /loyiham; loaded only on that page.
 COPY --from=assets /build/node_modules/xlsx/dist/xlsx.full.min.js web/vendor/xlsx.full.min.js
