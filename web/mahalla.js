@@ -389,6 +389,7 @@ function districtRank(){
 }
 function overview(){
  const r=R(),p26=POPY(OY),p21=POPY(OY-5),p35=POPY(2035),dens=p26!=null&&r.area?p26/r.area:null,rk=districtRank();
+ const edu=row[12],walk=edu?.[4]===2?edu[2]:null;
  const ch=p21>0&&p26!=null?100*(p26/p21-1):null;
  const fact=(label,value,note,big)=>h('div',{class:'om-fact'+(big?' om-fact-big':'')},h('span',null,label),h('strong',null,value),note?h('small',null,note):null);
  const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${x[0]}-o‘rin`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district (screened)`):null;
@@ -396,12 +397,15 @@ function overview(){
   h('div',{class:'om-bigmap-wrap'},h('div',{id:'omBigMap',class:'om-bigmap',role:'img','aria-label':t('Mahalla va tumandagi qo‘shni mahallalar xaritasi','Карта махалли и соседних махаллей района','Map of the mahalla and neighbouring mahallas in the district')}),
    h('p',{class:'om-bigmap-hint'},t('Qizil chegara — shu mahalla. Qo‘shni mahallani bosib, uning pasportini oching.','Красная граница — эта махалля. Нажмите на соседнюю махаллю, чтобы открыть её паспорт.','Red outline: this mahalla. Click a neighbouring mahalla to open its passport.')),h('p',{class:'om-bigmap-hint om-pieces',id:'omPieces',hidden:true})),
   h('div',{class:'om-facts-col'},
-   fact(t('Mahallaning taxminiy aholisi, {{OY}}','Оценка населения махалли, {{OY}}','Estimated mahalla population, {{OY}}'),p26==null?'—':num(p26,0),t('kishi · tumanning rasmiy aholisidan','человек · из официального итога района','people · from the official district total')+(rk.pop?' · '+rankNote(rk.pop):''),true),
+   fact(t('Mahallaning taxminiy aholisi, {{OY}}','Оценка населения махалли, {{OY}}','Estimated mahalla population, {{OY}}'),p26==null?'—':num(p26,0),[ch==null?null:h('b',null,'{{OY5}}–{{OY}} · '+(ch>0?'+':'')+num(ch,1)+'%'),ch==null?null:h('br'),t('kishi · tumanning rasmiy aholisidan','человек · из официального итога района','people · from the official district total')+(rk.pop?' · '+rankNote(rk.pop):'')],true),
    h('div',{class:'om-facts-row'},
     fact(t('Maydoni','Площадь','Area'),r.area==null?'—':num(r.area,2)+' km²'),
     fact(t('Aholi zichligi','Плотность населения','Population density'),dens==null?'—':num(dens,0),t('kishi / km²','чел. / км²','people / km²')+(rk.dens?' · '+rankNote(rk.dens):''))),
    h('div',{class:'om-facts-row'},
-    fact(t('O‘zgarish, {{OY5}}–{{OY}}','Изменение, {{OY5}}–{{OY}}','Change, {{OY5}}–{{OY}}'),ch==null?'—':(ch>=0?'+':'')+num(ch)+'%'),
+    fact(t('Maktabgacha o‘rtacha piyoda yo‘l','Средний путь пешком до школы','Average walk to school'),
+     walk==null?'—':walk<1000?fmt(walk,'m'):num(walk/1000,1)+' '+t('km','км','km'),
+     [walk==null?t('Ishonchli baho yo‘q','Нет надёжной оценки','No reliable estimate'):t('7–13 yosh · baho','7–13 лет · оценка','Ages 7–13 · estimate'),h('br'),
+      h('a',{href:'#tab=schools',onclick:e=>{e.preventDefault();tab='schools';history.replaceState(null,'','#tab=schools');render();document.querySelector('.om-body')?.scrollIntoView()}},t('Maktablar xaritasi →','Карта школ →','School map →'))]),
     fact(t('Prognoz, 2035 (ssenariy)','Прогноз, 2035 (сценарий)','Projection, 2035 (scenario)'),p35==null?'—':'≈ '+approx(p35),t(`kishi, shu ssenariy bo‘yicha (model: ${p35==null?'—':num(p35,0)})`,`человек при этом сценарии (модель: ${p35==null?'—':num(p35,0)})`,`people under this scenario (model: ${p35==null?'—':num(p35,0)})`))),
    airFact(fact),
    h('p',{class:'om-facts-src'},t('Aholi: Statistika agentligining tuman bo‘yicha rasmiy ma’lumoti, mahallalarga taqsimlangan; 2035 — BMT WPP 2024 asosida. ','Население: официальный итог района (Агентство статистики), распределённый по махаллям; 2035 — на основе WPP 2024 ООН. ','Population: official district total (Statistics Agency) allocated to mahallas; 2035 based on UN WPP 2024. '),
