@@ -310,3 +310,14 @@ except ValueError:
 else:
     raise AssertionError("Conflicting awards must never be silently merged")
 print("National quality and budget reconciliation ok")
+
+# Research records are unique OSM objects. Legacy names must stay filterable.
+assert b'data-page="care"' in client.get('/tibbiyot').data
+_care = client.get('/api/healthcare').get_json()
+_sites = _care['sites']
+assert len(_sites) == len({s[0] for s in _sites}) > 2000
+assert all(37 <= s[3] <= 46 and 55 <= s[4] <= 74 for s in _sites)
+assert any(s[2] == 'QVP' for s in _sites)
+assert sum(d[2] for d in _care['stats'].values()) == 9471
+assert all(0 <= a <= b <= c <= 100 and 80 <= r <= 100 for a,b,c,r in _care['access'].values())
+print('Healthcare snapshot passed.')
