@@ -1,0 +1,7736 @@
+[
+ {
+  "a": "n6222754287",
+  "b": "w398278130",
+  "metres": 0.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11401149910",
+  "b": "w1229473800",
+  "metres": 0.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6134593589",
+  "b": "n6134624585",
+  "metres": 0.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3455552447",
+  "b": "w328167246",
+  "metres": 0.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n14030629403",
+  "b": "n14030629502",
+  "metres": 1.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11436704069",
+  "b": "n5573485221",
+  "metres": 1.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5667600226",
+  "b": "n5818276703",
+  "metres": 1.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4614061390",
+  "b": "w1229497999",
+  "metres": 1.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4609557828",
+  "b": "w466068749",
+  "metres": 1.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4512563089",
+  "b": "n5350221323",
+  "metres": 1.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4314614989",
+  "b": "n6134179188",
+  "metres": 1.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5268208526",
+  "b": "n5285176521",
+  "metres": 1.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4774118830",
+  "b": "w449848750",
+  "metres": 1.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3455552435",
+  "b": "w328325107",
+  "metres": 1.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6235555290",
+  "b": "n6239593393",
+  "metres": 2.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13395033838",
+  "b": "w1540244848",
+  "metres": 2.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3455552440",
+  "b": "w338475656",
+  "metres": 2.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10931643831",
+  "b": "w1176595588",
+  "metres": 2.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7239099064",
+  "b": "n7239099065",
+  "metres": 2.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4614061392",
+  "b": "w1066895336",
+  "metres": 2.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w102931996",
+  "b": "w711034682",
+  "metres": 2.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6118503789",
+  "b": "n6118769685",
+  "metres": 3.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5874690788",
+  "b": "n6130531987",
+  "metres": 3.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4201871391",
+  "b": "n6253070886",
+  "metres": 3.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5030862621",
+  "b": "w379692017",
+  "metres": 3.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11399561412",
+  "b": "w1229224137",
+  "metres": 3.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11978601573",
+  "b": "n6239593487",
+  "metres": 3.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11510956134",
+  "b": "w551192254",
+  "metres": 3.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4130679990",
+  "b": "n4163500091",
+  "metres": 3.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4605193500",
+  "b": "w102548980",
+  "metres": 3.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n12941458163",
+  "b": "w606293262",
+  "metres": 3.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614361",
+  "b": "n10939614362",
+  "metres": 3.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4405632708",
+  "b": "n4539390644",
+  "metres": 3.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4582529892",
+  "b": "n4664936204",
+  "metres": 3.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5745378921",
+  "b": "n5745378922",
+  "metres": 3.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4476507292",
+  "b": "n6516416793",
+  "metres": 3.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11831341523",
+  "b": "w1274226252",
+  "metres": 3.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6235729585",
+  "b": "w212687796",
+  "metres": 3.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4601464991",
+  "b": "n4614152292",
+  "metres": 3.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4360899064",
+  "b": "n6128178295",
+  "metres": 3.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4201871396",
+  "b": "n6134624585",
+  "metres": 3.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w1391033011",
+  "b": "w1391033041",
+  "metres": 3.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3701534245",
+  "b": "w151215045",
+  "metres": 3.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5285176521",
+  "b": "n5301565221",
+  "metres": 3.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5872598786",
+  "b": "n5993506685",
+  "metres": 3.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11672169254",
+  "b": "n6552294486",
+  "metres": 3.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5103842133",
+  "b": "r18960910",
+  "metres": 3.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561485",
+  "b": "n6265561685",
+  "metres": 3.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4614047997",
+  "b": "w1236647706",
+  "metres": 3.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4785526031",
+  "b": "w1349054900",
+  "metres": 4.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12999783999",
+  "b": "w1414709898",
+  "metres": 4.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5268208526",
+  "b": "n5301565221",
+  "metres": 4.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6724930686",
+  "b": "n6724930712",
+  "metres": 4.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10936940227",
+  "b": "w1150444577",
+  "metres": 4.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1734945671",
+  "b": "n6118769686",
+  "metres": 4.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4613471491",
+  "b": "w1229224927",
+  "metres": 4.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11978601576",
+  "b": "n11978601597",
+  "metres": 4.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11905864030",
+  "b": "n2459405805",
+  "metres": 4.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11878238087",
+  "b": "n4450165305",
+  "metres": 4.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5287204821",
+  "b": "n5702712723",
+  "metres": 4.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4201871396",
+  "b": "n6134593589",
+  "metres": 4.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4452839999",
+  "b": "n8182347559",
+  "metres": 4.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4192058901",
+  "b": "w291150009",
+  "metres": 4.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4799654521",
+  "b": "n4838185821",
+  "metres": 4.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5148281522",
+  "b": "n7597463186",
+  "metres": 4.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773150121",
+  "b": "n7773150122",
+  "metres": 4.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6516416887",
+  "b": "w152179548",
+  "metres": 4.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4297810202",
+  "b": "w458058949",
+  "metres": 4.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w408159158",
+  "b": "w744561313",
+  "metres": 4.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8182347555",
+  "b": "n8182347556",
+  "metres": 4.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7531693456",
+  "b": "n7531693458",
+  "metres": 4.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w1394011855",
+  "b": "w1394012087",
+  "metres": 4.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13697286078",
+  "b": "w1494904628",
+  "metres": 4.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3844532479",
+  "b": "n3844532480",
+  "metres": 5.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3934373525",
+  "b": "n3934373526",
+  "metres": 5.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4574635490",
+  "b": "n5287036523",
+  "metres": 5.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1812913758",
+  "b": "n8285874796",
+  "metres": 5.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4593849790",
+  "b": "n4593851489",
+  "metres": 5.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5024075453",
+  "b": "n5030028122",
+  "metres": 5.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4315248092",
+  "b": "n6128227089",
+  "metres": 5.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6255707487",
+  "b": "n6255720785",
+  "metres": 5.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10230944914",
+  "b": "n6502280786",
+  "metres": 5.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1770400214",
+  "b": "n8123238858",
+  "metres": 5.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6069990853",
+  "b": "w105975747",
+  "metres": 5.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4611256892",
+  "b": "w466090188",
+  "metres": 5.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3713540334",
+  "b": "n3713540335",
+  "metres": 5.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4476507292",
+  "b": "n4678975489",
+  "metres": 5.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6128183694",
+  "b": "n6128218386",
+  "metres": 5.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6145027385",
+  "b": "n6805630985",
+  "metres": 5.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773149175",
+  "b": "n7773149177",
+  "metres": 5.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11990436501",
+  "b": "n11990462345",
+  "metres": 5.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12511731180",
+  "b": "n4112048691",
+  "metres": 5.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4676899191",
+  "b": "n4676902490",
+  "metres": 5.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8928250105",
+  "b": "n8928250115",
+  "metres": 5.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10248185457",
+  "b": "n946470612",
+  "metres": 5.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4185674404",
+  "b": "n6115570088",
+  "metres": 5.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1734945673",
+  "b": "n6118503789",
+  "metres": 5.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11102938535",
+  "b": "n12813307572",
+  "metres": 5.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3934373526",
+  "b": "n3934373527",
+  "metres": 5.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4424595890",
+  "b": "n5301595023",
+  "metres": 5.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6120457485",
+  "b": "n8123233230",
+  "metres": 5.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6024390685",
+  "b": "n9391160731",
+  "metres": 5.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9643438246",
+  "b": "n9643438247",
+  "metres": 5.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n13196160393",
+  "b": "n9956631690",
+  "metres": 5.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3020120734",
+  "b": "w298107249",
+  "metres": 5.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6264485586",
+  "b": "w405446856",
+  "metres": 5.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11925394513",
+  "b": "n11925394514",
+  "metres": 5.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13070561638",
+  "b": "n13070561639",
+  "metres": 5.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1734945674",
+  "b": "n1734945675",
+  "metres": 5.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6118707287",
+  "b": "n6128218387",
+  "metres": 5.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773150119",
+  "b": "n7773150121",
+  "metres": 5.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8928250105",
+  "b": "w712346685",
+  "metres": 5.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6265561486",
+  "b": "n6265561885",
+  "metres": 5.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7363123285",
+  "b": "n7363123385",
+  "metres": 5.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10613525520",
+  "b": "w391513392",
+  "metres": 5.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8928250115",
+  "b": "w712346685",
+  "metres": 5.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3862611027",
+  "b": "n4244182012",
+  "metres": 5.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11579142793",
+  "b": "n6128252787",
+  "metres": 5.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4612011197",
+  "b": "n4614151900",
+  "metres": 6.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1734945662",
+  "b": "n6128183588",
+  "metres": 6.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8182347558",
+  "b": "n8182347559",
+  "metres": 6.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4612036591",
+  "b": "w465645040",
+  "metres": 6.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4871154810",
+  "b": "n5607305722",
+  "metres": 6.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5372986425",
+  "b": "n5667600622",
+  "metres": 6.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6901996385",
+  "b": "n6953489386",
+  "metres": 6.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7531693455",
+  "b": "n7531693456",
+  "metres": 6.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8735538017",
+  "b": "n8735577917",
+  "metres": 6.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8988375013",
+  "b": "n9078459665",
+  "metres": 6.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9369555748",
+  "b": "n9369555749",
+  "metres": 6.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4381195789",
+  "b": "n4534349390",
+  "metres": 6.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6118846085",
+  "b": "n7833692330",
+  "metres": 6.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8988375013",
+  "b": "n8988375014",
+  "metres": 6.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11875956792",
+  "b": "n11875956793",
+  "metres": 6.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6130531985",
+  "b": "n6235729586",
+  "metres": 6.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n2761334103",
+  "b": "n2761334108",
+  "metres": 6.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3929000536",
+  "b": "n3929000537",
+  "metres": 6.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6118707287",
+  "b": "n6118764787",
+  "metres": 6.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4265725999",
+  "b": "n6235565285",
+  "metres": 6.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5508957422",
+  "b": "n7041686187",
+  "metres": 6.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n2967279338",
+  "b": "n9652445027",
+  "metres": 6.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w384282868",
+  "b": "w87496312",
+  "metres": 6.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10965154698",
+  "b": "n14090165799",
+  "metres": 6.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6128240085",
+  "b": "n6128240086",
+  "metres": 6.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7365236742",
+  "b": "n7365236743",
+  "metres": 6.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7775691432",
+  "b": "n7775691433",
+  "metres": 6.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10109184857",
+  "b": "n10114077457",
+  "metres": 6.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5839529711",
+  "b": "n5839529712",
+  "metres": 6.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4378928789",
+  "b": "n7773150116",
+  "metres": 6.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8213536286",
+  "b": "n8213536287",
+  "metres": 6.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8285874795",
+  "b": "n8285874796",
+  "metres": 6.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5482435792",
+  "b": "w84749585",
+  "metres": 6.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11992298814",
+  "b": "n11992305969",
+  "metres": 6.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10199390800",
+  "b": "n4475424988",
+  "metres": 6.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265547586",
+  "b": "n6265561886",
+  "metres": 6.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11332546548",
+  "b": "n8213536315",
+  "metres": 6.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4773538434",
+  "b": "n9112525871",
+  "metres": 6.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6438143985",
+  "b": "w984590868",
+  "metres": 6.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n13070561637",
+  "b": "n13070561638",
+  "metres": 6.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3683609757",
+  "b": "n3683609758",
+  "metres": 6.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10939614366",
+  "b": "n4382940259",
+  "metres": 6.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6128178295",
+  "b": "n6128182694",
+  "metres": 6.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10829826104",
+  "b": "n8559462095",
+  "metres": 6.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8928250099",
+  "b": "n8928250105",
+  "metres": 6.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11868202352",
+  "b": "n11925394513",
+  "metres": 7.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544551",
+  "b": "n13479544552",
+  "metres": 7.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4447034511",
+  "b": "n4464808890",
+  "metres": 7.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n2442288054",
+  "b": "n6252989787",
+  "metres": 7.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6265561488",
+  "b": "n6265561886",
+  "metres": 7.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6269395387",
+  "b": "n6270060399",
+  "metres": 7.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12003381484",
+  "b": "n12003381521",
+  "metres": 7.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1734945674",
+  "b": "n6128183692",
+  "metres": 7.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11992298829",
+  "b": "n6239593391",
+  "metres": 7.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8123238858",
+  "b": "w165499766",
+  "metres": 7.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12014285547",
+  "b": "n12014285559",
+  "metres": 7.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6137440991",
+  "b": "n6137440992",
+  "metres": 7.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7531693459",
+  "b": "n7531693460",
+  "metres": 7.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10114077453",
+  "b": "n10114077454",
+  "metres": 7.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11990462283",
+  "b": "n11990462353",
+  "metres": 7.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11992298853",
+  "b": "n11992298863",
+  "metres": 7.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6118735488",
+  "b": "n6118764787",
+  "metres": 7.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6119307387",
+  "b": "n6119307585",
+  "metres": 7.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6134593588",
+  "b": "n6134607587",
+  "metres": 7.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561785",
+  "b": "n6265561885",
+  "metres": 7.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7321953972",
+  "b": "n7321953973",
+  "metres": 7.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6235729586",
+  "b": "w212687796",
+  "metres": 7.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4901015421",
+  "b": "w351345743",
+  "metres": 7.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4612027497",
+  "b": "n4664898490",
+  "metres": 7.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6137127892",
+  "b": "n6137474787",
+  "metres": 7.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6531445492",
+  "b": "n6531445688",
+  "metres": 7.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4824426322",
+  "b": "n9917596317",
+  "metres": 7.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6265561685",
+  "b": "n6265561785",
+  "metres": 7.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11822953793",
+  "b": "w1273190970",
+  "metres": 7.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n12757605446",
+  "b": "n12757605447",
+  "metres": 7.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544548",
+  "b": "n13479544549",
+  "metres": 7.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4405623800",
+  "b": "n4405626702",
+  "metres": 7.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4426032796",
+  "b": "n4865553821",
+  "metres": 7.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5221096525",
+  "b": "n5226110022",
+  "metres": 7.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8285874794",
+  "b": "n8285874795",
+  "metres": 7.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11906953699",
+  "b": "n11906953700",
+  "metres": 7.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4464815189",
+  "b": "n4678941891",
+  "metres": 7.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561488",
+  "b": "n6265561787",
+  "metres": 7.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3933880778",
+  "b": "n988452907",
+  "metres": 7.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6130458917",
+  "b": "w276198521",
+  "metres": 7.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11978601573",
+  "b": "n11978601597",
+  "metres": 7.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4405623302",
+  "b": "n4405623800",
+  "metres": 7.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6128100786",
+  "b": "n6128107286",
+  "metres": 7.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10230944914",
+  "b": "n6502280479",
+  "metres": 7.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7531693455",
+  "b": "n7531693457",
+  "metres": 7.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13810888761",
+  "b": "w953016285",
+  "metres": 7.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11925394514",
+  "b": "n11925394515",
+  "metres": 7.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4389086391",
+  "b": "n4389086392",
+  "metres": 7.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5365387123",
+  "b": "n5365397621",
+  "metres": 7.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10199390793",
+  "b": "n6253070890",
+  "metres": 7.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6137127894",
+  "b": "n7187914919",
+  "metres": 7.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4405632498",
+  "b": "n4405632695",
+  "metres": 8.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10861697025",
+  "b": "n4689061094",
+  "metres": 8.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6265181385",
+  "b": "n6265198785",
+  "metres": 8.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7365236741",
+  "b": "n7365236742",
+  "metres": 8.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8285874793",
+  "b": "n8285874794",
+  "metres": 8.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8873454217",
+  "b": "n9291068418",
+  "metres": 8.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12660018722",
+  "b": "n9762260726",
+  "metres": 8.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10114077452",
+  "b": "n10114077453",
+  "metres": 8.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n2011161224",
+  "b": "n4680041790",
+  "metres": 8.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8227195599",
+  "b": "n8227195600",
+  "metres": 8.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11925394504",
+  "b": "n11925394505",
+  "metres": 8.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11990462275",
+  "b": "n11990462291",
+  "metres": 8.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4221592244",
+  "b": "n4221610191",
+  "metres": 8.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4672162171",
+  "b": "n4672162174",
+  "metres": 8.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5301594822",
+  "b": "n5301594823",
+  "metres": 8.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4282771889",
+  "b": "n8182347555",
+  "metres": 8.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4405623302",
+  "b": "n4405623799",
+  "metres": 8.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7245384652",
+  "b": "n7245384653",
+  "metres": 8.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5206333021",
+  "b": "w44926609",
+  "metres": 8.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1734945670",
+  "b": "n1734945673",
+  "metres": 8.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4622964692",
+  "b": "n4637227694",
+  "metres": 8.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1734945673",
+  "b": "n6118769685",
+  "metres": 8.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561486",
+  "b": "n6265561786",
+  "metres": 8.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8186454465",
+  "b": "n8186454466",
+  "metres": 8.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10114077454",
+  "b": "n10114077455",
+  "metres": 8.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10536330609",
+  "b": "n4583606392",
+  "metres": 8.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6238024387",
+  "b": "n6238046786",
+  "metres": 8.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6564252185",
+  "b": "n6564252386",
+  "metres": 8.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9466337196",
+  "b": "n9466337197",
+  "metres": 8.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11925394508",
+  "b": "w1419316167",
+  "metres": 8.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n12003322041",
+  "b": "n12003381507",
+  "metres": 8.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4678975489",
+  "b": "n6516416793",
+  "metres": 8.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8170933671",
+  "b": "n8301805444",
+  "metres": 8.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n9652445042",
+  "b": "n9652445063",
+  "metres": 8.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614365",
+  "b": "n10939614366",
+  "metres": 8.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5372986425",
+  "b": "n5818288989",
+  "metres": 8.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11990462286",
+  "b": "n6239858587",
+  "metres": 8.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5131698924",
+  "b": "n6246619687",
+  "metres": 8.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6235729585",
+  "b": "n6235729586",
+  "metres": 8.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11038647788",
+  "b": "n6628863492",
+  "metres": 8.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4112048591",
+  "b": "n4112048691",
+  "metres": 9.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5074810633",
+  "b": "n5074810634",
+  "metres": 9.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6050481686",
+  "b": "n6050484386",
+  "metres": 9.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6134178987",
+  "b": "n6248851885",
+  "metres": 9.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4810825821",
+  "b": "w308005156",
+  "metres": 9.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4448918290",
+  "b": "w383078830",
+  "metres": 9.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5356933321",
+  "b": "n5722758026",
+  "metres": 9.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11905864030",
+  "b": "n6137127898",
+  "metres": 9.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12953968212",
+  "b": "n6192086687",
+  "metres": 9.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6265547586",
+  "b": "n6265561487",
+  "metres": 9.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6271778328",
+  "b": "n6343591786",
+  "metres": 9.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773150117",
+  "b": "n7773150118",
+  "metres": 9.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n9652445068",
+  "b": "n9652445069",
+  "metres": 9.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n13580751309",
+  "b": "n4411425113",
+  "metres": 9.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4752122040",
+  "b": "n4752122052",
+  "metres": 9.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6793681985",
+  "b": "n6796812187",
+  "metres": 9.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6238024387",
+  "b": "w1497330014",
+  "metres": 9.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12446546373",
+  "b": "n4479037981",
+  "metres": 9.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6238024388",
+  "b": "n6238046786",
+  "metres": 9.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n2968510476",
+  "b": "n7760294960",
+  "metres": 9.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4221610190",
+  "b": "n4221610191",
+  "metres": 9.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4479094594",
+  "b": "n4613451791",
+  "metres": 9.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4832604122",
+  "b": "n5560884222",
+  "metres": 9.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6118769685",
+  "b": "n6128183588",
+  "metres": 9.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5695664522",
+  "b": "n6134274885",
+  "metres": 9.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6238024389",
+  "b": "n6238051886",
+  "metres": 9.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6252906787",
+  "b": "n6252964285",
+  "metres": 9.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773150118",
+  "b": "n7773150119",
+  "metres": 9.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10687388265",
+  "b": "n4282771889",
+  "metres": 9.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4382986406",
+  "b": "n6137440991",
+  "metres": 9.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7245384654",
+  "b": "n7245384655",
+  "metres": 9.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4409387694",
+  "b": "n8928250098",
+  "metres": 9.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11399629810",
+  "b": "w1229223892",
+  "metres": 9.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1770400214",
+  "b": "w165499766",
+  "metres": 9.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6690782586",
+  "b": "w712336863",
+  "metres": 9.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11994510576",
+  "b": "n6239804299",
+  "metres": 9.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8948589709",
+  "b": "n8948589710",
+  "metres": 9.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13070561639",
+  "b": "n9061805071",
+  "metres": 9.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8552380124",
+  "b": "w300653061",
+  "metres": 9.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w971409526",
+  "b": "w971409527",
+  "metres": 9.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4672162172",
+  "b": "n4672162173",
+  "metres": 9.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1096136112",
+  "b": "n5301594822",
+  "metres": 9.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239218385",
+  "b": "n6239861592",
+  "metres": 9.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w171920909",
+  "b": "w206879756",
+  "metres": 9.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4810824326",
+  "b": "w451706582",
+  "metres": 9.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10989282198",
+  "b": "n11330750292",
+  "metres": 9.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6167467585",
+  "b": "n6301193594",
+  "metres": 9.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544550",
+  "b": "n13479544551",
+  "metres": 9.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3803307657",
+  "b": "n3803307658",
+  "metres": 9.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6119279988",
+  "b": "n6119279989",
+  "metres": 9.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6130531985",
+  "b": "n6130532085",
+  "metres": 9.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6137127892",
+  "b": "n6139310785",
+  "metres": 9.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7245384653",
+  "b": "n7245384654",
+  "metres": 9.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9061805072",
+  "b": "n9061805073",
+  "metres": 9.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12919281516",
+  "b": "n4830312824",
+  "metres": 10.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6119279987",
+  "b": "n6119307386",
+  "metres": 10.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5033391221",
+  "b": "w123479996",
+  "metres": 10.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6239838386",
+  "b": "w944467844",
+  "metres": 10.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8890707250",
+  "b": "w961092297",
+  "metres": 10.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4752122047",
+  "b": "n4752122048",
+  "metres": 10.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5124461039",
+  "b": "n5181195624",
+  "metres": 10.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4426056192",
+  "b": "n7760294948",
+  "metres": 10.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8873454317",
+  "b": "n9291068517",
+  "metres": 10.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4544233791",
+  "b": "w123068545",
+  "metres": 10.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11978601576",
+  "b": "n11978601635",
+  "metres": 10.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6871192485",
+  "b": "n7072837884",
+  "metres": 10.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4715887089",
+  "b": "n8076594917",
+  "metres": 10.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10687388265",
+  "b": "n8182347558",
+  "metres": 10.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7531693455",
+  "b": "n7531693458",
+  "metres": 10.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10703775114",
+  "b": "n10703775306",
+  "metres": 10.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11978601620",
+  "b": "n11978601625",
+  "metres": 10.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1499587962",
+  "b": "n1499587963",
+  "metres": 10.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773150119",
+  "b": "n7773150122",
+  "metres": 10.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4452839999",
+  "b": "n8182347557",
+  "metres": 10.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10948796478",
+  "b": "n10956858624",
+  "metres": 10.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11983453702",
+  "b": "n11983453707",
+  "metres": 10.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3934373525",
+  "b": "n3934373527",
+  "metres": 10.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4201871394",
+  "b": "n6134640085",
+  "metres": 10.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4426060690",
+  "b": "n7015524185",
+  "metres": 10.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4452839999",
+  "b": "n8182347558",
+  "metres": 10.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4832616425",
+  "b": "r9576371",
+  "metres": 10.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4364714789",
+  "b": "n5124474529",
+  "metres": 10.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11992054135",
+  "b": "n5136721022",
+  "metres": 10.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4360899064",
+  "b": "n6128182694",
+  "metres": 10.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6137127893",
+  "b": "n6137474787",
+  "metres": 10.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7245384655",
+  "b": "n7245384656",
+  "metres": 10.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614364",
+  "b": "n10939614365",
+  "metres": 10.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4447034511",
+  "b": "n4678974989",
+  "metres": 10.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5667600622",
+  "b": "n5818288989",
+  "metres": 10.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7760294960",
+  "b": "n7760294961",
+  "metres": 10.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10703775114",
+  "b": "n10703795606",
+  "metres": 10.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11990462286",
+  "b": "n11990462353",
+  "metres": 10.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7040347153",
+  "b": "n7041479310",
+  "metres": 10.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9652445038",
+  "b": "n9652445042",
+  "metres": 10.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8928250099",
+  "b": "w712346685",
+  "metres": 10.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4245889891",
+  "b": "n4245894592",
+  "metres": 10.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4231384792",
+  "b": "n4317198057",
+  "metres": 10.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4426032795",
+  "b": "n4463771799",
+  "metres": 10.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5433910425",
+  "b": "n6137473888",
+  "metres": 10.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4793870822",
+  "b": "n6463195987",
+  "metres": 10.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4421639491",
+  "b": "n6681729336",
+  "metres": 10.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10692811557",
+  "b": "n10692811558",
+  "metres": 11.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3713540332",
+  "b": "n3713540334",
+  "metres": 11.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11978601597",
+  "b": "n6239593487",
+  "metres": 11.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w1330826802",
+  "b": "w1330826803",
+  "metres": 11.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6216741291",
+  "b": "w479720489",
+  "metres": 11.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12769118241",
+  "b": "n12769118242",
+  "metres": 11.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n12716593043",
+  "b": "n4268190387",
+  "metres": 11.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4426060690",
+  "b": "n4463771799",
+  "metres": 11.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3923135526",
+  "b": "w388618026",
+  "metres": 11.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614358",
+  "b": "n10939614359",
+  "metres": 11.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4424999493",
+  "b": "n4689061096",
+  "metres": 11.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6134178990",
+  "b": "n6134179186",
+  "metres": 11.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6235555291",
+  "b": "n6235729587",
+  "metres": 11.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265162189",
+  "b": "n6265181385",
+  "metres": 11.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561487",
+  "b": "n6265561786",
+  "metres": 11.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w1409682263",
+  "b": "w1409682265",
+  "metres": 11.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w1497330013",
+  "b": "w1497330014",
+  "metres": 11.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614360",
+  "b": "n10939614362",
+  "metres": 11.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11813856477",
+  "b": "n11975211885",
+  "metres": 11.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1141835200",
+  "b": "n1795229471",
+  "metres": 11.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4880860222",
+  "b": "n4945425121",
+  "metres": 11.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4496283693",
+  "b": "n5853248185",
+  "metres": 11.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6136989792",
+  "b": "n6137063285",
+  "metres": 11.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7169883127",
+  "b": "n7169883129",
+  "metres": 11.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4454560220",
+  "b": "w152194434",
+  "metres": 11.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6085796985",
+  "b": "w956059660",
+  "metres": 11.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4424595890",
+  "b": "n4486484989",
+  "metres": 11.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6137440499",
+  "b": "n6194827386",
+  "metres": 11.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561485",
+  "b": "n6265561785",
+  "metres": 11.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9652445065",
+  "b": "n9652445066",
+  "metres": 11.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7050843185",
+  "b": "n9652445036",
+  "metres": 11.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13196160394",
+  "b": "n9956631690",
+  "metres": 11.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w596181014",
+  "b": "w653858354",
+  "metres": 11.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10694840055",
+  "b": "n4230354695",
+  "metres": 11.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4635841989",
+  "b": "n4832604122",
+  "metres": 11.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4303579295",
+  "b": "n4979449221",
+  "metres": 11.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6235565285",
+  "b": "n6237657189",
+  "metres": 11.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6232751788",
+  "b": "n6239368185",
+  "metres": 11.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8182347557",
+  "b": "n8182347561",
+  "metres": 11.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n1812913758",
+  "b": "n8285874795",
+  "metres": 11.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9652445036",
+  "b": "n9652445037",
+  "metres": 11.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9652445038",
+  "b": "n9652445041",
+  "metres": 11.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4426032795",
+  "b": "n4426032796",
+  "metres": 11.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5190805722",
+  "b": "n6375165624",
+  "metres": 11.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5921822888",
+  "b": "n7041479308",
+  "metres": 11.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7242305781",
+  "b": "n7242305782",
+  "metres": 11.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10269326916",
+  "b": "n7531693460",
+  "metres": 11.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5374163921",
+  "b": "n9040127918",
+  "metres": 11.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4985152127",
+  "b": "w406588084",
+  "metres": 11.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3455552435",
+  "b": "n3455552440",
+  "metres": 11.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10264468872",
+  "b": "n10264468873",
+  "metres": 12.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5365898721",
+  "b": "n5918036894",
+  "metres": 12.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4793871022",
+  "b": "n6128124285",
+  "metres": 12.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6130531987",
+  "b": "n6235729485",
+  "metres": 12.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6271778330",
+  "b": "w206198122",
+  "metres": 12.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w300189318",
+  "b": "w903563431",
+  "metres": 12.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11041827502",
+  "b": "n11041827503",
+  "metres": 12.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6118764787",
+  "b": "n6128218387",
+  "metres": 12.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4394443992",
+  "b": "n7130274285",
+  "metres": 12.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4831193822",
+  "b": "w1089773056",
+  "metres": 12.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11978601573",
+  "b": "n11978601576",
+  "metres": 12.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11063530135",
+  "b": "n11990462275",
+  "metres": 12.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3713540330",
+  "b": "n3713540331",
+  "metres": 12.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4378741489",
+  "b": "n4693722693",
+  "metres": 12.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4311506699",
+  "b": "n8308343366",
+  "metres": 12.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8928250099",
+  "b": "n8928250115",
+  "metres": 12.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11977580819",
+  "b": "n5043983222",
+  "metres": 12.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5214816821",
+  "b": "n6137482085",
+  "metres": 12.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6727082885",
+  "b": "n8386747118",
+  "metres": 12.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10685573925",
+  "b": "n10685573928",
+  "metres": 12.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10989282198",
+  "b": "n11330750295",
+  "metres": 12.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13070561637",
+  "b": "n13070561639",
+  "metres": 12.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4418695791",
+  "b": "n4418745389",
+  "metres": 12.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4244182012",
+  "b": "n5005588803",
+  "metres": 12.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6118503789",
+  "b": "n6128183588",
+  "metres": 12.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1734945675",
+  "b": "n6128183692",
+  "metres": 12.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5874690788",
+  "b": "n6235729485",
+  "metres": 12.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6301194398",
+  "b": "n6301207886",
+  "metres": 12.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9061805074",
+  "b": "n9083808888",
+  "metres": 12.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9652445037",
+  "b": "n9652445041",
+  "metres": 12.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614359",
+  "b": "n10939614361",
+  "metres": 12.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1096136112",
+  "b": "n5301595021",
+  "metres": 12.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6801209987",
+  "b": "n6801209988",
+  "metres": 12.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8443130830",
+  "b": "n8443130832",
+  "metres": 12.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8988375014",
+  "b": "n9078459665",
+  "metres": 12.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11868202352",
+  "b": "n11925394514",
+  "metres": 12.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12041211879",
+  "b": "n12041211880",
+  "metres": 12.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11903526252",
+  "b": "n4224123991",
+  "metres": 12.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5409225839",
+  "b": "n5409225850",
+  "metres": 12.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6232751789",
+  "b": "n6232760485",
+  "metres": 12.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544549",
+  "b": "n13479544550",
+  "metres": 12.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4810825721",
+  "b": "n6118841190",
+  "metres": 12.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6128183694",
+  "b": "n6128218387",
+  "metres": 12.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6237926613",
+  "b": "n6290630685",
+  "metres": 12.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6502280479",
+  "b": "n6502280786",
+  "metres": 12.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13428517213",
+  "b": "n9281101746",
+  "metres": 12.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n12014285495",
+  "b": "n12014285631",
+  "metres": 12.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4605231297",
+  "b": "n4613236393",
+  "metres": 12.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239804287",
+  "b": "n6239825193",
+  "metres": 12.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7363126085",
+  "b": "n7365236743",
+  "metres": 12.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6050486489",
+  "b": "n6050486490",
+  "metres": 12.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6137063285",
+  "b": "n6139310785",
+  "metres": 12.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11990436501",
+  "b": "n6239858588",
+  "metres": 12.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4282771889",
+  "b": "n8182347556",
+  "metres": 12.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11999132611",
+  "b": "n11999132626",
+  "metres": 13.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10693308233",
+  "b": "n3492900099",
+  "metres": 13.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5839403253",
+  "b": "n5839403254",
+  "metres": 13.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5610729721",
+  "b": "n5839821181",
+  "metres": 13.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6239753590",
+  "b": "n6239753591",
+  "metres": 13.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561486",
+  "b": "n6265561785",
+  "metres": 13.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4432075815",
+  "b": "n4432088808",
+  "metres": 13.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4473094300",
+  "b": "n4496708690",
+  "metres": 13.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7413851985",
+  "b": "n9350745817",
+  "metres": 13.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10230962819",
+  "b": "n4411427656",
+  "metres": 13.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4793871022",
+  "b": "n6128051985",
+  "metres": 13.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8182347556",
+  "b": "w563782972",
+  "metres": 13.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11903989472",
+  "b": "n2459399277",
+  "metres": 13.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7113958985",
+  "b": "n7148405386",
+  "metres": 13.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7114807967",
+  "b": "n8175768312",
+  "metres": 13.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6130531985",
+  "b": "w212687796",
+  "metres": 13.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11925394513",
+  "b": "n11925394515",
+  "metres": 13.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4221388089",
+  "b": "n6134178985",
+  "metres": 13.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n2459405805",
+  "b": "n6137127898",
+  "metres": 13.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6119307485",
+  "b": "n7531693440",
+  "metres": 13.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4613671692",
+  "b": "w1229458516",
+  "metres": 13.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3784146284",
+  "b": "n4405632599",
+  "metres": 13.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6301194399",
+  "b": "n6301207889",
+  "metres": 13.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7531693439",
+  "b": "n7531693440",
+  "metres": 13.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13651640569",
+  "b": "w730879347",
+  "metres": 13.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1030479988",
+  "b": "n2137682371",
+  "metres": 13.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5740296022",
+  "b": "n5740296023",
+  "metres": 13.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12953968212",
+  "b": "n6192084485",
+  "metres": 13.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4378928789",
+  "b": "n4426032796",
+  "metres": 13.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4378928789",
+  "b": "n4865553821",
+  "metres": 13.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3455552440",
+  "b": "w328325107",
+  "metres": 13.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544548",
+  "b": "n5839529712",
+  "metres": 13.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1734945670",
+  "b": "n6118503789",
+  "metres": 13.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6118707287",
+  "b": "n6118735488",
+  "metres": 13.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9083808888",
+  "b": "n9083808889",
+  "metres": 13.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3455552435",
+  "b": "w338475656",
+  "metres": 13.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10146883323",
+  "b": "w543616585",
+  "metres": 13.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239804287",
+  "b": "n6239825290",
+  "metres": 13.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265547586",
+  "b": "n6265561488",
+  "metres": 13.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7531693456",
+  "b": "n7531693457",
+  "metres": 13.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9083808885",
+  "b": "n9083808887",
+  "metres": 13.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3698498019",
+  "b": "n4285772323",
+  "metres": 14.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n1734945670",
+  "b": "n6118769686",
+  "metres": 14.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13325717158",
+  "b": "w1453038419",
+  "metres": 14.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4409387715",
+  "b": "w383078830",
+  "metres": 14.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11330750292",
+  "b": "n11330750295",
+  "metres": 14.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4325766391",
+  "b": "n4325766400",
+  "metres": 14.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6265561786",
+  "b": "n6265561885",
+  "metres": 14.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6967157185",
+  "b": "n7616334419",
+  "metres": 14.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10948796476",
+  "b": "n10948796478",
+  "metres": 14.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5032190523",
+  "b": "n5032208123",
+  "metres": 14.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6237660189",
+  "b": "n6239825200",
+  "metres": 14.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11711276034",
+  "b": "n7833175013",
+  "metres": 14.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4225615589",
+  "b": "n8022901387",
+  "metres": 14.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n978171936",
+  "b": "w109031925",
+  "metres": 14.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10235190344",
+  "b": "n10235190442",
+  "metres": 14.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11813414195",
+  "b": "n1595914152",
+  "metres": 14.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n12511731180",
+  "b": "n4112048591",
+  "metres": 14.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4303576195",
+  "b": "n4303579295",
+  "metres": 14.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4317471445",
+  "b": "n4317471447",
+  "metres": 14.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6137473888",
+  "b": "n6137477386",
+  "metres": 14.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8285874794",
+  "b": "n8285874796",
+  "metres": 14.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9652445063",
+  "b": "n9652445064",
+  "metres": 14.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4265727305",
+  "b": "n4265727306",
+  "metres": 14.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11330750291",
+  "b": "n5027779610",
+  "metres": 14.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6301194400",
+  "b": "n6301207889",
+  "metres": 14.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7040347153",
+  "b": "n7041479312",
+  "metres": 14.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4240728489",
+  "b": "n7721280985",
+  "metres": 14.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6118841189",
+  "b": "w308005156",
+  "metres": 14.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11978601597",
+  "b": "n11978601635",
+  "metres": 14.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11037299762",
+  "b": "n4402974089",
+  "metres": 14.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8178787034",
+  "b": "n8285824196",
+  "metres": 14.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4361590801",
+  "b": "n4456122590",
+  "metres": 14.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561787",
+  "b": "n6265561886",
+  "metres": 14.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11330750292",
+  "b": "n6871465185",
+  "metres": 14.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7365236741",
+  "b": "n7365236743",
+  "metres": 14.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614360",
+  "b": "n10939614361",
+  "metres": 14.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12166014338",
+  "b": "n12166014339",
+  "metres": 14.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12751706419",
+  "b": "n12751706420",
+  "metres": 14.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4187889492",
+  "b": "n4187923889",
+  "metres": 14.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4699038426",
+  "b": "n4699038427",
+  "metres": 14.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11903747775",
+  "b": "n5734463367",
+  "metres": 14.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1539351883",
+  "b": "n6128227087",
+  "metres": 14.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561685",
+  "b": "n6265561885",
+  "metres": 14.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6271794288",
+  "b": "n6271823188",
+  "metres": 14.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5287204821",
+  "b": "r8343612",
+  "metres": 14.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4601502690",
+  "b": "w427598912",
+  "metres": 14.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10699502755",
+  "b": "n10699502756",
+  "metres": 14.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10948796476",
+  "b": "n10948796477",
+  "metres": 14.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1096136116",
+  "b": "n4383018217",
+  "metres": 14.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8182347557",
+  "b": "n8182347559",
+  "metres": 14.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5831717485",
+  "b": "w81103011",
+  "metres": 14.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4411425105",
+  "b": "n4411425106",
+  "metres": 15.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6085796985",
+  "b": "n6356001805",
+  "metres": 15.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3929000536",
+  "b": "n8231102311",
+  "metres": 15.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13070561638",
+  "b": "n9061805071",
+  "metres": 15.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1263980198",
+  "b": "n978458977",
+  "metres": 15.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10114077453",
+  "b": "n10114077455",
+  "metres": 15.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5029860524",
+  "b": "n5757054322",
+  "metres": 15.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1734945662",
+  "b": "n6118769685",
+  "metres": 15.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6237660188",
+  "b": "n6237660285",
+  "metres": 15.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773150118",
+  "b": "n7773150121",
+  "metres": 15.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5358370021",
+  "b": "n8256610058",
+  "metres": 15.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n9234649032",
+  "b": "w389733257",
+  "metres": 15.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4198820783",
+  "b": "n4198874191",
+  "metres": 15.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11330750291",
+  "b": "n5153637122",
+  "metres": 15.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6128128189",
+  "b": "n6128128191",
+  "metres": 15.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10699502756",
+  "b": "n10699502757",
+  "metres": 15.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11903609511",
+  "b": "n4592088091",
+  "metres": 15.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6130531985",
+  "b": "n6235729585",
+  "metres": 15.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11978601576",
+  "b": "n6239593487",
+  "metres": 15.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6785545287",
+  "b": "n6785760688",
+  "metres": 15.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w472034474",
+  "b": "w472034475",
+  "metres": 15.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w971409527",
+  "b": "w971409528",
+  "metres": 15.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10114077452",
+  "b": "n10114077454",
+  "metres": 15.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13196160383",
+  "b": "n13196160385",
+  "metres": 15.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4405623302",
+  "b": "n4405626702",
+  "metres": 15.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4507727798",
+  "b": "n4538925690",
+  "metres": 15.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4739379476",
+  "b": "w31972518",
+  "metres": 15.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10564410396",
+  "b": "n10583322548",
+  "metres": 15.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6130532085",
+  "b": "n6235729586",
+  "metres": 15.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239647609",
+  "b": "n6239647610",
+  "metres": 15.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6238024387",
+  "b": "w1497330013",
+  "metres": 15.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11811983523",
+  "b": "n11812002253",
+  "metres": 15.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13196160365",
+  "b": "n13196160377",
+  "metres": 15.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4470406696",
+  "b": "n4470435094",
+  "metres": 15.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4605198903",
+  "b": "n5649426972",
+  "metres": 15.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8285874793",
+  "b": "n8285874795",
+  "metres": 15.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614365",
+  "b": "n4382940259",
+  "metres": 15.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n2459412890",
+  "b": "n5054318021",
+  "metres": 15.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6364960695",
+  "b": "n6364962790",
+  "metres": 15.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8093524119",
+  "b": "n8093528717",
+  "metres": 15.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w328325107",
+  "b": "w338475656",
+  "metres": 15.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4393129290",
+  "b": "n4393154390",
+  "metres": 15.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11903526254",
+  "b": "n4752122047",
+  "metres": 15.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6128042585",
+  "b": "n6128051985",
+  "metres": 15.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561487",
+  "b": "n6265561886",
+  "metres": 15.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4418304823",
+  "b": "n7850334865",
+  "metres": 15.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614359",
+  "b": "n10939614362",
+  "metres": 16.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4682063789",
+  "b": "n4817909025",
+  "metres": 16.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5702712723",
+  "b": "r8343612",
+  "metres": 16.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4405623799",
+  "b": "n4405623800",
+  "metres": 16.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4496677096",
+  "b": "n4508743801",
+  "metres": 16.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6301194400",
+  "b": "n6301206993",
+  "metres": 16.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3713540332",
+  "b": "n3713540335",
+  "metres": 16.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239825289",
+  "b": "n6241015286",
+  "metres": 16.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10687388265",
+  "b": "n8182347559",
+  "metres": 16.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w1473554125",
+  "b": "w377265164",
+  "metres": 16.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4237330689",
+  "b": "n4576711389",
+  "metres": 16.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5022131621",
+  "b": "n5913098197",
+  "metres": 16.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4935390521",
+  "b": "n8337530517",
+  "metres": 16.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10939614360",
+  "b": "n10939614363",
+  "metres": 16.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11811983523",
+  "b": "n11812002221",
+  "metres": 16.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6301194398",
+  "b": "n6301194399",
+  "metres": 16.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7239099065",
+  "b": "n7239099066",
+  "metres": 16.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7363126085",
+  "b": "n7365236742",
+  "metres": 16.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5374272724",
+  "b": "n5482435792",
+  "metres": 16.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4382986406",
+  "b": "n6137440992",
+  "metres": 16.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7015524185",
+  "b": "n7773150117",
+  "metres": 16.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10939614357",
+  "b": "n10939614358",
+  "metres": 16.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4496280291",
+  "b": "n4496283592",
+  "metres": 16.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4592088091",
+  "b": "n4592106690",
+  "metres": 16.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4444157791",
+  "b": "n5881536785",
+  "metres": 16.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8182347555",
+  "b": "w563782972",
+  "metres": 16.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4646927492",
+  "b": "n4647225189",
+  "metres": 16.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10182120517",
+  "b": "n5141743138",
+  "metres": 16.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4486484989",
+  "b": "n5301595023",
+  "metres": 16.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1734945670",
+  "b": "n6118769685",
+  "metres": 16.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544550",
+  "b": "n13479544552",
+  "metres": 16.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4418695791",
+  "b": "n4418695792",
+  "metres": 16.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4539390643",
+  "b": "n5023645494",
+  "metres": 16.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6232751789",
+  "b": "n6235724688",
+  "metres": 16.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7242305782",
+  "b": "n7242305783",
+  "metres": 16.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13196160393",
+  "b": "n13196160394",
+  "metres": 17.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4221592244",
+  "b": "n4221610190",
+  "metres": 17.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4507727798",
+  "b": "n4538925989",
+  "metres": 17.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265162189",
+  "b": "n6265198785",
+  "metres": 17.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4496282091",
+  "b": "n4496283592",
+  "metres": 17.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4664868092",
+  "b": "n6238051886",
+  "metres": 17.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7770875996",
+  "b": "n7775691441",
+  "metres": 17.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4418304823",
+  "b": "n8301775300",
+  "metres": 17.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w104128361",
+  "b": "w418484576",
+  "metres": 17.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6137474787",
+  "b": "n6139310785",
+  "metres": 17.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7363123288",
+  "b": "n7363126085",
+  "metres": 17.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11866507713",
+  "b": "w1278198446",
+  "metres": 17.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3934373525",
+  "b": "n4127788990",
+  "metres": 17.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4889846453",
+  "b": "n4889859848",
+  "metres": 17.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1839625065",
+  "b": "n6112503071",
+  "metres": 17.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6235729685",
+  "b": "w212683923",
+  "metres": 17.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12802292161",
+  "b": "n6818196500",
+  "metres": 17.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10273163119",
+  "b": "n10273163120",
+  "metres": 17.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6238046786",
+  "b": "w1497330014",
+  "metres": 17.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10109184853",
+  "b": "n10109184856",
+  "metres": 17.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11924756049",
+  "b": "n11924756050",
+  "metres": 17.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4409387715",
+  "b": "n4448918290",
+  "metres": 17.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6149946285",
+  "b": "n6149946286",
+  "metres": 17.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6237657190",
+  "b": "n6237660185",
+  "metres": 17.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6343607385",
+  "b": "n6343607387",
+  "metres": 17.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6846699885",
+  "b": "n6859284683",
+  "metres": 17.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7775691433",
+  "b": "n7775691436",
+  "metres": 17.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w384282847",
+  "b": "w87496317",
+  "metres": 17.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3934373526",
+  "b": "n4127788990",
+  "metres": 17.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4464808890",
+  "b": "n4678974989",
+  "metres": 17.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1179003660",
+  "b": "n4688530712",
+  "metres": 17.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10687388265",
+  "b": "n8182347555",
+  "metres": 17.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1584359786",
+  "b": "n2459399277",
+  "metres": 17.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1096136112",
+  "b": "n5301594823",
+  "metres": 17.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5377055122",
+  "b": "n5459339626",
+  "metres": 17.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1734945673",
+  "b": "n6128183588",
+  "metres": 17.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6128218386",
+  "b": "n6128218387",
+  "metres": 17.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7531693457",
+  "b": "n7531693458",
+  "metres": 17.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7072837884",
+  "b": "n8285824176",
+  "metres": 17.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5137679942",
+  "b": "w448535713",
+  "metres": 17.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6356001805",
+  "b": "w956059660",
+  "metres": 17.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n2967279340",
+  "b": "n4358995497",
+  "metres": 17.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4693722592",
+  "b": "n4693722694",
+  "metres": 17.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4383112439",
+  "b": "n6119307485",
+  "metres": 17.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6238024387",
+  "b": "n6238024388",
+  "metres": 17.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10538620706",
+  "b": "n6753412385",
+  "metres": 17.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12802292161",
+  "b": "n6818196502",
+  "metres": 17.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11990462283",
+  "b": "n11990462286",
+  "metres": 18.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6137127892",
+  "b": "n6137127893",
+  "metres": 18.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7775691417",
+  "b": "n7775691419",
+  "metres": 18.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614355",
+  "b": "n10939614356",
+  "metres": 18.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5358092469",
+  "b": "n5358097986",
+  "metres": 18.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n1734945662",
+  "b": "n6118503789",
+  "metres": 18.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4265725999",
+  "b": "n6237657189",
+  "metres": 18.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4201871396",
+  "b": "n6253070888",
+  "metres": 18.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7245384652",
+  "b": "n7245384654",
+  "metres": 18.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773150117",
+  "b": "n7773150119",
+  "metres": 18.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11990462345",
+  "b": "n6239858588",
+  "metres": 18.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11400968206",
+  "b": "w1229458516",
+  "metres": 18.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8231102311",
+  "b": "w389733257",
+  "metres": 18.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1734945670",
+  "b": "n1734945671",
+  "metres": 18.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3862611027",
+  "b": "n5005588803",
+  "metres": 18.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4510502792",
+  "b": "n5121747621",
+  "metres": 18.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239825192",
+  "b": "n6241015286",
+  "metres": 18.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11955498272",
+  "b": "n9291068418",
+  "metres": 18.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6118707287",
+  "b": "n6128183694",
+  "metres": 18.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11994662867",
+  "b": "n6239753589",
+  "metres": 18.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6271792499",
+  "b": "n6343591786",
+  "metres": 18.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6374930089",
+  "b": "n6374930286",
+  "metres": 18.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "w971409526",
+  "b": "w971409528",
+  "metres": 18.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7074191492",
+  "b": "n8227195599",
+  "metres": 18.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4454548137",
+  "b": "n4454548138",
+  "metres": 18.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561485",
+  "b": "n6265561885",
+  "metres": 18.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4426032796",
+  "b": "n7773150116",
+  "metres": 18.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10114077455",
+  "b": "n10114077457",
+  "metres": 18.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10685573927",
+  "b": "n10685573929",
+  "metres": 18.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4360899064",
+  "b": "n6128195085",
+  "metres": 18.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8301805444",
+  "b": "w367758191",
+  "metres": 18.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w470459614",
+  "b": "w470459615",
+  "metres": 18.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6137440499",
+  "b": "n6194763386",
+  "metres": 18.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5279197723",
+  "b": "n6282200085",
+  "metres": 18.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7239099064",
+  "b": "n7239099066",
+  "metres": 18.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6235729485",
+  "b": "n6239647594",
+  "metres": 19.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11990462353",
+  "b": "n6239858587",
+  "metres": 19.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10269326916",
+  "b": "n7531693459",
+  "metres": 19.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w238533640",
+  "b": "w238533896",
+  "metres": 19.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11812001926",
+  "b": "n11812002253",
+  "metres": 19.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6130531986",
+  "b": "n6239647593",
+  "metres": 19.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4672162166",
+  "b": "n946470618",
+  "metres": 19.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3934373530",
+  "b": "n3934373531",
+  "metres": 19.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4454548132",
+  "b": "n4454548138",
+  "metres": 19.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4464808890",
+  "b": "n4464815189",
+  "metres": 19.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7245384653",
+  "b": "n7245384655",
+  "metres": 19.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7760294954",
+  "b": "n7760294958",
+  "metres": 19.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1812913758",
+  "b": "n8285874794",
+  "metres": 19.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10939614364",
+  "b": "n10939614366",
+  "metres": 19.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4426032795",
+  "b": "n4865553821",
+  "metres": 19.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561486",
+  "b": "n6265561487",
+  "metres": 19.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9652445038",
+  "b": "n9652445063",
+  "metres": 19.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4433704190",
+  "b": "n5301595023",
+  "metres": 19.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6118735488",
+  "b": "n6128218387",
+  "metres": 19.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239647606",
+  "b": "n6239753590",
+  "metres": 19.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4303620889",
+  "b": "n6253021486",
+  "metres": 19.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n12500826634",
+  "b": "w1351209531",
+  "metres": 19.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4889859848",
+  "b": "w427063438",
+  "metres": 19.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10939614356",
+  "b": "n10939614357",
+  "metres": 19.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4605198904",
+  "b": "n4810824326",
+  "metres": 19.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4682063789",
+  "b": "n4817909024",
+  "metres": 19.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10269326916",
+  "b": "n6118841188",
+  "metres": 19.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n9096819475",
+  "b": "w308713658",
+  "metres": 19.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11063530135",
+  "b": "n11990462291",
+  "metres": 19.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4477465985",
+  "b": "n4477465986",
+  "metres": 19.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4991533123",
+  "b": "n5250377621",
+  "metres": 19.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5025570934",
+  "b": "n5301565024",
+  "metres": 19.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6543048685",
+  "b": "n6543060385",
+  "metres": 19.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773150118",
+  "b": "n7773150122",
+  "metres": 19.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4282771889",
+  "b": "n8182347558",
+  "metres": 19.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "w276198355",
+  "b": "w276198521",
+  "metres": 19.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n13130874890",
+  "b": "n4198820783",
+  "metres": 19.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n2004793497",
+  "b": "n4438243491",
+  "metres": 19.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1096115813",
+  "b": "n4494437392",
+  "metres": 19.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5740263022",
+  "b": "n5740309222",
+  "metres": 19.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239647591",
+  "b": "n6239647592",
+  "metres": 19.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10230944908",
+  "b": "n9652445081",
+  "metres": 19.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1595914167",
+  "b": "n5634415661",
+  "metres": 19.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3983763663",
+  "b": "n6326886292",
+  "metres": 19.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n2968510476",
+  "b": "n7760294961",
+  "metres": 19.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9061805072",
+  "b": "n9061805074",
+  "metres": 19.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4612011192",
+  "b": "n4612036593",
+  "metres": 20.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6167467585",
+  "b": "n6301207886",
+  "metres": 20.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7775691429",
+  "b": "n7775691430",
+  "metres": 20.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n2010132165",
+  "b": "n9608026217",
+  "metres": 20.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11978601608",
+  "b": "n11978601613",
+  "metres": 20.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4393154390",
+  "b": "n4393160689",
+  "metres": 20.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7245384654",
+  "b": "n7245384656",
+  "metres": 20.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544548",
+  "b": "n13479544550",
+  "metres": 20.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3934373527",
+  "b": "n4127788990",
+  "metres": 20.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4513192798",
+  "b": "n4526544991",
+  "metres": 20.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12736958409",
+  "b": "n4950302122",
+  "metres": 20.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4865553821",
+  "b": "n7773150116",
+  "metres": 20.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11868202352",
+  "b": "n11925394515",
+  "metres": 20.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5300397526",
+  "b": "n5300397527",
+  "metres": 20.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6130532085",
+  "b": "n6235729685",
+  "metres": 20.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265547586",
+  "b": "n6265561786",
+  "metres": 20.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6801209988",
+  "b": "n8213536286",
+  "metres": 20.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5063236022",
+  "b": "r5623372",
+  "metres": 20.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4906342728",
+  "b": "n4906352023",
+  "metres": 20.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6134593589",
+  "b": "n6134640085",
+  "metres": 20.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11971200113",
+  "b": "n11971200117",
+  "metres": 20.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11992054135",
+  "b": "n11992054154",
+  "metres": 20.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3713540329",
+  "b": "n3713540330",
+  "metres": 20.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544548",
+  "b": "n5839529711",
+  "metres": 20.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561486",
+  "b": "n6265561685",
+  "metres": 20.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4158701590",
+  "b": "n6364480785",
+  "metres": 20.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239647587",
+  "b": "n7106738185",
+  "metres": 20.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6235555286",
+  "b": "n6235729588",
+  "metres": 20.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4664868092",
+  "b": "n6238024389",
+  "metres": 20.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6239804295",
+  "b": "n6239825197",
+  "metres": 20.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4574695993",
+  "b": "n6502473585",
+  "metres": 20.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n8386747117",
+  "b": "n8386747118",
+  "metres": 20.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6149946885",
+  "b": "w204105268",
+  "metres": 20.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11978601632",
+  "b": "n11978601635",
+  "metres": 20.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10687388265",
+  "b": "n4452839999",
+  "metres": 20.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10146883318",
+  "b": "n10146883319",
+  "metres": 20.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4635841989",
+  "b": "n5560884222",
+  "metres": 20.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w1066986901",
+  "b": "w175060525",
+  "metres": 20.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4405623318",
+  "b": "n4405635097",
+  "metres": 20.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4970228226",
+  "b": "n4970245026",
+  "metres": 20.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4383112439",
+  "b": "n7531693448",
+  "metres": 20.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8182347557",
+  "b": "n8182347558",
+  "metres": 20.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11204587668",
+  "b": "n12762901754",
+  "metres": 21.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4378928789",
+  "b": "n4426032795",
+  "metres": 21.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11905864032",
+  "b": "n6128218389",
+  "metres": 21.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6134624585",
+  "b": "n6134640085",
+  "metres": 21.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6139769985",
+  "b": "n6252964386",
+  "metres": 21.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6238046786",
+  "b": "w1497330013",
+  "metres": 21.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3669150660",
+  "b": "n3669150663",
+  "metres": 21.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7773149184",
+  "b": "n7773150086",
+  "metres": 21.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7064942487",
+  "b": "w148692702",
+  "metres": 21.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10703775306",
+  "b": "n10703795606",
+  "metres": 21.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n14030629403",
+  "b": "n4580858692",
+  "metres": 21.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12952283323",
+  "b": "n4826316724",
+  "metres": 21.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6130532085",
+  "b": "w212687796",
+  "metres": 21.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4643635790",
+  "b": "n4643640294",
+  "metres": 21.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11883661314",
+  "b": "n6169211685",
+  "metres": 21.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6232760286",
+  "b": "n6235729587",
+  "metres": 21.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6134178985",
+  "b": "n6252991887",
+  "metres": 21.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146883322",
+  "metres": 21.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n14030629502",
+  "b": "n4580858692",
+  "metres": 21.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544549",
+  "b": "n5839529712",
+  "metres": 21.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11090819545",
+  "b": "n6252933985",
+  "metres": 21.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6265162188",
+  "b": "n6265162189",
+  "metres": 21.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561785",
+  "b": "n6265561786",
+  "metres": 21.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6801209987",
+  "b": "n6871465185",
+  "metres": 21.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5180610321",
+  "b": "n8401545617",
+  "metres": 21.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w1317813561",
+  "b": "w211660360",
+  "metres": 21.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4409387694",
+  "b": "n4409387715",
+  "metres": 21.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4889846452",
+  "b": "n4889859848",
+  "metres": 21.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5823869120",
+  "b": "n5823869121",
+  "metres": 21.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265547586",
+  "b": "n6265561787",
+  "metres": 21.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4463771799",
+  "b": "n7015524185",
+  "metres": 21.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3929000537",
+  "b": "n8231102311",
+  "metres": 21.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4472598589",
+  "b": "n7207756385",
+  "metres": 21.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w491713859",
+  "b": "w491713860",
+  "metres": 21.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6700019886",
+  "b": "w693895273",
+  "metres": 21.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11183562207",
+  "b": "n11892939958",
+  "metres": 21.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11983453724",
+  "b": "n11987814553",
+  "metres": 21.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n2761334108",
+  "b": "n2761334121",
+  "metres": 21.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5027779610",
+  "b": "n5153637122",
+  "metres": 21.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1734945675",
+  "b": "n6118559885",
+  "metres": 21.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6134624585",
+  "b": "n6253070888",
+  "metres": 21.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4613471495",
+  "b": "n7750384786",
+  "metres": 21.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8093524120",
+  "b": "n8093528717",
+  "metres": 21.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11866666868",
+  "b": "w1198262248",
+  "metres": 21.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4588565058",
+  "b": "n4588565059",
+  "metres": 21.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4810824325",
+  "b": "n4810825721",
+  "metres": 21.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n2162069587",
+  "b": "n6271811986",
+  "metres": 21.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4265727305",
+  "b": "n6343607785",
+  "metres": 21.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6253306387",
+  "b": "n6451299985",
+  "metres": 21.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11065344095",
+  "b": "n11999883497",
+  "metres": 21.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11545310269",
+  "b": "n12273109536",
+  "metres": 21.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n2761334103",
+  "b": "n2761334121",
+  "metres": 21.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4361816909",
+  "b": "n4470463989",
+  "metres": 21.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13070561637",
+  "b": "n9061805071",
+  "metres": 21.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n2967189832",
+  "b": "w32040055",
+  "metres": 21.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4426032795",
+  "b": "n4426060690",
+  "metres": 22.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5301594822",
+  "b": "n5301595021",
+  "metres": 22.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4452839999",
+  "b": "n8182347561",
+  "metres": 22.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10660614556",
+  "b": "w81103011",
+  "metres": 22.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3784146259",
+  "b": "n3784146261",
+  "metres": 22.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11545310269",
+  "b": "n4432422428",
+  "metres": 22.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5374272724",
+  "b": "w84749585",
+  "metres": 22.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11947716909",
+  "b": "n11947716916",
+  "metres": 22.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3934373528",
+  "b": "n3934373532",
+  "metres": 22.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13130874890",
+  "b": "n4215037335",
+  "metres": 22.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4361575308",
+  "b": "n4576017090",
+  "metres": 22.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4678941891",
+  "b": "n6516416793",
+  "metres": 22.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4810825821",
+  "b": "n6118841189",
+  "metres": 22.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8285874793",
+  "b": "n8285874796",
+  "metres": 22.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n14214764174",
+  "b": "w98106059",
+  "metres": 22.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11978601573",
+  "b": "n11978601635",
+  "metres": 22.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n1734945673",
+  "b": "n6118769686",
+  "metres": 22.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6192084485",
+  "b": "n6192086687",
+  "metres": 22.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6239804288",
+  "b": "n6239825291",
+  "metres": 22.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6134593589",
+  "b": "n6253070888",
+  "metres": 22.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10687388265",
+  "b": "n8182347556",
+  "metres": 22.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6128178295",
+  "b": "n6128195085",
+  "metres": 22.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6238009289",
+  "b": "n6238023786",
+  "metres": 22.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9652445041",
+  "b": "n9652445042",
+  "metres": 22.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n13479544549",
+  "b": "n13479544551",
+  "metres": 22.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6134274785",
+  "b": "w979553147",
+  "metres": 22.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4426032796",
+  "b": "n4463771799",
+  "metres": 22.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11088996283",
+  "b": "n5609302777",
+  "metres": 22.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6137063285",
+  "b": "n6137127892",
+  "metres": 22.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6241015287",
+  "b": "n6241015985",
+  "metres": 22.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6134179186",
+  "b": "n7113819785",
+  "metres": 22.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "w1030285271",
+  "b": "w1032001389",
+  "metres": 22.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11903609520",
+  "b": "n5206333021",
+  "metres": 22.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7926213278",
+  "b": "n7926213281",
+  "metres": 22.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n9652445042",
+  "b": "n9652445064",
+  "metres": 22.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10114077452",
+  "b": "n10114077455",
+  "metres": 23.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4752122052",
+  "b": "n4752122053",
+  "metres": 23.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6253070888",
+  "b": "n6253070889",
+  "metres": 23.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6265561487",
+  "b": "n6265561488",
+  "metres": 23.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4426032795",
+  "b": "n7773150116",
+  "metres": 23.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6216739600",
+  "b": "n6216741291",
+  "metres": 23.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11982787757",
+  "b": "n6810943685",
+  "metres": 23.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8776358924",
+  "b": "w106615656",
+  "metres": 23.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4496677096",
+  "b": "n4496708690",
+  "metres": 23.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7363123388",
+  "b": "n7363126085",
+  "metres": 23.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7363126085",
+  "b": "n7365236741",
+  "metres": 23.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n7050843185",
+  "b": "n9652445037",
+  "metres": 23.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10948796476",
+  "b": "n10956858624",
+  "metres": 23.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6310568387",
+  "b": "w1349049892",
+  "metres": 23.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4699069322",
+  "b": "n6128170486",
+  "metres": 23.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6118707287",
+  "b": "n6128218386",
+  "metres": 23.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4448918290",
+  "b": "n8928250115",
+  "metres": 23.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12879788716",
+  "b": "w845815802",
+  "metres": 23.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n1734945662",
+  "b": "n1734945673",
+  "metres": 23.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n5681315822",
+  "b": "n5681325822",
+  "metres": 23.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n11905864031",
+  "b": "n6112504824",
+  "metres": 23.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4613462496",
+  "b": "n8888735619",
+  "metres": 23.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10085094572",
+  "b": "n9628549910",
+  "metres": 23.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10939614358",
+  "b": "n10939614361",
+  "metres": 23.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n11903609515",
+  "b": "n4378441190",
+  "metres": 23.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4405623799",
+  "b": "n4405626702",
+  "metres": 23.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4424595890",
+  "b": "n4433704190",
+  "metres": 23.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n9034874918",
+  "b": "n9034875017",
+  "metres": 23.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10637317379",
+  "b": "n12800620658",
+  "metres": 23.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n2968510476",
+  "b": "n7760294958",
+  "metres": 23.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7773150117",
+  "b": "n7773150121",
+  "metres": 23.8,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5180392322",
+  "b": "w534306156",
+  "metres": 23.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4405632499",
+  "b": "n4405632695",
+  "metres": 23.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n10109184857",
+  "b": "n4571251593",
+  "metres": 23.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5809125295",
+  "b": "n6130531986",
+  "metres": 23.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n9652445037",
+  "b": "n9652445038",
+  "metres": 23.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6216739600",
+  "b": "w479720489",
+  "metres": 23.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6130532085",
+  "b": "n6235729585",
+  "metres": 24.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4426033493",
+  "b": "n7773150122",
+  "metres": 24.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4646927492",
+  "b": "n4655124903",
+  "metres": 24.1,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4752122040",
+  "b": "n4752122048",
+  "metres": 24.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9652445036",
+  "b": "n9652445041",
+  "metres": 24.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w472034475",
+  "b": "w472034653",
+  "metres": 24.1,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4201871396",
+  "b": "n6134640085",
+  "metres": 24.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6136989792",
+  "b": "n6139310785",
+  "metres": 24.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6217850586",
+  "b": "n6222792585",
+  "metres": 24.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5701694425",
+  "b": "n6432605625",
+  "metres": 24.2,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n7775691432",
+  "b": "n7775691436",
+  "metres": 24.2,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3667640838",
+  "b": "n4303620889",
+  "metres": 24.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4473094300",
+  "b": "n4508743801",
+  "metres": 24.3,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6114802486",
+  "b": "w653531994",
+  "metres": 24.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6265561485",
+  "b": "n6265561486",
+  "metres": 24.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10989282198",
+  "b": "n6871465185",
+  "metres": 24.4,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12599981672",
+  "b": "n1824099256",
+  "metres": 24.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n3670200114",
+  "b": "n6134178785",
+  "metres": 24.5,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4282771889",
+  "b": "w563782972",
+  "metres": 24.5,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5598811326",
+  "b": "n5598817725",
+  "metres": 24.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6238009290",
+  "b": "n6238023985",
+  "metres": 24.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10199390796",
+  "b": "n7925517248",
+  "metres": 24.6,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n9808322308",
+  "b": "n9808373210",
+  "metres": 24.6,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n12952160474",
+  "b": "n1430019329",
+  "metres": 24.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4378684891",
+  "b": "n4378741489",
+  "metres": 24.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3725697498",
+  "b": "n6593008409",
+  "metres": 24.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n8032439788",
+  "b": "w563782972",
+  "metres": 24.7,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n10199390791",
+  "b": "n11903609516",
+  "metres": 24.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6118764787",
+  "b": "n6128183694",
+  "metres": 24.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n6271794188",
+  "b": "n6271794289",
+  "metres": 24.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "w149393000",
+  "b": "w760471335",
+  "metres": 24.8,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n12738943470",
+  "b": "n4230719791",
+  "metres": 24.9,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "n4465899491",
+  "b": "n6128230585",
+  "metres": 24.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5433910425",
+  "b": "n6137477386",
+  "metres": 25.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6238009290",
+  "b": "n6238023786",
+  "metres": 25.0,
+  "flag": "proximity_only"
+ },
+ {
+  "a": "r1933817",
+  "b": "w461921664",
+  "metres": 25.0,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5641988821",
+  "b": "w242721262",
+  "metres": 26.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10685573925",
+  "b": "n10685573929",
+  "metres": 26.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5219771694",
+  "b": "w308713658",
+  "metres": 27.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8182347555",
+  "b": "n8182347558",
+  "metres": 27.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7242305781",
+  "b": "n7242305783",
+  "metres": 28.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "w845894932",
+  "b": "w845894933",
+  "metres": 28.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10685573925",
+  "b": "n10685573927",
+  "metres": 28.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146883321",
+  "metres": 29.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3929000536",
+  "b": "w389733257",
+  "metres": 29.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10685573926",
+  "b": "n10685573929",
+  "metres": 29.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10685573926",
+  "b": "n10685573927",
+  "metres": 29.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n10146883323",
+  "metres": 31.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8182347558",
+  "b": "n8182347561",
+  "metres": 32.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n1650164733",
+  "b": "w201564801",
+  "metres": 33.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6834406458",
+  "b": "n8280330251",
+  "metres": 35.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3929000537",
+  "b": "w389733257",
+  "metres": 35.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866815",
+  "b": "n10146866816",
+  "metres": 35.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8948589710",
+  "b": "n8948589717",
+  "metres": 36.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6271778328",
+  "b": "n6271792498",
+  "metres": 36.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11330750292",
+  "b": "n6801209988",
+  "metres": 36.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10685573927",
+  "b": "n10685573928",
+  "metres": 38.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883318",
+  "b": "n10146883320",
+  "metres": 39.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10685573928",
+  "b": "n10685573929",
+  "metres": 39.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8948589709",
+  "b": "n8948589717",
+  "metres": 39.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "w224008771",
+  "b": "w224008816",
+  "metres": 39.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n9920814353",
+  "b": "w389733257",
+  "metres": 39.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4282771889",
+  "b": "n8182347557",
+  "metres": 40.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4741525430",
+  "b": "n4741525431",
+  "metres": 41.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n2334084645",
+  "b": "w178751741",
+  "metres": 42.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4891232021",
+  "b": "n4891233621",
+  "metres": 42.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981423",
+  "b": "n5372981424",
+  "metres": 43.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6816012185",
+  "b": "n7830128088",
+  "metres": 43.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883319",
+  "b": "n10146883320",
+  "metres": 44.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4730370638",
+  "b": "w480009920",
+  "metres": 44.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n6134624585",
+  "b": "n6253070889",
+  "metres": 44.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883320",
+  "b": "n10146883321",
+  "metres": 44.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13228414472",
+  "b": "n13228414483",
+  "metres": 44.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n1768289405",
+  "b": "n1768289406",
+  "metres": 45.9,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n3934373526",
+  "b": "n3934373528",
+  "metres": 46.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866816",
+  "b": "n10146883317",
+  "metres": 46.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7306640086",
+  "b": "n7306640186",
+  "metres": 46.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4408154291",
+  "b": "w459008997",
+  "metres": 47.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6239825289",
+  "b": "n6241015785",
+  "metres": 48.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8182347555",
+  "b": "n8182347557",
+  "metres": 48.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3934373528",
+  "b": "n3934373529",
+  "metres": 50.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7169949520",
+  "b": "n7242305783",
+  "metres": 50.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3934373525",
+  "b": "n3934373528",
+  "metres": 50.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6857313385",
+  "b": "w211480591",
+  "metres": 50.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372986424",
+  "b": "n5372986425",
+  "metres": 51.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "w206358204",
+  "b": "w224630548",
+  "metres": 51.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3934373531",
+  "b": "n3934373532",
+  "metres": 51.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4265711838",
+  "b": "n4265727305",
+  "metres": 52.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4282771889",
+  "b": "n8182347561",
+  "metres": 52.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n9736350908",
+  "b": "n9747883130",
+  "metres": 52.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10230944910",
+  "b": "n10230944911",
+  "metres": 52.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5848620286",
+  "b": "n5848706585",
+  "metres": 52.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n9369555748",
+  "b": "n9369555750",
+  "metres": 53.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8164035310",
+  "b": "n8164043423",
+  "metres": 53.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n4753019621",
+  "metres": 54.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10685573925",
+  "b": "n10685573926",
+  "metres": 54.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4470406690",
+  "b": "w448141474",
+  "metres": 54.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5598811331",
+  "b": "n5598817725",
+  "metres": 55.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146866812",
+  "metres": 56.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7169949520",
+  "b": "n7242305782",
+  "metres": 57.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n10146883317",
+  "metres": 58.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10269326916",
+  "b": "w308005156",
+  "metres": 58.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n9369555749",
+  "b": "n9369555750",
+  "metres": 59.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146883322",
+  "metres": 59.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146866814",
+  "metres": 59.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8182347555",
+  "b": "n8182347561",
+  "metres": 60.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n10146866815",
+  "metres": 63.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6222754287",
+  "b": "w398503514",
+  "metres": 63.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146883323",
+  "metres": 63.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10114077453",
+  "b": "n3698498019",
+  "metres": 64.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "w365583494",
+  "b": "w365583495",
+  "metres": 64.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n12801324438",
+  "b": "n4508166889",
+  "metres": 65.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7169949520",
+  "b": "n7242305781",
+  "metres": 65.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5356279756",
+  "b": "n5356287905",
+  "metres": 65.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10685573926",
+  "b": "n10685573928",
+  "metres": 66.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3929000536",
+  "b": "n9920814353",
+  "metres": 67.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146866815",
+  "metres": 67.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5893834788",
+  "b": "n5893834791",
+  "metres": 67.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n10146866816",
+  "metres": 68.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10114077452",
+  "b": "n3698498019",
+  "metres": 68.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5701721831",
+  "b": "n5701721847",
+  "metres": 69.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146883320",
+  "metres": 69.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n9652445038",
+  "b": "n9652445066",
+  "metres": 70.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3934373530",
+  "b": "n3934373532",
+  "metres": 70.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883321",
+  "b": "n10146883323",
+  "metres": 70.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "r17145008",
+  "b": "w168928388",
+  "metres": 71.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7694582346",
+  "b": "w862185220",
+  "metres": 71.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3698483869",
+  "b": "n4367616730",
+  "metres": 72.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866815",
+  "b": "n10146883317",
+  "metres": 72.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3929000537",
+  "b": "n9920814353",
+  "metres": 72.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6130531986",
+  "b": "n6149946685",
+  "metres": 73.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13196160383",
+  "b": "n13196160400",
+  "metres": 74.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526253",
+  "b": "n11903526254",
+  "metres": 75.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146883323",
+  "metres": 77.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10114077453",
+  "b": "n4285772323",
+  "metres": 78.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "w124552281",
+  "b": "w124552382",
+  "metres": 79.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5846587685",
+  "b": "n5848706585",
+  "metres": 79.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11883661318",
+  "b": "n8226748775",
+  "metres": 81.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n9652445041",
+  "b": "n9652445066",
+  "metres": 81.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "w149535645",
+  "b": "w174928942",
+  "metres": 82.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10114077452",
+  "b": "n4285772323",
+  "metres": 82.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981425",
+  "b": "n5372981427",
+  "metres": 82.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883317",
+  "b": "n10146883323",
+  "metres": 83.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883322",
+  "b": "n10146883323",
+  "metres": 83.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883321",
+  "b": "n10146883322",
+  "metres": 84.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883318",
+  "b": "n10146883321",
+  "metres": 84.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146883321",
+  "metres": 84.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3934373526",
+  "b": "n3934373529",
+  "metres": 85.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4385361495",
+  "b": "n5350499127",
+  "metres": 85.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4915930710",
+  "b": "n5893834791",
+  "metres": 85.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8164043423",
+  "b": "n8164043424",
+  "metres": 86.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n10146883321",
+  "metres": 86.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883319",
+  "b": "n10146883321",
+  "metres": 86.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3934373525",
+  "b": "n3934373529",
+  "metres": 87.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7169949520",
+  "b": "n7242305766",
+  "metres": 87.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4223911635",
+  "b": "n4231384792",
+  "metres": 89.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n12273109535",
+  "b": "n4576592693",
+  "metres": 89.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7242305766",
+  "b": "n7242305783",
+  "metres": 90.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866815",
+  "b": "n10146883323",
+  "metres": 91.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10542425595",
+  "b": "n13637771529",
+  "metres": 92.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8164043424",
+  "b": "n8164043425",
+  "metres": 93.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883323",
+  "b": "n4753019621",
+  "metres": 94.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3929000537",
+  "b": "n4477465985",
+  "metres": 96.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10053515294",
+  "b": "n10885940067",
+  "metres": 97.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146866816",
+  "metres": 97.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4265725999",
+  "b": "n4265733992",
+  "metres": 97.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883317",
+  "b": "n10146883319",
+  "metres": 97.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "w242721261",
+  "b": "w242721262",
+  "metres": 98.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4915930710",
+  "b": "n5893834788",
+  "metres": 98.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866816",
+  "b": "n10146883323",
+  "metres": 99.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4426032796",
+  "b": "n7773149184",
+  "metres": 99.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146883323",
+  "metres": 100.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13098627141",
+  "b": "w762060708",
+  "metres": 100.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883317",
+  "b": "n10146883320",
+  "metres": 100.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3929000537",
+  "b": "n4477465986",
+  "metres": 100.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146866814",
+  "metres": 101.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3683609757",
+  "b": "n4826745821",
+  "metres": 101.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883317",
+  "b": "n10146883321",
+  "metres": 102.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3929000536",
+  "b": "n4477465985",
+  "metres": 102.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13070561637",
+  "b": "n9083808889",
+  "metres": 103.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4601528189",
+  "b": "w466629608",
+  "metres": 104.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6265547587",
+  "b": "n6265561785",
+  "metres": 104.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883320",
+  "b": "n10146883323",
+  "metres": 104.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n4753019621",
+  "metres": 105.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3929000536",
+  "b": "n4477465986",
+  "metres": 106.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7242305766",
+  "b": "n7242305782",
+  "metres": 107.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526253",
+  "b": "n6364480785",
+  "metres": 107.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146883318",
+  "metres": 107.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n10146883320",
+  "metres": 109.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146883317",
+  "metres": 110.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146883319",
+  "metres": 113.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n10146883322",
+  "metres": 114.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883317",
+  "b": "n10146883318",
+  "metres": 115.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981424",
+  "b": "n5372981425",
+  "metres": 116.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883322",
+  "b": "n4753019621",
+  "metres": 117.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4447926592",
+  "b": "n4447963291",
+  "metres": 119.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7242305766",
+  "b": "n7242305781",
+  "metres": 119.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8164035310",
+  "b": "n8164043424",
+  "metres": 119.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866815",
+  "b": "n4753019621",
+  "metres": 121.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4383141006",
+  "b": "n5993433485",
+  "metres": 122.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "w193401419",
+  "b": "w193401504",
+  "metres": 122.7,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n5641988821",
+  "b": "w242721261",
+  "metres": 122.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146883322",
+  "metres": 125.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146883320",
+  "metres": 126.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883320",
+  "b": "n10146883322",
+  "metres": 128.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146883317",
+  "metres": 128.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n10146883319",
+  "metres": 128.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146866814",
+  "metres": 130.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4477465985",
+  "b": "w389733257",
+  "metres": 130.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5846587685",
+  "b": "n5848620286",
+  "metres": 132.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883319",
+  "b": "n10146883323",
+  "metres": 133.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146883321",
+  "metres": 134.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n2716464211",
+  "b": "n2760246852",
+  "metres": 135.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4477465986",
+  "b": "w389733257",
+  "metres": 136.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146866813",
+  "metres": 138.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n4753019621",
+  "metres": 139.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903747775",
+  "b": "n6463195987",
+  "metres": 139.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866814",
+  "b": "n10146883318",
+  "metres": 139.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883318",
+  "b": "n10146883323",
+  "metres": 140.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866816",
+  "b": "n10146883321",
+  "metres": 140.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866816",
+  "b": "n10146883319",
+  "metres": 143.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146866813",
+  "metres": 145.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866816",
+  "b": "n10146883320",
+  "metres": 145.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866815",
+  "b": "n10146883321",
+  "metres": 147.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3683609756",
+  "b": "n3683609757",
+  "metres": 148.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866816",
+  "b": "n4753019621",
+  "metres": 151.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6265162188",
+  "b": "n6265561488",
+  "metres": 151.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n2459410213",
+  "b": "n8076583817",
+  "metres": 152.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n4753019621",
+  "metres": 153.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526254",
+  "b": "n6364480785",
+  "metres": 154.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7196848040",
+  "b": "n7196848041",
+  "metres": 158.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883321",
+  "b": "n4753019621",
+  "metres": 158.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981423",
+  "b": "n5372981425",
+  "metres": 159.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981427",
+  "b": "n5372986424",
+  "metres": 160.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883317",
+  "b": "n10146883322",
+  "metres": 161.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866816",
+  "b": "n10146883318",
+  "metres": 161.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883317",
+  "b": "n4753019621",
+  "metres": 161.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4477465985",
+  "b": "n9920814353",
+  "metres": 162.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866815",
+  "b": "n10146883320",
+  "metres": 162.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146866816",
+  "metres": 162.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526256",
+  "b": "n11903526257",
+  "metres": 163.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146883318",
+  "metres": 163.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866811",
+  "b": "n10146866815",
+  "metres": 164.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146883320",
+  "metres": 165.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883318",
+  "b": "n10146883322",
+  "metres": 166.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866815",
+  "b": "n10146883319",
+  "metres": 168.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n2181880482",
+  "b": "n5411578884",
+  "metres": 169.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146883319",
+  "metres": 170.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4477465986",
+  "b": "n9920814353",
+  "metres": 170.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883319",
+  "b": "n10146883322",
+  "metres": 170.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146883317",
+  "metres": 172.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866815",
+  "b": "n10146883322",
+  "metres": 173.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526254",
+  "b": "n11903526255",
+  "metres": 174.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5207818423",
+  "b": "n5217995021",
+  "metres": 175.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526255",
+  "b": "n11903526256",
+  "metres": 176.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4539623908",
+  "b": "n539711320",
+  "metres": 178.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8164043423",
+  "b": "n8164043425",
+  "metres": 179.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866816",
+  "b": "n10146883322",
+  "metres": 183.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866815",
+  "b": "n10146883318",
+  "metres": 184.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n12691606624",
+  "b": "n5839360786",
+  "metres": 188.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146883319",
+  "metres": 188.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146866815",
+  "metres": 191.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3870662446",
+  "b": "n4432088808",
+  "metres": 193.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n12757605447",
+  "b": "n9061805074",
+  "metres": 196.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981424",
+  "b": "n5372981427",
+  "metres": 198.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883320",
+  "b": "n4753019621",
+  "metres": 198.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866813",
+  "b": "n10146883318",
+  "metres": 198.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146866812",
+  "b": "n10146866816",
+  "metres": 198.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13196160383",
+  "b": "n13196160393",
+  "metres": 199.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7169949540",
+  "b": "n7175405849",
+  "metres": 206.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903609515",
+  "b": "n11903609516",
+  "metres": 207.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981427",
+  "b": "n5372986425",
+  "metres": 208.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8164035310",
+  "b": "n8164043425",
+  "metres": 211.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n12146708335",
+  "b": "n7017597538",
+  "metres": 211.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526253",
+  "b": "n11903526255",
+  "metres": 213.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13196160383",
+  "b": "n13196160394",
+  "metres": 216.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903747777",
+  "b": "n4550564890",
+  "metres": 217.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8443130832",
+  "b": "n8443130834",
+  "metres": 219.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8443130830",
+  "b": "n8443130834",
+  "metres": 219.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n14056058954",
+  "b": "n14056058966",
+  "metres": 223.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5131698924",
+  "b": "n6255707487",
+  "metres": 226.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6130457808",
+  "b": "n6130458917",
+  "metres": 227.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n2459410213",
+  "b": "n8076516917",
+  "metres": 227.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883319",
+  "b": "n4753019621",
+  "metres": 228.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10687388265",
+  "b": "n9745091152",
+  "metres": 233.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4470341391",
+  "b": "n7611128786",
+  "metres": 233.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7001276953",
+  "b": "n8175768312",
+  "metres": 234.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10146883318",
+  "b": "n4753019621",
+  "metres": 234.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10272865077",
+  "b": "n10272865080",
+  "metres": 236.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6246619687",
+  "b": "n6255720785",
+  "metres": 237.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4643635790",
+  "b": "w1533903891",
+  "metres": 238.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981423",
+  "b": "n5372981427",
+  "metres": 241.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7363123285",
+  "b": "n7363123288",
+  "metres": 241.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981425",
+  "b": "n5372986424",
+  "metres": 241.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n3683609756",
+  "b": "n4826745821",
+  "metres": 244.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8873454217",
+  "b": "n8873454317",
+  "metres": 254.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6795819985",
+  "b": "n6816012185",
+  "metres": 256.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n12146708335",
+  "b": "n9061805071",
+  "metres": 256.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526255",
+  "b": "n11903526257",
+  "metres": 258.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903989477",
+  "b": "n8076516917",
+  "metres": 271.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13196160393",
+  "b": "n13196160400",
+  "metres": 273.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6795819985",
+  "b": "n7830128088",
+  "metres": 284.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7116516228",
+  "b": "n7230849432",
+  "metres": 286.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n13196160394",
+  "b": "n13196160400",
+  "metres": 290.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981425",
+  "b": "n5372986425",
+  "metres": 290.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4915930715",
+  "b": "n5072123955",
+  "metres": 293.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6217850586",
+  "b": "n6222792586",
+  "metres": 298.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4929520223",
+  "b": "n6337670786",
+  "metres": 300.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10989282198",
+  "b": "n9234649032",
+  "metres": 302.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10905236777",
+  "b": "n4689061094",
+  "metres": 305.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4265725999",
+  "b": "n5206617926",
+  "metres": 310.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7694582346",
+  "b": "w1285559350",
+  "metres": 315.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526255",
+  "b": "n6364480785",
+  "metres": 317.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n1550797604",
+  "b": "n5044744207",
+  "metres": 318.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6222792585",
+  "b": "w398278129",
+  "metres": 319.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903989478",
+  "b": "n1765156217",
+  "metres": 323.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11891733094",
+  "b": "n9956500610",
+  "metres": 325.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6130458917",
+  "b": "n6130531988",
+  "metres": 327.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11795418497",
+  "b": "n11799151580",
+  "metres": 336.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526250",
+  "b": "n11903526251",
+  "metres": 344.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903609520",
+  "b": "n2459402396",
+  "metres": 346.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526254",
+  "b": "n11903526256",
+  "metres": 350.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10137680944",
+  "b": "n10829826104",
+  "metres": 352.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6795819985",
+  "b": "n6796812187",
+  "metres": 353.6,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981424",
+  "b": "n5372986424",
+  "metres": 357.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4389468389",
+  "b": "n6860907285",
+  "metres": 359.3,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4574695994",
+  "b": "n6987600015",
+  "metres": 360.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10873415515",
+  "b": "n4409387715",
+  "metres": 361.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "w1285559350",
+  "b": "w862185220",
+  "metres": 365.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8182347556",
+  "b": "n9628549910",
+  "metres": 374.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4163531991",
+  "b": "n5365898721",
+  "metres": 374.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n8076516917",
+  "b": "n8076583817",
+  "metres": 379.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526253",
+  "b": "n11903526256",
+  "metres": 386.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10264468873",
+  "b": "n10272787255",
+  "metres": 389.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903989477",
+  "b": "n2459410213",
+  "metres": 398.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981423",
+  "b": "n5372986424",
+  "metres": 400.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981424",
+  "b": "n5372986425",
+  "metres": 406.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4265733992",
+  "b": "n5206617926",
+  "metres": 406.8,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7116516228",
+  "b": "n7196848040",
+  "metres": 407.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5301594822",
+  "b": "n7773149184",
+  "metres": 410.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526254",
+  "b": "n11903526257",
+  "metres": 414.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "w1285559350",
+  "b": "w862185221",
+  "metres": 416.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n2760246852",
+  "b": "n4507664594",
+  "metres": 418.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526253",
+  "b": "n11903526257",
+  "metres": 422.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4426032796",
+  "b": "n5301594822",
+  "metres": 426.5,
+  "flag": "same_name"
+ },
+ {
+  "a": "n10292810968",
+  "b": "n5305154031",
+  "metres": 427.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n6796812187",
+  "b": "n7090355886",
+  "metres": 431.4,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4405616197",
+  "b": "n4405623799",
+  "metres": 442.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n9719593488",
+  "b": "n9782138479",
+  "metres": 445.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n5372981423",
+  "b": "n5372986425",
+  "metres": 449.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n14056058954",
+  "b": "n5329857921",
+  "metres": 457.4,
+  "flag": "different_categories"
+ },
+ {
+  "a": "n4405616197",
+  "b": "n4405623800",
+  "metres": 458.7,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526251",
+  "b": "n4587073476",
+  "metres": 461.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n7017597538",
+  "b": "n9061805071",
+  "metres": 463.9,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4405616197",
+  "b": "n4405626702",
+  "metres": 466.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4507664594",
+  "b": "w308713658",
+  "metres": 467.1,
+  "flag": "same_name"
+ },
+ {
+  "a": "n11903526256",
+  "b": "n6364480785",
+  "metres": 493.2,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4507664594",
+  "b": "n5219771694",
+  "metres": 494.3,
+  "flag": "same_name"
+ },
+ {
+  "a": "n4970242424",
+  "b": "n4970245026",
+  "metres": 498.0,
+  "flag": "same_name"
+ },
+ {
+  "a": "n2459405805",
+  "b": "n2459406097",
+  "metres": 500.0,
+  "flag": "same_name"
+ }
+]

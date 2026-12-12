@@ -20,3 +20,8 @@ OpenBudget_project_leads.geojson contains 2,616 unique health award IDs from the
 
 ## Rebuild
 This research branch holds gzip-compressed layers only. No production map changes. Decompress each with gzip -dk. For a refresh, prepare the project through prepare_budget.py following the Dockerfile. From research/health_inventory place a Geofabrik Uzbekistan PBF as uz.pbf, create pack/, install osmium and shapely, then run python extract.py and python build.py. Review counts and refresh provenance before publication. Directory.html and the external directory layers are separate private review materials, excluded from this branch.
+
+## Reconciliation
+Run python audit.py here to reproduce review_pairs.json from the compressed OSM inventory. The file flags pairs within 25 m or matching normalized names within 500 m. Generic names can match unrelated facilities. The categories and distances are review clues. No features have been removed. Distances use a spherical Earth with a radius of 6,371 km.
+
+Run python scan_names.py after extract.py to generate a broad multilingual candidate list. Additional_name_leads.geojson.gz contains nine manually selected leads from this scan with their original OSM IDs. Proximity to an outpatient point does not verify identity or operation. Do not use these for routing until reviewed. External commercial directory records are excluded.
