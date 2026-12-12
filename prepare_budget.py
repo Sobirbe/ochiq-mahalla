@@ -12,7 +12,7 @@ missing values stay null. Nothing is invented: no coordinates, shares or statuse
 """
 import csv
 import json
-from collections import defaultdict
+from collections import defaultdict, Counter
 from pathlib import Path
 
 SRC = Path("research/openbudget")
@@ -81,11 +81,21 @@ def record(p, d, e, m):
 
 def build(districts, winners, details, ex, mon, cw, polys, seasons, env, retrieved, scope):
     coverage = {}
+    objects = Counter(e.get("invest_object_id") for e in ex.values())
     for code, obs in districts.items():  # one map district may hold several Open Budget districts (e.g. Namangan)
         mah, unassigned = defaultdict(list), []
         for p in (x for x in winners if str(x["district_id"]) in obs):
             ob_d = str(p["district_id"])
             rec = record(p, details.get(p["official_id"], {}), ex.get(p["official_id"], {}), sorted(mon.get(p["official_id"], []), key=lambda v: v["visit_date"] or ""))
+            # Builder details can include repeated totals or an object shared by several awards.
+            obj = ex.get(p["official_id"], {}).get("invest_object_id")
+            if rec["paid"] is not None or rec["payments"] is not None:
+                if not (obj and objects[obj] == 1 and rec["grant"] and rec["paid"] is not None
+                        and 0 < rec["paid"] <= rec["grant"] and rec["payments"] is not None
+                        and abs(rec["paid"] - rec["payments"]) < .01):
+                    rec.update(paid=None, last_pay=None, payment_review=True)
+            if obj and objects[obj] > 1:
+                rec["contract"] = None
             c = cw.get((ob_d, str(p["ob_quarter_id"])))
             if c and c["method"] in VERIFIED and c["om_mahalla_ids"] and ";" not in c["om_mahalla_ids"]:
                 mah[c["om_mahalla_ids"]].append(rec)

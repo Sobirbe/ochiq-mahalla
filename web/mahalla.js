@@ -411,8 +411,13 @@ const THEME_OF={demo:'people',schools:'services',kids:'services',services:'servi
 function themeNav(){
  const lab=Object.fromEntries(TABS);
  const card=k=>{const n=tabCount(k);return h('a',{href:'#tab='+k,'aria-current':tab===k?'page':null,onclick:e=>{e.preventDefault();tab=k;history.replaceState(null,'','#tab='+k);render()}},h('strong',null,pick(lab[k])),h('span',null,pick(PURPOSE[k])),n?h('small',null,t(`${n} ta ko‘rsatkich`,`показателей: ${n}`,`${n} indicators`)):null)};
+ const group=([key,title,why,tabs])=>h('section',{class:'om-theme om-theme-'+key},h('h3',null,pick(title)),h('p',null,pick(why)),h('div',{class:'om-tabcards'},tabs.map(card)));
+ const extra=THEMES.filter(x=>['climate','hazards'].includes(x[0]));
  return h('nav',{class:'om-tabs om-themes','aria-label':t('Pasport bo‘limlari','Разделы паспорта','Passport sections')},
-  THEMES.map(([key,title,why,tabs])=>h('section',{class:'om-theme om-theme-'+key},h('h3',null,pick(title)),h('p',null,pick(why)),h('div',{class:'om-tabcards'},tabs.map(card)))),
+  THEMES.filter(x=>!extra.includes(x)).map(group),
+  h('details',{class:'om-research',open:extra.some(x=>x[3].includes(tab))},
+   h('summary',null,t('Iqlim, sun’iy yo‘ldosh va erta ogohlantirish','Климат, спутниковые данные и раннее предупреждение','Climate, satellite data and early warning')),
+   h('div',{class:'om-research-grid'},extra.map(group)),row[14]===0?signalsPanel():''),
   h('div',{class:'om-theme-src om-tabcards'},card('sources')));
 }
 // Indicators measured against a reference (zero = normal): a value on the unfavourable side of the reference is
@@ -561,11 +566,11 @@ function render(){
    h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),
     window.OMReport?h('button',{type:'button',class:'om-btn om-report-btn',onclick:e=>OMReport.open({place:r.name+', '+dname,id:ID,returnFocus:e.currentTarget})},t('Xato haqida xabar berish','Сообщить об ошибке','Report an error')):null,qr)),
   overlapNote()||'',row[14]!==0?h('p',{class:'om-note'},t('Chegara noaniq. Hududiy baholarni tekshiring. Reytinglar berilmadi.','Граница требует проверки. Территориальные оценки предварительные, рейтинги скрыты.','Boundary requires review. Treat spatial estimates as provisional. Profile rankings withheld.')):'',
-  h('a',{href:'/sifat?lang='+lang+'&d='+encodeURIComponent(CODE)},t('Ma’lumotlar sifati','Качество данных','Data quality')),overview(),unionPanel(),budgetSlot(),window.OMPeer?OMPeer({h,t,num},row):'',
+  h('a',{href:'/sifat?lang='+lang+'&d='+encodeURIComponent(CODE)},t('Ma’lumotlar sifati','Качество данных','Data quality')),overview(),budgetSlot(),unionPanel(),
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
-  mergedNote()||'',identityNote()||'',row[14]===0?signalsPanel():'',districtContext(),
+  mergedNote()||'',identityNote()||'',
   h('h2',{class:'om-detail-head'},t('Batafsil ko‘rsatkichlar','Подробные показатели','Detailed indicators')),
-  h('p',{class:'om-detail-lead'},t('Barcha ko‘rsatkichlar xalqaro taraqqiyot dasturlari mahallalarni tanlashda e’tibor beradigan yo‘nalishlar bo‘yicha guruhlangan: infratuzilmadagi bo‘shliqlar, iqlim va atrof-muhitga zaiflik, iqtisodiy sharoit.','Все показатели сгруппированы по направлениям, по которым международные программы развития отбирают махалли: пробелы инфраструктуры, климатическая и экологическая уязвимость, экономические условия.','All indicators are grouped by the themes international development programmes use to select mahallas: infrastructure gaps, climate and environmental vulnerability, and economic conditions.')),
+  h('details',{class:'om-research'},h('summary',null,t('O‘xshash mahallalar va tuman','Похожие махалли и район','Peer and district comparisons')),window.OMPeer?OMPeer({h,t,num},row):'',districtContext()),
   themeNav(),
   h('div',{class:'om-body'},h('div',{class:'om-content'},tabContent()),side()),
   h('h2',{class:'om-detail-head'},t('Boshqa mahallani tanlang','Выбрать другую махаллю','Choose another mahalla')),navigator());

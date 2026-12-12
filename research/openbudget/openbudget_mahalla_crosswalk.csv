@@ -5186,7 +5186,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 4959,Қўлба,104,ACTIVE,1718233,1820012,Koʻlba,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 5004,Қўшкўприк,104,ACTIVE,1718233,1820052,Qoʻshkoʻprik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 5011,Қўшмачит,104,ACTIVE,1718233,1820044,Qoʻshmachit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-4973,Қўштамғали,104,ACTIVE,1718233,1814039,Koʻshtamgʻali,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",name given in review sheet: Qo'shtamg'ali
+4973,Қўштамғали,104,ACTIVE,1718233,1814039,Koʻshtamgʻali,district_conflict,low,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",Mapped ID outside this district. Review historical boundaries.
 4123,Ёшлар,103,ACTIVE,1718401,1801180,Yoshlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4227,Ёшлик,103,ACTIVE,1718401,1801013,Yoshlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4270,Ўзбекистон,103,ACTIVE,1718401,1801036,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",

@@ -271,6 +271,12 @@ def main(names_path, mergers_path, nat=None, meta_path=None, boundaries=None):
     bdir = Path(boundaries) if boundaries else Path(names_path).parents[1] / "boundaries"
     if bdir.exists():
         locate(rows_by, dmap, by_d, polys, bdir, nat)
+    # A confirmed spelling alone cannot put a winner on another district's profile.
+    for dm in dmap:
+        allowed = {i for i, _ in polys.get(dm["om_district_code"], [])}
+        for r in rows_by.get(str(dm["ob_district_id"]), []):
+            if r["method"] in ("verified_name", "manually_verified", "located") and str(r["om_mahalla_ids"]) not in allowed:
+                r.update(method="district_conflict", confidence="low", note="Mapped ID outside this district. Review historical boundaries.")
     cw_all, status, review = [], [], []
     for code in sorted({dm["om_district_code"] for dm in dmap if dm["method"] in DOK}):
         dids = [str(dm["ob_district_id"]) for dm in dmap if dm["om_district_code"] == code and dm["method"] in DOK]
