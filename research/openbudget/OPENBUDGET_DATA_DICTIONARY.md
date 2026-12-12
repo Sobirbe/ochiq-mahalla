@@ -60,3 +60,11 @@ monitoring visits.
 | note | 2025 mergers: predecessors keep their own IDs; money is never moved between historical and current units |
 
 Only `verified_name` rows carry money at mahalla level.
+
+### Publication checks added 2026-12-12
+
+Snapshot c1f9fcf434fe8e262553d43b0f1dc7afcd6c58f4 from openbudget-data, committed 11 December 14:09 UTC. Winner lists unchanged. The data collector's last_run is the start of collection, not the time of payment or award. A successful collector run alone does not publish. For a new release use a clean checkout, archive only research/openbudget/national from the reviewed data branch commit, run national_match.py against the built names, mergers and boundaries, then prepare_budget.py, prepare_quality.py and the image smoke suite. Review crosswalk changes, amounts, and unresolved rows before merging. Keep raw downloads off main.
+
+District conflicts are held at district level even for previously approved names. The homepage sums only known granted amounts on linked awards in published districts. Projects without an amount still count as winners. Remaining winners are reported separately in the coverage audit. Never equate awards with money spent.
+
+Payment screen for public profiles: require a non-shared investment object ID, two positive payment aggregates agreeing within 0.01 UZS and no excess over the known award. Both fields come from the same portal, not independent audits. Failed comparisons are labelled for review, never interpreted as non-payment. This conservative screen can exclude genuine payments. The CSVs retain the original fields. Do not sum raw builder detail amounts across projects.

@@ -39,24 +39,23 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 ,,38,,1703236,319030,Yetmishmergan,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,26,,1703401,301049,Z.M.Bobur,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,26,,1703401,301057,Namuna,polygon_without_ob_quarter,,,,merged in 2025 into Birlik
-,,26,,1703401,301090,Binokor,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,172,,1706204,604026,Balandmachit,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,26,,1703401,301090,Binokor,polygon_without_ob_quarter,,,,merged in 2025 into Bunyodkor
+,,172,,1706204,604026,Balandmachit,polygon_without_ob_quarter,,,,merged in 2025 into Davlatboy
 ,,172,,1706204,604029,Koʻl Chovdir,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,170,,1706212,606019,Robotoxun,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,170,,1706212,606030,Chorbogʻkent,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,169,,1706215,607031,Gʻovshun,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,169,,1706215,607041,Karna,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,169,,1706215,607044,Olmazor,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,169,,1706215,607053,Tinchlik,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,169,,1706215,607059,Dilkusho,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,170,,1706212,606030,Chorbogʻkent,polygon_without_ob_quarter,,,,merged in 2025 into Shirin
+,,169,,1706215,607041,Karna,polygon_without_ob_quarter,,,,merged in 2025 into Qumoq
+,,169,,1706215,607044,Olmazor,polygon_without_ob_quarter,,,,merged in 2025 into Qoraxoni
+,,169,,1706215,607053,Tinchlik,polygon_without_ob_quarter,,,,merged in 2025 into Bo'lakiyon
+,,169,,1706215,607059,Dilkusho,polygon_without_ob_quarter,,,,merged in 2025 into A.G'ijduvoniy
 ,,166,,1706230,610005,Shoʻrrobod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,166,,1706230,610018,Kamolot,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,166,,1706230,610040,Yangi kalʼa,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,166,,1706230,610042,Dehkonobod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,166,,1706230,610018,Kamolot,polygon_without_ob_quarter,,,,merged in 2025 into Mirzaqal'a
+,,166,,1706230,610040,Yangi kalʼa,polygon_without_ob_quarter,,,,merged in 2025 into Quvvacha
+,,166,,1706230,610042,Dehkonobod,polygon_without_ob_quarter,,,,merged in 2025 into Qoraxoji
 ,,174,,1706240,611009,Qaraqalpoq,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,174,,1706240,611030,Kamolot,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,168,,1706246,608028,Demun,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,173,,1706258,613040,Xorkash,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,174,,1706240,611030,Kamolot,polygon_without_ob_quarter,,,,merged in 2025 into O'g'lon
+,,168,,1706246,608028,Demun,polygon_without_ob_quarter,,,,merged in 2025 into Sho'robod
+,,173,,1706258,613040,Xorkash,polygon_without_ob_quarter,,,,merged in 2025 into Zarchabek
 ,,176,,1706401,601021,Fitrat,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,176,,1706401,601026,I.Buxoriy,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,176,,1706401,601057,S.Boxarsiy,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
@@ -68,85 +67,83 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 ,,47,,1708218,807025,Pshagʻar,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,48,,1708220,806002,Tozaurugʻ,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,52,,1708235,811023,Istiqlol,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,56,,1710207,1004028,Obod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,56,,1710207,1004051,Istiqbol,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,56,,1710207,1004055,Pachkamar,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,56,,1710207,1004056,Chorvador,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,56,,1710207,1004028,Obod,polygon_without_ob_quarter,,,,merged in 2025 into Tinchlik
+,,56,,1710207,1004051,Istiqbol,polygon_without_ob_quarter,,,,merged in 2025 into Guliston
+,,56,,1710207,1004055,Pachkamar,polygon_without_ob_quarter,,,,merged in 2025 into Obi xayot
+,,56,,1710207,1004056,Chorvador,polygon_without_ob_quarter,,,,merged in 2025 into Eskibog'
 ,,57,,1710212,1005054,Vatanparvar,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,57,,1710212,1005056,Guliston,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,57,,1710212,1005056,Guliston,polygon_without_ob_quarter,,,,merged in 2025 into Oqqishloq
 ,,58,,1710220,1006011,Rabod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,58,,1710220,1006060,Oqrabot,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,58,,1710220,1006063,Yangi avlod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,58,,1710220,1006063,Yangi avlod,polygon_without_ob_quarter,,,,merged in 2025 into Samarqand
 ,,59,,1710224,1007033,Oʻz.Mustaqilligi,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,59,,1710224,1007036,Yertepa,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,59,,1710224,1007042,Jumabozor,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,59,,1710224,1007054,Yangi Batosh,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,59,,1710224,1007042,Jumabozor,polygon_without_ob_quarter,,,,merged in 2025 into Xoniyon
+,,59,,1710224,1007054,Yangi Batosh,polygon_without_ob_quarter,,,,merged in 2025 into Batosh
 ,,59,,1710224,1007057,Yangi Xonabod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,68,,1710229,1008069,Yuqori Arabxona,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,61,,1710232,1009035,Anorzor,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,63,,1710234,1010023,Oʻzbekiston,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,64,,1710235,1011018,Obi-hayot,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,61,,1710232,1009035,Anorzor,polygon_without_ob_quarter,,,,merged in 2025 into Bog'ibaland
+,,63,,1710234,1010023,Oʻzbekiston,polygon_without_ob_quarter,,,,merged in 2025 into Geolog
+,,64,,1710235,1011018,Obi-hayot,polygon_without_ob_quarter,,,,merged in 2025 into Obod
 ,,64,,1710235,1011029,Obod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,60,,1710237,1012015,Mushqoqi,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,60,,1710237,1012022,Jarkoʻcha,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,214,,1710240,1014096,Davr,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,65,,1710242,1014008,Yangiobod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,60,,1710237,1012015,Mushqoqi,polygon_without_ob_quarter,,,,"merged in 2025 into Nurobod, Xo'jaki"
+,,60,,1710237,1012022,Jarkoʻcha,polygon_without_ob_quarter,,,,"merged in 2025 into Fazli, Paxkor"
+,,214,,1710240,1014096,Davr,polygon_without_ob_quarter,,,,merged in 2025 into Chiyal
+,,65,,1710242,1014008,Yangiobod,polygon_without_ob_quarter,,,,merged in 2025 into Chiroqchi
 ,,65,,1710242,1014061,A.Navoiy,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,65,,1710242,1014064,Bogʻishamol,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,65,,1710242,1014086,Baraka,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,66,,1710245,1015015,Loliston,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,66,,1710245,1015025,Chorbogʻ,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,66,,1710245,1015052,Temirchi,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,69,,1710250,1016026,Choydari,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,65,,1710242,1014064,Bogʻishamol,polygon_without_ob_quarter,,,,merged in 2025 into O'zbekiston
+,,65,,1710242,1014086,Baraka,polygon_without_ob_quarter,,,,merged in 2025 into Pakandi
+,,66,,1710245,1015015,Loliston,polygon_without_ob_quarter,,,,merged in 2025 into Shamaton
+,,66,,1710245,1015025,Chorbogʻ,polygon_without_ob_quarter,,,,merged in 2025 into Duxchi
+,,66,,1710245,1015052,Temirchi,polygon_without_ob_quarter,,,,merged in 2025 into Chorshanbe
 ,,69,,1710250,1016031,Yashnabod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,69,,1710250,1016038,Chimqoʻrgʻon,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,69,,1710250,1016058,Yoshlik,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,69,,1710250,1016060,Qoratut,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,69,,1710250,1016038,Chimqoʻrgʻon,polygon_without_ob_quarter,,,,merged in 2025 into Shodlik
+,,69,,1710250,1016058,Yoshlik,polygon_without_ob_quarter,,,,merged in 2025 into Jaychi
+,,69,,1710250,1016060,Qoratut,polygon_without_ob_quarter,,,,"merged in 2025 into Qo'shtegirmon, Xonaqa"
 ,,55,,1710401,1001001,Beklar,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,55,,1710401,1001019,Naxshab,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,55,,1710401,1001022,Yangi Turmush,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,55,,1710401,1001022,Yangi Turmush,polygon_without_ob_quarter,,,,merged in 2025 into Kat
 ,,55,,1710401,1001033,Shayxali SHFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,67,,1710405,1002001,Oʻrda,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,67,,1710405,1002001,Oʻrda,polygon_without_ob_quarter,,,,merged in 2025 into Namozgoh
 ,,67,,1710405,1002011,Ammagʻon,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,73,,1712211,1204004,Shoʻrkoʻl,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,75,,1712216,59,Bunyodkor,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,75,,1712216,1205009,Buyuk ipay yoʻli,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,75,,1712216,1205051,Navqiron,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,76,,1712230,1208002,Vomitan,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,73,,1712211,1204004,Shoʻrkoʻl,polygon_without_ob_quarter,,,,merged in 2025 into To'qqiztepa
+,,75,,1712216,59,Bunyodkor,polygon_without_ob_quarter,,,,merged in 2025 into Furqat
+,,75,,1712216,1205009,Buyuk ipay yoʻli,polygon_without_ob_quarter,,,,merged in 2025 into Sufiyon
+,,75,,1712216,1205051,Navqiron,polygon_without_ob_quarter,,,,merged in 2025 into G'oyibon
+,,76,,1712230,1208002,Vomitan,polygon_without_ob_quarter,,,,merged in 2025 into Xashman
 ,,74,,1712234,68,Yangi varq (Dehqonobod),polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,74,,1712234,1211024,Gulobod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,77,,1712238,1210007,Turko,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,77,,1712238,1210027,Istiqbol,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,85,,1714204,1407010,Hayitobod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,74,,1712234,1211024,Gulobod,polygon_without_ob_quarter,,,,merged in 2025 into Kalovot
+,,77,,1712238,1210007,Turko,polygon_without_ob_quarter,,,,merged in 2025 into Saydato
+,,77,,1712238,1210027,Istiqbol,polygon_without_ob_quarter,,,,merged in 2025 into Oqmachit
+,,85,,1714204,1407010,Hayitobod,polygon_without_ob_quarter,,,,merged in 2025 into Paxtakor
 ,,85,,1714204,1407013,Uyirchi-damkoʻl,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,85,,1714204,1407039,Yakkatol,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,83,,1714207,1408005,Sohibkor,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,83,,1714207,1408048,Guliston-1,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,83,,1714207,1408056,Sadacha,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,85,,1714204,1407039,Yakkatol,polygon_without_ob_quarter,,,,merged in 2025 into Uyurchi Damko'l
+,,83,,1714207,1408005,Sohibkor,polygon_without_ob_quarter,,,,"merged in 2025 into M.A'zam, O'rtako'cha"
+,,83,,1714207,1408048,Guliston-1,polygon_without_ob_quarter,,,,"merged in 2025 into A.Navoiy, Hurriyat-1"
+,,83,,1714207,1408056,Sadacha,polygon_without_ob_quarter,,,,"merged in 2025 into Chorbog', Gulobod"
 ,,83,,1714207,1408057,Movarounnahr,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,88,,1714216,1410001,Yettiqashqa,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,88,,1714216,1410024,Doʻstlik,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,88,,1714216,1410024,Doʻstlik,polygon_without_ob_quarter,,,,merged in 2025 into Bo'zo'lmas
 ,,90,,1714219,1411015,X.Olimjon,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,92,,1714224,1412011,Yu.Mugʻultoy,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,92,,1714224,1412031,Parosmon,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,92,,1714224,1412040,Yer Masjid,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,92,,1714224,1412043,Yettikon,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,92,,1714224,1412050,Kichik Qoʻrgʻoncha,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,89,,1714229,1413022,Ziyokor,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,89,,1714229,1413031,Umid,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,92,,1714224,1412050,Kichik Qoʻrgʻoncha,polygon_without_ob_quarter,,,,merged in 2025 into Katta Qo'rg'oncha
+,,89,,1714229,1413022,Ziyokor,polygon_without_ob_quarter,,,,merged in 2025 into Do'stlik
+,,89,,1714229,1413031,Umid,polygon_without_ob_quarter,,,,merged in 2025 into Qo'rg'oncha
 ,,89,,1714229,1413033,Oʻnhayot,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,89,,1714229,1413055,Yangiyer,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,91,,1714236,1415005,Chigʻatoy,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,84,,1714237,1416029,Istiqlol,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,91,,1714236,1415005,Chigʻatoy,polygon_without_ob_quarter,,,,"merged in 2025 into Dildosh, Namangan"
+,,84,,1714237,1416029,Istiqlol,polygon_without_ob_quarter,,,,merged in 2025 into Baymoq
 ,,84,,1714237,1416032,Birlik (Olmos),polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,84,,1714237,1416047,Yettiqoʻrgʻon,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,84,,1714237,1416064,Birlik (SHAXAR),polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,213,,1714401+1714212,1401038,Madaniy,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,213,,1714401+1714212,1401059,Osuda,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,213,,1714401+1714212,1401038,Madaniy,polygon_without_ob_quarter,,,,merged in 2025 into Sumalak guzari
+,,213,,1714401+1714212,1401059,Osuda,polygon_without_ob_quarter,,,,merged in 2025 into Madaniy-Maorif
 ,,213,,1714401+1714212,1409001,Eshabod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,213,,1714401+1714212,1409042,Faravon,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,213,,1714401+1714212,1409049,Bogʻ koʻcha,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,213,,1714401+1714212,1409050,Oʻlmas,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,213,,1714401+1714212,1409049,Bogʻ koʻcha,polygon_without_ob_quarter,,,,"merged in 2025 into Anjirzor, Tepaqo'rg'on"
+,,213,,1714401+1714212,1409050,Oʻlmas,polygon_without_ob_quarter,,,,"merged in 2025 into Guldirov, Sho'rqishloq"
 ,,213,,1714401+1714212,1409053,Oq yer,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,107,,1718206,1809010,Sarqipchoq,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,107,,1718206,1809016,Avliyo Parpi,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
@@ -211,7 +208,6 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 ,,114,,1722214,2209037,Tebat,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,121,,1722217,2211013,Nilu,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,121,,1722217,2211048,Ayeroport,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,112,,1722220,2212004,Sh.Rashidov,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,109,,1722226,2214043,Sovjironbobo,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,109,,1722226,2214045,Xayrobod,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,129,,1724206,2401013,Yangi Toshkent,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
@@ -361,20 +357,20 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 ,,138,,1730412,3004018,Baynalminal,polygon_without_ob_quarter,,,,merged in 2025 into Baxrin
 ,,138,,1730412,3004022,Yangi hayot,polygon_without_ob_quarter,,,,merged in 2025 into Vatan
 ,,138,,1730412,3004035,Iqbol,polygon_without_ob_quarter,,,,merged in 2025 into Go'riavval
-,,160,,1733212,3310040,Iftixor,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,160,,1733212,3310041,Gʻalaba,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,159,,1733217,3304049,Baxshilar,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,159,,1733217,3304051,Xidoyat,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,158,,1733220,3306026,Shirin Quduq,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,160,,1733212,3310040,Iftixor,polygon_without_ob_quarter,,,,merged in 2025 into Adolat
+,,160,,1733212,3310041,Gʻalaba,polygon_without_ob_quarter,,,,merged in 2025 into Uyg'ur
+,,159,,1733217,3304049,Baxshilar,polygon_without_ob_quarter,,,,merged in 2025 into Orzu
+,,159,,1733217,3304051,Xidoyat,polygon_without_ob_quarter,,,,merged in 2025 into Orzu
+,,158,,1733220,3306026,Shirin Quduq,polygon_without_ob_quarter,,,,merged in 2025 into Bo'ston
 ,,158,,1733220,3306035,Beshta,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,157,,1733223,3312031,Mahorat,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,157,,1733223,3312039,Ezgulik,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,157,,1733223,3312031,Mahorat,polygon_without_ob_quarter,,,,merged in 2025 into Pahlavonlar
+,,157,,1733223,3312039,Ezgulik,polygon_without_ob_quarter,,,,merged in 2025 into Jannatmakon
 ,,155,,1733230,3308016,Oq-koʻl (Mahtumquli),polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,155,,1733230,3308049,Botirlar,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,155,,1733230,3308050,Yangi turmush,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,154,,1733233,3309002,Killovit,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,154,,1733233,3309017,Qorakoʻz,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
-,,153,,1733236,3313029,Hamdoʻstlik,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,155,,1733230,3308049,Botirlar,polygon_without_ob_quarter,,,,"merged in 2025 into Katqal'a, Tuproqqal'a"
+,,155,,1733230,3308050,Yangi turmush,polygon_without_ob_quarter,,,,merged in 2025 into Oltinqal'a
+,,154,,1733233,3309002,Killovit,polygon_without_ob_quarter,,,,merged in 2025 into Savgan
+,,154,,1733233,3309017,Qorakoʻz,polygon_without_ob_quarter,,,,merged in 2025 into Ostona
+,,153,,1733236,3313029,Hamdoʻstlik,polygon_without_ob_quarter,,,,merged in 2025 into Yuqoriboshqir
 ,,204,,1733406,3303018,Ichon qaʼla,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,23,,1735204,3508008,Boy ovul MFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,23,,1735204,3508017,Qilichboy OFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
@@ -1516,7 +1512,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 62,Бобур,26,ACTIVE,1703401,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
 3,Боғи эрам,26,ACTIVE,1703401,301001,Bogʻi Eram,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4,Боғишамол,26,ACTIVE,1703401,301002,Bogʻishamol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-41,Бунёдкор,26,ACTIVE,1703401,301082,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+41,Бунёдкор,26,ACTIVE,1703401,301082,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 301090 keep their own historical IDs
 42,Буюк Турон,26,ACTIVE,1703401,301031,Buyuk Turon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 5,Буюк ипак йўли,26,ACTIVE,1703401,301004,Buyuk ipak yoʻli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 25,Бўстон,26,ACTIVE,1703401,301018,Boʻston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -1586,7 +1582,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 48,Қаландархона,26,ACTIVE,1703401,301037,Qalandarxona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9,Қоратут,26,ACTIVE,1703401,301074,Qoratut,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9409,Қорақўрғон,26,ACTIVE,1703401,301089,Qoraqoʻrgʻon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-50,Қўшариқ,26,ACTIVE,1703401,301079,Qoʻshariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+50,Қўшариқ,26,ACTIVE,1703401,301079,Qoʻshariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 301094 keep their own historical IDs
 78,Ҳамдўстлик,26,ACTIVE,1703401,301065,Hamdoʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 37,Ҳамкорлик,26,ACTIVE,1703401,301028,Hamkorlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 80,Ҳўтан-Ариқ,26,ACTIVE,1703401,301067,Xoʻtanariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2645,14 +2641,14 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1821,Оқмачит,57,ACTIVE,1710212,1005035,Oqmachit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1800,Оқработ,57,ACTIVE,1710212,1005010,Oqrabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1828,Оқтош,57,ACTIVE,1710212,1005026,Oqtosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1802,Оққишлоқ,57,ACTIVE,1710212,1005022,Oqqishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1802,Оққишлоқ,57,ACTIVE,1710212,1005022,Oqqishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1005056 keep their own historical IDs
 1813,Пахтачи,57,ACTIVE,1710212,1005016,Paxtachi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1839,Сарчашма,57,ACTIVE,1710212,1005032,Sarchashma,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1832,Тепагузар (Аэродром),57,ACTIVE,1710212,1005015,Tepaguzar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1823,Теракли,57,ACTIVE,1710212,1005036,Terakli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1794,Торқопчуғай,57,ACTIVE,1710212,1005009,Torqopchugʻay,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1793,Тоғайтемир,57,ACTIVE,1710212,1005039,Togʻaytemir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1820,Фаровон (Ингичка),57,ACTIVE,1710212,1005034,Farovon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1820,Фаровон (Ингичка),57,ACTIVE,1710212,1005034,Farovon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1005055 keep their own historical IDs
 1806,Хўжамахмуд,57,ACTIVE,1710212,1005047,Xoʻjamaxmud,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1838,Чамбил,57,ACTIVE,1710212,1005028,Chambil,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1836,Чашмаимирон,57,ACTIVE,1710212,1005029,Chashmaimiron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2668,7 +2664,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9495,Қўнғирот,57,ACTIVE,1710212,1005051,Qoʻngʻirot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1798,Қўрғонтош,57,ACTIVE,1710212,1005008,Qoʻrgʻontosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2086,Боғарик,60,HISTORICAL (named by a 2023-1 project),1710237,1012018,Bogʻariq,verified_name,high,Open Budget list of ,"automatic, exact",
-2085,Денов,60,ACTIVE,1710237,1012019,Denov,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2085,Денов,60,ACTIVE,1710237,1012019,Denov,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1012018 keep their own historical IDs
 2119,Дўстлик,60,ACTIVE,1710237,1012012,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2082,Жизза,60,ACTIVE,1710237,1012028,Jizza,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2094,Истиқлол,60,ACTIVE,1710237,1012033,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2678,13 +2674,13 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2098,Месит,60,ACTIVE,1710237,1012036,Mesit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2101,Мирзо Улуғбек,60,ACTIVE,1710237,1012035,M.Ulugʻbek,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",confirmed in review sheet
 2116,Мустақилобод,60,ACTIVE,1710237,1012005,Mustaqilobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2105,Муғлон,60,ACTIVE,1710237,1012002,Mugʻlon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2105,Муғлон,60,ACTIVE,1710237,1012002,Mugʻlon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1012020 keep their own historical IDs
 2109,Назартепа,60,ACTIVE,1710237,1012024,Nazartepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2115,Нуробод,60,ACTIVE,1710237,1012007,Nurobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2115,Нуробод,60,ACTIVE,1710237,1012007,Nurobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1012015 keep their own historical IDs
 2102,Обод некўз,60,ACTIVE,1710237,1012041,Obodnekoʻz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2080,Обод юрт,60,ACTIVE,1710237,1012026,Obod yurt,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2091,Оқжангал,60,ACTIVE,1710237,1012032,Oqjangal,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2087,Оқтепа,60,ACTIVE,1710237,1012017,Oqtepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2087,Оқтепа,60,ACTIVE,1710237,1012017,Oqtepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1012018 keep their own historical IDs
 2090,Оққамиш,60,ACTIVE,1710237,1012001,Oqqamish,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2088,Пандирон,60,ACTIVE,1710237,1012027,Pandiron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2106,Пахтакор,60,ACTIVE,1710237,1012011,Paxtakor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2692,9 +2688,9 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2111,Талишбе,60,ACTIVE,1710237,1012008,Talishbe,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2089,Таллиюлғун,60,ACTIVE,1710237,1012013,Talliyulgʻun,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2117,Тинчлик,60,HISTORICAL (named by a 2021-1 project),1710237,1012020,Tinchlik,verified_name,high,Open Budget list of ,"automatic, exact",
-2107,Фазли,60,ACTIVE,1710237,1012010,Fazli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2107,Фазли,60,ACTIVE,1710237,1012010,Fazli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1012022 keep their own historical IDs
 2104,Хўжа касби,60,ACTIVE,1710237,1012040,Xoʻja Kasbi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2113,Хўжаки,60,ACTIVE,1710237,1012039,Xoʻjaki,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2113,Хўжаки,60,ACTIVE,1710237,1012039,Xoʻjaki,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1012015 keep their own historical IDs
 2079,Хўжахайрон,60,ACTIVE,1710237,1012003,Xoʻjaxayron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2084,Хўжақарлиқ,60,ACTIVE,1710237,1012021,Xoʻjaqarliq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2110,Чулкувар,60,ACTIVE,1710237,1012016,Choʻlquvar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2715,8 +2711,8 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1971,Бешариқ,61,ACTIVE,1710232,1009008,Beshariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1959,Бештерак,61,ACTIVE,1710232,1009001,Beshterak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1969,Бирлик,61,ACTIVE,1710232,1009007,Birlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2008,Боғбон,61,ACTIVE,1710232,1009039,Bogʻbon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1996,Боғибаланд,61,ACTIVE,1710232,1009036,Bogʻi-baland,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2008,Боғбон,61,ACTIVE,1710232,1009039,Bogʻbon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1009050 keep their own historical IDs
+1996,Боғибаланд,61,ACTIVE,1710232,1009036,Bogʻi-baland,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1009035 keep their own historical IDs
 1995,Бўстон,61,ACTIVE,1710232,1009023,Boʻston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2002,Варганза,61,ACTIVE,1710232,1009034,Varganza,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2009,Гулистон,61,ACTIVE,1710232,1009024,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2725,7 +2721,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1984,Зарафшон,61,ACTIVE,1710232,1009040,Zarafshon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2005,Искана,61,ACTIVE,1710232,1009057,Iskana,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2011,Истиқбол,61,ACTIVE,1710232,1009051,Istiqbol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1994,Катлос,61,ACTIVE,1710232,1009019,Katlos,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1994,Катлос,61,ACTIVE,1710232,1009019,Katlos,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1009018 keep their own historical IDs
 2001,Кухсор,61,ACTIVE,1710232,1009021,Kuxsor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1983,Макрид,61,ACTIVE,1710232,1009041,Makrid,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1988,Мустақиллик,61,ACTIVE,1710232,1009025,Mustaqillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2755,7 +2751,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2015,Хожи,61,ACTIVE,1710232,1009053,Xoji,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1975,Хўжаилмкони,61,ACTIVE,1710232,1009055,Xujailmkoni,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1990,Чармгар,61,ACTIVE,1710232,1009031,Charmgar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1978,Шарқ Юлдузи,61,ACTIVE,1710232,1009046,Sharq Yulduzi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1978,Шарқ Юлдузи,61,ACTIVE,1710232,1009046,Sharq Yulduzi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1009048 keep their own historical IDs
 2016,Шуробсой,61,ACTIVE,1710232,1009010,Shurobsoy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1961,Яккатут,61,ACTIVE,1710232,1009003,Yakkatut,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1980,Янги Замон МФЙ,61,HISTORICAL (named by a 2024-1 project),1710232,1009048,Yangizamon,verified_name,high,Open Budget list of ,"automatic, exact",
@@ -2773,7 +2769,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2500,Бешқўтон,68,ACTIVE,1710229,1008044,Beshqutan,probable,medium,Open Budget list of 2026-12-07,automatic,spelling differs: Beshqutan
 2542,Бирдамлик,68,ACTIVE,1710229,1008076,Birdamlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2545,Бойтерак,68,ACTIVE,1710229,1008058,Boyterak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2481,Бойғунди,68,ACTIVE,1710229,1008011,Boygʻundi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2481,Бойғунди,68,ACTIVE,1710229,1008011,Boygʻundi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1008081 keep their own historical IDs
 2532,Боғишамол,68,ACTIVE,1710229,1008018,Bogʻishamol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2548,Бунёдкор,68,ACTIVE,1710229,1008043,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2511,Гала,68,ACTIVE,1710229,1008062,Gala,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2781,7 +2777,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2554,Гулбоғ,68,ACTIVE,1710229,1008068,Gulbogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2503,Гулистон,68,ACTIVE,1710229,1008046,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2552,Дарча,68,ACTIVE,1710229,1008066,Darcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2519,Дўстлик,68,ACTIVE,1710229,1008064,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2519,Дўстлик,68,ACTIVE,1710229,1008064,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1008035 keep their own historical IDs
 2523,Жиззалик,68,ACTIVE,1710229,1008029,Jizzalik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2528,Замин,68,ACTIVE,1710229,1008032,Zamin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2525,Истиқбол,68,ACTIVE,1710229,1008030,Istikbol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2867,7 +2863,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2382,Умакай,214,ACTIVE,1710240,1014041,Umakay,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2391,Хушали,214,ACTIVE,1710240,1014027,Xushali,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2380,Хўжаобод,214,ACTIVE,1710240,1014036,Xoʻjaobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2381,Чиял,214,ACTIVE,1710240,1014030,Chiyal,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2381,Чиял,214,ACTIVE,1710240,1014030,Chiyal,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1014096 keep their own historical IDs
 2414,Чорвадор,214,ACTIVE,1710240,1014053,Chorvador,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2415,Чувуллоқ,214,ACTIVE,1710240,1014034,Chuvullok,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2384,Шўрбозор,214,ACTIVE,1710240,1014001,Shoʻrbozor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2876,7 +2872,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2395,Яшилтепа,214,ACTIVE,1710240,1014091,Yashiltepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2399,Ғаллакор,214,ACTIVE,1710240,1014004,Gʻallakor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2413,Қанотли,214,ACTIVE,1710240,1014070,Qanotli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2400,Қумдарё,214,ACTIVE,1710240,1014031,Kumdaryo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2400,Қумдарё,214,ACTIVE,1710240,1014031,Kumdaryo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1014097 keep their own historical IDs
 2388,Қўчқорбулоқ,214,ACTIVE,1710240,1014093,Qoʻchqorbuloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2408,Ҳардури,214,ACTIVE,1710240,1014067,Xarduri,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2131,Ўзбекистон,62,ACTIVE,1710233,1017004,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2925,7 +2921,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2026,Баркамол авлод,63,ACTIVE,1710234,1010005,Barkamol avlod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2020,Бобур,63,ACTIVE,1710234,1010010,Bobur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2037,Бўстон,63,ACTIVE,1710234,1010004,Boʻston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2021,Геолог,63,ACTIVE,1710234,1010011,Geolog,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2021,Геолог,63,ACTIVE,1710234,1010011,Geolog,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1010023 keep their own historical IDs
 2028,Дўстлик,63,ACTIVE,1710234,1010024,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2041,Истиқлол,63,ACTIVE,1710234,1010019,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2027,Кончилар,63,ACTIVE,1710234,1010018,Konchilar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2946,13 +2942,13 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2068,"""Тинчлик"" .",64,ACTIVE,1710235,1011007,Tinchlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2045,Ёшлар диёри,64,ACTIVE,1710235,1011032,Yoshlar diyori,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2072,Абдулла Қодирий,64,ACTIVE,1710235,1011021,Abdulla Qodiriy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2046,Байналминал,64,ACTIVE,1710235,1011004,Baynalminal,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2046,Байналминал,64,ACTIVE,1710235,1011004,Baynalminal,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1011013 keep their own historical IDs
 2050,Балхияк,64,ACTIVE,1710235,1011005,Balxiyak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9901,Боғишамол,64,ACTIVE,1710235,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
 9902,Бўстон,64,ACTIVE,1710235,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
 2049,Гулзор,64,ACTIVE,1710235,1011019,Gulzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2062,Гулистон,64,ACTIVE,1710235,1011010,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2069,Дўстлик,64,ACTIVE,1710235,1011035,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2069,Дўстлик,64,ACTIVE,1710235,1011035,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1011007 keep their own historical IDs
 2052,Жалажин,64,ACTIVE,1710235,1011030,Jalajin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2057,Жануб машъали,64,ACTIVE,1710235,1011034,Janub mashʼali,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2065,Ибн Сино,64,ACTIVE,1710235,1011009,Ibn Sino,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -2982,8 +2978,8 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2070,Янгиобод,64,ACTIVE,1710235,1011027,Yangiobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2047,Қирққулоч,64,ACTIVE,1710235,1011003,Qirqquloch,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 0,,65,HISTORICAL (named by a 2022-1 project),1710242,,,unmatched,none,Open Budget list of ,automatic,
-2179,Ўзбекистон,65,ACTIVE,1710242,1014057,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2168,Амир Темур,65,HISTORICAL (named by a 2024-1 project),1710242,1014079,Amir Temur,verified_name,high,Open Budget list of ,"automatic, exact",
+2179,Ўзбекистон,65,ACTIVE,1710242,1014057,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1014064 keep their own historical IDs
+2168,Амир Темур,65,HISTORICAL (named by a 2024-1 project),1710242,1014079,Amir Temur,verified_name,high,Open Budget list of ,"automatic, exact",2025 merger: predecessors 1014071 keep their own historical IDs
 2210,Араббанди,65,ACTIVE,1710242,1014060,Arabbandi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2208,Бешбулоқ,65,ACTIVE,1710242,1014080,Beshbulok,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2195,Болсувар,65,ACTIVE,1710242,1014089,Bolsuvar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3011,7 +3007,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2185,Олмазор,65,ACTIVE,1710242,1014037,Olmazor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2204,Оқ олтин,65,ACTIVE,1710242,1014044,Ok oltin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2206,Оқтош,65,ACTIVE,1710242,1014082,Oktosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2190,Паканди,65,ACTIVE,1710242,1014066,Pakandi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2190,Паканди,65,ACTIVE,1710242,1014066,Pakandi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1014086 keep their own historical IDs
 2181,Пахтаобод,65,ACTIVE,1710242,1014039,Paxtaobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2198,Соҳил,65,ACTIVE,1710242,1014085,Soxil,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2219,Тарағай,65,ACTIVE,1710242,1014023,Taragay,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3022,7 +3018,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2215,Чамбил,65,ACTIVE,1710242,1014019,Chambil,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2187,Чилживут,65,ACTIVE,1710242,1014038,Chiljuvut,probable,medium,Open Budget list of 2026-12-07,automatic,spelling differs: Chiljuvut
 2182,Чимқўрғон,65,ACTIVE,1710242,1014010,Chimkurgon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2174,Чироқчи,65,ACTIVE,1710242,1014054,Chiroqchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2174,Чироқчи,65,ACTIVE,1710242,1014054,Chiroqchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1014008 keep their own historical IDs
 2166,Чоршанба,65,ACTIVE,1710242,1014084,Chorshanbi,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 2175,Чоштепа,65,ACTIVE,1710242,1014005,Choshtepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2172,Шакарбулоқ,65,ACTIVE,1710242,1014011,Shakarbulok,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3045,7 +3041,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2260,Аччиғи,66,ACTIVE,1710245,1015026,Achchigʻi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2222,Биғми,66,ACTIVE,1710245,1015041,Bigʻmi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2223,Боғишамол,66,ACTIVE,1710245,1015035,Bogʻishamol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2246,Духчи,66,ACTIVE,1710245,1015019,Duxchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2246,Духчи,66,ACTIVE,1710245,1015019,Duxchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1015025 keep their own historical IDs
 2247,Истиқбол,66,ACTIVE,1710245,1015049,Istiqbol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2262,Кўл,66,ACTIVE,1710245,1015055,Kul,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2235,Мактобод,66,ACTIVE,1710245,1015008,Maktobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3072,10 +3068,10 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2271,Хитой,66,ACTIVE,1710245,1015029,Xitoy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2227,Хонтепа,66,ACTIVE,1710245,1015048,Xontepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2228,Хўжахуросон,66,ACTIVE,1710245,1015032,Xoʻjaxuroson,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2274,Чоршанбе,66,ACTIVE,1710245,1015054,Chorshanbe,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2274,Чоршанбе,66,ACTIVE,1710245,1015054,Chorshanbe,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1015052 keep their own historical IDs
 2244,Чуқун,66,ACTIVE,1710245,1015012,Chuqun,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2275,Шакартери,66,ACTIVE,1710245,1015024,Shakarteri,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2258,Шаматон,66,ACTIVE,1710245,1015014,Shamaton,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2258,Шаматон,66,ACTIVE,1710245,1015014,Shamaton,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1015015 keep their own historical IDs
 2229,Шанбе,66,ACTIVE,1710245,1015037,Shanbe,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2276,Ширамон,66,ACTIVE,1710245,1015056,Shiramon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2230,Янгибоғ,66,ACTIVE,1710245,1015031,Yangibogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3088,7 +3084,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2263,Қўрғонтепа,66,ACTIVE,1710245,1015023,Qoʻrgʻontepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2234,Қўшчинор,66,ACTIVE,1710245,1015009,Qoʻshchinor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2233,Қўшқанот,66,ACTIVE,1710245,1015001,Qoʻshqanot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2242,Ҳазара,66,ACTIVE,1710245,1015013,Xazara,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2242,Ҳазара,66,ACTIVE,1710245,1015013,Xazara,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1015046 keep their own historical IDs
 2272,Ҳисор,66,ACTIVE,1710245,1015005,Hisor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2273,Ҳисорак,66,ACTIVE,1710245,1015042,Hisorak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2243,Ҳожимайдон,66,ACTIVE,1710245,1015006,Xojimaydon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3107,10 +3103,10 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2357,Кеш,67,ACTIVE,1710405,1002020,Kesh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2345,Кулоллик,67,ACTIVE,1710405,1002007,Kulollik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2377,Кунчиқар,67,ACTIVE,1710405,1002039,Kunchiqar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2358,Маърифат,67,ACTIVE,1710405,1002021,Maʼrifat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2358,Маърифат,67,ACTIVE,1710405,1002021,Maʼrifat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1002015 keep their own historical IDs
 2343,Наврўз,67,ACTIVE,1710405,1002005,Navroʻz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2354,Наматон,67,ACTIVE,1710405,1002017,Namaton,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2363,Намозгоҳ,67,ACTIVE,1710405,1002026,Namozgox,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2363,Намозгоҳ,67,ACTIVE,1710405,1002026,Namozgox,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1002001 keep their own historical IDs
 2373,Оқсарой,67,ACTIVE,1710405,1002035,Oq saroy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2367,Пиллакашлик,67,ACTIVE,1710405,1002030,Pillakashlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2364,Сариосиё,67,ACTIVE,1710405,1002027,Sariosiyo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3141,7 +3137,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2284,Дархон,69,ACTIVE,1710250,1016041,Darxon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2283,Дарё,69,ACTIVE,1710250,1016046,Daryo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2285,Дўстлик,69,ACTIVE,1710250,1016061,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2287,Жайчи,69,ACTIVE,1710250,1016051,Jaychi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2287,Жайчи,69,ACTIVE,1710250,1016051,Jaychi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1016058 keep their own historical IDs
 2288,Жамбул,69,ACTIVE,1710250,1016050,Jambul,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2289,Жийда,69,ACTIVE,1710250,1016037,Jiyda,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2290,Ибн Сино,69,ACTIVE,1710250,1016054,Ibn Sino,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3173,13 +3169,13 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2323,Учтепа,69,ACTIVE,1710250,1016039,Uchtepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2324,Фаровонлик,69,ACTIVE,1710250,1016024,Faravonlik,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 2325,Хиёбон,69,ACTIVE,1710250,1016012,Xiyobon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2327,Хўжаилғор,69,ACTIVE,1710250,1016052,Xoʻjailgʻor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2328,Чайдари,69,ACTIVE,1710250,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
+2327,Хўжаилғор,69,ACTIVE,1710250,1016052,Xoʻjailgʻor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1016049 keep their own historical IDs
+2328,Чайдари,69,ACTIVE,1710250,1016026,Choydari,located,medium,Open Budget list of 2026-12-07,project locations: 1 of 1 located projects in this mahalla,was unmatched
 2329,Чинобод,69,ACTIVE,1710250,1016002,Chinobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2330,Чўмич,69,ACTIVE,1710250,1016006,Choʻmich,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2331,Шар-шарбоғот,69,ACTIVE,1710250,1016018,Shar-sharbagʻot,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 2332,Шерози,69,ACTIVE,1710250,1016055,Shiroziy,located,medium,Open Budget list of 2026-12-07,project locations: 6 of 6 located projects in this mahalla,was unmatched
-2333,Шодлик,69,ACTIVE,1710250,1016062,Shodlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2333,Шодлик,69,ACTIVE,1710250,1016062,Shodlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1016038 keep their own historical IDs
 2334,Эсат,69,ACTIVE,1710250,1016005,Esat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2335,Эски Яккабоғ,69,ACTIVE,1710250,1016013,Eski Yakkabogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2336,Янги ҳаёт,69,ACTIVE,1710250,1016003,Yangixayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3189,9 +3185,9 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2296,Қайрағоч,69,ACTIVE,1710250,1016053,Qayragʻoch,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2297,Қатағон,69,HISTORICAL (named by a 2023-1 project),1710250,,,unmatched,none,Open Budget list of ,automatic,
 2298,Қишлиқ,69,ACTIVE,1710250,1016014,Qishliq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2300,Қўштегирмон,69,ACTIVE,1710250,1016048,Qoʻshtegirmon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2300,Қўштегирмон,69,ACTIVE,1710250,1016048,Qoʻshtegirmon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1016060 keep their own historical IDs
 2301,Қўшчинор,69,ACTIVE,1710250,1016011,Qoʻshchinor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2326,Ҳонақа,69,ACTIVE,1710250,1016059,Xonaka,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2326,Ҳонақа,69,ACTIVE,1710250,1016059,Xonaka,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1016060 keep their own historical IDs
 1749,Ёнқишлоқ,56,ACTIVE,1710207,1004015,Yonqishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1766,Авғонбоғ,56,ACTIVE,1710207,1004020,Avgʻonbogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1781,Амир Темур,56,ACTIVE,1710207,1004021,Amir Temur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3199,7 +3195,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1761,Батош,56,ACTIVE,1710207,1004003,Batosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1789,Буюк карвон йўли,56,ACTIVE,1710207,1004006,Buyuk karvon,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 1764,Бўстон,56,ACTIVE,1710207,1004042,Buston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1750,Гулистон,56,ACTIVE,1710207,1004011,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1750,Гулистон,56,ACTIVE,1710207,1004011,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1004051 keep their own historical IDs
 1744,Гулшан,56,ACTIVE,1710207,1004012,Gulshan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1742,Даштобод,56,ACTIVE,1710207,1004052,Dashtabod,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 1752,Дўлтали,56,ACTIVE,1710207,1004001,Dultali,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3212,13 +3208,13 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1772,Мустақиллик,56,ACTIVE,1710207,1004005,Mustaqillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1762,Мўминобод,56,ACTIVE,1710207,1004030,Muminobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1758,Наврўз,56,ACTIVE,1710207,1004019,Navruz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1770,Обиҳаёт,56,ACTIVE,1710207,1004010,Obihayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1770,Обиҳаёт,56,ACTIVE,1710207,1004010,Obihayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1004055 keep their own historical IDs
 1771,Омонота,56,ACTIVE,1710207,1004057,Omon ota,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1790,Пахтазор,56,ACTIVE,1710207,1004022,Paxtazor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1779,Совбоғ,56,ACTIVE,1710207,1004043,Sovbogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1776,Совлиғор,56,ACTIVE,1710207,1004035,Sovligʻar,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 1785,Тенгдош,56,ACTIVE,1710207,1004039,Tengdosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1780,Тинчлик,56,ACTIVE,1710207,1004031,Tinchlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1780,Тинчлик,56,ACTIVE,1710207,1004031,Tinchlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1004028 keep their own historical IDs
 1753,Тошгузар,56,ACTIVE,1710207,1004023,Toshguzar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1756,Файзобод,56,ACTIVE,1710207,1004053,Fayzobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1759,Халқобод,56,ACTIVE,1710207,1004032,Xalqobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3230,7 +3226,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1784,Чўмичли,56,ACTIVE,1710207,1004036,Chumichli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1777,Шакарбулоқ,56,ACTIVE,1710207,1004037,Shakabuloq,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 1741,Шерали,56,ACTIVE,1710207,1004024,Sherali,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1745,Эскибоғ,56,ACTIVE,1710207,1004014,Eskibogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1745,Эскибоғ,56,ACTIVE,1710207,1004014,Eskibogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1004056 keep their own historical IDs
 1788,Эшонқудуқ,56,ACTIVE,1710207,1004026,Eshonquduq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1748,Яккадарахт,56,ACTIVE,1710207,1004008,Yakkadaraxt,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1743,Янги ҳаёт,56,ACTIVE,1710207,1004058,Yangi hayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3250,12 +3246,12 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1866,Бойбўри,58,ACTIVE,1710220,1006034,Boyboʻri,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1880,Боғобод,58,ACTIVE,1710220,1006055,Bogʻobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1852,Бунёдкор,58,ACTIVE,1710220,1006059,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1882,Гулистон (Жонбузсой),58,ACTIVE,1710220,1006036,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1882,Гулистон (Жонбузсой),58,ACTIVE,1710220,1006036,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1006038 keep their own historical IDs
 1855,Гулшан,58,ACTIVE,1710220,1006010,Gulshan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1893,Довуд,58,ACTIVE,1710220,1006049,Dovud,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1841,Дўстлик,58,ACTIVE,1710220,1006028,Dustlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1883,Жонбўз,58,ACTIVE,1710220,1006037,Jonbuz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1887,Зафар,58,ACTIVE,1710220,1006042,Zafar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1887,Зафар,58,ACTIVE,1710220,1006042,Zafar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1006007 keep their own historical IDs
 1888,Ибн Сино,58,ACTIVE,1710220,1006022,Ibn Sino,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1886,Истиқбол,58,ACTIVE,1710220,1006053,Istiqbol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1856,Каптархона,58,ACTIVE,1710220,1006039,Kaptarxona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3275,7 +3271,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1859,Оқрабод МФЙ,58,HISTORICAL (named by a 2022-2 project),1710220,,,unmatched,none,Open Budget list of ,automatic,
 1845,Пахтаобод,58,ACTIVE,1710220,1006015,Paxtaobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1853,Равот,58,ACTIVE,1710220,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
-1860,Самарқанд,58,ACTIVE,1710220,1006002,Samarkand,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1860,Самарқанд,58,ACTIVE,1710220,1006002,Samarkand,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1006063 keep their own historical IDs
 1844,Сарбазор,58,ACTIVE,1710220,1006005,Sarbozor,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 1858,Соҳибкор (Қорақўтон),58,ACTIVE,1710220,1006061,Sohibkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1851,Тинчлик (Савсантепа),58,ACTIVE,1710220,1006051,Tinchlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3301,7 +3297,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1899,Қўнғирот,58,ACTIVE,1710220,1006058,Qoʻngʻirot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1932,Ўзбекистон Мустақиллиги,59,ACTIVE,1710224,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
 1926,А.Навоий,59,ACTIVE,1710224,1007007,A.Navoiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1934,Батош,59,ACTIVE,1710224,1007039,Batosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1934,Батош,59,ACTIVE,1710224,1007039,Batosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1007054 keep their own historical IDs
 1918,Бодомзор,59,ACTIVE,1710224,1007003,Bodomzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1948,Боғобод,59,ACTIVE,1710224,1007050,Bogʻobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1919,Бунёдкор,59,ACTIVE,1710224,1007008,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3323,14 +3319,14 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1925,Навбаҳор,59,ACTIVE,1710224,1007006,Navbaxor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1927,Наврўз,59,ACTIVE,1710224,1007005,Navroʻz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1928,Нукрабод,59,ACTIVE,1710224,1007037,Nukrabod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1910,Омонтепа,59,ACTIVE,1710224,1007013,Omontepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1910,Омонтепа,59,ACTIVE,1710224,1007013,Omontepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1007014 keep their own historical IDs
 1951,Парвоз,59,ACTIVE,1710224,1007052,Parvoz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1952,Пахтазор,59,ACTIVE,1710224,1007023,Paxtazor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1911,Пахтакор,59,ACTIVE,1710224,1007009,Paxtakor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1912,Потрон,59,ACTIVE,1710224,1007001,Potron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1929,Поштон,59,ACTIVE,1710224,1007027,Poshton,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1930,Ровот,59,ACTIVE,1710224,1007004,Rovot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1941,Сарой,59,ACTIVE,1710224,1007047,Saroy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1941,Сарой,59,ACTIVE,1710224,1007047,Saroy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1007046 keep their own historical IDs
 1931,Талликурон,59,ACTIVE,1710224,1007053,Tallikuron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1942,Тараққиёт,59,ACTIVE,1710224,1007055,Taraqqiyot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1953,Тахтапул,59,ACTIVE,1710224,1007022,Taxtapul,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3338,7 +3334,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1914,Узумзор,59,ACTIVE,1710224,1007017,Uzumzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1943,Файзобод,59,ACTIVE,1710224,1007045,Fayzabod,probable,medium,Open Budget list of 2026-12-07,automatic,spelling differs: Fayzabod
 1920,Хитойкенти (Дўстлик),59,ACTIVE,1710224,1007038,Xitoykenti,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1944,Хониён,59,ACTIVE,1710224,1007041,Xoniyon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1944,Хониён,59,ACTIVE,1710224,1007041,Xoniyon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1007042 keep their own historical IDs
 1955,Хонобод,59,ACTIVE,1710224,1007024,Xonobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1956,Чаман,59,ACTIVE,1710224,1007025,Chaman,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1945,Чароғил,59,ACTIVE,1710224,1007048,Charogʻil,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3374,7 +3370,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2439,Зоғза,55,ACTIVE,1710401,1001036,Zogʻza,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2422,Истиқлол,55,ACTIVE,1710401,1001042,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2440,Каманди,55,ACTIVE,1710401,1001004,Kamandi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2465,Кат,55,ACTIVE,1710401,1001017,Kat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2465,Кат,55,ACTIVE,1710401,1001017,Kat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1001022 keep their own historical IDs
 2444,Комилон,55,ACTIVE,1710401,1001006,Komilon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2426,Кунчиқар,55,ACTIVE,1710401,1001007,Kunchiqar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2445,Махсумобод,55,ACTIVE,1710401,1001048,Maxsumobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3391,7 +3387,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2424,Отчопар,55,ACTIVE,1710401,1001013,Otchopar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2451,Оқтепа,55,ACTIVE,1710401,1001053,Oq tepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2452,Пахтазор МФЙ,55,HISTORICAL (named by a 2021-1 project),1710401,1001054,Paxtazor,verified_name,high,Open Budget list of ,"automatic, exact",
-2471,Пахтазор-1,55,ACTIVE,1710401,1001055,Paxtazor-1,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2471,Пахтазор-1,55,ACTIVE,1710401,1001055,Paxtazor-1,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1001054 keep their own historical IDs
 2453,Равоқ,55,ACTIVE,1710401,1001028,Ravoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2454,Рогузар,55,ACTIVE,1710401,1001029,Roguzar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2455,Самарқанд МФЙ,55,HISTORICAL (named by a 2022-2 project),1710401,1001030,Samarqand,verified_name,high,Open Budget list of ,"automatic, exact",
@@ -3410,7 +3406,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2473,Шодлик,55,ACTIVE,1710401,1001061,Shodlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2460,Шохбекат,55,ACTIVE,1710401,1001021,Shoxbekat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2425,Шуртангаз,55,ACTIVE,1710401,1001062,Shoʻrtangaz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2461,Эски Анхор,55,ACTIVE,1710401,1001034,Eskianxor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2461,Эски Анхор,55,ACTIVE,1710401,1001034,Eskianxor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1001025 keep their own historical IDs
 2430,Ғ.Ғулом,55,ACTIVE,1710401,1001040,Gʻ.Gʻulom,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2418,Қавали,55,ACTIVE,1710401,1001016,Qavali,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2464,Қарлиқбоғот,55,ACTIVE,1710401,1001043,Qarliqbogʻot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3451,20 +3447,20 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3248,Жалойир,74,ACTIVE,1712234,1211019,Jaloyir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3261,Зарафшон,74,HISTORICAL (named by a 2024-1 project),1712234,69,Zarafshon,verified_name,high,Open Budget list of ,"automatic, exact",
 3268,Зиёкор,74,ACTIVE,1712234,1211029,Ziyokor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3259,Каловот,74,ACTIVE,1712234,1211030,Kalovot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3259,Каловот,74,ACTIVE,1712234,1211030,Kalovot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1211024 keep their own historical IDs
 3271,Катта мачит,74,ACTIVE,1712234,1211013,Katta machit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3238,Кумушкон,74,ACTIVE,1712234,1211015,Kumushkon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3270,Кўҳна қўрғон,74,ACTIVE,1712234,1211031,Koʻxna Qoʻrgʻon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3244,Маданият (Шибзон),74,ACTIVE,1712234,1211006,Shibzon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3239,Малик,74,ACTIVE,1712234,1211025,Malik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3266,Мир Саид Баҳром,74,ACTIVE,1712234,1211033,Mirsaid Baxrom,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3266,Мир Саид Баҳром,74,ACTIVE,1712234,1211033,Mirsaid Baxrom,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1211020 keep their own historical IDs
 3249,Наврўз,74,ACTIVE,1712234,1211011,Navroʻz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3250,Нарпай,74,ACTIVE,1712234,1211010,Narpay,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3247,Нурафшон,74,ACTIVE,1712234,1211018,Nurafshon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3233,Пахлавон,74,ACTIVE,1712234,1211026,Pahlavon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3251,Пахтаобод,74,ACTIVE,1712234,1211012,Paxtaobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3236,Сардоба,74,ACTIVE,1712234,1211014,Sardoba,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3260,Талқоқ,74,ACTIVE,1712234,1211036,Talqoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3236,Сардоба,74,ACTIVE,1712234,1211014,Sardoba,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 66 keep their own historical IDs
+3260,Талқоқ,74,ACTIVE,1712234,1211036,Talqoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 69 keep their own historical IDs
 3246,Уйрот,74,ACTIVE,1712234,1211002,Uyrot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3262,Фарҳод,74,ACTIVE,1712234,1211034,Farxod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3245,Хончорбоғ,74,ACTIVE,1712234,1211021,Xoncharbogʻ,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
@@ -3476,7 +3472,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3229,Қаҳрамон,74,ACTIVE,1712234,1211016,Qaxramon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3232,Ҳазора,74,ACTIVE,1712234,1211028,Xazora,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3146,Баймурат,73,ACTIVE,1712211,1204012,Baymurat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3144,Бирлик,73,ACTIVE,1712211,1204001,Birlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3144,Бирлик,73,ACTIVE,1712211,1204001,Birlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1204003 keep their own historical IDs
 3156,Гулистон,73,ACTIVE,1712211,1204006,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3155,Дўстлик,73,HISTORICAL (named by a 2023-2 project),1712211,1204003,Doʻstlik,verified_name,high,Open Budget list of ,"automatic, exact",
 3153,Зафаробод,73,ACTIVE,1712211,1204014,Zafarobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3493,7 +3489,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3054,Ўзбекистон,76,ACTIVE,1712230,1208016,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3027,Арабсарой,76,ACTIVE,1712230,1208001,Arabsaroy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3041,Арабхона,76,ACTIVE,1712230,1208030,Arabxona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3024,Армижон,76,ACTIVE,1712230,1208006,Armijon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3024,Армижон,76,ACTIVE,1712230,1208006,Armijon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1208007 keep their own historical IDs
 3037,Бeшработ,76,ACTIVE,1712230,1208028,Beshrabod,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 3052,Бурқут,76,ACTIVE,1712230,1208011,Burqut,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3040,Гулистон,76,ACTIVE,1712230,1208040,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3514,7 +3510,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3048,Тошработ,76,ACTIVE,1712230,1208020,Toshrabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3031,Уч тут,76,ACTIVE,1712230,1208024,Uchtut,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3046,Халоват-тепа,76,ACTIVE,1712230,1208021,Halovattepa,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
-3028,Хашман,76,ACTIVE,1712230,1208005,Hashman,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3028,Хашман,76,ACTIVE,1712230,1208005,Hashman,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1208002 keep their own historical IDs
 3044,Чорвоқгузар,76,ACTIVE,1712230,1208009,Chorvoqguzor,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 3038,Юқори Бешработ,76,ACTIVE,1712230,1208032,Yuqori Beshrabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3047,Ялтиработ,76,ACTIVE,1712230,1208029,Yaltirabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3523,14 +3519,14 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3021,Янги ҳаёт,76,ACTIVE,1712230,1208035,Yangi hayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3036,Янгиобод,76,ACTIVE,1712230,1208038,Yangiobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3055,Ғужбоғтепа,76,ACTIVE,1712230,1208013,Gʻujbogʻtepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3029,Қалқонота,76,ACTIVE,1712230,1208018,Qalqonota,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3029,Қалқонота,76,ACTIVE,1712230,1208018,Qalqonota,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1208019 keep their own historical IDs
 3019,Қизилой,76,ACTIVE,1712230,1208031,Qiziloy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3032,Қизилработ,76,ACTIVE,1712230,1208027,Qizilrabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3051,Қизилтепа,76,ACTIVE,1712230,1208022,Qiziltepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3034,Қоражон,76,ACTIVE,1712230,1208037,Qorajon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3057,Қоровултепа,76,ACTIVE,1712230,1208014,Qorovultepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3003,Ёшлик,72,ACTIVE,1712401,1201002,Yoshlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3007,Ўзбекистон,72,ACTIVE,1712401,1201028,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3007,Ўзбекистон,72,ACTIVE,1712401,1201028,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1201027 keep their own historical IDs
 3005,Баҳор,72,ACTIVE,1712401,1201026,Bahor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2983,Бинокор,72,ACTIVE,1712401,1201004,Binokor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2985,Бунёдкор,72,ACTIVE,1712401,1201011,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3539,26 +3535,26 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2984,Гулистон,72,ACTIVE,1712401,1201007,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2998,Дўстлик,72,HISTORICAL (named by a 2021-1 project),1712401,1201020,Doʻstlik,verified_name,high,Open Budget list of ,"automatic, exact",
 2979,Жанубий,72,ACTIVE,1712401,1201009,Janubiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3008,Зарафшон,72,ACTIVE,1712401,1201029,Zarafshon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3008,Зарафшон,72,ACTIVE,1712401,1201029,Zarafshon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1201027 keep their own historical IDs
 3014,Зиёкор,72,ACTIVE,1712401,77,Ziyokor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2987,Истиқлол,72,ACTIVE,1712401,1201006,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2990,Ишонч,72,ACTIVE,1712401,1201015,Ishonch,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2992,Кимёгар,72,ACTIVE,1712401,1201017,Kimyogar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2980,Лочин,72,ACTIVE,1712401,1201010,Lochin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2996,Матонат,72,ACTIVE,1712401,1201018,Matonat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2996,Матонат,72,ACTIVE,1712401,1201018,Matonat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1201020 keep their own historical IDs
 3012,Маърифат,72,ACTIVE,1712401,76,Maʼrifat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3001,Меъмор,72,ACTIVE,1712401,1201023,Meʼmor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3011,Мурувват,72,ACTIVE,1712401,1201031,Muruvvat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2993,Мустақиллик,72,ACTIVE,1712401,1201022,Mustaqillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2999,Олтин водий,72,ACTIVE,1712401,1201021,Oltin Vodiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2993,Мустақиллик,72,ACTIVE,1712401,1201022,Mustaqillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1201024 keep their own historical IDs
+2999,Олтин водий,72,ACTIVE,1712401,1201021,Oltin Vodiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1201020 keep their own historical IDs
 3010,Орзу,72,ACTIVE,1712401,1201013,Orzu,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2988,Тараққиёт,72,ACTIVE,1712401,73,Taraqqiyot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3009,Тинчлик,72,ACTIVE,1712401,1201008,Tinchlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2995,Турон,72,ACTIVE,1712401,1201025,Turon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2995,Турон,72,ACTIVE,1712401,1201025,Turon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1201024 keep their own historical IDs
 3013,Умид,72,ACTIVE,1712401,1201030,Umid,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3004,Фаровон,72,ACTIVE,1712401,74,Farovon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3000,Хончарбоғ,72,ACTIVE,1712401,1201001,Xoncharbogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-2997,Хумо,72,ACTIVE,1712401,1201019,Xumo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2997,Хумо,72,ACTIVE,1712401,1201019,Xumo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1201020 keep their own historical IDs
 2991,Чинор,72,ACTIVE,1712401,1201016,Chinor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2981,Янгиариқ,72,ACTIVE,1712401,1201005,Yangiariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2986,Янгиобод,72,ACTIVE,1712401,1201012,Yangiobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3580,7 +3576,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3090,Нуробод,77,ACTIVE,1712238,72,Nurobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3081,Нурфахр,77,ACTIVE,1712238,1210005,Nurfaxr,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3062,Орасой,77,ACTIVE,1712238,1210019,Orasoy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3086,Оқмачит,77,ACTIVE,1712238,1210018,Oqmachit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3086,Оқмачит,77,ACTIVE,1712238,1210018,Oqmachit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1210027 keep their own historical IDs
 3084,Сайдато,77,ACTIVE,1712238,1210006,Sayidato,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 3068,Сентоб,77,ACTIVE,1712238,1210020,Sentob,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3073,Сувлиқ,77,ACTIVE,1712238,1210024,Suvliq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3706,10 +3702,10 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3094,Гулзор,75,ACTIVE,1712216,1205046,Gulzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3137,Гумбаз,75,ACTIVE,1712216,1205014,Gumbaz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3124,Демас,75,ACTIVE,1712216,1205041,Demas,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3125,Зарметан,75,ACTIVE,1712216,1205034,Zarmetan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3125,Зарметан,75,ACTIVE,1712216,1205034,Zarmetan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1205035 keep their own historical IDs
 3112,Зиёкор (Майта),75,ACTIVE,1712216,1205003,Ziyokor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3127,Ифтихор,75,HISTORICAL (named by a 2023-2 project),1712216,1205043,Iftixor,verified_name,high,Open Budget list of ,"automatic, exact",
-3126,Консурун,75,ACTIVE,1712216,60,Konsurun,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3126,Консурун,75,ACTIVE,1712216,60,Konsurun,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1205043 keep their own historical IDs
 3109,Кулолон,75,ACTIVE,1712216,1205005,Kulolon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3111,Маданият,75,ACTIVE,1712216,1205021,Madaniyat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3096,Маликобод,75,ACTIVE,1712216,1205002,Malikobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3722,12 +3718,12 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3114,Пахтаобод,75,ACTIVE,1712216,1205023,Paxtaobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3128,Работ,75,HISTORICAL (named by a 2023-1 project),1712216,1205035,Rabot,verified_name,high,Open Budget list of ,"automatic, exact",
 3098,Сарой,75,ACTIVE,1712216,1205029,Saroy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3141,Сўфиён,75,ACTIVE,1712216,1205016,Soʻfiyon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3141,Сўфиён,75,ACTIVE,1712216,1205016,Soʻfiyon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1205009 keep their own historical IDs
 3142,Тавоис,75,ACTIVE,1712216,1205013,Tavois,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3115,Тожикон,75,ACTIVE,1712216,1205022,Tojikon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3116,Тошмачит,75,ACTIVE,1712216,1205019,Toshmachit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3099,Узилишкент,75,ACTIVE,1712216,1205032,Uzilishkent,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3100,Фурқат,75,ACTIVE,1712216,1205045,Furqat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3100,Фурқат,75,ACTIVE,1712216,1205045,Furqat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 59 keep their own historical IDs
 3143,Хомработ,75,ACTIVE,1712216,1205011,Xomrabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3103,Хумо (Ҳасанча),75,ACTIVE,1712216,1205031,Xumo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3130,Хусбуддин,75,ACTIVE,1712216,1205039,Xusbuddin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3737,7 +3733,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3104,Янги Ҳаёт,75,ACTIVE,1712216,1205044,Yangi Hayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3139,Яшнаобод (Милтиқчи),75,ACTIVE,1712216,1205015,Yashnobod,probable,medium,Open Budget list of 2026-12-07,automatic,spelling differs: Yashnobod
 3091,Ғамхўр,75,ACTIVE,1712216,1205025,Gʻamxoʻr,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3135,Ғойибон,75,ACTIVE,1712216,1205008,Gʻoyibon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3135,Ғойибон,75,ACTIVE,1712216,1205008,Gʻoyibon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1205051 keep their own historical IDs
 3095,Қалайи-Азизон,75,ACTIVE,1712216,1205036,Qalʼayi-Azizon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3117,Ҳафқориён,75,ACTIVE,1712216,1205024,Hafqoriyon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3382,Ўрта Ровустон,213,ACTIVE,1714401+1714212,1418012,Oʻrta Rovuston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3771,9 +3767,9 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3502,Ёшлик,83,ACTIVE,1714207,1408035,Yoshlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3475,Ўзбекистон,83,ACTIVE,1714207,1408027,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3476,Ўрикзор,83,ACTIVE,1714207,1408046,Oʻrikzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3520,Ўрта кўча,83,ACTIVE,1714207,1408009,Oʻrta koʻcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3520,Ўрта кўча,83,ACTIVE,1714207,1408009,Oʻrta koʻcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1408005 keep their own historical IDs
 3511,А.Жомий,83,ACTIVE,1714207,1408053,A.Jomiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3483,А.Навоий,83,ACTIVE,1714207,1408054,A.Navoiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3483,А.Навоий,83,ACTIVE,1714207,1408054,A.Navoiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1408048 keep their own historical IDs
 3512,Баҳористон,83,ACTIVE,1714207,1408002,Bahoriston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3484,Боғ,83,ACTIVE,1714207,1408013,Bogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3513,Боғ кўча,83,ACTIVE,1714207,1408007,Bogʻ koʻcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3783,7 +3779,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3499,Бўстон,83,ACTIVE,1714207,1408042,Boʻston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3486,Гузар,83,ACTIVE,1714207,1408012,Guzar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3500,Гулбоғ,83,ACTIVE,1714207,1408040,Gulbogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3487,Гулобод,83,ACTIVE,1714207,1408058,Gulobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3487,Гулобод,83,ACTIVE,1714207,1408058,Gulobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1408056 keep their own historical IDs
 3501,Гўрмирон,83,ACTIVE,1714207,1408032,Goʻrimiron,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 3469,Дўстлик,83,ACTIVE,1714207,1408049,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3470,Жар,83,ACTIVE,1714207,1408043,Jar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3791,7 +3787,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3525,Истиқлол,83,ACTIVE,1714207,1408004,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3509,Ифтихор,83,ACTIVE,1714207,1408036,Iftixor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3477,Кушон,83,ACTIVE,1714207,1408017,Kushon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3505,М.Аъзам,83,ACTIVE,1714207,1408059,M.Aʼzam nomli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3505,М.Аъзам,83,ACTIVE,1714207,1408059,M.Aʼzam nomli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1408005 keep their own historical IDs
 3496,Мавороуннахр,83,ACTIVE,1714207,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
 3504,Мажнунтол,83,ACTIVE,1714207,1408037,Majnuntol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3473,Навбаҳор-1,83,ACTIVE,1714207,1408050,Navbahor-1,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3813,7 +3809,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3467,Файзобод (Бомраха),83,ACTIVE,1714207,1408018,Fayzobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3494,Хонқўрғон,83,ACTIVE,1714207,1408019,Xonqoʻrgʻon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3495,Чак,83,ACTIVE,1714207,1408028,Chak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3479,Чорбоғ,83,ACTIVE,1714207,1408044,Chorbogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3479,Чорбоғ,83,ACTIVE,1714207,1408044,Chorbogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1408056 keep their own historical IDs
 3510,Чуст кўча,83,ACTIVE,1714207,1408038,Chust koʻcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3523,Шайхон,83,ACTIVE,1714207,1408006,Shayxon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3524,Ширинбулоқ,83,ACTIVE,1714207,1408024,Shirinbuloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3823,7 +3819,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3481,Янги шаҳар,83,ACTIVE,1714207,1408014,Yangi shahar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3471,Қорасув,83,ACTIVE,1714207,1408041,Qorasuv,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3503,Қуқумбой,83,ACTIVE,1714207,1408021,Qoʻqumboy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3478,Ҳуррият-1,83,ACTIVE,1714207,1408052,Xurriyat-1,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3478,Ҳуррият-1,83,ACTIVE,1714207,1408052,Xurriyat-1,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1408048 keep their own historical IDs
 3434,Ёшлик,85,ACTIVE,1714204,1407032,Yoshlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3444,Ўзгариш,85,ACTIVE,1714204,1407040,Oʻzgarish,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3445,Ўртақишлоқ,85,ACTIVE,1714204,1407034,Oʻrtaqishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3844,7 +3840,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3450,Мустақиллик,85,ACTIVE,1714204,1407035,Mustaqillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3432,Найман,85,ACTIVE,1714204,1407003,Nayman,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3427,Ойбек,85,ACTIVE,1714204,1407036,Oybek,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3461,Пахтакор,85,ACTIVE,1714204,1407033,Paxtakor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3461,Пахтакор,85,ACTIVE,1714204,1407033,Paxtakor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1407010 keep their own historical IDs
 3465,Серҳаракат,85,ACTIVE,1714204,1407025,Serharakat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3463,Тегирмонбоши,85,ACTIVE,1714204,1407031,Tegirmonboshi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3435,Толлик,85,ACTIVE,1714204,1407029,Tollik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3862,11 +3858,11 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3442,Қўриқобод,85,ACTIVE,1714204,1407038,Qoʻriqobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3466,Қўшқишлоқ,85,ACTIVE,1714204,1407028,Qoʻshqishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3455,Қўғоликўл,85,ACTIVE,1714204,1407014,Qoʻgʻolikoʻl,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3531,Анжирзор,86,ACTIVE,1714401+1714212,1409045,Anjirzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3526,Бешкапа,86,ACTIVE,1714401+1714212,1409027,Beshkapa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3531,Анжирзор,86,ACTIVE,1714401+1714212,1409045,Anjirzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1409049 keep their own historical IDs
+3526,Бешкапа,86,ACTIVE,1714401+1714212,1409027,Beshkapa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1409020 keep their own historical IDs
 3533,Бозорбоши,86,ACTIVE,1714401+1714212,1409033,Bozorboshi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3532,Бўстон,86,ACTIVE,1714401+1714212,1401013;1409022,Boʻston;Boʻston,ambiguous,low,Open Budget list of 2026-12-07,automatic,
-3541,Гулдиров,86,ACTIVE,1714401+1714212,1409019,Guldirov,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3541,Гулдиров,86,ACTIVE,1714401+1714212,1409019,Guldirov,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1409050 keep their own historical IDs
 3570,Деҳқонобод,86,ACTIVE,1714401+1714212,1409046,Dexqonobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3571,Ибрат,86,ACTIVE,1714401+1714212,1409008,Ibrat,located,medium,Open Budget list of 2026-12-07,project locations: 2 of 2 located projects in this mahalla,was ambiguous
 3560,Кайковус,86,ACTIVE,1714401+1714212,1409018,Qayqovus,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3889,7 +3885,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3552,Равнақ,86,ACTIVE,1714401+1714212,1409048,Ravnaq,located,medium,Open Budget list of 2026-12-07,project locations: 2 of 2 located projects in this mahalla,was ambiguous
 3551,Саҳоват,86,ACTIVE,1714401+1714212,1409037;1419025,Saxovat;Saxovat,ambiguous,low,Open Budget list of 2026-12-07,automatic,
 3577,Тепа қиёт,86,ACTIVE,1714401+1714212,1409038,Tepa Qiyot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3536,Тепақўрғон,86,ACTIVE,1714401+1714212,1409026,Tepaqoʻrgʻon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3536,Тепақўрғон,86,ACTIVE,1714401+1714212,1409026,Tepaqoʻrgʻon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1409049 keep their own historical IDs
 3529,Тўсар,86,ACTIVE,1714401+1714212,1409006,Toʻsar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3530,Урганжи,86,ACTIVE,1714401+1714212,1409007,Urganji,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3576,Фаровон,86,ACTIVE,1714401+1714212,1401018,Farovon,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",confirmed in review sheet
@@ -3897,8 +3893,8 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3572,Хўжақишлоқ,86,ACTIVE,1714401+1714212,1409009,Xoʻjaqishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3539,Чағир,86,ACTIVE,1714401+1714212,1409025,Chagʻir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3574,Чорбоғ,86,ACTIVE,1714401+1714212,1409010,Chorbogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3558,Шамсикўл,86,ACTIVE,1714401+1714212,1409034,Shamsikoʻl,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3538,Шўрқишлоқ,86,ACTIVE,1714401+1714212,1409047,Shoʻrqishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3558,Шамсикўл,86,ACTIVE,1714401+1714212,1409034,Shamsikoʻl,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1409020 keep their own historical IDs
+3538,Шўрқишлоқ,86,ACTIVE,1714401+1714212,1409047,Shoʻrqishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1409050 keep their own historical IDs
 3557,Шўрқўрғон,86,ACTIVE,1714401+1714212,1409023,Shoʻrqoʻrgʻon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3559,Элатан,86,HISTORICAL (named by a 2022-1 project),1714401+1714212,1409020,Elatan,verified_name,high,Open Budget list of ,"automatic, exact",
 3563,Эшобод,86,ACTIVE,1714401+1714212,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
@@ -3934,7 +3930,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3342,Ифтихор (Гулпора),82,ACTIVE,1714401+1714212,1401037,Iftixor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3329,Курашхона,82,ACTIVE,1714401+1714212,1401003,Kurashxona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3347,Лола,82,ACTIVE,1714401+1714212,1401046,Lola,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3313,Маданий Маориф,82,ACTIVE,1714401+1714212,1401048,Madaniy Maorif,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3313,Маданий Маориф,82,ACTIVE,1714401+1714212,1401048,Madaniy Maorif,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1401059 keep their own historical IDs
 3363,Мажнунтол,82,ACTIVE,1714401+1714212,1401022,Majnuntol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3355,Марғилон,82,ACTIVE,1714401+1714212,1401016,Margʻilon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3356,Маърифат,82,ACTIVE,1714401+1714212,1401026,Maʼrifat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -3950,8 +3946,8 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3367,Равнақ,82,ACTIVE,1714401+1714212,1401062,Ravnaq,located,medium,Open Budget list of 2026-12-07,project locations: 1 of 1 located projects in this mahalla,was ambiguous
 3316,Саноат,82,ACTIVE,1714401+1714212,1401042,Sanoat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3336,Сардоба,82,ACTIVE,1714401+1714212,1401028,Sardoba,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3349,Соҳибкор,82,ACTIVE,1714401+1714212,1401052,Sohibkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3317,Сумалак гузари,82,ACTIVE,1714401+1714212,1401040,Sumalak Guzari,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3349,Соҳибкор,82,ACTIVE,1714401+1714212,1401052,Sohibkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1401031 keep their own historical IDs
+3317,Сумалак гузари,82,ACTIVE,1714401+1714212,1401040,Sumalak Guzari,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1401038 keep their own historical IDs
 3359,Тараққиёт,82,ACTIVE,1714401+1714212,1401027,Taraqqiyot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3325,Учқун,82,ACTIVE,1714401+1714212,1401051,Uchqun,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3365,Фаровон,82,ACTIVE,1714401+1714212,1401018,Farovon,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",confirmed in review sheet
@@ -3976,7 +3972,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3580,Бобур,88,ACTIVE,1714216,1410012,Bobur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3609,Бойовул,88,ACTIVE,1714216,1410018,Boyovul,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3608,Буритепа,88,HISTORICAL (named by a 2023-1 project),1714216,1410017,Boʻritepa,verified_name,high,Open Budget list of ,"automatic, exact",
-3586,Бўзўлмас,88,ACTIVE,1714216,1410003,Boʻzoʻlmas,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3586,Бўзўлмас,88,ACTIVE,1714216,1410003,Boʻzoʻlmas,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1410024 keep their own historical IDs
 3579,Бўстон,88,ACTIVE,1714216,1410006,Boʻston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3603,Дўмар,88,ACTIVE,1714216,1410042,Doʻmar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3590,Еттиқашқа,88,ACTIVE,1714216,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
@@ -4006,7 +4002,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3606,Тошлоқ,88,ACTIVE,1714216,1410031,Toshloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3619,Тошқин,88,ACTIVE,1714216,1410038,Toshqin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3616,Тўда,88,ACTIVE,1714216,1410027,Toʻda,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3605,Тўлқин,88,ACTIVE,1714216,1410029,Toʻlqin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3605,Тўлқин,88,ACTIVE,1714216,1410029,Toʻlqin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1410017 keep their own historical IDs
 3591,Узбекистон,88,HISTORICAL (named by a 2024-2 project),1714216,1410009,Oʻzbekiston,verified_name,high,Open Budget list of ,"automatic, exact",
 3633,Учтепа,88,ACTIVE,1714216,1410022,Uchtepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3582,Фурқат,88,ACTIVE,1714216,1410007,Furqat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4016,7 +4012,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3628,Чангитма,88,ACTIVE,1714216,1410026,Changitma,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3624,Шохидон,88,ACTIVE,1714216,1410030,Shoxidon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3634,Юқори чўжа,88,ACTIVE,1714216,1410043,Yuqori Choʻja,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3584,Яйдоқ,88,ACTIVE,1714216,1410004,Yaydoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3584,Яйдоқ,88,ACTIVE,1714216,1410004,Yaydoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1410009 keep their own historical IDs
 3601,Янги Наманган (Шўрариқ),88,ACTIVE,1714216,1410032,Yangi Namangan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3627,Янги Фарғона,88,ACTIVE,1714216,1410056,Yangi Fargʻona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3592,Янги тонг,88,ACTIVE,1714216,1410002,Yangi tong,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4068,7 +4064,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3647,Обод,90,HISTORICAL (named by a 2025-1 project),1714219,1411019,Obod,verified_name,high,Open Budget list of ,"automatic, exact",
 3686,Озод,90,ACTIVE,1714219,1411066,Ozod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3687,Ойбек,90,ACTIVE,1714219,1411063,Oybek,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3648,Олмазор,90,ACTIVE,1714219,1411014,Olmazor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3648,Олмазор,90,ACTIVE,1714219,1411014,Olmazor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1411019 keep their own historical IDs
 3688,Ором,90,ACTIVE,1714219,1411055,Orom,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3649,Пахтакор,90,ACTIVE,1714219,1411047,Paxtakor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3689,Пиллакаш,90,ACTIVE,1714219,1411012,Pillakash,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4115,7 +4111,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3713,Беруний,92,ACTIVE,1714224,1412014,Beruniy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3720,Бирлашган,92,ACTIVE,1714224,1412021,Birlashgan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3763,Бозорбоши,92,ACTIVE,1714224,1412033,Bozorboshi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3719,Бордимкўл,92,ACTIVE,1714224,1412008,Bordimkoʻl,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3719,Бордимкўл,92,ACTIVE,1714224,1412008,Bordimkoʻl,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1412012 keep their own historical IDs
 3766,Боғишамол,92,ACTIVE,1714224,1412036,Bogʻishamol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3728,Бураматут,92,ACTIVE,1714224,1412018,Buramatut,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3759,Гулистон,92,ACTIVE,1714224,1412053,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4129,7 +4125,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3741,Исвахон,92,ACTIVE,1714224,1412025,Isvaxon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3748,Истиқлол,92,ACTIVE,1714224,1412024,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3727,Калвак,92,ACTIVE,1714224,1412001,Kalvak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3757,Катта Қўрғонча,92,ACTIVE,1714224,1412049,Katta Qoʻrgʻoncha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3757,Катта Қўрғонча,92,ACTIVE,1714224,1412049,Katta Qoʻrgʻoncha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1412050 keep their own historical IDs
 3775,Катта қурама,92,ACTIVE,1714224,1412062,Katta-qurama,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3754,Кужрон,92,ACTIVE,1714224,1412047,Kujron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3761,Куймозор,92,ACTIVE,1714224,1412056,Kuymazor,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
@@ -4139,7 +4135,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3730,Мозоркўхна,92,ACTIVE,1714224,1412019,Mozorkoʻxna,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3725,Обод,92,ACTIVE,1714224,1412032,Obod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3756,Ободон МФЙ,92,HISTORICAL (named by a 2022-2 project),1714224,1412067,Obodon,verified_name,high,Open Budget list of ,"automatic, exact",
-3755,Озод,92,ACTIVE,1714224,1412048,Ozod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3755,Озод,92,ACTIVE,1714224,1412048,Ozod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1412067 keep their own historical IDs
 3769,Олчин,92,ACTIVE,1714224,1412041,Olchin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3749,Оқтош,92,ACTIVE,1714224,1412065,Oqtosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3739,Паст Найманча,92,ACTIVE,1714224,1412005,Past Naymancha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4187,7 +4183,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3816,Дахяк Ота,89,ACTIVE,1714229,1413014,Daxyakota,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3817,Деҳқон,89,ACTIVE,1714229,1413053,Dehqon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3784,Деҳқонобод,89,ACTIVE,1714229,1413001,Dehqonobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3787,Дўстлик,89,ACTIVE,1714229,1413021,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3787,Дўстлик,89,ACTIVE,1714229,1413021,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1413022 keep their own historical IDs
 3818,Жийдакапа,89,ACTIVE,1714229,1413054,Jiydakapa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3804,Исломобод,89,ACTIVE,1714229,1413043,Islomobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3796,Истиқлол,89,ACTIVE,1714229,1413034,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4201,7 +4197,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3824,Навоий,89,ACTIVE,1714229,1413006,Navoiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3797,Обод,89,ACTIVE,1714229,1413035,Obod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3798,Овчибулоқ,89,ACTIVE,1714229,1413032,Ovchibuloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3783,Олмурут,89,ACTIVE,1714229,1413010,Olmurut,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3783,Олмурут,89,ACTIVE,1714229,1413010,Olmurut,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1413008 keep their own historical IDs
 3829,Оқтош,89,ACTIVE,1714229,1413011,Oqtosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3835,Пастгузар,89,ACTIVE,1714229,1413009,Pastguzar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3811,Соку,89,ACTIVE,1714229,1413030,Soku,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4216,7 +4212,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3820,Шафтоли,89,ACTIVE,1714229,1413056,Shaftoli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3826,Шифокор,89,ACTIVE,1714229,1413003,Shifokor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3793,Эзгулик,89,ACTIVE,1714229,1413019,Ezgulik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3794,Янгиер,89,ACTIVE,1714229,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
+3794,Янгиер,89,ACTIVE,1714229,1413055,Yangiyer,located,medium,Open Budget list of 2026-12-07,project locations: 1 of 1 located projects in this mahalla,was unmatched
 3833,Янгичек,89,ACTIVE,1714229,1413045,Yangichek,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3795,Янгиҳаёт,89,ACTIVE,1714229,1413026,Yangixayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3781,Ғайрат,89,ACTIVE,1714229,1413050,Gʻayrat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4224,7 +4220,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3789,Қаҳрамон,89,ACTIVE,1714229,1413023,Qahramon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3800,Қувурбоши,89,ACTIVE,1714229,1413037,Quvurboshi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3819,Қумтепа,89,ACTIVE,1714229,1413052,Qumtepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3810,Қўрғонча,89,ACTIVE,1714229,1413027,Qoʻrgʻoncha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3810,Қўрғонча,89,ACTIVE,1714229,1413027,Qoʻrgʻoncha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1413031 keep their own historical IDs
 3845,Ёписхон,87,ACTIVE,1714234,1414061,Yopisxon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3846,Ёрқинбойчек,87,ACTIVE,1714234,1414003,Yorqinboychek,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3847,Ёрқинҳаёт,87,ACTIVE,1714234,1414015,Yorqinxayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4250,7 +4246,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3862,Маданият,87,ACTIVE,1714234,1414047,Madaniyat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3863,Меҳнатобод,87,ACTIVE,1714234,1414026,Mehnatobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3864,Мустақиллик,87,ACTIVE,1714234,1414042,Mustaqillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3865,Навбаҳор,87,ACTIVE,1714234,1414016,Navbahor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3865,Навбаҳор,87,ACTIVE,1714234,1414016,Navbahor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1414017 keep their own historical IDs
 3866,Навоий,87,ACTIVE,1714234,1414037,Navoiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3867,Наврўз,87,ACTIVE,1714234,1414010,Navroʻz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3868,Намуна,87,ACTIVE,1714234,1414007,Namuna,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4275,8 +4271,8 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3889,Халфатўпи,87,ACTIVE,1714234,1414053,Xalfapoʻpi,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 3890,Чек,87,ACTIVE,1714234,1414045,Chek,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3891,Шаҳрихончек,87,ACTIVE,1714234,1414001,Shahrixonchek,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3892,Шодлик,87,ACTIVE,1714234,1414036,Shodlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3893,Шолдирама,87,ACTIVE,1714234,1414035,Sholdirama,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3892,Шодлик,87,ACTIVE,1714234,1414036,Shodlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1414055 keep their own historical IDs
+3893,Шолдирама,87,ACTIVE,1714234,1414035,Sholdirama,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1414017 keep their own historical IDs
 3894,Элатан,87,ACTIVE,1714234,1414062,Elatan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3895,Эшонтўпи,87,ACTIVE,1714234,1414039,Eshontoʻpi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3898,Янги ҳаёт,87,ACTIVE,1714234,1414027,Yangi hayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4290,7 +4286,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3857,Қўғай,87,ACTIVE,1714234,1414006,Qoʻgʻay,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3858,Қўғайўлмас,87,ACTIVE,1714234,1414002,Qoʻgʻayoʻlmas,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3914,Ўзбекистон,91,ACTIVE,1714236,1415033,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3935,Ўрикзор,91,ACTIVE,1714236,1415039,Oʻrikzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3935,Ўрикзор,91,ACTIVE,1714236,1415039,Oʻrikzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1415040 keep their own historical IDs
 3924,Алихон,91,ACTIVE,1714236,1415029,Alixon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3947,Алишер Навоий,91,ACTIVE,1714236,1415047,A.Navoiy,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",confirmed in review sheet
 3913,Арбағиш,91,ACTIVE,1714236,1415009,Arbagʻish,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4308,7 +4304,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3904,Гулшан,91,ACTIVE,1714236,1415052,Gulshan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3900,Дамариқ,91,ACTIVE,1714236,1415001,Damariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3926,Деҳқонобод,91,ACTIVE,1714236,1415024,Dexqonobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3951,Дилдош,91,ACTIVE,1714236,1415053,Dildosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3951,Дилдош,91,ACTIVE,1714236,1415053,Dildosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1415005 keep their own historical IDs
 3916,Дўстлик,91,ACTIVE,1714236,1415051,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3940,Зангобод,91,ACTIVE,1714236,1415021,Zangobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3917,Зафар диёр,91,ACTIVE,1714236,1415010,Z.Diyor,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",confirmed in review sheet
@@ -4320,7 +4316,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3923,Мустақиллик,91,ACTIVE,1714236,1415049,Mustaqillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3953,Навбаҳор,91,ACTIVE,1714236,1415036,Navbahor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3922,Наврўз,91,ACTIVE,1714236,1415035,Navroʻz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3944,Наманган,91,ACTIVE,1714236,1415041,Namangan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3944,Наманган,91,ACTIVE,1714236,1415041,Namangan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact","2025 merger: predecessors 1415005,1415040 keep their own historical IDs"
 3920,Нурафшон,91,ACTIVE,1714236,1415034,Nurafshon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3908,Обод диёр,91,ACTIVE,1714236,1415006,Obod diyor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3933,Ойқирон,91,HISTORICAL (named by a 2022-1 project),1714236,1415040,Oykiron,verified_name,high,Open Budget list of ,"automatic, exact",
@@ -4342,12 +4338,12 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3915,Хайирли,91,ACTIVE,1714236,1415054,Xayirli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3907,Чорсу,91,ACTIVE,1714236,1415048,Chorsu,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3901,Юксалиш,91,ACTIVE,1714236,1415007,Yuksalish,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3934,Янгиобод,91,ACTIVE,1714236,1415023,Yangiobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3934,Янгиобод,91,ACTIVE,1714236,1415023,Yangiobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1415040 keep their own historical IDs
 3906,Қорабоғ,91,ACTIVE,1714236,1415031,Qorabogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3938,Қорамурт,91,ACTIVE,1714236,1415038,Qoramurt,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4004,Ёрқишлоқ,84,ACTIVE,1714237,1416046,Yorqishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3975,Ариқбўйи,84,ACTIVE,1714237,1416012,Ariqboʻyi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3957,Баймоқ,84,ACTIVE,1714237,1416008,Baymoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3957,Баймоқ,84,ACTIVE,1714237,1416008,Baymoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1416029 keep their own historical IDs
 3976,Балиқчи,84,ACTIVE,1714237,1416004,Baliqchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4021,Бибиона,84,ACTIVE,1714237,1416066,Bibiona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3977,Бирлик,84,ACTIVE,1714237,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
@@ -4373,7 +4369,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 4006,Кўктош,84,ACTIVE,1714237,1416052,Koʻktosh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3985,Кўча,84,ACTIVE,1714237,1416023,Koʻcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4009,Лайлак уя,84,ACTIVE,1714237,1416062,Laylakuya,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-3967,Майдон,84,ACTIVE,1714237,1416042,Maydon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+3967,Майдон,84,ACTIVE,1714237,1416042,Maydon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1416050 keep their own historical IDs
 3987,Машҳад,84,ACTIVE,1714237,1416016,Mashxad,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4010,Меҳнатобод,84,ACTIVE,1714237,1416044,Mehnatobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3988,Мунчоқтепа,84,ACTIVE,1714237,1416051,Munchoqtepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4415,7 +4411,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 3965,Қизилтепа,84,ACTIVE,1714237,1416034,Qiziltepa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3986,Қоракапа,84,ACTIVE,1714237,1416043,Qorakapa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3966,Қорақўрғон,84,ACTIVE,1714237,1416019,Qoraqoʻrgʻon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-4008,Қуйикарнон,84,ACTIVE,1714237,1416027,Quyi Karnon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+4008,Қуйикарнон,84,ACTIVE,1714237,1416027,Quyi Karnon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1416001 keep their own historical IDs
 3405,Ёшлик,212,ACTIVE,1714401+1714212,1419019,Yoshlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3399,Абу Райҳон Беруний,212,ACTIVE,1714401+1714212,1419001,Abu Rayhon Beruniy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 3400,Атанган гузар,212,ACTIVE,1714401+1714212,1419023,Atangan guzar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4463,7 +4459,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 4050,Заркент,81,ACTIVE,1714242,1417073,Zarkent,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4051,Ибрат,81,ACTIVE,1714242,1417015,Ibrat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4052,Истиқбол,81,ACTIVE,1714242,1417038,Istiqbol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-4053,Кўкёр,81,ACTIVE,1714242,1417070,Koʻkyor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+4053,Кўкёр,81,ACTIVE,1714242,1417070,Koʻkyor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1417041 keep their own historical IDs
 4063,Маданият,81,ACTIVE,1714242,1417021,Madaniyat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4064,Мамай,81,ACTIVE,1714242,1417026,Mamay,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4065,Машъал,81,ACTIVE,1714242,1417066,Mashʼal,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4492,7 +4488,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 4088,Туман,81,ACTIVE,1714242,1417055,Tuman,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4091,Хўжашўркент,81,ACTIVE,1714242,1417056,Xoʻjashoʻrkent,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4093,Чўнгбағиш,81,ACTIVE,1714242,1417071,Choʻnbagʻish,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
-4094,Юксалиш,81,ACTIVE,1714242,1417014,Yuksalish,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+4094,Юксалиш,81,ACTIVE,1714242,1417014,Yuksalish,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1417043 keep their own historical IDs
 4097,Юмалоқ тепа,81,ACTIVE,1714242,1417036,Yumoloqtepa,probable,medium,Open Budget list of 2026-12-07,automatic,spelling differs: Yumoloqtepa
 4096,Юқори Навкент,81,ACTIVE,1714242,1417063,Yuqori Navkent,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4095,Юқори қораёнтоқ,81,ACTIVE,1714242,1417037,Yuqori qorayontoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -4506,7 +4502,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 4056,Қизилёзи,81,ACTIVE,1714242,1417033,Qizilyozi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4057,Қизилқиёқ,81,ACTIVE,1714242,1417050,Qizilqiyoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4058,Қораполвон,81,ACTIVE,1714242,1417040,Qorapolvon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-4059,Қорасув,81,ACTIVE,1714242,1417046,Qorasuv,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+4059,Қорасув,81,ACTIVE,1714242,1417046,Qorasuv,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 1417013 keep their own historical IDs
 4060,Қуйи Қораполвон,81,ACTIVE,1714242,1417016,Quyi Qorapolvon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4062,Қутлуғтол,81,ACTIVE,1714242,1417045,Qutluqtol,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 4061,Қўриқ,81,ACTIVE,1714242,1417044,Qoʻriq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -5190,7 +5186,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 4959,Қўлба,104,ACTIVE,1718233,1820012,Koʻlba,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 5004,Қўшкўприк,104,ACTIVE,1718233,1820052,Qoʻshkoʻprik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 5011,Қўшмачит,104,ACTIVE,1718233,1820044,Qoʻshmachit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-4973,Қўштамғали,104,ACTIVE,1718233,1814039,Koʻshtamgʻali,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",name given in review sheet: Qo'shtamg'ali
+4973,Қўштамғали,104,ACTIVE,1718233,1814039,Koʻshtamgʻali,district_conflict,low,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",Mapped ID outside this district. Review historical boundaries.
 4123,Ёшлар,103,ACTIVE,1718401,1801180,Yoshlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4227,Ёшлик,103,ACTIVE,1718401,1801013,Yoshlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 4270,Ўзбекистон,103,ACTIVE,1718401,1801036,Oʻzbekiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -6035,7 +6031,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 5961,Термиз,112,ACTIVE,1722220,2212009,Termiz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 5962,Учқизил,112,ACTIVE,1722220,2212001,Uchqizil,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 5965,Халқобод,112,ACTIVE,1722220,2212015,Xalqobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-5956,Шароф Рашидов,112,ACTIVE,1722220,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
+5956,Шароф Рашидов,112,ACTIVE,1722220,2212004,Sh.Rashidov,located,medium,Open Budget list of 2026-12-07,project locations: 1 of 1 located projects in this mahalla,was unmatched
 5947,Янгиер,112,ACTIVE,1722220,2212028,Yangi yer,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 5967,Янгиобод,112,ACTIVE,1722220,2212018,Yangiobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 5963,Янгиҳаёт,112,ACTIVE,1722220,2212014,Yangihayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7074,7 +7070,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 8468,Зангат,146,ACTIVE,1730226,3015022,Zangat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8455,Истиқлол,146,HISTORICAL (named by a 2023-1 project),1730226,3015001,Istiqlol,verified_name,high,Open Budget list of ,"automatic, exact",
 8450,Ленбур,146,ACTIVE,1730226,3015018,Lenbur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-8466,Мулгон,146,ACTIVE,1730226,3015020,Mulgon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3015019 keep their own historical IDs
+8466,Мулгон,146,ACTIVE,1730226,3015020,Mulgon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8458,Навобод,146,ACTIVE,1730226,3015002,Navobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8459,Офтобру,146,ACTIVE,1730226,3015005,Oftobru,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8451,Ровон,146,ACTIVE,1730226,3015003,Rovon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3015001 keep their own historical IDs
@@ -7084,13 +7080,13 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 8465,Сўх,146,ACTIVE,1730226,3015019,Soʻx,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8448,Тул,146,ACTIVE,1730226,3015013,Tul,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3015012 keep their own historical IDs
 8471,Чашма,146,ACTIVE,1730226,3015023,Chashma,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-8469,Чумоқча,146,ACTIVE,1730226,3015021,Chumoqcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3015022 keep their own historical IDs
+8469,Чумоқча,146,ACTIVE,1730226,3015021,Chumoqcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8464,Шарқобод,146,ACTIVE,1730226,3015016,Sharqobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8454,Янгиариқ,146,ACTIVE,1730226,3015004,Yangiariq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8449,Ғазнов,146,ACTIVE,1730226,3015010,Gʻaznov,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8452,Қалъа,146,ACTIVE,1730226,3015009,Qalʼa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8447,Қалъача,146,ACTIVE,1730226,3015011,Qalʼacha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-8462,Қақир,146,ACTIVE,1730226,3015026,Qaqir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3015015 keep their own historical IDs
+8462,Қақир,146,ACTIVE,1730226,3015026,Qaqir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8460,Қизилқиёқ,146,ACTIVE,1730226,3015027,Qizilqiyoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8456,Ҳазрати Али,146,ACTIVE,1730226,3015028,Xazrati Ali,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8461,Ҳушёр,146,ACTIVE,1730226,3015014,Hushyor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7651,11 +7647,11 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 8926,Боғишамол,161,ACTIVE,1733208,3307045,Bogʻishamol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8953,Бўзқалъа,161,ACTIVE,1733208,3307023,Boʻzqalʼa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8935,Ватанпарвар,161,ACTIVE,1733208,3307031,Vatanparvar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-8930,Гулшан,161,ACTIVE,1733208,3307047,Gulshan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+8930,Гулшан,161,ACTIVE,1733208,3307047,Gulshan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3307041 keep their own historical IDs
 8958,Деҳқон,161,ACTIVE,1733208,3307011,Dehqon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8955,Деҳқонобод,161,ACTIVE,1733208,3307008,Dehqonobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8959,Дўсимбий,161,ACTIVE,1733208,3307017,Doʻsimbiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-8967,Дўстлик,161,ACTIVE,1733208,3307038,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+8967,Дўстлик,161,ACTIVE,1733208,3307038,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3307035 keep their own historical IDs
 8949,Дўстлик боғи,161,ACTIVE,1733208,3307018,Doʻstlik bogʻi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8939,Жалойир,161,ACTIVE,1733208,3307003,Jaloyir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8956,Зиёкор,161,ACTIVE,1733208,3307029,Ziyokor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7714,7 +7710,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9045,Адолат,159,ACTIVE,1733217,3304016,Adolat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9062,Анжирчилар,159,ACTIVE,1733217,3304030,Anjirchilar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9064,Араблар,159,ACTIVE,1733217,3304029,Arablar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9074,Арбоблар,159,ACTIVE,1733217,3304053,Arboblar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9074,Арбоблар,159,ACTIVE,1733217,3304053,Arboblar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3304052 keep their own historical IDs
 9052,Бақайлар,159,ACTIVE,1733217,3304043,Boqaylar,located,medium,Open Budget list of 2026-12-07,project locations: 1 of 1 located projects in this mahalla,was unmatched
 9025,Беруний,159,ACTIVE,1733217,3304022,Beruniy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9066,Бешайвон,159,ACTIVE,1733217,3304012,Beshayvon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7734,7 +7730,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9080,Мунис Хоразмий,159,ACTIVE,1733217,3304017,Munis Xorazmiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9029,Обод,159,ACTIVE,1733217,3304047,Obod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9023,Олтин-кўл,159,HISTORICAL (named by a 2021-1 project),1733217,3304052,Oltin kul,verified_name,high,Open Budget list of ,"automatic, exact",
-9077,Орзу,159,ACTIVE,1733217,3304050,Orzu,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9077,Орзу,159,ACTIVE,1733217,3304050,Orzu,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact","2025 merger: predecessors 3304051,3304049 keep their own historical IDs"
 9044,Оёқ боғ,159,ACTIVE,1733217,3304031,Oyok bogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9034,Оқ ариклар,159,ACTIVE,1733217,3304007,Ok ariklar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9046,Оқ мактаб,159,ACTIVE,1733217,3304028,Oq maktab,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7818,7 +7814,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9326,Гўжа гузари,156,ACTIVE,1733226,3305016,Goʻja guzari,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9317,Дашёқ,156,ACTIVE,1733226,3305025,Dashyoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9328,Журён,156,ACTIVE,1733226,3305015,Juryon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9297,Истиқлол,156,ACTIVE,1733226,3305007,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9297,Истиқлол,156,ACTIVE,1733226,3305007,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3305009 keep their own historical IDs
 9324,Оқёп,156,ACTIVE,1733226,3305011,Oq yop,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9320,Пано махсим,156,ACTIVE,1733226,3305010,Pana Maxsim,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 9305,Париша,156,ACTIVE,1733226,3305031,Parisha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7832,7 +7828,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9309,Хазрати Хайит эшон,156,HISTORICAL (named by a 2024-1 project),1733226,3305032,Xazrati xayit eshon,verified_name,high,Open Budget list of ,"automatic, exact",
 9296,Хорвуз,156,HISTORICAL (named by a 2021-1 project),1733226,3305009,Xorvuz,verified_name,high,Open Budget list of ,"automatic, exact",
 9299,Чанашик,156,ACTIVE,1733226,3305001,Chanashik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9311,Чинобод,156,ACTIVE,1733226,3305014,Chinobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9311,Чинобод,156,ACTIVE,1733226,3305014,Chinobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3305032 keep their own historical IDs
 9310,Шайх Нажмиддин Кубро,156,ACTIVE,1733226,3305022,Shayx Najmiddin Kubro,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9298,Шомохулум,156,ACTIVE,1733226,3305002,Shomoxulum,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9312,Шўркўл,156,ACTIVE,1733226,3305023,Shoʻr koʻl,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7861,7 +7857,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9340,Янги ҳаёт,204,ACTIVE,1733406,3303011,Yangi hayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9336,Қибла тозабоғ,204,ACTIVE,1733406,3303005,Qibla tozabogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9339,Қиёт,204,ACTIVE,1733406,3303019,Qiyot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9332,Қумясқа,204,ACTIVE,1733406,3303009,Qumyaska,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9332,Қумясқа,204,ACTIVE,1733406,3303009,Qumyaska,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3303017 keep their own historical IDs
 9157,Ёш куч,157,ACTIVE,1733223,3312018,Yosh kuch,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9155,Аҳиллик,157,ACTIVE,1733223,3312032,Ahillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9136,Баркамоллик,157,ACTIVE,1733223,3312029,Barkamollik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7872,7 +7868,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9168,Дургадик,157,ACTIVE,1733223,3312025,Durgadik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9160,Дўрмон,157,ACTIVE,1733223,3312006,Doʻrmon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9170,Дўстлик,157,ACTIVE,1733223,3312044,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9369,Жаннатмакон,157,ACTIVE,1733223,3312035,Jannatmakon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9369,Жаннатмакон,157,ACTIVE,1733223,3312035,Jannatmakon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3312039 keep their own historical IDs
 9165,Знахос,157,ACTIVE,1733223,3312010,Znaxos,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9135,Илғор,157,ACTIVE,1733223,3312011,Ilgʻor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9166,Истиқлол,157,ACTIVE,1733223,3312005,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7884,14 +7880,14 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9150,Мустақиллик,157,ACTIVE,1733223,3312003,Mustaqillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9163,Муқаддас,157,ACTIVE,1733223,3312037,Muqaddas,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9139,Наврўз,157,ACTIVE,1733223,3312008,Navroʻz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9147,Нурафшон,157,ACTIVE,1733223,3312022,Nurafshon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9147,Нурафшон,157,ACTIVE,1733223,3312022,Nurafshon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3312023 keep their own historical IDs
 9152,Нуробод,157,ACTIVE,1733223,3312028,Nurobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9161,Обод,157,ACTIVE,1733223,3312013,Obod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9133,Ойдин Ҳаёт,157,ACTIVE,1733223,3312017,Oydin hayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9138,Олчин,157,ACTIVE,1733223,3312027,Olchin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9131,Пахтагул,157,ACTIVE,1733223,3312015,Paxtagul,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9159,Пахтакор,157,ACTIVE,1733223,3312004,Paxtakor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9143,Паҳлавонлар,157,ACTIVE,1733223,3312036,Pahlavonlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9143,Паҳлавонлар,157,ACTIVE,1733223,3312036,Pahlavonlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3312031 keep their own historical IDs
 9153,Порлоқ,157,ACTIVE,1733223,3312043,Porlok,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9141,Таянч,157,ACTIVE,1733223,3312002,Tayanch,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9140,Тома,157,ACTIVE,1733223,3312026,Toma,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7922,7 +7918,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9187,Ижтимоият,155,ACTIVE,1733230,3308023,Ijtimoiyat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9188,Ипакчи,155,ACTIVE,1733230,3308011,Ipakchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9189,Истиқбол,155,ACTIVE,1733230,3308028,Istiqbol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9190,Катқалъа,155,ACTIVE,1733230,3308010,Katkalʼa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9190,Катқалъа,155,ACTIVE,1733230,3308010,Katkalʼa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3308049 keep their own historical IDs
 9207,Комилжон Отаниёзов (Остона),155,ACTIVE,1733230,3308015,Komiljon Otaniyozov,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9191,Комилжон ота (Комилжон Отаниёзов),155,ACTIVE,1733230,3308017;3308015,Komiljon Otaniyozov;Komiljon ota,ambiguous,low,Open Budget list of 2026-12-07,automatic,
 9197,Маданият,155,ACTIVE,1733230,3308019,Madaniyat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7931,14 +7927,14 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9200,Моноқ,155,ACTIVE,1733230,3308035,Monoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9201,Наврўз,155,ACTIVE,1733230,3308042,Navroʻz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9202,Огаҳий,155,ACTIVE,1733230,3308037,Ogaxiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9206,Олтинқалъа,155,ACTIVE,1733230,3308051,Oltinqalʼa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9206,Олтинқалъа,155,ACTIVE,1733230,3308051,Oltinqalʼa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3308050 keep their own historical IDs
 9205,Оқ-кўл,155,ACTIVE,1733230,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
 9204,Оқ-олтин,155,ACTIVE,1733230,3308040,Oq-oltin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9208,Пахтакор,155,ACTIVE,1733230,3308005,Paxtakor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9209,Пўлат,155,ACTIVE,1733230,3308025,Poʻlat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9210,Роят,155,ACTIVE,1733230,3308018,Royat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9211,Тараққиёт,155,ACTIVE,1733230,3308054,Taraqqiyot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9213,Тупроққалъа,155,ACTIVE,1733230,3308012,Tuproqqalʼa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9213,Тупроққалъа,155,ACTIVE,1733230,3308012,Tuproqqalʼa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3308049 keep their own historical IDs
 9214,Туркистон,155,ACTIVE,1733230,3308053,Turkiston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9212,Тўқманғит,155,ACTIVE,1733230,3308036,Toʻqmangʻit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9215,Узункўл,155,ACTIVE,1733230,3308021,Uzunkoʻl,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -7967,10 +7963,10 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9240,Жалоил,154,ACTIVE,1733233,3309004,Jaloil,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9239,Каттабоғ,154,ACTIVE,1733233,3309024,Kattabogʻ,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9248,Огаҳий,154,ACTIVE,1733233,3309025,Ogoxiy,located,medium,Open Budget list of 2026-12-07,project locations: 2 of 2 located projects in this mahalla,was unmatched
-9242,Остона,154,ACTIVE,1733233,3309026,Ostona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9242,Остона,154,ACTIVE,1733233,3309026,Ostona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3309017 keep their own historical IDs
 9228,Оқмачит,154,ACTIVE,1733233,3309036,Oqmachit,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9251,Пўрсанг,154,ACTIVE,1733233,3309027,Poʻrsang,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9260,Савган,154,ACTIVE,1733233,3309003,Savgan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9260,Савган,154,ACTIVE,1733233,3309003,Savgan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3309002 keep their own historical IDs
 9246,Сардорлар,154,ACTIVE,1733233,3309030,Sardorlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9255,Собурзон,154,ACTIVE,1733233,3309022,Soburzon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9258,Таган,154,ACTIVE,1733233,3309034,Tagan,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8014,7 +8010,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9284,Чўболончи,153,ACTIVE,1733236,3313016,Choʻbolonchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9278,Ширинлар,153,ACTIVE,1733236,3313010,Shirinlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9268,Шоирлар,153,ACTIVE,1733236,3313001,Shoirlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9275,Юқори бошқир,153,ACTIVE,1733236,3313008,Yuqori boshqir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9275,Юқори бошқир,153,ACTIVE,1733236,3313008,Yuqori boshqir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3313029 keep their own historical IDs
 9292,Янги Обод,153,ACTIVE,1733236,3313030,Yangi obod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9295,Янги ёп,153,ACTIVE,1733236,3313026,Yangi yop,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9282,Қадрият,153,ACTIVE,1733236,3313014,Qadriyat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8027,7 +8023,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9001,Ўзбекистон,160,HISTORICAL (named by a 2023-1 project),1733212,3310028,Oʻzbekiston,verified_name,high,Open Budget list of ,"automatic, exact",
 9007,Ўрта қишлоқ,160,ACTIVE,1733212,3310024,Oʻrta qishloq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8995,Ўртаёп,160,ACTIVE,1733212,3310038,Oʻrtayop,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9018,Адолат,160,ACTIVE,1733212,3310001,Adolat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9018,Адолат,160,ACTIVE,1733212,3310001,Adolat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3310040 keep their own historical IDs
 8984,Айронкўл,160,ACTIVE,1733212,3310002,Ayronkoʻl,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8986,Амирқум,160,ACTIVE,1733212,3310044,Amirqum,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9003,Араблар,160,ACTIVE,1733212,3310005,Arablar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8058,13 +8054,13 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9009,Полвон,160,ACTIVE,1733212,3310027,Polvon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8981,Тараққиёт,160,ACTIVE,1733212,3310016,Taraqqiyot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9013,Тегалак,160,ACTIVE,1733212,3310029,Tagalak,located,medium,Open Budget list of 2026-12-07,project locations: 1 of 1 located projects in this mahalla,was unmatched
-9020,Уйғур,160,ACTIVE,1733212,3310037,Uygʻur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9020,Уйғур,160,ACTIVE,1733212,3310037,Uygʻur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3310041 keep their own historical IDs
 9005,Хайробод,160,ACTIVE,1733212,3310046,Xayrobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8999,Хонобод,160,ACTIVE,1733212,3310021,Xonobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9012,Хосиён,160,ACTIVE,1733212,3310034,Xosiyon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8977,Чаманзор,160,ACTIVE,1733212,3310030,Chamanzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8990,Шеробод,160,ACTIVE,1733212,3310025,Sherobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-9000,Шихмашхад,160,ACTIVE,1733212,3310026,Shixmashhad,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9000,Шихмашхад,160,ACTIVE,1733212,3310026,Shixmashhad,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3310028 keep their own historical IDs
 8993,Шихобод,160,ACTIVE,1733212,3310033,Shixobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8983,Янгилик,160,ACTIVE,1733212,3310036,Yangilik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 8974,Қадрият,160,ACTIVE,1733212,3310012,Qadriyat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8080,7 +8076,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 9118,Боғироғлар,158,ACTIVE,1733220,3306042,Bogʻirogʻlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9092,Буюк аждодлар,158,ACTIVE,1733220,3306036,Buyuk ajdodlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9119,Буюк-сиймо,158,ACTIVE,1733220,3306041,Buyuk Simo,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
-9088,Бўстон,158,ACTIVE,1733220,3306015,Boʻston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+9088,Бўстон,158,ACTIVE,1733220,3306015,Boʻston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 3306026 keep their own historical IDs
 9111,Гулзор,158,ACTIVE,1733220,3306030,Gulzor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9112,Жалоладдин Мангуберди,158,ACTIVE,1733220,3306031,Jaloladdin Manguberdi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 9094,Жувархос,158,ACTIVE,1733220,3306029,Juvarxos,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8223,15 +8219,15 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1065,Бешработ,170,ACTIVE,1706212,606007,Beshrabod,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 1086,Бозоржойи,170,ACTIVE,1706212,606026,Bozorjoyi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1092,Вобкент,170,ACTIVE,1706212,606043,Vobkent,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1069,Гулистон,170,ACTIVE,1706212,606014,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1069,Гулистон,170,ACTIVE,1706212,606014,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 606020 keep their own historical IDs
 1083,Диёр,170,ACTIVE,1706212,606039,Diyor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1073,Дўстлик,170,ACTIVE,1706212,606017,Doʻstlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1062,Истиқлол,170,ACTIVE,1706212,606016,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1064,Косари,170,ACTIVE,1706212,606023,Kosari,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1085,Кулолчи,170,ACTIVE,1706212,606042,Kulolchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1085,Кулолчи,170,ACTIVE,1706212,606042,Kulolchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 606041 keep their own historical IDs
 1051,Кумушкент,170,ACTIVE,1706212,606013,Kumushkent,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1087,Кўлодина,170,ACTIVE,1706212,606028,Koʻlodina,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1056,Кўлхатиб,170,ACTIVE,1706212,606011,Koʻlxatib,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1056,Кўлхатиб,170,ACTIVE,1706212,606011,Koʻlxatib,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 606010 keep their own historical IDs
 1089,Латифсобунгар,170,ACTIVE,1706212,606002,Latifsobungar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1059,Мирвоши,170,ACTIVE,1706212,606008,Mirvoshi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1066,Мўминобод,170,ACTIVE,1706212,606024,Moʻminobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8242,18 +8238,18 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1050,Розмоз,170,ACTIVE,1706212,606005,Rozmoz,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1053,Сариосиё,170,ACTIVE,1706212,606006,Sariosiyo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1057,Сўфидеҳқон,170,ACTIVE,1706212,606022,Soʻfidehqon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1054,Тераклик,170,ACTIVE,1706212,606021,Teraklik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1054,Тераклик,170,ACTIVE,1706212,606021,Teraklik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 606010 keep their own historical IDs
 1063,Хажувон,170,ACTIVE,1706212,606025,Xajivon,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 1079,Хайробод,170,ACTIVE,1706212,606032,Xayrobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1078,Хайрхўш,170,ACTIVE,1706212,606037,Xayrxush,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1082,Халач,170,ACTIVE,1706212,606038,Xalach,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1052,Хўжаработ,170,ACTIVE,1706212,606004,Xoʻjarabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1060,Чангарон,170,ACTIVE,1706212,606009,Changaron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1061,Чармгарон,170,ACTIVE,1706212,606040,Charmgaron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1061,Чармгарон,170,ACTIVE,1706212,606040,Charmgaron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 606041 keep their own historical IDs
 1058,Чўрикалон,170,ACTIVE,1706212,606015,Choʻrikalon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1091,Шакаркент,170,ACTIVE,1706212,606001,Shakarkent,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1081,Шанба,170,ACTIVE,1706212,606033,Shanba,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1070,Ширин,170,ACTIVE,1706212,606031,Shirin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1070,Ширин,170,ACTIVE,1706212,606031,Shirin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 606030 keep their own historical IDs
 1084,Шифокор,170,HISTORICAL (named by a 2021-1 project),1706212,606041,Shifokor,verified_name,high,Open Budget list of ,"automatic, exact",
 1072,Шоҳнигор,170,ACTIVE,1706212,606029,Shoxnigor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1055,Ғарибшох,170,HISTORICAL (named by a 2022-1 project),1706212,606010,Gʻaribshox,verified_name,high,Open Budget list of ,"automatic, exact",
@@ -8294,14 +8290,14 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1355,Работ,168,ACTIVE,1706246,608021,Rabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1357,Ромиш,168,ACTIVE,1706246,608009,Romish,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1333,Самончуқ,168,ACTIVE,1706246,608013,Samonchuq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1365,Тинчлик,168,ACTIVE,1706246,608032,Tinchlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1365,Тинчлик,168,ACTIVE,1706246,608032,Tinchlik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 608050 keep their own historical IDs
 1335,Тобагар,168,ACTIVE,1706246,608035,Tobagar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1364,Ушот,168,ACTIVE,1706246,608006,Ushot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1347,Хумдонак,168,ACTIVE,1706246,608022,Xumdonak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1372,Хумин,168,ACTIVE,1706246,608049,Xumin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1340,Хўжахайрон,168,ACTIVE,1706246,608027,Xoʻjaxayron,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1337,Чорзона,168,ACTIVE,1706246,608047,Chorzona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1362,Шўробод,168,ACTIVE,1706246,608031,Shoʻrobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1362,Шўробод,168,ACTIVE,1706246,608031,Shoʻrobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 608028 keep their own historical IDs
 1379,Эроншох,168,ACTIVE,1706246,608030,Eronshoh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1381,Янгиобод,168,ACTIVE,1706246,608036,Yangiobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1369,Қазоқон,168,ACTIVE,1706246,608010,Qazoqon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8335,7 +8331,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1177,Янги-ҳаёт,167,ACTIVE,1706219,609008,Yangi hayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1184,Ҳукуматобод,167,ACTIVE,1706219,609007,Xukumatobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 959,Абдулла Қодирий,175,ACTIVE,1706403,603008,A.Qodiriy,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",confirmed in review sheet
-964,Адолат,175,ACTIVE,1706403,603018,Adolat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+964,Адолат,175,ACTIVE,1706403,603018,Adolat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 603017 keep their own historical IDs
 960,Алишер Навоий,175,ACTIVE,1706403,603002,A.Navoiy,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",confirmed in review sheet
 966,Амир Темур,175,ACTIVE,1706403,603005,Amir Temur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 954,Арабхона,175,ACTIVE,1706403,603015,Arabxona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8343,7 +8339,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 963,Бобур,175,ACTIVE,1706403,603001,Bobur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 955,Бунёдкор,175,ACTIVE,1706403,603006,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 969,Бухоройи Шариф,175,ACTIVE,1706403,603011,Buxoroi Sharif,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
-975,Ватанпарвар,175,ACTIVE,1706403,603012,Vatanparvar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+975,Ватанпарвар,175,ACTIVE,1706403,603012,Vatanparvar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 603010 keep their own historical IDs
 970,Дўстлик,175,HISTORICAL (named by a 2021-1 project),1706403,603017,Doʻstlik,verified_name,high,Open Budget list of ,"automatic, exact",
 957,Зирабод,175,ACTIVE,1706403,603021,Navzirabod,located,medium,Open Budget list of 2026-12-07,project locations: 2 of 3 located projects in this mahalla,was unmatched
 961,Зиёкор,175,ACTIVE,1706403,603016,Ziyokor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8360,11 +8356,11 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1001,Арабхона,172,ACTIVE,1706204,604032,Arabxona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 986,Асажам,172,ACTIVE,1706204,604030,Asajam,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 979,Баёт,172,ACTIVE,1706204,604023,Bayot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1012,Бунёдкор,172,ACTIVE,1706204,604036,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1012,Бунёдкор,172,ACTIVE,1706204,604036,Bunyodkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 604002 keep their own historical IDs
 1005,Буржоқ,172,ACTIVE,1706204,604016,Burjoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 996,Бўрибек чандир,172,ACTIVE,1706204,604009,Boʻribek Chandir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 999,Бўстон,172,ACTIVE,1706204,604033,Boʻston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-992,Давлатбой,172,ACTIVE,1706204,604008,Davlatboy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+992,Давлатбой,172,ACTIVE,1706204,604008,Davlatboy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 604026 keep their own historical IDs
 989,Денов,172,ACTIVE,1706204,604005,Denov,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1008,Дилкор,172,ACTIVE,1706204,604017,Dilkor,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1004,Жайхунобод,172,ACTIVE,1706204,604011,Jayhunobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8387,13 +8383,13 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1009,Хосабўйи,172,ACTIVE,1706204,604035,Xosaboʻyi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 976,Човдур,172,ACTIVE,1706204,604027,Chovdur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1010,Шайхлар,172,ACTIVE,1706204,604022,Shayxlar,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-995,Эски Олот,172,ACTIVE,1706204,604037,Eski Olot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+995,Эски Олот,172,ACTIVE,1706204,604037,Eski Olot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 604034 keep their own historical IDs
 997,Ғанчи чандир,172,ACTIVE,1706204,604010,Gʻanchi Chandir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 984,Қирлишон,172,ACTIVE,1706204,604003,Qirlishon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 981,Қиртай,172,ACTIVE,1706204,604013,Qirtay,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 980,Қумкашон,172,ACTIVE,1706204,604024,Qumkashon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1271,Ўзбек,174,ACTIVE,1706240,611004,Oʻzbek,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1279,Ўғлон,174,ACTIVE,1706240,611025,Oʻgʻlon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1279,Ўғлон,174,ACTIVE,1706240,611025,Oʻgʻlon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 611030 keep their own historical IDs
 1260,Бобоҳожи,174,ACTIVE,1706240,611013,Bobohoji,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1253,Боғимусо,174,ACTIVE,1706240,611035,Bogʻimuso,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1255,Валфажир,174,ACTIVE,1706240,611008,Valfajir,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8442,7 +8438,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1324,Боғитуркон,164,ACTIVE,1706242,612023,Bogiturkon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1308,Боғча,164,ACTIVE,1706242,612003,Bogʻcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1302,Газли,164,ACTIVE,1706242,612038,Gazli,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1315,Гулистон,164,ACTIVE,1706242,612044,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1315,Гулистон,164,ACTIVE,1706242,612044,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 612043 keep their own historical IDs
 1299,Деча,164,ACTIVE,1706242,612007,Decha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1313,Зарафшон,164,ACTIVE,1706242,612040,Zarafshon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1312,Ибн Сино,164,ACTIVE,1706242,612041,Ibn Sino,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8461,7 +8457,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1298,Хоса,164,ACTIVE,1706242,612008,Xosa,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1329,Хўжауббон,164,ACTIVE,1706242,612029,Xoʻjaubbon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1295,Чандир,164,HISTORICAL (named by a 2023-1 project),1706242,612013,Chandir,verified_name,high,Open Budget list of ,"automatic, exact",
-1294,Челонғу,164,ACTIVE,1706242,612011,Chelongʻu,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1294,Челонғу,164,ACTIVE,1706242,612011,Chelongʻu,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 612013 keep their own historical IDs
 1318,Шўробод,164,ACTIVE,1706242,612005,Shoʻrobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1321,Шўрча,164,ACTIVE,1706242,612018,Shoʻrcha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1300,Ғазберон,164,ACTIVE,1706242,612015,Gʻazberon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8470,7 +8466,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1293,Қизилравот,164,ACTIVE,1706242,612037,Qizil Ravot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1323,Қоқиштувон,164,ACTIVE,1706242,612009,Qoqishtuvon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1326,Қумработ,164,ACTIVE,1706242,612032,Qumrabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1286,Қўрғон,164,ACTIVE,1706242,612033,Qoʻrgʻon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1286,Қўрғон,164,ACTIVE,1706242,612033,Qoʻrgʻon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 612020 keep their own historical IDs
 1327,Ҳазортут,164,ACTIVE,1706242,612006,Hazortut,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1328,Ҳофизработ,164,ACTIVE,1706242,612021,Hofizrabot,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1417,Алишер Навоий,173,ACTIVE,1706258,613050,Alisher Navoiy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8487,7 +8483,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1421,Жўйнав,173,ACTIVE,1706258,613004,Joʻynav,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1400,Жўйрабод,173,ACTIVE,1706258,613044,Juyrabod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1415,Жўшура,173,ACTIVE,1706258,613012,Joʻshoʻra,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1387,Зарчабек,173,ACTIVE,1706258,613032,Zarchabek,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1387,Зарчабек,173,ACTIVE,1706258,613032,Zarchabek,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 613040 keep their own historical IDs
 1430,Искогаре,173,ACTIVE,1706258,613005,Iskogare,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1399,Калон,173,ACTIVE,1706258,613036,Kalon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1408,Котиён,173,ACTIVE,1706258,613029,Kotiyon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8534,13 +8530,13 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1123,Биёсин,169,ACTIVE,1706215,607035,Biyosin,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1164,Бобур,169,ACTIVE,1706215,607067,Bobur,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1098,Буктарой,169,ACTIVE,1706215,607001,Buktaroy,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1153,Бўлакиён,169,ACTIVE,1706215,607049,Boʻlakiyon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1153,Бўлакиён,169,ACTIVE,1706215,607049,Boʻlakiyon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 607053 keep their own historical IDs
 1099,Вазиршох,169,ACTIVE,1706215,607021,Vazirshoh,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1118,Гавшун,169,ACTIVE,1706215,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
+1118,Гавшун,169,ACTIVE,1706215,607031,Gʻovshun,located,medium,Open Budget list of 2026-12-07,project locations: 1 of 1 located projects in this mahalla,was unmatched
 1106,Гаждумак,169,ACTIVE,1706215,607018,Gajdumak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1157,Гулистон,169,ACTIVE,1706215,607060,Guliston,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1094,Гулистонобод,169,ACTIVE,1706215,607002,Gulistonobod,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1162,Дегрезон,169,ACTIVE,1706215,607065,Degrezon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1162,Дегрезон,169,ACTIVE,1706215,607065,Degrezon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 607064 keep their own historical IDs
 1116,Денов,169,ACTIVE,1706215,607005,Denov,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1130,Додарак,169,ACTIVE,1706215,607039,Dodarak,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1104,Жовгари,169,ACTIVE,1706215,607019,Jovgari,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8591,7 +8587,7 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1145,Қарахони (Қўриқ),169,ACTIVE,1706215,607043,Qaraxoni,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1110,Қассобон,169,ACTIVE,1706215,607016,Qassabon,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 1144,Қорабоғ,169,ACTIVE,1706215,607045,Qarabogʻ,located,medium,Open Budget list of 2026-12-07,project locations: 2 of 2 located projects in this mahalla,was unmatched
-1129,Қумоқ,169,ACTIVE,1706215,607040,Qumoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1129,Қумоқ,169,ACTIVE,1706215,607040,Qumoq,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 607041 keep their own historical IDs
 1168,Қўрғон,169,ACTIVE,1706215,607071,Qoʻrgʻon  MFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1210,Алика-хўжа,166,HISTORICAL (named by a 2022-1 project),1706230,610003,Alika Xoʻja,verified_name,high,Open Budget list of ,"automatic, exact",
 1204,Арабхона,166,ACTIVE,1706230,610017,Arabxona,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8606,10 +8602,10 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1206,Зарафшон,166,ACTIVE,1706230,610035,Zarafshon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1217,Зиёрат,166,ACTIVE,1706230,610009,Ziyorat,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1236,Истиқлол,166,ACTIVE,1706230,610019,Istiqlol,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1225,Кетмондўгди,166,ACTIVE,1706230,610016,Ketmondugʻdi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1225,Кетмондўгди,166,ACTIVE,1706230,610016,Ketmondugʻdi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 610043 keep their own historical IDs
 1197,Комолот,166,HISTORICAL (named by a 2023-0 project),1706230,,,unmatched,none,Open Budget list of ,automatic,
 1192,Маллаишайх,166,ACTIVE,1706230,610031,Mallaishayx,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1195,Мирзақалъа,166,ACTIVE,1706230,610021,Mirzaqala,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1195,Мирзақалъа,166,ACTIVE,1706230,610021,Mirzaqala,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 610018 keep their own historical IDs
 1201,Мироб,166,ACTIVE,1706230,610047,Mirob,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1199,Мустақиллик,166,ACTIVE,1706230,610027,Mustakillik,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1224,Осиё,166,ACTIVE,1706230,610025,Osiyo,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
@@ -8637,8 +8633,8 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 1233,Қозон,166,ACTIVE,1706230,610045,Qozon,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1213,Қоракўл,166,ACTIVE,1706230,610006,Qorakoʻl,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1222,Қорақулончи,166,ACTIVE,1706230,610015,Qoraqulonchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1202,Қораҳожи,166,ACTIVE,1706230,610041,Qorahoji,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
-1228,Қуввача,166,ACTIVE,1706230,610028,Quvvacha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+1202,Қораҳожи,166,ACTIVE,1706230,610041,Qorahoji,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 610042 keep their own historical IDs
+1228,Қуввача,166,ACTIVE,1706230,610028,Quvvacha,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",2025 merger: predecessors 610040 keep their own historical IDs
 1226,Қуйи-Янгибозор,166,ACTIVE,1706230,610012,Yangibozor,located,medium,Open Budget list of 2026-12-07,project locations: 5 of 5 located projects in this mahalla,was unmatched
 1212,Қулончи,166,ACTIVE,1706230,610004,Qulonchi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 1246,Бўзачи,165,ACTIVE,1706232,614003,Boʻzachi,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",

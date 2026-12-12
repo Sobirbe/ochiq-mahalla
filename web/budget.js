@@ -47,7 +47,7 @@ window.OMBudget={panel(E){
   h('p',null,h('a',{href:'https://new.openbudget.uz/uz/initiative-budget',target:'_blank',rel:'noopener'},t('Keyingi mavsumda tashabbus berish — Ochiq budjet portali','Подать инициативу в следующем сезоне — портал «Открытый бюджет»','Submit an initiative next season — Open Budget portal'))),src);
  // ---- figures for a mahalla with winning projects
  const sum=f=>P.reduce((a,p)=>a+(p[f]||0),0),grantN=P.filter(p=>p.grant!=null).length,grant=grantN?sum('grant'):null,paidN=P.filter(p=>p.paid!=null).length,paid=sum('paid');
- const by=k=>P.filter(p=>(p.status||'')===k).length,fin=by('FINISHED'),going=by('BUILDING_PROCESS')+by('DESIGNING_PROCESS')+by('NOT_STARTED'),unk=P.filter(p=>!p.status).length;
+ const by=k=>P.filter(p=>(p.status||'')===k).length,fin=by('FINISHED'),going=by('BUILDING_PROCESS')+by('DESIGNING_PROCESS'),waiting=by('NOT_STARTED'),unk=P.filter(p=>!p.status).length;
  const pop=r=>r&&r[11]?r[11][OY-2015]:null,me=pop(D.mahallas[ID]);
  const per=Object.entries(d.link).filter(([id,l])=>['verified_name','manually_verified','located'].includes(l.m)&&D.mahallas[id]?.[14]===0&&pop(D.mahallas[id])>0&&d.projects[id]?.length&&d.projects[id].every(p=>p.grant!=null)).map(([id])=>d.projects[id].reduce((a,p)=>a+p.grant,0)/pop(D.mahallas[id])).sort((a,b)=>a-b);
  const mid=Math.floor(per.length/2),med=per.length>=5?(per[mid]+per[per.length-1-mid])/2:null,mine=me>0&&grantN===P.length&&D.mahallas[ID][14]===0?grant/me:null;
@@ -55,17 +55,18 @@ window.OMBudget={panel(E){
  const last=P[0];
  const cats={};P.forEach(p=>{cats[p.cat]=(cats[p.cat]||0)+(p.grant||0)});
  const catRows=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
- let fc='',fs='';
+ let fc='',fs='',fy='';
  const list=h('div');
- const draw=()=>{const rows=P.filter(p=>(!fc||p.cat===fc)&&(!fs||(fs==='unknown'?!p.status:p.status===fs)));
-  list.replaceChildren(h('p',{class:'om-fine'},t(`${rows.length} ta loyiha`,`${rows.length} проектов`,`${rows.length} projects`)),...rows.map(p=>h('details',{class:'om-bud-p'},
+ const draw=()=>{const rows=P.filter(p=>(!fy||fy===p.y+'-'+p.s)&&(!fc||p.cat===fc)&&(!fs||(fs==='unknown'?!p.status:p.status===fs)));
+  const known=rows.filter(r=>r.grant!=null);
+  list.replaceChildren(h('p',{class:'om-fine'},t(`${rows.length} ta loyiha`,`${rows.length} проектов`,`${rows.length} projects`),known.length?' · '+t('Ajratma','Выделено','Awards')+' ('+known.length+'/'+rows.length+') '+exact(known.reduce((v,r)=>v+r.grant,0)):''),...rows.map(p=>h('details',{class:'om-bud-p'},
    h('summary',null,h('span',{class:'om-bud-y'},p.y+'-'+p.s),h('span',null,pick(CATS[p.cat]||CATS.other)),h('strong',null,money(p.grant)),h('em',null,p.status?pick(ST[p.status]||[p.status,p.status,p.status]):p.det===false?t('holati hali yig‘ilmagan','статус ещё не собран','status not collected yet'):t('holati e’lon qilinmagan','статус не опубликован','status not published'))),
    h('dl',null,
     h('dt',null,t('Tashabbus matni (asl)','Текст инициативы (оригинал)','Initiative text (original)')),h('dd',{lang:'uz'},p.text||'—'),
     h('dt',null,t('Rasmiy toifa','Официальная категория','Official category')),h('dd',null,p.cat_o),
     h('dt',null,t('So‘ralgan / ajratilgan','Запрошено / выделено','Requested / granted')),h('dd',null,exact(p.req)+' / '+exact(p.grant)),
-    h('dt',null,t('Shartnoma','Договор','Contract')),h('dd',null,p.contract!=null?exact(p.contract):t('ma’lumot yo‘q','нет данных','not published')),
-    h('dt',null,t('G‘aznachilik orqali to‘langan','Оплачено через казначейство','Paid through the treasury')),h('dd',null,p.paid!=null?exact(p.paid)+(p.last_pay?' ('+t('oxirgi to‘lov ','последний платёж ','last payment ')+p.last_pay.slice(0,10)+')':''):t('ma’lumot yo‘q','нет данных','not published')),
+    h('dt',null,t('Shartnoma','Договор','Contract')),h('dd',null,p.contract!=null?exact(p.contract):t('Ma’lumot yo‘q','Нет данных','Unavailable')),
+    h('dt',null,t('G‘aznachilik orqali to‘langan','Оплачено через казначейство','Paid through the treasury')),h('dd',null,p.paid!=null?exact(p.paid)+(p.last_pay?' ('+t('oxirgi to‘lov ','последний платёж ','last payment ')+p.last_pay.slice(0,10)+')':''):p.payment_review?t('Tekshiruvda','На проверке','Under review'):t('Ma’lumot yo‘q','Нет данных','Unavailable')),
     p.in_use?[h('dt',null,t('Foydalanishga topshirilgan','Введён в эксплуатацию','Put into use')),h('dd',null,p.in_use.slice(0,10))]:null,
     h('dt',null,t('Ovozlar','Голоса','Votes')),h('dd',null,p.votes==null?'—':num(p.votes,0),h('small',null,' '+t('(boshqa joydan ham ovoz berilgan bo‘lishi mumkin)','(голоса могли поступать не только от жителей)','(votes may come from outside the mahalla)'))),
     p.deputy?[h('dt',null,t('Moliyalashtirish','Финансирование','Funding')),h('dd',null,t('deputatlar kvotasidan','из квоты депутатов','from the deputies’ quota'))]:null,
@@ -77,14 +78,14 @@ window.OMBudget={panel(E){
   h('p',{class:'om-fine'},period+' · '+t('mahalla nomi Ochiq budjetdagi ','название в «Открытом бюджете»: ','name in Open Budget: ')+'“'+L.title+'”'+(L.m==='located'?t(' · loyihalar joylashuvi bo‘yicha bog‘langan',' · сопоставлено по местоположению проектов',' · matched by where its projects are'):'')),
   h('div',{class:'om-stats'},
    stat(money(grant),t('g‘olib loyihalarga ajratilgan','выделено проектам-победителям','granted to winning projects'),t('jami, ','всего, ','total, ')+period+(grantN<P.length?t(` · ${P.length-grantN} ta loyiha summasi e’lon qilinmagan`,` · у ${P.length-grantN} проектов сумма не опубликована`,` · amount not published for ${P.length-grantN} projects`):'')),
-   stat(num(P.length,0),t('ta g‘olib loyiha','проектов-победителей','winning projects'),t(`${fin} yakunlangan · ${going} jarayonda · ${unk} holati noma’lum`,`${fin} завершено · ${going} в работе · ${unk} статус неизвестен`,`${fin} completed · ${going} in progress · ${unk} status unknown`)),
-   stat(paidN?money(paid):'—',t('g‘aznachilik orqali to‘langan','оплачено через казначейство','paid through the treasury'),t(`${paidN} / ${P.length} loyiha bo‘yicha to‘lov ma’lumoti bor`,`данные об оплате есть по ${paidN} из ${P.length}`,`payment records for ${paidN} of ${P.length} projects`)),
+   stat(num(P.length,0),t('ta g‘olib loyiha','проектов-победителей','winning projects'),t(`${fin} yakunlangan · ${going} jarayonda · ${waiting} boshlanmagan · ${unk} holati noma’lum`,`${fin} завершено · ${going} в работе · ${waiting} не начато · ${unk} статус неизвестен`,`${fin} completed · ${going} in progress · ${waiting} not started · ${unk} status unknown`)),
+   stat(paidN?money(paid):'—',t('g‘aznachilik orqali to‘langan','оплачено через казначейство','paid through the treasury'),t(`${paidN} / ${P.length} loyiha bo‘yicha to‘lovlar mos`,`платежи совпали по ${paidN} из ${P.length}`,`matched payments for ${paidN} of ${P.length} projects`)),
    mine!=null?stat(money(mine),t('bir aholiga (jami davr uchun)','на жителя (за весь период)','per resident (whole period)'),med!=null?t(`tekshirilgan mablag‘ olgan mahallalar medianasi (n=${per.length}) ${money(med)}; aholi ${OY}-yil`,`медиана по проверенным получателям (n=${per.length}) ${money(med)}; население ${OY} г.`,`screened funded mahallas, median (n=${per.length}) ${money(med)}; population ${OY}`):''):null),
-  h('p',null,t('Eng so‘nggi g‘olib loyiha: ','Последний проект-победитель: ','Latest winning project: '),h('strong',null,last.y+'-'+last.s+', '+pick(CATS[last.cat]||CATS.other)+', '+money(last.grant)),' — ',last.status?pick(ST[last.status]||[last.status,last.status,last.status]):last.det===false?t('holati hali yig‘ilmagan','статус ещё не собран','status not collected yet'):t('holati e’lon qilinmagan','статус не опубликован','status not published')),
-  h('p',{class:'om-fine'},t('“Ajratilgan” — g‘olib loyihaga tasdiqlangan summa; “to‘langan” — g‘aznachilikdagi haqiqiy to‘lov. Ikkalasi bir xil emas.','«Выделено» — сумма, утверждённая проекту-победителю; «оплачено» — фактические платежи казначейства. Это разные величины.','“Granted” is the amount approved for a winning project; “paid” is the actual treasury payment. They are not the same.')),
+  h('p',null,h('a',{href:last.url,target:'_blank',rel:'noopener'},t('So‘nggi loyiha','Последний проект','Latest project')),' · ',h('strong',null,last.y+'-'+last.s+', '+pick(CATS[last.cat]||CATS.other)+', '+money(last.grant)),' — ',last.status?pick(ST[last.status]||[last.status,last.status,last.status]):last.det===false?t('holati hali yig‘ilmagan','статус ещё не собран','status not collected yet'):t('holati e’lon qilinmagan','статус не опубликован','status not published')),
+  h('p',{class:'om-fine'},t('Ajratma — tasdiqlangan summa. Faqat ikki qaydda mos kelgan to‘lovlar ko‘rsatiladi. Chiziqcha nol degani emas.','Выделено — утверждённая сумма. Показаны только совпадающие платежи из двух записей. Прочерк не означает ноль.','Awards are approved amounts. Payments appear only when two records agree. A dash does not mean zero.')),
   h('details',{class:'om-bud-more'},h('summary',null,t('Batafsil ko‘rish va tahlil qilish','Подробнее и анализ','Explore and analyse')),
    grant>0&&grantN===P.length?h('div',{class:'om-bud-cats'},h('h3',null,t('Yo‘nalishlar bo‘yicha','По направлениям','By sector')),h('ul',{class:'om-bars om-bars-static'},catRows.map(([k,v])=>h('li',null,h('span',{class:'om-bar-label'},pick(CATS[k]||CATS.other)),h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill',style:`width:${(100*v/grant).toFixed(1)}%`})),h('span',{class:'om-bar-value'},money(v)+' · '+num(100*v/grant,0)+'%'))))):h('p',{class:'om-fine'},t('Summalar to‘liq bo‘lmagani uchun sohalar ulushi hisoblanmadi.','Доли отраслей не рассчитаны из-за неполных сумм.','Sector shares are unavailable because award amounts are incomplete.')),
-   h('div',{class:'om-filters'},sel(t('Yo‘nalish','Направление','Sector'),[['',t('Hammasi','Все','All')],...catRows.map(([k])=>[k,pick(CATS[k]||CATS.other)])],v=>fc=v),
+   h('div',{class:'om-filters'},sel(t('Mavsum','Сезон','Season'),[['',t('Hammasi','Все','All')],...Array.from(new Set(P.map(p=>p.y+'-'+p.s)),y=>[y,y])],x=>fy=x),sel(t('Yo‘nalish','Направление','Sector'),[['',t('Hammasi','Все','All')],...catRows.map(([k])=>[k,pick(CATS[k]||CATS.other)])],v=>fc=v),
     sel(t('Holati','Статус','Status'),[['',t('Hammasi','Все','All')],...Object.keys(ST).map(k=>[k,pick(ST[k])]),['unknown',t('E’lon qilinmagan','Не опубликован','Not published')]],v=>fs=v)),
    list),
   src);

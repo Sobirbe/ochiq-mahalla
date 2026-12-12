@@ -380,7 +380,7 @@ function renderHome(){
  const hero=h('section',{class:'om-home-hero','aria-labelledby':'homeQ'},
   h('div',{class:'om-home-copy'},
    h('h1',{id:'homeQ'},t('Mahallamda nimalar bor?','Что есть в моей махалле?','What’s in my mahalla?')),
-   h('p',{class:'om-lead'},t('Mahallangizni toping: aholi soni, yaqin atrofdagi maktab, bog‘cha va tibbiyot muassasalari, havo sifati, iqlim va xavflar — tuman va butun mamlakat bilan solishtirilgan holda.','Найдите свою махаллю: население, ближайшие школы, детские сады и медучреждения, качество воздуха, климат и риски — в сравнении с районом и страной.','Find your mahalla: its population, nearby schools, kindergartens and health facilities, air quality, climate and hazards, each compared with the district and the country.')),
+   h('p',{class:'om-lead'},t('Aholi, maktablar, bog‘chalar, tibbiy xizmatlar va mahallangizdagi g‘olib loyihalarga ajratilgan mablag‘larni ko‘ring.','Узнайте о населении, школах, детских садах, медицине и суммах, выделенных на проекты вашей махалли.','Explore population, schools, preschools, healthcare and funding approved for winning projects in your mahalla.')),
    h('div',{class:'om-home-find'},
     h('label',{for:'homeSearch',class:'om-home-label'},t('Mahalla yoki tuman nomi','Название махалли или района','Mahalla or district name')),
     h('div',{class:'om-search om-home-search'},input,results),
@@ -396,7 +396,18 @@ function renderHome(){
    h('a',{class:'om-home-map',href:'/xarita?lang='+lang+'&layer=wp_density'},
     h('img',{src:'/assets/atlas/hero.svg',alt:t('O‘zbekiston mahallalari aholi zichligi bo‘yicha. Xaritani ochish','Махалли Узбекистана по плотности населения. Открыть карту','Uzbekistan’s mahallas by population density. Open the map'),width:'1000',height:'651'})),
    legend));
- app.replaceChildren(hero,airSection(),purposeSection(),boundaryNotice(),
+ const awards=h('section',{class:'om-panel om-bud',hidden:true});
+ get('/assets/atlas/awards.json').then(a=>{
+  const stat=(v,l)=>h('div',{class:'om-stat'},h('strong',null,v),h('span',null,l));
+  awards.replaceChildren(h('h2',null,t('Tashabbusli budjet','Инициативный бюджет','Participatory budget')+' · '+a.first+'–'+a.last),
+   h('div',{class:'om-stats'},stat(num(a.amount/1e12,2)+' '+t('trln so‘m','трлн сум','trillion UZS'),t('Mahallalarga bog‘langan loyihalarning ma’lum ajratmalari','Известные суммы по привязанным проектам','Known awards linked to mahallas')),
+    stat(num(a.linked,0),t('Mahallaga bog‘langan loyihalar','Проектов с привязкой к махалле','Projects linked to mahallas')),
+    stat(num(a.pending,0),t('Mahallasi aniqlanmoqda','Махалля уточняется','Awaiting mahalla match'))),
+   h('p',null,t('Ajratma xarajat emas. Yuqoridan mahallangizni qidiring.','Выделенные средства не означают расходы. Найдите свою махаллю выше.','Awards show approvals, not spending. Search above for your mahalla.')),
+   h('a',{href:'/sifat?lang='+lang},t('Qamrov','Охват','Coverage')+' · '+a.districts+' '+t('tuman va shahar','района и города','districts and cities')+' · '+a.date));
+  awards.hidden=false;
+ }).catch(()=>awards.remove());
+ app.replaceChildren(hero,awards,purposeSection(),h('details',{class:'om-research'},h('summary',null,t('Havo sifati','Качество воздуха','Air quality')),airSection()),boundaryNotice(),
   h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
    h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Cheklovlar →','Ограничения →','Limitations →'))));
 }

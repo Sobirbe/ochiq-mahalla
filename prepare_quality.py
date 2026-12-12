@@ -37,6 +37,7 @@ def main():
         live = c.get("scope") in ("live", "pilot")
         b = read(ROOT / f"budget/{code}.json") if live else {"projects": {}, "unassigned": []}
         awards = b["projects"]
+        assert set(awards) <= set(rows), code
         linked = [p for group in awards.values() for p in group]
         other = b["unassigned"]
         assert len(linked) == c.get("matched", 0)
@@ -97,6 +98,11 @@ def main():
     sums = {k: sum(r[k] for r in out.values()) for k in stats if k not in ("date", "flags")}
     write(ROOT / "quality.json", dict(total=sums, districts=out, duplicates=coverage.get("duplicate_rows", 0),
                                      year=YEAR, pairs=sum(map(len, overlaps.values()))//2))
+    if "known_grants" in coverage:
+        live = [v for v in coverage["districts"].values() if v["scope"] == "live"]
+        write(ROOT / "awards.json", dict(first=min(c["first"] for c in live), last=max(c["last"] for c in live),
+              date=min(c["retrieved"] for c in live), linked=sums["matched"], amount=sums["assigned"],
+              pending=sums["unmatched"], missing=sums["missing"], districts=sums["live"]))
     print("Quality checks:", sums)
 
 

@@ -137,6 +137,12 @@ for _code, _c in _bc['districts'].items():
     assert _c['scope'] in ('pilot', 'live') and 0 <= _c['details'] <= _c['winners']
     assert len(__import__('gzip').compress(Path(f'web/atlas/budget/{_code}.json').read_bytes())) <= 250_000, _code  # loaded per district, compressed
     _bd = json.loads(Path(f'web/atlas/budget/{_code}.json').read_text())
+    for _rows in [*_bd['projects'].values(), _bd['unassigned']]:
+        for _project in _rows:
+            if _project['paid'] is not None:
+                assert 0 < _project['paid'] <= _project['grant']
+                assert abs(_project['paid'] - _project['payments']) < .01
+                assert not _project.get('payment_review')
     _n = sum(len(v) for v in _bd['projects'].values()) + len(_bd['unassigned'])
     assert _n == _c['winners'] and all(p['grant'] is None or p['grant'] >= 0 for v in _bd['projects'].values() for p in v)  # nothing dropped or invented
     assert all(_bd['link'][m]['m'] in ('verified_name', 'manually_verified', 'located') for m in _bd['projects'])  # money only on verified matches
@@ -309,6 +315,11 @@ except ValueError:
     pass
 else:
     raise AssertionError("Conflicting awards must never be silently merged")
+if 'known_grants' in _bc:
+    _awards = client.get('/assets/atlas/awards.json').get_json()
+    assert _awards['amount'] == quality['total']['assigned']
+    assert _awards['linked'] == quality['total']['matched']
+    assert _awards['pending'] == quality['total']['unmatched']
 print("National quality and budget reconciliation ok")
 
 # Research records are unique OSM objects. Legacy names must stay filterable.
