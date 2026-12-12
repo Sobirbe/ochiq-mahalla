@@ -379,6 +379,9 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 ,,16,,1735215,3512022,Navoiy MFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,16,,1735215,3512034,Yelabad MFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,16,,1735215,3512036,Qırqqız SHFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,13,,1735218,3513004,Bostan OFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,13,,1735218,3513009,Doslıq MFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
+,,13,,1735218,3513011,Qanlıkól SHFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,17,,1735225,3515006,Taqırkól OFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,17,,1735225,3515010,Twk tov MFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
 ,,210,,1735228,3504008,Doslıq MFY,polygon_without_ob_quarter,,,,no Open Budget quarter of this name
@@ -1365,6 +1368,17 @@ ob_quarter_id,ob_title,ob_district_id,ob_status,om_district_code,om_mahalla_ids,
 2925,Қиличиноқ,22,ACTIVE,1735250,3521004,Qilichinoq OFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2916,Қирққизобод,22,ACTIVE,1735250,3521027,Qiriqqizobod OFY,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11","spelling variant approved in bulk (review list, 243 items)"
 2939,Қошқўра,22,ACTIVE,1735250,3521035,Qoshqwra MFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2778,Алтынкол,13,ACTIVE,1735218,3513006,Altınkól OFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2784,Арзымбеткум,13,ACTIVE,1735218,3513003,Arzımbet qum OFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2776,Бескупир,13,ACTIVE,1735218,3513001,Beskópir OFY,probable,medium,Open Budget list of 2026-12-07,automatic,spelling differs: Beskópir OFY
+2780,Бўстон,13,ACTIVE,1735218,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
+2786,Дўстлик,13,ACTIVE,1735218,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
+2783,Жайхун,13,ACTIVE,1735218,3513005,Jayxun MFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2779,Жаңа қала,13,ACTIVE,1735218,3513008,Jańa qala OFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2781,Маданият,13,ACTIVE,1735218,3513010,Madeniyat MFY,probable,medium,Open Budget list of 2026-12-07,automatic,spelling differs: Madeniyat MFY
+2777,Наврўз,13,ACTIVE,1735218,3513007,Navrwz OFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2782,Сари алтин (Қосжап),13,ACTIVE,1735218,3513002,Sarı altın OFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
+2785,Қонликўл,13,ACTIVE,1735218,,,unmatched,none,Open Budget list of 2026-12-07,automatic,
 2710,Академик Сабир Камалов,14,ACTIVE,1735211,3522006,S.Kamalov OFY,manually_verified,high,Open Budget list of 2026-12-07,"manual: project lead (Sobir Shukurov), 2026-12-11",name given in review sheet: S.Kamalov
 2712,Аллаяр Досназаров,14,ACTIVE,1735211,3522005,Allayar Dosnazarov OFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",
 2715,Ата макан,14,ACTIVE,1735211,3522011,Ata makan MFY,verified_name,high,Open Budget list of 2026-12-07,"automatic, exact",

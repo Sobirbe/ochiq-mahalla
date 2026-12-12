@@ -1,25 +1,24 @@
 {
  "exact_duplicates_dropped": 214,
  "districts": 208,
- "live": 207,
- "held": 1,
- "map_districts_live": 204,
+ "live": 208,
+ "held": 0,
+ "map_districts_live": 205,
  "winners": 24631,
- "winners_live": 24568,
- "review_items": 120,
+ "winners_live": 24631,
+ "review_items": 124,
  "district_match": {
-  "verified_name": 200,
-  "verified_by_mahallas": 7,
-  "unmatched": 1
+  "verified_name": 201,
+  "verified_by_mahallas": 7
  },
  "mahalla_match": {
-  "polygon_without_ob_quarter": 392,
-  "verified_name": 8474,
+  "polygon_without_ob_quarter": 395,
+  "verified_name": 8480,
   "located": 173,
   "ambiguous": 21,
   "manually_verified": 342,
-  "probable": 57,
-  "unmatched": 145,
+  "probable": 59,
+  "unmatched": 148,
   "district_conflict": 1
  }
 }
