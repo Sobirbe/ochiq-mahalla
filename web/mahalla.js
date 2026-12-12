@@ -167,9 +167,9 @@ function airFact(fact){const slot=h('div',{class:'om-facts-row om-air-fact'}),no
   slot.replaceChildren(fact(t(`Havodagi PM2.5 miqdori, ${yr}-yil o‘rtachasi`,`PM2.5 в воздухе, среднее за ${yr} г.`,`PM2.5 in the air, ${yr} average`),num(v,1)+' '+UGU(),t(`JSST me’yoridan ${num(v/AIR.who,0)} baravar yuqori · sun’iy yo‘ldosh bahosi`,`в ${num(v/AIR.who,0)} раз выше нормы ВОЗ · спутниковая оценка`,`${num(v/AIR.who,0)} times the WHO guideline · satellite estimate`)),
    nowEl,h('a',{class:'om-air-more',href:'#tab=hazard',onclick:e=>{e.preventDefault();tab='hazard';render();document.querySelector('.om-tabs')?.scrollIntoView({behavior:'smooth'})}},'2015–2024 →'))});
  geomReady().then(g=>{const c=centre(g.geometry);if(!c)return;return fetch(`/api/air-now?lat=${c[1].toFixed(2)}&lon=${c[0].toFixed(2)}`).then(r=>r.json())}).then(j=>{
-  const p=j&&j.places&&j.places[0];if(!p||p.pm25==null)return;const x=p.pm25/15;
+  const p=j&&j.places&&j.places[0];if(!p||p.pm25==null)return;
   nowEl.replaceChildren(h('p',{class:'om-air-nowhead'},h('span',{class:'om-air-dot','aria-hidden':'true'}),t(`Hozir (${String(j.time).slice(11,16)}): `,`Сейчас (${String(j.time).slice(11,16)}): `,`Now (${String(j.time).slice(11,16)}): `),h('strong',null,num(p.pm25,0)+' '+UGU()),
-   ' · '+(x>1?t(`sutkalik me’yordan (15) ${num(x,1)} baravar yuqori`,`в ${num(x,1)} раза выше суточной нормы (15)`,`${num(x,1)} times the 24-hour guideline (15)`):t('sutkalik me’yor (15) doirasida','в пределах суточной нормы (15)','within the 24-hour guideline (15)'))),
+   ' · '+t('Soatlik hududiy prognoz (24 soatlik o‘rtacha emas)','Часовой прогноз по территории (не среднее за сутки)','Regional hourly forecast (not a 24-hour average)')),
    h('small',null,t('CAMS prognozi, ~45 km katak; har 30 daqiqada yangilanadi','прогноз CAMS, ячейка ~45 км; обновляется каждые 30 минут','CAMS forecast, ~45 km grid; refreshed every 30 minutes')))}).catch(()=>{});
  return slot}
 // Parent territory's foreign trade (SIAT 2360/2361) from the lazy module trade.js.
@@ -331,7 +331,7 @@ function tabContent(){
  const r=R(),list=g=>M.indicators.map((ind,i)=>[ind,i]).filter(([ind])=>ind.group===g&&!ind.hidden).map(([,i])=>i);
  const grid=(...cards)=>h('div',{class:'om-grid'},cards);
  if(tab==='demo'){const sat=['ghsl_population_2025','ghsl_population_change'].map(ki);
-  const g=r.wp&&window.OMGrowth?OMGrowth({years:yrs(2015,2035),values:r.wp,official:OY,title:t(`${r.name}: aholi soni, 2015–2035`,`${r.name}: население, 2015–2035`,`${r.name}: population, 2015–2035`),t,num,note:t('Mahalla raqamlari tumanning rasmiy aholisini taqsimlash yo‘li bilan olingan baho.','Цифры махалли — оценка, распределённая из официального итога района.','Mahalla figures are estimates allocated from the official district total.')}):null;
+  const g=r.wp&&window.OMGrowth?OMGrowth({years:yrs(2015,2035),estimated:true,values:r.wp,official:OY,title:t(`${r.name}: aholi soni, 2015–2035`,`${r.name}: население, 2015–2035`,`${r.name}: population, 2015–2035`),t,num,note:t('Mahalla raqamlari tumanning rasmiy aholisini taqsimlash yo‘li bilan olingan baho.','Цифры махалли — оценка, распределённая из официального итога района.','Mahalla figures are estimates allocated from the official district total.')}):null;
   return [g||'',
    grid(card(ki('population_2026_conditional')),...list('demo').filter(i=>i!==ki('population_2026_conditional')&&!sat.includes(i)).map(i=>card(i))),
    h('details',{class:'om-alt'},h('summary',null,t('Muqobil baho: sun’iy yo‘ldosh modeli (GHSL)','Альтернативная оценка: спутниковая модель (GHSL)','Alternative estimate: satellite model (GHSL)')),
@@ -363,15 +363,15 @@ const DIRECTION={landsat_summer_lst:1,modis_summer_lst_2025:1,annual_hot_days_20
 const TAB_OF={env:'env',climate:'climate',hazard:'hazard',district:'district'};
 let FC=null,bigMap=null;
 function districtRank(){
- const rows=Object.entries(D.mahallas).map(([id,r])=>{const p=r[11]?r[11][OY-2015]:null;return {id,p,d:p!=null&&r[5]?p/r[5]:null}});
+ const rows=Object.entries(D.mahallas).filter(([,r])=>r[14]===0).map(([id,r])=>{const p=r[11]?r[11][OY-2015]:null;return {id,p,d:p!=null&&r[5]?p/r[5]:null}});
  const rank=(k)=>{const ok=rows.filter(x=>x[k]!=null).sort((a,b)=>b[k]-a[k]);const j=ok.findIndex(x=>x.id===ID);return j<0?null:[j+1,ok.length]};
  return {pop:rank('p'),dens:rank('d')};
 }
 function overview(){
  const r=R(),p26=POPY(OY),p21=POPY(OY-5),p35=POPY(2035),dens=p26!=null&&r.area?p26/r.area:null,rk=districtRank();
- const ch=p21?100*(p26/p21-1):null;
+ const ch=p21>0&&p26!=null?100*(p26/p21-1):null;
  const fact=(label,value,note,big)=>h('div',{class:'om-fact'+(big?' om-fact-big':'')},h('span',null,label),h('strong',null,value),note?h('small',null,note):null);
- const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${x[0]}-o‘rin`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district`):null;
+ const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${x[0]}-o‘rin`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district (screened)`):null;
  return h('section',{class:'om-overview'},
   h('div',{class:'om-bigmap-wrap'},h('div',{id:'omBigMap',class:'om-bigmap',role:'img','aria-label':t('Mahalla va tumandagi qo‘shni mahallalar xaritasi','Карта махалли и соседних махаллей района','Map of the mahalla and neighbouring mahallas in the district')}),
    h('p',{class:'om-bigmap-hint'},t('Qizil chegara — shu mahalla. Qo‘shni mahallani bosib, uning pasportini oching.','Красная граница — эта махалля. Нажмите на соседнюю махаллю, чтобы открыть её паспорт.','Red outline: this mahalla. Click a neighbouring mahalla to open its passport.')),h('p',{class:'om-bigmap-hint om-pieces',id:'omPieces',hidden:true})),
@@ -560,9 +560,10 @@ function render(){
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
    h('div',{class:'om-actions'},shareBtn,dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')),
     window.OMReport?h('button',{type:'button',class:'om-btn om-report-btn',onclick:e=>OMReport.open({place:r.name+', '+dname,id:ID,returnFocus:e.currentTarget})},t('Xato haqida xabar berish','Сообщить об ошибке','Report an error')):null,qr)),
-  overview(),unionPanel(),budgetSlot(),
+  overlapNote()||'',row[14]!==0?h('p',{class:'om-note'},t('Chegara noaniq. Hududiy baholarni tekshiring. Reytinglar berilmadi.','Граница требует проверки. Территориальные оценки предварительные, рейтинги скрыты.','Boundary requires review. Treat spatial estimates as provisional. Profile rankings withheld.')):'',
+  h('a',{href:'/sifat?lang='+lang+'&d='+encodeURIComponent(CODE)},t('Ma’lumotlar sifati','Качество данных','Data quality')),overview(),unionPanel(),budgetSlot(),window.OMPeer?OMPeer({h,t,num},row):'',
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
-  mergedNote()||'',identityNote()||'',overlapNote()||'',signalsPanel(),districtContext(),
+  mergedNote()||'',identityNote()||'',row[14]===0?signalsPanel():'',districtContext(),
   h('h2',{class:'om-detail-head'},t('Batafsil ko‘rsatkichlar','Подробные показатели','Detailed indicators')),
   h('p',{class:'om-detail-lead'},t('Barcha ko‘rsatkichlar xalqaro taraqqiyot dasturlari mahallalarni tanlashda e’tibor beradigan yo‘nalishlar bo‘yicha guruhlangan: infratuzilmadagi bo‘shliqlar, iqlim va atrof-muhitga zaiflik, iqtisodiy sharoit.','Все показатели сгруппированы по направлениям, по которым международные программы развития отбирают махалли: пробелы инфраструктуры, климатическая и экологическая уязвимость, экономические условия.','All indicators are grouped by the themes international development programmes use to select mahallas: infrastructure gaps, climate and environmental vulnerability, and economic conditions.')),
   themeNav(),

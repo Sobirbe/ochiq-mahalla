@@ -25,8 +25,11 @@ const E=(tag,a,...kids)=>{const n=document.createElement(tag);for(const [k,v] of
 const still=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 // opts: {years, values, official (last official year), title, t(uz,ru,en), num(v,d), place}
 window.OMGrowth=function(o){
- const pts=o.years.map((y,i)=>[y,o.values[i]]).filter(p=>p[1]!=null&&isFinite(p[1]));
- if(pts.length<3)return null;
+ const pts=o.years.map((y,i)=>[y,o.values[i]]).filter(p=>Number.isFinite(p[1])&&p[1]>=0);
+ // Leading zeroes in administrative series have no usable growth baseline.
+ const start=pts.findIndex(([y,v])=>y<=o.official&&v>0);
+ if(start<0||pts.length-start<3)return null;
+ pts.splice(0,start);
  const t=o.t,num=o.num,W=640,H=200,PAD=22,n=pts.length,bw=(W-PAD)/n,max=Math.max(...pts.map(p=>p[1]))*1.04;
  const first=pts[0],off=pts.filter(p=>p[0]<=o.official).at(-1)||pts[0],last=pts.at(-1);
  const defs=S('defs',null,S('pattern',{id:'omgHatch',width:'6',height:'6',patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},S('rect',{width:'6',height:'6',fill:'#E7F0E4'}),S('line',{x1:'0',y1:'0',x2:'0',y2:'6',stroke:'#7FB08F','stroke-width':'3'})));
@@ -43,11 +46,11 @@ window.OMGrowth=function(o){
  const live=E('div',{class:'omg-now','aria-live':'polite'},year,val,tag,delta);
  const box=E('section',{class:'omg'},E('div',{class:'omg-head'},E('h2',null,o.title),play),
   E('div',{class:'omg-body'},E('div',{class:'omg-side'},E('div',{class:'omg-ballbox'},ball),live),E('div',{class:'omg-chart'},svg,slider)),
-  E('p',{class:'omg-note'},t(`${first[0]}–${o.official}: rasmiy ma’lumot; ${o.official+1}–${last[0]}: prognoz (shtrixlangan ustunlar).`,`${first[0]}–${o.official}: официальные данные; ${o.official+1}–${last[0]}: прогноз (заштрихованные столбцы).`,`${first[0]}–${o.official}: official data; ${o.official+1}–${last[0]}: projection (hatched bars).`)+(o.note?' '+o.note:'')));
+  E('p',{class:'omg-note'},(o.estimated?t(`${first[0]}–${o.official} baholari · ${o.official+1}–${last[0]} ssenariysi.`,`Оценки ${first[0]}–${o.official} · сценарий ${o.official+1}–${last[0]}.`,`Estimates ${first[0]}–${o.official} · scenario ${o.official+1}–${last[0]}.`):t(`${first[0]}–${o.official}: rasmiy ma’lumot; ${o.official+1}–${last[0]}: prognoz (shtrixlangan ustunlar).`,`${first[0]}–${o.official}: официальные данные; ${o.official+1}–${last[0]}: прогноз (заштрихованные столбцы).`,`${first[0]}–${o.official}: official data; ${o.official+1}–${last[0]}: projection (hatched bars).`))+(o.note?' '+o.note:'')));
  function show(k){
   bars.forEach((b,i)=>{const h=i<=k?+b.dataset.h:0;b.setAttribute('y',(H-h).toFixed(1));b.setAttribute('height',h.toFixed(1));b.classList.toggle('is-now',i===k)});
   const [y,v]=pts[k];year.textContent=String(y);val.textContent=num(v,0);
-  tag.textContent=y>o.official?t('prognoz','прогноз','projection'):t('rasmiy','официально','official');tag.className='omg-tag'+(y>o.official?' is-proj':'');
+  tag.textContent=y>o.official?t('prognoz','прогноз','projection'):o.estimated?t('baho','оценка','estimate'):t('rasmiy','официально','official');tag.className='omg-tag'+(y>o.official?' is-proj':'');
   const d=100*(v/first[1]-1);delta.textContent=k?((d>=0?'+':'')+num(d,1)+'% '+t(`${first[0]}-yildan`,`с ${first[0]} г.`,`since ${first[0]}`)):'';
   const r=v/max;ball.style.height=(28+132*r).toFixed(1)+'px';ball.style.width=(14+34*Math.sqrt(r)).toFixed(1)+'px';OMTower.paint(ball,y>o.official,false);
   slider.value=String(k)}

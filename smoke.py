@@ -292,3 +292,21 @@ print('guide page ok')
 _c = json.loads(Path('web/atlas/centres.json').read_text())
 assert len(_c['r']) == 14 and len(_c['d']) >= 200
 print('growth map centres ok')
+
+# Nationwide quality checks must agree with the generated passport and budget data.
+assert client.get('/sifat').status_code == 200
+quality = json.loads(Path('web/atlas/quality.json').read_text())
+assert quality["total"]["n"] == len(json.loads(Path('web/passport/ids.json').read_text()))
+assert quality["total"]["overlap"] == len(json.loads(Path('web/atlas/overlaps.json').read_text()))
+assert quality["total"]["matched"] + quality["total"]["unmatched"] == sum(
+    v["winners"] for v in _bc["districts"].values() if v["scope"] != "held")
+from prepare_budget import unique_winners
+example = {"official_id": "001", "amount": 10}
+assert unique_winners([example, dict(example)]) == [example]
+try:
+    unique_winners([example, dict(example, amount=20)])
+except ValueError:
+    pass
+else:
+    raise AssertionError("Conflicting awards must never be silently merged")
+print("National quality and budget reconciliation ok")

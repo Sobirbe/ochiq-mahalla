@@ -42,15 +42,15 @@ window.OMBudget={panel(E){
  if(L.m!=='verified_name'&&L.m!=='manually_verified'&&L.m!=='located'){const n=d.unassigned.filter(p=>p.q===L.title).length;
   return wrap(h('p',null,t(`Ochiq budjetdagi “${L.title}” mahallasi bilan mosligi hali tasdiqlanmagan`,`Соответствие махалле «${L.title}» в «Открытом бюджете» ещё не подтверждено`,`The match with “${L.title}” in Open Budget is not verified yet`)+(n?t(` (${n} ta g‘olib loyiha). Tekshirilgunicha summalar ko‘rsatilmaydi.`,` (${n} проектов-победителей). До проверки суммы не показываются.`,` (${n} winning projects). Amounts are not shown until it is checked.`):'.')),src)}
  const P=(d.projects[ID]||[]).slice().sort((a,b)=>b.y-a.y||b.s-a.s);
- if(!P.length)return wrap(h('p',{class:'om-bud-none'},h('strong',null,t(`${period}: g‘olib loyiha yo‘q.`,`${period}: проектов-победителей нет.`,`${period}: no winning project.`))),
-  h('p',{class:'om-fine'},t('G‘olib bo‘lmagan tashabbuslar ochiq e’lon qilinmaydi, shuning uchun mahalla ishtirok etgan-etmagani noma’lum. Bu mablag‘ olmagan degani, lekin talab yo‘q degani emas.','Не победившие инициативы не публикуются, поэтому неизвестно, участвовала ли махалля. Это значит, что средства не выделялись, но не означает отсутствия потребности.','Initiatives that did not win are not published, so it is unknown whether the mahalla took part. It means no funding was won, not that there is no need.')),
+ if(!P.length)return wrap(h('p',{class:'om-bud-none'},h('strong',null,period+' · '+t('G‘olib loyiha bilan ishonchli moslik topilmadi.','Надёжная связь с победившим проектом не установлена.','No winning project confidently matched.'))),
+  h('p',{class:'om-fine'},t('Bu mablag‘ ajratilmaganini yoki talab yo‘qligini anglatmaydi.','Это не доказывает отсутствие финансирования или потребности.','This does not establish zero funding or lack of need.')),
   h('p',null,h('a',{href:'https://new.openbudget.uz/uz/initiative-budget',target:'_blank',rel:'noopener'},t('Keyingi mavsumda tashabbus berish — Ochiq budjet portali','Подать инициативу в следующем сезоне — портал «Открытый бюджет»','Submit an initiative next season — Open Budget portal'))),src);
  // ---- figures for a mahalla with winning projects
  const sum=f=>P.reduce((a,p)=>a+(p[f]||0),0),grantN=P.filter(p=>p.grant!=null).length,grant=grantN?sum('grant'):null,paidN=P.filter(p=>p.paid!=null).length,paid=sum('paid');
  const by=k=>P.filter(p=>(p.status||'')===k).length,fin=by('FINISHED'),going=by('BUILDING_PROCESS')+by('DESIGNING_PROCESS')+by('NOT_STARTED'),unk=P.filter(p=>!p.status).length;
  const pop=r=>r&&r[11]?r[11][OY-2015]:null,me=pop(D.mahallas[ID]);
- const per=Object.entries(d.link).filter(([id,l])=>(l.m==='verified_name'||l.m==='manually_verified'||l.m==='located')&&D.mahallas[id]&&pop(D.mahallas[id])).map(([id])=>(d.projects[id]||[]).reduce((a,p)=>a+(p.grant||0),0)/pop(D.mahallas[id])).sort((a,b)=>a-b);
- const med=per.length?per[Math.floor(per.length/2)]:null,mine=me&&grant!=null?grant/me:null;
+ const per=Object.entries(d.link).filter(([id,l])=>['verified_name','manually_verified','located'].includes(l.m)&&D.mahallas[id]?.[14]===0&&pop(D.mahallas[id])>0&&d.projects[id]?.length&&d.projects[id].every(p=>p.grant!=null)).map(([id])=>d.projects[id].reduce((a,p)=>a+p.grant,0)/pop(D.mahallas[id])).sort((a,b)=>a-b);
+ const mid=Math.floor(per.length/2),med=per.length>=5?(per[mid]+per[per.length-1-mid])/2:null,mine=me>0&&grantN===P.length&&D.mahallas[ID][14]===0?grant/me:null;
  const stat=(v,l,s)=>h('div',{class:'om-stat'},h('strong',null,v),h('span',null,l),s?h('small',null,s):null);
  const last=P[0];
  const cats={};P.forEach(p=>{cats[p.cat]=(cats[p.cat]||0)+(p.grant||0)});
@@ -79,7 +79,7 @@ window.OMBudget={panel(E){
    stat(money(grant),t('g‘olib loyihalarga ajratilgan','выделено проектам-победителям','granted to winning projects'),t('jami, ','всего, ','total, ')+period+(grantN<P.length?t(` · ${P.length-grantN} ta loyiha summasi e’lon qilinmagan`,` · у ${P.length-grantN} проектов сумма не опубликована`,` · amount not published for ${P.length-grantN} projects`):'')),
    stat(num(P.length,0),t('ta g‘olib loyiha','проектов-победителей','winning projects'),t(`${fin} yakunlangan · ${going} jarayonda · ${unk} holati noma’lum`,`${fin} завершено · ${going} в работе · ${unk} статус неизвестен`,`${fin} completed · ${going} in progress · ${unk} status unknown`)),
    stat(paidN?money(paid):'—',t('g‘aznachilik orqali to‘langan','оплачено через казначейство','paid through the treasury'),t(`${paidN} / ${P.length} loyiha bo‘yicha to‘lov ma’lumoti bor`,`данные об оплате есть по ${paidN} из ${P.length}`,`payment records for ${paidN} of ${P.length} projects`)),
-   mine!=null?stat(money(mine),t('bir aholiga (jami davr uchun)','на жителя (за весь период)','per resident (whole period)'),med!=null?t(`tuman medianasi ${money(med)}; aholi ${OY}-yil`,`медиана района ${money(med)}; население ${OY} г.`,`district median ${money(med)}; population ${OY}`):''):null),
+   mine!=null?stat(money(mine),t('bir aholiga (jami davr uchun)','на жителя (за весь период)','per resident (whole period)'),med!=null?t(`tekshirilgan mablag‘ olgan mahallalar medianasi (n=${per.length}) ${money(med)}; aholi ${OY}-yil`,`медиана по проверенным получателям (n=${per.length}) ${money(med)}; население ${OY} г.`,`screened funded mahallas, median (n=${per.length}) ${money(med)}; population ${OY}`):''):null),
   h('p',null,t('Eng so‘nggi g‘olib loyiha: ','Последний проект-победитель: ','Latest winning project: '),h('strong',null,last.y+'-'+last.s+', '+pick(CATS[last.cat]||CATS.other)+', '+money(last.grant)),' — ',last.status?pick(ST[last.status]||[last.status,last.status,last.status]):last.det===false?t('holati hali yig‘ilmagan','статус ещё не собран','status not collected yet'):t('holati e’lon qilinmagan','статус не опубликован','status not published')),
   h('p',{class:'om-fine'},t('“Ajratilgan” — g‘olib loyihaga tasdiqlangan summa; “to‘langan” — g‘aznachilikdagi haqiqiy to‘lov. Ikkalasi bir xil emas.','«Выделено» — сумма, утверждённая проекту-победителю; «оплачено» — фактические платежи казначейства. Это разные величины.','“Granted” is the amount approved for a winning project; “paid” is the actual treasury payment. They are not the same.')),
   h('details',{class:'om-bud-more'},h('summary',null,t('Batafsil ko‘rish va tahlil qilish','Подробнее и анализ','Explore and analyse')),
@@ -90,3 +90,16 @@ window.OMBudget={panel(E){
   src);
 }};
 })();
+
+// A descriptive comparison among funded mahallas, never a project recommendation.
+window.OMPeer=function({h,t,num},r){
+ if(!r[15])return '';
+ const [n,a,b,f,g]=r[15];
+ return h('section',{class:'om-panel om-bud'},h('h2',null,t('O‘xshash mahallalar','Сопоставимые махалли','Similar funded mahallas')+' · '+n),
+  h('p',null,t('Mahalla va guruh medianasi','Махалля и медиана группы','This mahalla vs peer median')),
+  h('p',null,t('1 km piyoda yo‘l ichida maktabga yeta oladigan bolalar','Дети в пределах 1 км пешком от школы','Children within a 1 km walk of school'),' · ',num(a,1)+'% / '+num(b,1)+'%'),
+  h('p',null,t('Aholi jon boshiga jami ajratma','Все выделенные средства на жителя','Total awards per resident'),' · ',num(f,0)+' / '+num(g,0)+' UZS'),
+  h('small',null,t('Shu tumanda aholi soni va zichligi 0,5–2 baravar, kamida 5 ta boshqa mahalla. Barcha sohalar. Sababiy bog‘liqlikni ko‘rsatmaydi.',
+  'Не менее 5 других махаллей района с численностью и плотностью от 0,5 до 2 раз. Все отрасли. Причинная связь не установлена.',
+  'At least five other funded mahallas in this district with half to twice the population and density. Awards cover all sectors. This comparison cannot establish impact.')));
+};

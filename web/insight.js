@@ -429,8 +429,8 @@ function airNowBlock(el){
   const UG=t('mkg/m³','мкг/м³','µg/m³'),hhmm=s=>String(s||'').slice(11,16);
   const sel=h('select',{'aria-label':t('Viloyat markazi','Областной центр','Regional centre')},P.map((p,i)=>{const o=h('option',{value:i},M.regions[p.key]||p.key);if(i===k)o.selected=true;return o}));
   const out=h('span',{class:'om-air-nowval'});
-  const show=()=>{const p=P[+sel.value],x=p.pm25/15;
-   out.replaceChildren(h('strong',null,num(p.pm25,0)+' '+UG),' ',x>1?t(`— JSSTning sutkalik me’yoridan (15 mkg/m³) ${num(x,1)} baravar yuqori`,`— в ${num(x,1)} раза выше суточной нормы ВОЗ (15 мкг/м³)`,`— ${num(x,1)} times the WHO 24-hour guideline (15 µg/m³)`):t('— JSSTning sutkalik me’yori (15 mkg/m³) doirasida','— в пределах суточной нормы ВОЗ (15 мкг/м³)','— within the WHO 24-hour guideline (15 µg/m³)'),
+  const show=()=>{const p=P[+sel.value];
+   out.replaceChildren(h('strong',null,num(p.pm25,0)+' '+UG),' ',t('Soatlik hududiy prognoz (24 soatlik o‘rtacha emas)','Часовой прогноз по территории (не среднее за сутки)','Regional hourly forecast (not a 24-hour average)'),
     p.day_max!=null?h('small',null,t(`Keyingi 24 soatda eng yuqori: ${num(p.day_max,0)}`,`Максимум в ближайшие 24 часа: ${num(p.day_max,0)}`,`Highest in the next 24 hours: ${num(p.day_max,0)}`)):null)};
   sel.addEventListener('change',show);show();
   el.replaceChildren(h('p',{class:'om-air-nowhead'},h('span',{class:'om-air-dot','aria-hidden':'true'}),t(`Hozir (Toshkent vaqti bilan ${hhmm(j.time)})`,`Сейчас (${hhmm(j.time)} по Ташкенту)`,`Now (${hhmm(j.time)} Tashkent time)`)),
@@ -945,7 +945,7 @@ function tools(fn){const env={h,t,pick,num,loc,lang,M,NAMES,BYID,Q,chrome,setUrl
  Promise.all(need).then(()=>{env.P=window.OMPilot?window.OMPilot(env):null;(fn==='project'||fn==='shortlist'?window.OMTools(env):env.P)[fn]()})}
 // /imkoniyatlar: what a visitor can see here (features.js, lazy).
 function features(){lazy('/assets/features.js','OMFeatures').then(()=>window.OMFeatures({h,t,pick,lang,M,chrome}).render())}
-function render(){({guide,features,project:()=>tools('project'),shortlist:()=>tools('shortlist'),pilot:()=>tools('offer'),healthcheck:()=>tools('health'),about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions,data:renderData,news:renderNews,healthmap:renderHealthMap,schools:renderSchools})[PAGE]()}
+function render(){({quality:()=>lazy('/assets/quality.js','OMQuality').then(()=>OMQuality({h,t,num,lang,get,M,chrome,Q})).catch(()=>document.getElementById('app').replaceChildren(t('Yuklab bo‘lmadi','Ошибка загрузки','Could not load data'))),guide,features,project:()=>tools('project'),shortlist:()=>tools('shortlist'),pilot:()=>tools('offer'),healthcheck:()=>tools('health'),about:renderAbout,home:renderHome,warning:renderWarning,compare:renderCompare,method:renderMethod,kids:renderKids,district:renderDistrict,districts:renderDistricts,region:renderRegion,regions:renderRegions,data:renderData,news:renderNews,healthmap:renderHealthMap,schools:renderSchools})[PAGE]()}
 async function main(){
  for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}chrome();render()});
  const g=Q.get('group');if(g&&GROUPS.some(x=>x[0]===g))group=g;

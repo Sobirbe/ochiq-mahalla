@@ -53,6 +53,8 @@ RUN python prepare_health_check.py
 COPY research/openbudget research/openbudget
 COPY prepare_budget.py .
 RUN python prepare_budget.py
+COPY prepare_quality.py .
+RUN python prepare_quality.py
 COPY prepare_years.py .
 RUN python prepare_years.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.

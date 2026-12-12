@@ -296,6 +296,10 @@ def dataset_catalogue():
 def schools_page():
     return insight_page('schools', ('Maktablar: piyoda yetib borish · Ochiq Mahalla', '7–13 yoshli bolalarning maktabga piyoda yo‘li, mahalla hududidagi va yaqin atrofdagi maktablar, hududlar bo‘yicha.'))
 
+@app.get('/sifat')
+def quality_page():
+    return insight_page('quality', ('Ma’lumotlar sifati · Ochiq Mahalla', 'Hududlar bo‘yicha qamrov va tekshiruvlar'))
+
 @app.get('/yangiliklar')
 def news_page():
     return insight_page('news', ('Yangiliklar · Ochiq Mahalla', 'Ochiq Mahalla: ma’lumotlar yangilanishi, hisoblash usulidagi o‘zgarishlar va yangi imkoniyatlar.'))

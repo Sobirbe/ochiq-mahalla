@@ -111,6 +111,17 @@ def build(districts, winners, details, ex, mon, cw, polys, seasons, env, retriev
     return coverage
 
 
+def unique_winners(records):
+    """Only collapse identical awards. Conflicting identities need manual reconciliation."""
+    seen = {}
+    for row in records:
+        key = row["official_id"]
+        if not key or (key in seen and seen[key] != row):
+            raise ValueError(f"Missing or conflicting winning project ID: {key}")
+        seen[key] = row
+    return list(seen.values())
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for f in OUT.glob("*.json"):
@@ -122,7 +133,9 @@ def main():
     polys = [r for r in cw_rows if r["method"] == "polygon_without_ob_quarter"]
     status = load("openbudget_district_status.csv")
     if status and (SRC / "published" / "winners.csv.gz").exists():
-        winners = load_gz("winners.csv.gz")
+        raw = list(load_gz("winners.csv.gz"))
+        winners = unique_winners(raw)
+        meta["duplicate_rows"] = len(raw) - len(winners)
         details = {r["official_id"]: r for r in load_gz("projects.csv.gz")}
         ex = {r["official_id"]: r for r in load_gz("execution.csv.gz")}
         mon = defaultdict(list)
@@ -145,6 +158,11 @@ def main():
             if s.get("map_district_status", s["status"]) == "live":
                 live[s["om_district_code"]].append(s["ob_district_id"])
         coverage = build(live, winners, details, ex, mon, cw, polys, seasons, env, st["last_run"][:10], "live")
+        published = {d for districts in live.values() for d in districts}
+        expected = [p for p in winners if p["district_id"] in published]
+        if len(expected) != sum(c["winners"] for c in coverage.values()):
+            raise ValueError("Winner counts do not reconcile with published districts")
+        meta["known_grants"] = sum(num(p["granted_amount_uzs"]) or 0 for p in expected)
         for s in status:  # winners above the published envelope: shown with the district, with their size
             if s["om_district_code"] in coverage and s.get("envelope_over"):
                 over = coverage[s["om_district_code"]].setdefault("over", {})
