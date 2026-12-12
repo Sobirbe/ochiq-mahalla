@@ -57,7 +57,7 @@ years = json.loads((passport/'meta.json').read_text())['history'][0]['years']
 for code, group in groups.items():
     filename = code.replace('+', '_') + '.json'
     source = json.loads((passport/'d'/filename).read_text())['mahallas']
-    local, overview, series = [], {}, {}
+    local, overview, series, review = [], {}, {}, {}
     cov = coverage.get(code, {})
     for r in group:
         a = source[r[0]]
@@ -79,6 +79,10 @@ for code, group in groups.items():
             assert pair[2] and abs(100*(pair[3]/pair[2]-1)-values[5]) < .006, r[0]
         series[r[0]].append(pair)
         verified = r[13]
+        projects, known, amount = r[8]
+        comparable = verified and not r[12] and projects and projects == known and r[3]
+        review[r[0]] = dict(pop=r[3], clinic=r[7][1] if r[7] else None,
+                            per_person=amount/r[3] if comparable else None)
         overview[r[0]] = [nearest(r[0]) if not r[12] else None, r[8] if verified else None]
         local.append([*r[:3], values+[r[4], r[6][0] if r[6] else None], r[9][0] if verified else None, r[12]])
     q = refs[code] = [reference(r[3][j] for r in local if not r[5]) for j in range(10)]
@@ -93,7 +97,7 @@ for code, group in groups.items():
         sample = refs[f'{code}/{scales[r[0]]}']
         r.append([] if r[5] else [i for i, yes in enumerate(flags(r[3],sample,r[4])) if yes])
     rows.extend(local)
-    save(out/filename, dict(series=series, years=years, overview=overview, period=[cov.get("first"),cov.get("last")], rows=local, refs={k:v for k,v in refs.items() if k.split('/')[0]==code}, keys=keys, year=investment['year'], access=investment['access_date']))
+    save(out/filename, dict(review=review, funding_ref=reference(x["per_person"] for x in review.values()), series=series, years=years, overview=overview, period=[cov.get("first"),cov.get("last")], rows=local, refs={k:v for k,v in refs.items() if k.split('/')[0]==code}, keys=keys, year=investment['year'], access=investment['access_date']))
 save(atlas/'living.json', dict(rows=rows, refs={k:v for k,v in refs.items() if "/" not in k}, keys=keys, year=investment['year'], access=investment['access_date']))
 print('Districts, profiles and matches by rule',len(groups),len(rows),[sum(i in r[6] for r in rows) for i in range(5)])
 
