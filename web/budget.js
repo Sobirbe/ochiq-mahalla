@@ -17,7 +17,7 @@ const MON={NOT_STARTED:['boshlanmagan','не начат','not started'],STARTED:
 function load(code,rerender){if(loading)return;loading=true;
  fetch('/assets/atlas/budget/coverage.json').then(r=>r.json()).then(c=>{COV=c;if(!c.districts[code]||c.districts[code].scope==='held'){rerender();return}
   return fetch('/assets/atlas/budget/'+code+'.json').then(r=>r.json()).then(d=>{DATA[code]=d;rerender()})}).catch(()=>{COV={error:true};rerender()})}
-window.OMBudget={panel(E){
+window.OMBudget={sector:(render,args)=>render(args,COV,DATA,CATS,ST),panel(E){
  const {h,t,pick,num,lang,ID,CODE,D,OY,rerender}=E;
  if(!COV){load(CODE,rerender);return h('section',{class:'om-panel om-bud'},h('p',{class:'om-loading'},'…'))}
  const money=v=>v==null?'—':v>=1e12?num(v/1e12,2)+' '+t('trln so‘m','трлн сум','trn so‘m'):v>=1e9?num(v/1e9,2)+' '+t('mlrd so‘m','млрд сум','bn so‘m'):v>=1e6?num(v/1e6,1)+' '+t('mln so‘m','млн сум','mn so‘m'):num(v,0)+' '+t('so‘m','сум','so‘m');

@@ -136,6 +136,35 @@ window.OMLiving=(()=>{
   };
   return cards
  }
+ function sector({h,t,num,id,code,cat},COV,DATA,CATS,ST){
+  const cov=COV?.districts?.[code],d=DATA[code];
+  const box=h('div',{class:'lv-cell sector-projects'});
+  if(!COV||cov&&!d&&cov.scope!=='held'&&!COV.error)return null;
+  if(!d||!['live','pilot'].includes(cov.scope)||!['verified_name','manually_verified','located'].includes(d.link[id]?.m)){
+   box.append(t('Loyihalarni ishonchli solishtirib bo‘lmaydi.','Надёжное сопоставление проектов недоступно.','Reliable project matching unavailable.'));
+   return box
+  }
+  const projects=(d.projects[id]||[]).filter(p=>p.cat===cat).sort((a,b)=>b.y-a.y||b.s-a.s);
+  box.append(h('b',null,'Open Budget · '+t(...CATS[cat])+' · '+cov.first+'–'+cov.last));
+  if(!projects.length){
+   box.append(t('Bu yo‘nalishda bog‘langan g‘olib loyiha topilmadi. Boshqa mablag‘lar bo‘lishi mumkin.','Нет привязанных победителей в этой категории. Возможны другие источники.','No linked awards in this category. Other funding may exist.'));
+   return box
+  }
+  const questions={
+   schools:['Bu ishlar maktabgacha piyoda yo‘lni qisqartiradimi?','Сократят ли работы пеший путь до школы?','Would the work shorten the walk to school?'],
+   health:['Loyiha yaqinroq ambulatoriya xizmatini ta’minlaydimi?','Станет ли амбулаторная помощь ближе?','Would this bring outpatient care closer?'],
+   landscaping:['Loyiha o‘simlik kamaygan joylarni qamraydimi?','Охватывает ли проект места сокращения растительности?','Does the project cover areas where vegetation declined?']
+  };
+  box.append(h('b',null,t(...questions[cat])),h('small',null,t('Faqat soha mos. Natija tekshirilmagan.','Совпадает только отрасль. Эффект не проверен.','Sector match only. Impact is unverified.')));
+  for(const p of projects){
+   const status=ST[p.status]?t(...ST[p.status]):t('Holat noma’lum','Статус неизвестен','Status unknown');
+   const item=h('details',null,h('summary',null,p.y+' · '+(p.grant==null?t('Summa noma’lum','Сумма неизвестна','Amount unknown'):num(p.grant,0)+' '+t('so‘m','сум','UZS'))+' · '+status),
+    h('p',null,p.text||p.org||p.cat_o),h('a',{href:p.url,target:'_blank',rel:'noopener'},t('Rasmiy loyiha','Официальная карточка','Official project')+' № '+p.id));
+   box.append(item)
+  }
+  box.append(h('small',null,t('G‘oliblar ro‘yxati','Список победителей','Award list')+' · '+cov.retrieved+' · '+t('Ajratma va qayd etilgan holat. Amaldagi holatni tekshiring.','Указаны одобренные суммы и статус из записи. Проверьте текущий статус.','Approved amounts and recorded statuses. Verify current progress.')));
+  return box
+ }
  function assessment({h,t,num,lang},data,[id,,code,v,,excluded]){
   const root=h('section',{class:'lv-panel',id:'assessment'},h('h2',null,t('Mahalliy investitsiya ehtiyojlari','Потребности в местных инвестициях','Local investment assessment')));
   if(excluded){
@@ -164,23 +193,24 @@ window.OMLiving=(()=>{
      h('p',null,t('Jami son × piyoda yo‘li hisoblanganlar ulushi × ular orasida chegaradan uzoqdagilar ulushi. Kamida 80% uchun yo‘l zarur. Natija yaxlitlangan. Bu loyihadan foyda oluvchilar soni emas.','Общее число × доля с пешим маршрутом × доля за порогом среди них. Нужно покрытие от 80%. Результат округлён. Число будущих получателей услуг неизвестно.','Total × share with walking routes × share beyond the threshold among those routed. At least 80% route coverage is required. Counts are rounded. Actual beneficiaries depend on the proposed project.'))))
   }
   const rows=[];
-  function add(title,test,evidence,action){
+  function add(cat,title,test,evidence,action){
    const status=test==null?unknown:test?t('Tekshirish kerak','Проверить','Review locally'):t('Mezonga tushmadi','Условие не выполнено','Condition not met');
    rows.push([test,h('details',{class:'lv-actions',open:test===true},
-    h('summary',null,title+' · '+status),h('div',null,evidence),test&&h('p',null,action))])
+    h('summary',null,title+' · '+status),h('div',null,evidence),test&&h('p',null,action),
+    cat&&window.OMBudget?.sector?.(sector,{h,t,num,id,code,cat}))])
   }
-  add(t('Maktab','Школа','School access'),school==null?null:school<50,
+  add('schools',t('Maktab','Школа','School access'),school==null?null:school<50,
    t('1 km piyoda masofadagi 7–13 yoshli bolalar','Дети 7–13 лет в пределах 1 км пешком','Children aged 7–13 within a 1 km walk')+' · '+pct(school)+' · '+data.access+
    ' · '+t('Aholi o‘zgarishi','Изменение населения','Population change')+' '+(data.year-5)+'–'+data.year+' · '+pct(growth),
    t('Yangi maktab taklifidan oldin yo‘llar, xavfsiz o‘tish joylari va bo‘sh o‘rinlarni tekshiring.','До предложения новой школы проверьте маршруты, переходы и свободные места.','Check walking routes, crossings and available seats before proposing a new school.'));
-  add(t('O‘simlik qoplami','Растительный покров','Vegetation cover'),green==null?null:green<0,
+  add('landscaping',t('O‘simlik qoplami','Растительный покров','Vegetation cover'),green==null?null:green<0,
    'Sentinel-2 · 2019–20 → 2024–26 · '+(green==null?'—':num(green,2)+t(' foiz bandi',' п.п.',' pp'))+
    ' · '+t('Binolar maydoni prognozi','Прогноз изменения площади застройки','Projected footprint change')+' 2020–25 · '+pct(built),
    t('Ekinlar va sug‘orishdagi o‘zgarishlarni aniqlang. Maktab yo‘llarida soya yetarlimi?','Проверьте изменения посевов и полива. Достаточно ли тени по пути в школу?','Check for changes in crops and irrigation. Is there enough shade on school routes?'));
-  add(t('Ambulatoriya','Амбулатория','Outpatient access'),clinic==null?null:clinic<50,
+  add('health',t('Ambulatoriya','Амбулатория','Outpatient access'),clinic==null?null:clinic<50,
    t('Yo‘li hisoblangan aholidan 30 daqiqada piyoda yetadiganlar','Доля жителей с рассчитанным маршрутом в пределах 30 минут пешком','Residents within a 30-minute walk among those with modelled routes')+' · '+pct(clinic),
    t('Qabul vaqti, yo‘llar va xaritada yo‘q punktlarni tekshiring.','Проверьте часы приёма, маршруты и отсутствующие на карте пункты.','Verify opening hours, walking routes and facilities missing from the map.'));
-  add(t('Tashabbusli budjet','Инициативный бюджет','Participatory budget'),fund==null||median==null?null:fund<median,
+  add(null,t('Tashabbusli budjet','Инициативный бюджет','Participatory budget'),fund==null||median==null?null:fund<median,
    [data.period.filter(Boolean).join('–'),fund==null?(!award?unknown:!award[0]?t('Mos loyiha topilmadi','Нет привязанных проектов','No linked awards'):unknown):
     t('Jon boshiga tasdiqlangan','Одобрено на жителя','Approved per resident')+' '+money(fund),
     t('Tuman medianasi','Медиана района','District median')+' '+(median==null?'—':money(median))+' (n='+n+')'].filter(Boolean).join(' · '),
