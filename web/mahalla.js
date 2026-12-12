@@ -161,17 +161,37 @@ const loadAir=()=>AIRP||(AIRP=Promise.all([fetch('/assets/atlas/air.json').then(
 // Header tile: this mahalla's PM2.5 next to population, so a first visit sees it without opening a tab:
 // the current value at the mahalla centre (CAMS forecast via /api/air-now, ~45 km) and the annual satellite mean.
 const UGU=()=>t('mkg/m³','мкг/м³','µg/m³');
-function geomReady(){return new Promise(ok=>{const tick=()=>geometry?ok(geometry):setTimeout(tick,300);tick()})}
-function airFact(fact){const slot=h('div',{class:'om-facts-row om-air-fact'}),nowEl=h('div',{class:'om-air-nowfact',role:'status','aria-live':'polite'});
- loadAir().then(()=>{const rec=AIRM&&AIRM[ID];if(AIR.error||!rec)return slot.remove();const v=rec[0][rec[0].length-1],yr=AIR.years[AIR.years.length-1];
-  slot.replaceChildren(fact(t(`Havodagi PM2.5 miqdori, ${yr}-yil o‘rtachasi`,`PM2.5 в воздухе, среднее за ${yr} г.`,`PM2.5 in the air, ${yr} average`),num(v,1)+' '+UGU(),t(`JSST me’yoridan ${num(v/AIR.who,0)} baravar yuqori · sun’iy yo‘ldosh bahosi`,`в ${num(v/AIR.who,0)} раз выше нормы ВОЗ · спутниковая оценка`,`${num(v/AIR.who,0)} times the WHO guideline · satellite estimate`)),
-   nowEl,h('a',{class:'om-air-more',href:'#tab=hazard',onclick:e=>{e.preventDefault();tab='hazard';render();document.querySelector('.om-tabs')?.scrollIntoView({behavior:'smooth'})}},'2015–2024 →'))});
- geomReady().then(g=>{const c=centre(g.geometry);if(!c)return;return fetch(`/api/air-now?lat=${c[1].toFixed(2)}&lon=${c[0].toFixed(2)}`).then(r=>r.json())}).then(j=>{
-  const p=j&&j.places&&j.places[0];if(!p||p.pm25==null)return;
-  nowEl.replaceChildren(h('p',{class:'om-air-nowhead'},h('span',{class:'om-air-dot','aria-hidden':'true'}),t(`Hozir (${String(j.time).slice(11,16)}): `,`Сейчас (${String(j.time).slice(11,16)}): `,`Now (${String(j.time).slice(11,16)}): `),h('strong',null,num(p.pm25,0)+' '+UGU()),
-   ' · '+t('Soatlik hududiy prognoz (24 soatlik o‘rtacha emas)','Часовой прогноз по территории (не среднее за сутки)','Regional hourly forecast (not a 24-hour average)')),
-   h('small',null,t('CAMS prognozi, ~45 km katak; har 30 daqiqada yangilanadi','прогноз CAMS, ячейка ~45 км; обновляется каждые 30 минут','CAMS forecast, ~45 km grid; refreshed every 30 minutes')))}).catch(()=>{});
- return slot}
+let airTimer;
+function airFact(fact){
+ clearTimeout(airTimer);
+ const label=t('Havodagi PM2.5','PM2.5 в воздухе','PM2.5 in the air');
+ const slot=h('div',{class:'om-air-fact',role:'status','aria-live':'polite'},fact(label,'…'));
+ const historyLink=h('a',{href:'#tab=hazard',onclick:e=>{e.preventDefault();tab='hazard';history.replaceState(null,'','#tab=hazard');render();document.querySelector('.om-body')?.scrollIntoView()}},t('Yillik o‘rtacha →','Средние за год →','Annual averages →'));
+ const refresh=async(tries=0)=>{
+  if(!slot.isConnected)return;
+  if(!geometry&&tries<40){airTimer=setTimeout(()=>refresh(tries+1),300);return}
+  let card,delay=1800000;
+  try{
+   const c=centre(geometry.geometry);
+   const r=await fetch(`/api/air-now?lat=${c[1].toFixed(2)}&lon=${c[0].toFixed(2)}`,{cache:'no-cache'});
+   const j=await r.json(),p=j.places?.[0],time=p?.time||j.time;
+   if(!r.ok||!Number.isFinite(p?.pm25)||p.pm25<0||!time)throw Error();
+   const hour=time.slice(11,16),stale=j.stale||time.slice(0,13)!==new Date(Date.now()+18000000).toISOString().slice(0,13);
+   const title=stale?t('Oxirgi','Последнее','Last available'):t('Hozir','Сейчас','Now');
+   if(stale)delay=300000;
+   card=fact(label,h('span',null,title+' ('+(stale?time.slice(0,10)+' ':'')+hour+'): ',h('b',null,num(p.pm25,0)+' '+UGU())),
+    t('CAMS soatlik hududiy prognozi · ~45 km','Почасовой прогноз CAMS по территории · ~45 км','CAMS regional hourly forecast · ~45 km'));
+  }catch{
+   delay=60000;
+   card=fact(label,'—',t('Hozirgi prognoz mavjud emas','Текущий прогноз недоступен','Current forecast unavailable'));
+  }
+  if(!slot.isConnected)return;
+  card.append(historyLink);slot.replaceChildren(card);
+  airTimer=setTimeout(()=>refresh(),delay)
+ };
+ airTimer=setTimeout(()=>refresh(),0);
+ return slot
+}
 // Parent territory's foreign trade (SIAT 2360/2361) from the lazy module trade.js.
 function tradeCard(){const slot=h('div');
  const go=()=>slot.replaceWith(OMTrade.card({h,t,lang,key:CODE}));
