@@ -6,6 +6,8 @@ function labels(t){return {
  OShP:t('Oilaviy shifokor punkti','Пункт семейного врача','Family doctor post'),
  OP:t('Oilaviy poliklinika','Семейная поликлиника','Family polyclinic'),
  MTP:t('Mahalla tibbiyot punkti','Медпункт махалли','Mahalla medical post'),
+ outpatient:t('Ambulatoriya','Амбулатория','Outpatient site'),
+ clinic:t('Klinika','Клиника','Clinic'),
  hospital:t('Shifoxona','Больница','Hospital'),
  other:t('Boshqa nuqtalar','Другие объекты','Other mapped sites'),
  QVP:t('Eski QVP nomi','Старое название СВП','Legacy QVP name'),
@@ -32,7 +34,7 @@ window.OMCare=async({h,t,lang,get,M,Q,norm,NAMES})=>{
  previous?.remove();
  const names=new Map(NAMES.map(([id,n,d])=>[id,[n,d]])),D=M.districts,R=M.regions;
  const region=d=>R[D[d]?.[1]],loc=r=>names.get(r[5])||[],lab=labels(t),kind=r=>lab[r[2]]?r[2]:'other';
- const colors={OShP:'#00675c',OP:'#20549e',MTP:'#69368d',hospital:'#992349',other:'#455969',QVP:'#725526',TTB:'#744535'};
+ const colors={outpatient:'#125c55',clinic:'#2d5183',OShP:'#00675c',OP:'#20549e',MTP:'#69368d',hospital:'#992349',other:'#455969',QVP:'#725526',TTB:'#744535'};
  const all=t('Barcha hududlar','Все регионы','All regions'),any=t('Barcha tumanlar','Все районы','All districts');
  const opt=(v,s)=>h('option',{value:v},s),reg=h('select',{'aria-label':all},opt('',all),Object.keys(R).sort().map(k=>opt(k,R[k]))),dist=h('select',{'aria-label':any});
  const query=t('Mahalla yoki muassasa','Махалля или учреждение','Mahalla or facility');

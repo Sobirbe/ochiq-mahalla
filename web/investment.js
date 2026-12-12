@@ -24,7 +24,8 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  const growth=t('Aholi o‘sishi','Рост населения','Population growth'),gap=t('Chegaradan uzoqda','За порогом','Beyond threshold');
  const order=select('order',[['count',gap+' · '+t('soni','число','count')],['share',gap+' · %'],['growth',growth],['population',t('Aholi','Население','Population')],['review',t('Baholanmaganlar','Без оценки','Unassessed only')]]);
  const query=h('input',{type:'search',value:Q.get('q')||'',placeholder:t('Mahalla nomi','Название махалли','Mahalla name')});
- const funding=select('funding',[['all',all],['linked',t('G‘olib loyiha bor','Есть проект-победитель','Has linked winner')],['unknown',t('Mos loyiha topilmadi','Нет привязанных проектов','No linked winner')]]);
+ const pending=t('Moslik tasdiqlanmagan','Привязка не подтверждена','Match unverified');
+ const funding=select('funding',[['all',all],['linked',t('G‘olib loyiha bor','Есть проект-победитель','Has linked winner')],['unknown',t('Mos loyiha topilmadi','Нет привязанных проектов','No linked winner')],['pending',pending]]);
  const scenario=select('reach',[['25','25%'],['50','50%'],['75','75%'],['100','100%']]);
  const panel=h('div'),meta=h('div'),notice=h('p',{class:'om-note'}),summary=h('div',{class:'inv-summary'}),results=h('div');
  const integer=v=>v==null?'—':num(v,0),pct=v=>v==null?'—':num(v,1)+'%';
@@ -57,7 +58,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   if(region.value)params.set('region',region.value);if(dist.value)params.set('district',dist.value);if(q)params.set('q',query.value);
   if(focus&&dist.value===focus[2])params.set('m',focus[0]);
   history.replaceState(null,'','?'+params);
-  const pool=rows.filter(r=>(funding.value==='all'||Boolean(r[clinic?10:9][0])===(funding.value==='linked'))&&(!region.value||district(r)[1]===region.value)&&(!dist.value||r[2]===dist.value)&&(!q||norm(r[1]).includes(q))).map(r=>{
+  const pool=rows.filter(r=>(funding.value==='all'||funding.value===(!r[13]?'pending':r[clinic?10:9][0]?'linked':'unknown'))&&(!region.value||district(r)[1]===region.value)&&(!dist.value||r[2]===dist.value)&&(!q||norm(r[1]).includes(q))).map(r=>{
    const access=r[clinic?7:6]?.[limit.selectedIndex],share=access==null?null:100-access;
    return {r,share,count:share==null?null:Math.round(share*(clinic?r[3]:r[5])/100)}
   });
@@ -77,8 +78,8 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
     count==null?h('p',null,r[12]===1?t('Chegaralar kesishadi','Пересечение границ','Boundary overlap'):r[12]===2?t('Birlashgan mahalla','Объединённая махалля','Merger predecessor'):t('Baholash uchun ma’lumot yetarli emas','Недостаточно данных','Insufficient data for this service')):
     h('div',{class:'inv-grid'},line(gap,'≈ '+integer(count)+' · '+pct(share)),line(t('Faraziy qamrov','Сценарий охвата','Scenario reach'),'≈ '+integer(Math.round(count*factor))),line(t('Aholi','Население','Population')+' '+data.year,integer(pop)),line((data.year-5)+'–'+data.year+' · '+growth,pct(change))),
     count==null?null:h('meter',{min:0,max:100,value:share,'aria-label':gap}),
-    h('p',null,t('Sohaga ajratilgan','По сектору','Sector awards'),' · ',award(r[clinic?10:9])),
-    h('small',null,t('Barcha sohalar','Все отрасли','All sectors'),' · ',award(r[8]),' · ',t('summa ma’lum / jami loyihalar','с известной суммой / всего','known amounts / projects')),
+    h('p',null,t('Sohaga ajratilgan','По сектору','Sector awards'),' · ',r[13]?award(r[clinic?10:9]):pending),
+    h('small',null,t('Barcha sohalar','Все отрасли','All sectors'),' · ',r[13]?award(r[8]):pending,' · ',t('summa ma’lum / jami loyihalar','с известной суммой / всего','known amounts / projects')),
     h('details',null,h('summary',null,t('Iqlimni tekshirish','Проверка климата','Climate checks')),
       h('p',null,t('2025-yilda ≥35°C kunlar','Дней ≥35°C в 2025 г.','Days ≥35°C in 2025'),' · ',integer(heat)),
       h('p',null,t('Ikki suv toshqini modeli kesishgan hududdagi aholi','Население в зоне совпадения двух моделей затопления','Population in overlapping flood models'),' · ',integer(flood)),

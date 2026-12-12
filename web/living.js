@@ -62,9 +62,34 @@ window.OMLiving=(()=>{
   }
   return {panel,title,rules}
  }
+ function glance({h,t,num,lang,ID},data,r){
+  const [site,budget]=data.overview[ID],walk=r[3][9];
+  const tile=(name,value,detail,href)=>h('a',{class:'lv-cell',href},h('b',null,name+' →'),h('strong',null,value),h('small',null,detail));
+  const na=t('Yetarli ma’lumot yo‘q','Недостаточно данных','Insufficient data');
+  const period=data.period.filter(Boolean).join('–');
+  const amount=budget?.[2];
+  const cards=h('section',{class:'lv-grid lv-glance'},
+   tile(t('Maktabga piyoda','Пешком до школы','School access'),walk==null?'—':num(walk,1)+'%',
+    walk==null?na:t('7–13 yosh · 1 km ichida','7–13 лет · в пределах 1 км','Ages 7–13 within 1 km on foot')+' · '+data.access,'#tab=schools'),
+   tile(t('Eng yaqin ambulatoriya','Ближайшая амбулатория','Nearest mapped outpatient site'),site?'≈ '+num(site[1],2)+' km':'—',
+    site?[site[2],t('Markazdan to‘g‘ri chiziqda · xarita to‘liq emas','По прямой от центра · карта неполная','Straight line from centre · incomplete map')].filter(Boolean).join(' · '):na,
+    '/tibbiyot?lang='+lang+'&m='+ID+(site?'&site='+encodeURIComponent(site[0]):'')),
+   tile(t('Tashabbusli budjet','Инициативный бюджет','Participatory budget'),amount==null?'—':num(amount,0)+' '+t('so‘m','сум','UZS'),
+    !budget?t('Moslik tasdiqlanmagan','Привязка не подтверждена','Match unverified'):period+' · '+(!budget[0]?t('Mos loyiha topilmadi','Нет привязанных проектов','No linked award'):
+    t('Summasi ma’lum ajratmalar','Решения с известной суммой','Approvals with known amounts')+' '+budget[1]+'/'+budget[0]),'#omBudH'));
+  cards.firstChild.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+   e.preventDefault();document.querySelector('.om-tabcards a[href="#tab=schools"]')?.click();
+   document.querySelector('.om-body')?.scrollIntoView()
+  };
+  return cards
+ }
  function mount(opts){
   const {h,t,get,CODE,ID,lang}=opts,el=h('div',null);
-  load(get,CODE).then(data=>el.replaceChildren(view(opts,data).panel(data.rows.find(r=>r[0]===ID)))).catch(()=>el.replaceChildren(h('a',{href:'/muhit?lang='+lang+'&m='+ID},t('Yashash muhiti','Среда проживания','Living environment'))));
+  load(get,CODE).then(data=>{
+   const row=data.rows.find(r=>r[0]===ID);
+   el.replaceChildren(glance(opts,data,row),view(opts,data).panel(row))
+  }).catch(()=>el.replaceChildren(h('a',{href:'/muhit?lang='+lang+'&m='+ID},t('Yashash muhiti','Среда проживания','Living environment'))));
   return el
  }
  async function page(opts){

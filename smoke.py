@@ -377,3 +377,25 @@ grid = client.get('/assets/grid/meta.json').get_json()
 assert 37e6 < grid['total'] < 38e6
 assert all((Path('web/grid')/(k+'.bin')).stat().st_size == 28800 for k in grid['tiles'])
 assert client.get('/assets/grid/58_38.bin').status_code == 200
+
+# The passport and simulator share the same outpatient categories.
+clinic_points = client.get('/assets/atlas/outpatient.json').get_json()
+clinic_ids = {r[3] for r in clinic_points}
+assert clinic_ids == {s[0] for s in _sites if s[5] and s[2] in
+                      ('outpatient','clinic','OP','OShP','MTP','MKTP','QOP','FAP')}
+overview_ids = set()
+for file in Path('web/atlas/living').glob('*.json'):
+    district = json.loads(file.read_text())
+    code = district['rows'][0][2]
+    records = Path('web/atlas/budget') / (code+'.json')
+    links = json.loads(records.read_text())['link'] if records.exists() else {}
+    for row in district['rows']:
+        mid = row[0]
+        site, award = district['overview'][mid]
+        assert mid not in overview_ids
+        overview_ids.add(mid)
+        assert not site or (site[0] in clinic_ids and site[1] >= 0 and not row[5])
+        if links.get(mid, {}).get('m') not in ('verified_name','manually_verified','located'):
+            assert award is None and row[4] is None and 3 not in row[6]
+assert overview_ids == set(ids)
+print('Profile summaries, outpatient categories and unresolved awards passed')
