@@ -539,6 +539,10 @@ def guide_page():
 def project_page():
     return insight_page('project')
 
+@app.get('/muhit')
+def living_page():
+    return insight_page('living', ('Yashash muhiti · Ochiq Mahalla', 'Mahallalarda yozgi issiqlik, o‘simlik qoplami va xizmatlarni solishtiring.'))
+
 @app.get('/investitsiya')
 def investment_page():
     return insight_page('investment', ('Investitsiya ustuvorliklari · Ochiq Mahalla', 'Aholi, xizmatlarga piyoda yetish va tashabbusli budjet ajratmalari.'))
@@ -596,7 +600,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/investitsiya', '/saralash', '/loyiham', '/hamkorlik', '/tibbiyot-tekshiruv', '/imkoniyatlar', '/qollanma', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/muhit', '/investitsiya', '/saralash', '/loyiham', '/hamkorlik', '/tibbiyot-tekshiruv', '/imkoniyatlar', '/qollanma', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]

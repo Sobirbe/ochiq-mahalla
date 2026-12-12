@@ -124,7 +124,7 @@ core = json.loads(Path('web/atlas/core.json').read_text())
 lo = json.loads(Path('web/atlas/shapes_lo.json').read_text())
 assert core['ids'] == lo['ids'] == atlas_values['ids']
 assert json.loads(Path('web/atlas/l/ind_ghsl_population_2025.json').read_text()) == atlas_values['ind'][0]
-assert len(list(Path('web/atlas/l').glob('*.json'))) == 47  # 37 layers + 5 routing-check states + 2 school-route layers + health map + 2 air-quality layers
+assert len(list(Path('web/atlas/l').glob('*.json'))) == 49  # 2 district screens + 37 layers + 5 routing-check states + 2 school-route layers + health map + 2 air-quality layers
 # District profiles: official SIAT series for every district, plus the index page.
 districts = json.loads(Path('web/atlas/districts.json').read_text())
 assert set(districts['districts']) == set(meta['districts']) and len(districts['regions']) == 14
@@ -357,3 +357,17 @@ with patch.object(_weather_module, '_weather', return_value=dict(temperature=0, 
 with patch.object(_weather_module, '_weather', side_effect=TimeoutError):
     assert client.get('/api/weather?lat=37.93&lon=67.69').status_code == 503
 print('Weather passed')
+
+assert b'data-page="living"' in client.get('/muhit').data
+living = client.get('/assets/atlas/living.json').get_json()
+assert len(living['rows']) == len({r[0] for r in living['rows']}) >= 9000
+for r in living['rows']:
+    assert len(r[3]) == 10 and (not r[5] or not r[6])
+    assert len(living['refs'][r[2]]) == 10
+    if 3 in r[6]:
+        assert r[4] == 0 and r[3][9] < living['refs'][r[2]][9][1]
+for key, rule in [('heat_green', 0), ('growth_walk', 2)]:
+    values = client.get('/assets/atlas/l/' + key + '.json').get_json()
+    ids = client.get('/assets/atlas/core.json').get_json()['ids']
+    assert set(values) == {None, 0, 100} and len(ids) == len(values)
+    assert {i for i, v in zip(ids, values) if v == 100} == {r[0] for r in living['rows'] if rule in r[6]}

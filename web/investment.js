@@ -81,7 +81,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
     h('details',null,h('summary',null,t('Iqlimni tekshirish','Проверка климата','Climate checks')),
       h('p',null,t('2025-yilda ≥35°C kunlar','Дней ≥35°C в 2025 г.','Days ≥35°C in 2025'),' · ',integer(heat)),
       h('p',null,t('Ikki suv toshqini modeli kesishgan hududdagi aholi','Население в зоне совпадения двух моделей затопления','Population in overlapping flood models'),' · ',integer(flood)),
-      h('a',{href:'/mahalla/'+id+'?lang='+lang+'#tab=climate'},t('Batafsil','Подробнее','Details'))));
+      h('a',{href:'/muhit?m='+id+'&lang='+lang},t('Yashash muhiti va tuman medianasi','Среда и медиана района','Environment and district medians'))));
   }
   const selected=pool.find(x=>x.r===focus&&(order.value!=='review'||x.count==null));
   panel.replaceChildren(...(selected?[card(selected,true)]:[]));
