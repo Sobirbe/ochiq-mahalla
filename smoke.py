@@ -409,3 +409,21 @@ for point in _sites:
     if issue and issue['state']=='merged':
         assert len(issue['candidates']) == 1 and issue['url'] and point[5]
 print('Facility geography checks passed')
+
+from research.openbudget.validate_release import index
+_probe = dict(official_id='test-id', granted_amount_uzs='4200')
+assert len(index([_probe, _probe], 'winners')) == 1
+for amount in ('4300', '-1', 'NaN', 'Infinity'):
+    try:
+        index([_probe, dict(_probe, granted_amount_uzs=amount)], 'winners')
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Unsafe award accepted')
+if quality.get('checks'):
+    checks = quality['checks']
+    assert checks['winners'] == quality['total']['matched'] + quality['total']['unmatched']
+    assert checks['awards'] == _awards['date'] <= checks['collected']
+    assert checks['details'] <= checks['collected']
+    assert 0 <= checks['projects'] <= checks['winners']
+print('Open Budget release checks passed')

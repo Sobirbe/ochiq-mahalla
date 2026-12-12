@@ -11,6 +11,7 @@ the district is kept in "unassigned" with the reason, so district figures still 
 missing values stay null. Nothing is invented: no coordinates, shares or statuses beyond the official fields.
 """
 import csv
+from research.openbudget.validate_release import snapshot, stamp
 import json
 from collections import defaultdict, Counter
 from pathlib import Path
@@ -71,7 +72,7 @@ def record(p, d, e, m):
     """One project for the site: official list fields, plus detail/execution/monitoring when collected (None otherwise)."""
     last = m[-1] if m else None
     return {"id": p["official_id"], "y": int(p["year"]), "s": int(p["season"]), "cat": cat_of(d.get("category_id"), p["category"]), "cat_o": p["category"],
-            "text": p["description"], "votes": num(p["vote_count"]), "req": num(p["requested_amount_uzs"]), "grant": num(p["granted_amount_uzs"]) or None,  # a winner listed with 0 granted: amount not published, not zero
+            "text": p["description"], "votes": num(p["vote_count"]), "req": max(0,num(p["requested_amount_uzs"]) or 0) or None, "grant": num(p["granted_amount_uzs"]) or None,  # a winner listed with 0 granted: amount not published, not zero
             "status": d.get("project_status") or None, "det": bool(d), "deputy": p["deputy_project"] == "True", "partner": p["is_partnership"] == "True",
             "contract": num(e.get("contract_sum_uzs")), "paid": num(e.get("treasury_paid_uzs")), "payments": num(e.get("payments_sum_uzs")),
             "last_pay": e.get("last_payment_date") or None, "in_use": e.get("date_put_into_use") or None, "chron": bool(e.get("invest_object_id")),
@@ -146,10 +147,11 @@ def main():
         raw = list(load_gz("winners.csv.gz"))
         winners = unique_winners(raw)
         meta["duplicate_rows"] = len(raw) - len(winners)
-        details = {r["official_id"]: r for r in load_gz("projects.csv.gz")}
-        ex = {r["official_id"]: r for r in load_gz("execution.csv.gz")}
+        validated = snapshot(SRC / 'published', True)
+        details = {r["official_id"]: r for r in validated['projects'].values()}
+        ex = {r["official_id"]: r for r in validated["execution"].values()}
         mon = defaultdict(list)
-        for r in load_gz("monitoring.csv.gz"):
+        for r in validated["monitoring"].values():
             mon[r["official_id"]].append(r)
         # The pilot (same portal, collected first) fills details the national collector has not reached yet.
         for r in load("pilot/projects.csv"):
@@ -163,11 +165,16 @@ def main():
         ep = SRC / "published/envelope.json"
         env = json.loads(ep.read_text())["districts"] if ep.exists() else {}
         st = json.loads((SRC / "published/status.json").read_text())
+        award_date = min(stamp(p['retrieved_at']) for p in winners).date().isoformat()
+        detail_date = max(stamp(p['retrieved_at']) for p in validated['projects'].values()).date().isoformat()
+        meta['checks'] = dict(awards=award_date, details=detail_date, collected=st['last_run'][:10],
+                              errors=st.get('errors'), missing=st.get('not_found'),
+                              projects=len(validated['projects']), winners=len(winners))
         live = defaultdict(list)
         for s in status:
             if s.get("map_district_status", s["status"]) == "live":
                 live[s["om_district_code"]].append(s["ob_district_id"])
-        coverage = build(live, winners, details, ex, mon, cw, polys, seasons, env, st["last_run"][:10], "live")
+        coverage = build(live, winners, details, ex, mon, cw, polys, seasons, env, award_date, "live")
         published = {d for districts in live.values() for d in districts}
         expected = [p for p in winners if p["district_id"] in published]
         if len(expected) != sum(c["winners"] for c in coverage.values()):
