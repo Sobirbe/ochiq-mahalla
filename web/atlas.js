@@ -104,6 +104,14 @@ function buildLayers(){
   ['growth_walk',['Aholi o‘sishi va maktabga uzoq yo‘l','Рост населения и дальний путь в школу','Growth and limited school access'],['Tuman: 5 yillik o‘sish > 0 va > P75, 1 km qamrov < P25','Район: рост за 5 лет > 0 и > P75, охват 1 км < P25','District five-year growth > 0 and > P75, school access within 1 km < P25'],String(OY)]
  ])L.push({id,group:'warning',label,source,period,unit:'%',kind:'experimental',ramp:'orange',agg:'mean',fixedBreaks:[1,25,50,75],
   binary:[['Mos emas','Нет совпадения','No match'],['Mos','Совпадение','Matches both']],localScreen:true,load:async function(){this.values=await file(id)}});
+ for(const veg of [true,false]){
+  const id=veg?'green_periods':'built_periods';
+  L.push({id,group:veg?'env':'demo',glossary:veg?'vegetation_change':'ghsl_built_change',
+   label:veg?['Yozgi o‘simlik qoplami','Летний растительный покров','Summer vegetation cover']:['Binolar maydoni · model','Площадь застройки · модель','Building footprint · model'],
+   years:veg?['2019–20','2024–26']:[2020,2025],unit:veg?'%':'m2',changePct:!veg,agg:veg?'median':'sum',kind:veg?'satellite':'model',ramp:veg?'green':'blue',
+   source:veg?'Sentinel-2 · NDVI ≥ 0.30':t('GHSL · 2025 prognozi','GHSL · прогноз на 2025','GHSL · 2025 projection'),
+   load:async function(){this.series=await get('/assets/atlas/'+id+'.json')}});
+ }
  const cnt=V.flags.map(f=>{let c=0;for(let b=0;b<5;b++)if(f&(1<<b))c++;return c});
  L.push({id:'signals',group:'warning',label:['Ogohlantirish signallari soni','Число сигналов скрининга','Screening signals'],unit:'n',ramp:'orange',kind:'experimental',values:cnt,period:'2021–2025',source:'ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2',agg:'mean',fixedBreaks:[1,2,3,4]});
  M.signals.forEach((sg,b)=>L.push({id:'sig_'+sg.key,group:'warning',label:sg.label,unit:'%',ramp:'orange',kind:'experimental',values:V.flags.map(f=>f&(1<<b)?100:0),period:'2021–2025',source:sg.note||'',agg:'mean',fixedBreaks:[1,25,50,75],flag:b}));
@@ -115,19 +123,20 @@ const median=a=>{if(!a.length)return null;a.sort((x,y)=>x-y);const m=a.length>>1
 function regionOf(i){return M.districts[V.dist[i]][1]}
 function groupOf(i){return level==='mahalla'?i:level==='tuman'?V.dist[i]:regionOf(i)}
 function rawAt(lay,yi){return lay.series?lay.series[yi]:lay.values}
+const coverLayer=l=>['green_periods','sentinel_vegetation_fraction','vegetation_change','vegetation_change_fine'].includes(l.id);
 function aggregate(lay,yi){
  if(lay.official){const n=V.ids.length;if(level==='mahalla'||!lay.tv)return new Array(n).fill(null);const m=level==='tuman'?lay.tv[yi]:lay.rv[yi];return Array.from({length:n},(_,i)=>{const v=m[groupOf(i)];return v==null?null:v})}
  const raw=rawAt(lay,yi),n=raw.length;
  if(level==='mahalla')return raw;
  const groups=new Map();
- for(let i=0;i<n;i++){const g=groupOf(i);let e=groups.get(g);if(!e)groups.set(g,e={v:[],num:0,den:0});
+ for(let i=0;i<n;i++){if(coverLayer(lay)&&V.scale[i]!==20)continue;const g=groupOf(i);let e=groups.get(g);if(!e)groups.set(g,e={v:[],num:0,den:0});
   if(lay.agg==='ratio'){const a=lay.num[yi][i],b=lay.den[i];if(a!=null&&b){e.num+=a;e.den+=b}}else if(raw[i]!=null)e.v.push(raw[i])}
  const val=new Map();
  for(const [g,e] of groups){let r=null;
   if(lay.agg==='ratio')r=e.den?e.num/e.den:null;
   else if(e.v.length)r=lay.agg==='sum'?e.v.reduce((a,b)=>a+b,0):lay.agg==='mean'?e.v.reduce((a,b)=>a+b,0)/e.v.length:lay.agg==='first'?e.v[0]:median(e.v.slice());
   val.set(g,r)}
- return Array.from({length:n},(_,i)=>val.get(groupOf(i)));
+ return Array.from({length:n},(_,i)=>val.get(groupOf(i))??null);
 }
 function displayed(lay,yi){
  const cur=aggregate(lay,yi);
@@ -211,7 +220,7 @@ function sameGroup(i){const g=groupOf(i),key=level+':'+g;if(!groupCache.has(key)
 let map,choro,tip,els={};
 function groupName(i){if(level==='tuman')return M.districts[V.dist[i]][0];if(level==='hudud')return M.regions[regionOf(i)];return V.name[i]}
 function subName(i){const d=M.districts[V.dist[i]];return level==='hudud'?t('Hudud','Регион','Region'):level==='tuman'?M.regions[d[1]]:d[0]+' · '+M.regions[d[1]]}
-function unitFor(lay){return mode==='change'&&lay.years?(lay.changePct?'%':lay.unit==='fraction'?'pp':lay.unit):lay.unit}
+function unitFor(lay){return mode==='change'&&lay.years?(lay.changePct?'%':lay.id==='green_periods'||lay.unit==='fraction'?'pp':lay.unit):lay.unit}
 function valueText(v,lay,short){const u=unitFor(lay);const s=fmt(v,u,short);return mode==='change'&&lay.years&&v!=null&&v>0?'+'+s:s}
 function yearLabel(){const lay=layer;if(!lay.years)return Array.isArray(lay.period)?pick(lay.period):lay.period;const y=lay.years[year];return mode==='change'?lay.years[0]+'→'+y:String(y)}
 
@@ -395,7 +404,7 @@ let sheetMin=false;
 let pending=0;
 async function chooseLayer(l){if(l.group==='health'&&!healthFilter){healthFilter='all';placeKind='none'}else if(l.points&&!healthFilter&&placeKind==='none'){placeKind=null}const ticket=++pending;if(!l.ready&&l.load){els.legend.classList.add('is-loading');try{await ensure(l)}catch(err){console.error(err);els.legend.classList.remove('is-loading');return}els.legend.classList.remove('is-loading');if(ticket!==pending)return}
  if((l.official||l.group==='district')&&level==='mahalla'){level='tuman';groupCache.clear();outline(null)}
- layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(l.proj===OY?OY:2025);if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh()}
+ layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(l.proj===OY?OY:2025);if(l.id==='green_periods')year=1;else if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh()}
 
 function renderLegend(){
  const lay=layer,cols=lay.colors,u=unitFor(lay),isChange=mode==='change'&&lay.years;
@@ -420,6 +429,8 @@ function renderLegend(){
  if(lay.group==='district'&&!lay.official&&level==='mahalla')parts.push(h('p',{class:'om-proj'},t('Tuman ko‘rsatkichi: tumandagi barcha mahallalar bir xil qiymatda. Mahallalarni shu bo‘yicha solishtirmang.','Показатель района: у всех махаллей района одно значение. Не сравнивайте по нему махалли.','District statistic: every mahalla in the district has the same value. Do not compare mahallas on it.')));
  if(lay.id==='air_pm25')parts.push(h('p',{class:'om-proj'},t('JSST me’yori: yillik o‘rtacha 5 mkg/m³ dan oshmasligi kerak; oraliq chegaralar — 35, 25, 15 va 10 mkg/m³. O‘zbekistonda tabiiy chang ham katta ulush qo‘shadi.','Норма ВОЗ: среднегодовое не выше 5 мкг/м³; промежуточные цели — 35, 25, 15 и 10 мкг/м³. В Узбекистане значительную долю даёт и природная пыль.','WHO guideline: annual mean no higher than 5 µg/m³; interim targets 35, 25, 15 and 10. In Uzbekistan natural dust is a large share.')));
  if(lay.svc)parts.push(h('p',{class:'om-proj'},t('Kulrang: baho yo‘q yoki yo‘l aholining 80 foizidan kamrog‘i uchun topilgan. 0% — model natijasi, muassasa yo‘qligining isboti emas.','Серый: нет оценки или охват маршрутами ниже 80%. 0% — модельный результат, а не доказательство отсутствия учреждения.','Grey: no estimate, or routing coverage below 80%. 0% is a modelled result, not proof that no facility exists.')));
+ if(coverLayer(lay)&&level!=='mahalla')parts.push(h('p',null,t('Faqat 20 m namunalar medianasi','Медиана выборки 20 м','Median of 20 m samples only')));
+ if(lay.id.startsWith('ghsl_built'))parts.push(h('p',null,t('2025 · model prognozi','2025 · модельный прогноз','2025 · model projection')));
  parts.push(h('p',{class:'om-legend-src'},badge(lay.kind),' ',Array.isArray(lay.source)?pick(lay.source):lay.source||''));
  els.legend.replaceChildren(...parts);
 }
@@ -577,7 +588,7 @@ async function main(){
  buildLayers();prepareGeometry();
  layer=layers.find(l=>l.id===Q.get('layer'))||layers[0];if(layer.group==='health'&&!healthFilter)healthFilter='all';
  await ensure(layer);
- if(layer.years){const y=layer.years.indexOf(+Q.get('year'));year=y>=0?y:Math.max(0,layer.years.indexOf(layer.proj===OY?OY:2025))}
+ if(layer.years){const y=layer.years.findIndex(x=>String(x)===Q.get('year'));year=y>=0?y:layer.id==='green_periods'?1:Math.max(0,layer.years.indexOf(layer.proj===OY?OY:2025));if(mode==='change'&&!year)year=layer.years.length-1}
  if(!['mahalla','tuman','hudud'].includes(level))level='mahalla';
  if((layer.official||layer.group==='district')&&level==='mahalla')level='tuman';  // district statistics: one value per district, shown per district  // trade is published per district/city and region only
  const mid=Q.get('m');if(mid){const i=V.ids.indexOf(mid);if(i>=0)selected=i}

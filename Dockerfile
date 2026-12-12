@@ -60,6 +60,7 @@ COPY prepare_quality.py .
 RUN python prepare_quality.py
 COPY prepare_care_geography.py .
 RUN python prepare_care_geography.py
+COPY research/history_pairs.json.gz research/history_pairs.json.gz
 COPY prepare_living.py .
 RUN python prepare_living.py
 COPY prepare_years.py .

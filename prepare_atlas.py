@@ -132,7 +132,7 @@ def values(ids):
             rows[mid] = (code, row)
     assert set(rows) == set(ids)
     n_ind = len(meta["indicators"])
-    out = {"version": meta["version"], "ids": ids, "name": [], "dist": [], "area": [], "flags": [],
+    out = {"version": meta["version"], "ids": ids, "name": [], "dist": [], "area": [], "flags": [], "scale": [],
            "ind": [[] for _ in range(n_ind)], "svc": [[] for _ in meta["services"]], "svc_st": [[] for _ in meta["services"]], "edu": [[], []], "hmap": [],
            "hist": {h["key"]: [[] for _ in h["years"]] for h in meta["history"]},
            "wp": [[] for _ in range(21)]}
@@ -147,6 +147,7 @@ def values(ids):
         out["dist"].append(code)
         out["area"].append(sig(area, 3))
         out["flags"].append(flags)
+        out["scale"].append(scale)
         for i, v in enumerate(vals):
             out["ind"][i].append(sig(v) if states[i] == 0 else None)
         for j, s in enumerate(svc):
@@ -202,7 +203,7 @@ def split(v, meta):
     Annual series are stored as year-to-year differences, which compress far better."""
     dump = lambda path, obj: (OUT / path).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")))
     (OUT / "l").mkdir(exist_ok=True)
-    dump("core.json", {k: v[k] for k in ("version", "ids", "name", "dist", "area", "flags", "kids", "kids_flag")})
+    dump("core.json", {k: v[k] for k in ("version", "ids", "name", "dist", "area", "flags", "kids", "kids_flag", "scale")})
     for key, col in zip((x["key"] for x in meta["indicators"]), v["ind"]):
         dump(f"l/ind_{key}.json", col)
     for key, col, st in zip(meta["services"], v["svc"], v["svc_st"]):
