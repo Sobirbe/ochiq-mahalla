@@ -498,3 +498,11 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:15px}
 @media(max-width:900px){.om-ft-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.om-ft-cards{grid-template-columns:1fr}.om-ft-row{flex-direction:column;align-items:flex-start;gap:4px}}
 .om-sl-idn{display:block;color:#8A4B00;font-size:12px}.om-sl-recon{margin:4px 0 12px}
+
+/* School search stays in the document flow above the regional table. */
+.om-school-matches{margin:4px 0 0;padding:0;list-style:none;border:1px solid var(--rule);border-radius:4px}
+.om-school-matches:empty{display:none}
+.om-school-matches li+li{border-top:1px solid var(--rule)}
+.om-school-matches a{display:block;padding:9px 12px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.om-school-matches small{display:block;color:var(--ink);font-size:14px;font-weight:400}
+.om-school-matches a:hover,.om-school-matches a:focus-visible{background:#ece7da;text-decoration:underline}
