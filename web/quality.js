@@ -1,6 +1,18 @@
 'use strict';
 window.OMQuality=async function({h,t,num,lang,get,M,chrome,Q}){
  const q=await get('/assets/atlas/quality.json'),app=document.getElementById('app');
+ const checks=q.checks;
+ function budgetStatus(){
+  if(!checks)return null;
+  const age=Math.floor((Date.now()-Date.parse(checks.awards+'T00:00:00Z'))/86400000);
+  return h('section',{class:'om-note',id:'budget-status'},
+   h('strong',null,t('E’lon qilingan ma’lumotlar · mamlakat bo‘yicha','Опубликованные данные · по стране','Published snapshot · nationwide')),
+   h('p',null,t('G‘oliblar ro‘yxati','Список победителей','Award list')+' · '+checks.awards,
+    age>31?' · '+t('31 kundan eski','Старше 31 дня','Over 31 days old'):''),
+   h('p',null,t('Loyiha tafsilotlari · oxirgi yozuv','Детали проектов · последняя запись','Latest project detail record')+' · '+checks.details+' · '+num(checks.projects,0)+' / '+num(checks.winners,0)),
+   h('p',null,t('Yig‘ish sanasi','Дата сбора','Collection run')+' · '+checks.collected+' · '+t('Xatolar','Ошибки','Errors')+' '+checks.errors+' · '+t('Topilmadi','Не найдено','Not found')+' '+checks.missing),
+   h('small',null,t('Tafsilotlar qisman mavjud. Ajratma xarajatni anglatmaydi.','Детали могут быть неполными. Выделенные суммы не означают расходы.','Details may be incomplete. Awards show approvals, not spending.')))
+ }
  const title=t('Ma’lumotlar sifati','Качество данных','Data quality');
  chrome();document.title=title+' · Ochiq Mahalla';
  const label=d=>M.regions[M.districts[d][1]]+' · '+M.districts[d][0];
@@ -32,7 +44,7 @@ window.OMQuality=async function({h,t,num,lang,get,M,chrome,Q}){
     h('p',null,t('Bu baho mavjud mahallalar ulushi, xizmat bilan qamrov emas.','Показана доля махаллей с оценкой, а не охват услугами.','These percentages measure availability of estimates, not the share of residents served.'))),
    panel(t('Tashabbusli budjet','Инициативный бюджет','Participatory budget'),
     s.live?[
-     h('p',null,d?s.date:t('E’lon qilingan tumanlar','Опубликованные районы','Published district groups')+' · '+s.live+' / '+codes.length),
+     budgetStatus(),h('p',null,d?s.date:t('E’lon qilingan tumanlar','Опубликованные районы','Published district groups')+' · '+s.live+' / '+codes.length),
      grid(stat(pct(s.matched,s.matched+s.unmatched),t('Mahallaga bog‘langan loyihalar','Связано с махаллей','Projects matched to a mahalla')),
       stat(num(s.unmatched,0),t('Bog‘lanmagan','Без привязки','Unmatched projects')),
       stat(num(s.missing,0),t('Summa noma’lum','Сумма неизвестна','Awards missing amounts')),

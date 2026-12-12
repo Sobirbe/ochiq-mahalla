@@ -122,7 +122,7 @@ def main():
     if "known_grants" in coverage:
         assert abs(sum(d["assigned"]+d["pending"] for d in out.values())-coverage["known_grants"]) < 1
     sums = {k: sum(r[k] for r in out.values()) for k in stats if k not in ("date", "flags")}
-    write(ROOT / "quality.json", dict(total=sums, districts=out, duplicates=coverage.get("duplicate_rows", 0),
+    write(ROOT / "quality.json", dict(total=sums, districts=out, checks=coverage.get("checks"), duplicates=coverage.get("duplicate_rows", 0),
                                      year=YEAR, pairs=sum(map(len, overlaps.values()))//2))
     assert len(planning) == len(ids)
     assert sum(r[8][2] or 0 for r in planning) == sums["assigned"]

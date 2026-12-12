@@ -32,6 +32,12 @@ jobs:
         run: |
           cat research/openbudget/national/status.json >> "$GITHUB_STEP_SUMMARY" || true
           git config user.name "openbudget-bot"; git config user.email "openbudget-bot@users.noreply.github.com"
-          git add research/openbudget/national || true
-          git commit -m "Open Budget national collection ($(date -u +%Y-%m-%dT%H:%MZ))" || exit 0
-          for i in 1 2 3; do git pull --rebase origin openbudget-data && git push origin HEAD:openbudget-data && break; sleep 10; done
+          git add research/openbudget/national
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Open Budget national collection ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3; do
+            if git pull --rebase origin openbudget-data && git push origin HEAD:openbudget-data; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::Collector snapshot could not be saved"
+          exit 1
