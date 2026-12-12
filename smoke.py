@@ -332,3 +332,18 @@ assert any(s[2] == 'QVP' for s in _sites)
 assert sum(d[2] for d in _care['stats'].values()) == 9471
 assert all(0 <= a <= b <= c <= 100 and 80 <= r <= 100 for a,b,c,r in _care['access'].values())
 print('Healthcare snapshot passed.')
+
+assert b'data-page="investment"' in client.get('/investitsiya').data
+_inv = client.get('/assets/atlas/investment.json').get_json()['rows']
+assert len(_inv) == len(set(x[0] for x in _inv)) == 9471
+assert sum(x[8][2] or 0 for x in _inv) == quality['total']['assigned']
+assert sum(x[8][0] for x in _inv) == quality['total']['matched']
+for x in _inv:
+    if x[12]:
+        assert not x[6] and not x[7]
+    for route in x[6:8]:
+        if route:
+            assert 0 <= route[0] <= route[1] <= 100
+    for count, known, amount in x[8:11]:
+        assert count >= known >= 0 and (amount is None) == (known == 0)
+print('Investment coverage and award totals passed')

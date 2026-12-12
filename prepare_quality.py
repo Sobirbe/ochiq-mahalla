@@ -27,6 +27,13 @@ def main():
     names = read(ROOT / "names.json")
     ids = {i: d for i, _, d in names}
     assert len(ids) == len(names) and set(overlaps) <= ids.keys()
+    planning = []
+    school = read(ROOT / "shortlist.json")
+    children = {r[0]: r for r in school["rows"]}
+    clinic_access = read(Path("web/care/care.json"))["access"]
+    former = read(ROOT / "mergers.json")["into_ids"]
+    indicators = [v["key"] for v in read(Path("web/passport/meta.json"))["indicators"]]
+    context = [indicators.index(k) for k in ("annual_hot_days_2025", "flood_both_model_population")]
     totals = population.build()
     seen, projects, out = set(), set(), {}
     for path in sorted(Path("web/passport/d").glob("*.json")):
@@ -66,6 +73,23 @@ def main():
             stats["school"] += int(bool(edu and edu[4] == 2))
             stats["health"] += int(bool(health and health[4] == 2 and health[7] and
                                         health[6] is not None and health[6] >= .8*health[7]))
+            child = children[i]
+            assert child[2] == code
+            pop_now = series[YEAR-2015] if series else None
+            base = series[YEAR-2020] if series else None
+            growth = round(100*(pop_now/base-1),1) if base and pop_now else None
+            group = awards.get(i, [])
+            def known(items):
+                values = [p["grant"] for p in items if p["grant"] is not None]
+                return [len(items), len(values), sum(values) if values else None]
+            eligible = not share and i not in former and bool(pop_now)
+            routes = child[6:8] if eligible and child[9] == 2 and child[5] else None
+            planning.append([i, child[1], code, pop_now, growth, child[5], routes,
+                             clinic_access.get(i) if eligible else None, known(group),
+                             known([p for p in group if p["cat"] == "schools"]),
+                             known([p for p in group if p["cat"] == "health"]),
+                             [round(r[1][j]) if not r[2][j] and r[1][j] is not None else None for j in context],
+                             1 if share else 2 if i in former else 0])
             if not series:
                 continue
             assert len(series) == 21 and all(v is None or isfinite(v) and v >= 0 for v in series)
@@ -98,6 +122,9 @@ def main():
     sums = {k: sum(r[k] for r in out.values()) for k in stats if k not in ("date", "flags")}
     write(ROOT / "quality.json", dict(total=sums, districts=out, duplicates=coverage.get("duplicate_rows", 0),
                                      year=YEAR, pairs=sum(map(len, overlaps.values()))//2))
+    assert len(planning) == len(ids)
+    assert sum(r[8][2] or 0 for r in planning) == sums["assigned"]
+    write(ROOT / "investment.json", dict(year=YEAR, access_date=school["access_date"], rows=planning))
     if "known_grants" in coverage:
         live = [v for v in coverage["districts"].values() if v["scope"] == "live"]
         write(ROOT / "awards.json", dict(first=min(c["first"] for c in live), last=max(c["last"] for c in live),
