@@ -222,3 +222,12 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
 .lv-jump button{padding:10px 14px;font:600 14px Inter,system-ui;border:1px solid #bbd1c9;background:white;color:#164b49;border-radius:20px;cursor:pointer}
 .lv-jump button:hover{background:#e2efea}
 .lv-panel,.om-bud,.om-body{scroll-margin-top:86px}
+.site-layout{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.site-map{height:480px;isolation:isolate;border-radius:10px;background:#deebe6}
+.site-results{display:grid;align-content:start;gap:12px}
+.site-controls button[aria-pressed=true]{background:#163f39;color:white}
+.site-search{position:relative;min-width:0}
+.site-matches{position:absolute;z-index:5;top:100%;left:0;width:100%;background:white;max-height:320px;overflow:auto;box-shadow:0 8px 18px #1222}
+.site-matches button{display:block;width:100%;text-align:left;white-space:normal;height:auto;padding:10px}
+.site-results .lv-cell{display:flex;align-items:flex-start}
+@media(max-width:760px){.site-layout{grid-template-columns:1fr}.site-map{height:340px}.site-results{grid-template-columns:repeat(2,minmax(0,1fr))}.site-controls{gap:6px}}

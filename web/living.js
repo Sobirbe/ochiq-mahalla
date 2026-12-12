@@ -58,7 +58,7 @@ window.OMLiving=(()=>{
      h('p',null,t('Kamida 10 ta yaroqli mahalla. P25 va P75 — quyi va yuqori chorak chegaralari. Chiziq — ma’lumot yetarli emas.','Минимум 10 пригодных махаллей. P25 и P75 — границы нижней и верхней четверти. Прочерк означает нехватку данных.','Each district comparison needs 10 eligible values. The median is the middle value. P25 and P75 mark the bottom and top quarters. A dash means insufficient data.')),
      h('a',{href:'/mahalla/'+id+'?lang='+lang+'#tab=sources',onclick:e=>{if(document.body.dataset.mahalla){e.preventDefault();document.querySelector('.om-tabcards a[href="#tab=sources"]')?.click();document.querySelector('.om-body')?.scrollIntoView()}}},t('Manbalar','Источники','Sources'))),
     h('div',{class:'lv-links'},h('a',{href:'/muhit?lang='+lang+'&district='+encodeURIComponent(code)},t('Tumanni solishtirish','Сравнить в районе','Compare district')),
-     h('a',{href:'/investitsiya'+link},t('Xizmatlar va budjet','Услуги и бюджет','Services and funding'))))
+     h('a',{href:'/joy'+link},t('Yangi obyekt joyi','Выбор места','Compare sites')),h('a',{href:'/investitsiya'+link},t('Xizmatlar va budjet','Услуги и бюджет','Services and funding'))))
   }
   return {panel,title,rules}
  }
