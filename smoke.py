@@ -399,3 +399,13 @@ for file in Path('web/atlas/living').glob('*.json'):
             assert award is None and row[4] is None and 3 not in row[6]
 assert overview_ids == set(ids)
 print('Profile summaries, outpatient categories and unresolved awards passed')
+
+geo = _care['geography']
+assert geo['polygons'] == len(ids) and sum(geo['counts'].values()) == len(_sites)
+for point in _sites:
+    issue = geo['issues'].get(point[0])
+    if not point[5]:
+        assert issue and issue['state'] in ('outside','multiple','flagged','review')
+    if issue and issue['state']=='merged':
+        assert len(issue['candidates']) == 1 and issue['url'] and point[5]
+print('Facility geography checks passed')
