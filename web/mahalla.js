@@ -389,7 +389,7 @@ function districtRank(){
 }
 function overview(){
  const r=R(),p26=POPY(OY),p21=POPY(OY-5),p35=POPY(2035),dens=p26!=null&&r.area?p26/r.area:null,rk=districtRank();
- const edu=row[12],walk=edu?.[4]===2?edu[2]:null;
+
  const ch=p21>0&&p26!=null?100*(p26/p21-1):null;
  const fact=(label,value,note,big)=>h('div',{class:'om-fact'+(big?' om-fact-big':'')},h('span',null,label),h('strong',null,value),note?h('small',null,note):null);
  const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${x[0]}-o‘rin`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district (screened)`):null;
@@ -402,10 +402,7 @@ function overview(){
     fact(t('Maydoni','Площадь','Area'),r.area==null?'—':num(r.area,2)+' km²'),
     fact(t('Aholi zichligi','Плотность населения','Population density'),dens==null?'—':num(dens,0),t('kishi / km²','чел. / км²','people / km²')+(rk.dens?' · '+rankNote(rk.dens):''))),
    h('div',{class:'om-facts-row'},
-    fact(t('Maktabgacha o‘rtacha piyoda yo‘l','Средний путь пешком до школы','Average walk to school'),
-     walk==null?'—':walk<1000?fmt(walk,'m'):num(walk/1000,1)+' '+t('km','км','km'),
-     [walk==null?t('Ishonchli baho yo‘q','Нет надёжной оценки','No reliable estimate'):t('7–13 yosh · baho','7–13 лет · оценка','Ages 7–13 · estimate'),h('br'),
-      h('a',{href:'#tab=schools',onclick:e=>{e.preventDefault();tab='schools';history.replaceState(null,'','#tab=schools');render();document.querySelector('.om-body')?.scrollIntoView()}},t('Maktablar xaritasi →','Карта школ →','School map →'))]),
+    window.OMWeather({h,t,num,fact,point:()=>geometry&&centre(geometry.geometry)}),
     fact(t('Prognoz, 2035 (ssenariy)','Прогноз, 2035 (сценарий)','Projection, 2035 (scenario)'),p35==null?'—':'≈ '+approx(p35),t(`kishi, shu ssenariy bo‘yicha (model: ${p35==null?'—':num(p35,0)})`,`человек при этом сценарии (модель: ${p35==null?'—':num(p35,0)})`,`people under this scenario (model: ${p35==null?'—':num(p35,0)})`))),
    airFact(fact),
    h('p',{class:'om-facts-src'},t('Aholi: Statistika agentligining tuman bo‘yicha rasmiy ma’lumoti, mahallalarga taqsimlangan; 2035 — BMT WPP 2024 asosida. ','Население: официальный итог района (Агентство статистики), распределённый по махаллям; 2035 — на основе WPP 2024 ООН. ','Population: official district total (Statistics Agency) allocated to mahallas; 2035 based on UN WPP 2024. '),

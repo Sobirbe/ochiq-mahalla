@@ -347,3 +347,13 @@ for x in _inv:
     for count, known, amount in x[8:11]:
         assert count >= known >= 0 and (amount is None) == (known == 0)
 print('Investment coverage and award totals passed')
+
+from unittest.mock import patch
+import app as _weather_module
+assert client.get('/api/weather?lat=0&lon=0').status_code == 400
+assert client.get('/assets/weather.js').status_code == 200
+with patch.object(_weather_module, '_weather', return_value=dict(temperature=0, feels=-2, code=3, time='2026-12-12T20:00')):
+    assert client.get('/api/weather?lat=37.93&lon=67.69').get_json()['temperature'] == 0
+with patch.object(_weather_module, '_weather', side_effect=TimeoutError):
+    assert client.get('/api/weather?lat=37.93&lon=67.69').status_code == 503
+print('Weather passed')
