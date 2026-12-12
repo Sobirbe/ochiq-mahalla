@@ -147,6 +147,22 @@ window.OMLiving=(()=>{
   const unknown=t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data');
   const pct=x=>x==null?'—':num(x,2)+'%';
   const money=x=>num(x,0)+' '+t('so‘m','сум','UZS');
+  function gap(values,children){
+   if(!values)return null;
+   const [base,beyond,unknownRoutes]=values;
+   return h('div',{class:'lv-cell'},
+    h('b',null,children?t('1 km dan uzoqda · 7–13 yosh','Дальше 1 км · 7–13 лет','Ages 7–13 beyond 1 km'):t('30 daqiqadan uzoqda · aholi','Свыше 30 минут · жители','Residents beyond 30 minutes')),
+    h('strong',null,'≈ '+num(beyond,0)),
+    h('small',null,t('Jami taxminan','Всего около','Estimated total')+' '+num(base,0)+' · '+t('Yo‘li noma’lum','Без маршрута','Route unknown')+' ≈ '+num(unknownRoutes,0)))
+  }
+  const {school_gap,clinic_gap}=data.review[id];
+  if(school_gap||clinic_gap){
+   root.append(h('div',{class:'lv-grid'},gap(school_gap,true),gap(clinic_gap,false)),
+    h('details',null,h('summary',null,t('Bu sonlar qanday hisoblangan?','Как рассчитаны эти числа?','How are these counts estimated?')),
+     school_gap&&h('p',null,t('SIAT 2837 bo‘yicha tumandagi 7–13 yoshli bolalar soni mahallaning 2026-yilgi taxminiy aholi ulushiga ko‘ra taqsimlanadi.','Число детей 7–13 лет в районе по SIAT 2837 распределено по доле махалли в оценке населения района на 2026 год.','The district total for ages 7–13 (SIAT 2837) is allocated by the mahalla’s share of estimated 2026 district population.')),
+     clinic_gap&&h('p',null,t('Ambulatoriya uchun 2026-yilgi aholi bahosi va xaritadagi punktlar ishlatiladi.','Для амбулаторий использованы оценка населения на 2026 год и нанесённые на карту пункты.','Outpatient estimates use the 2026 population estimate and mapped facilities.')),
+     h('p',null,t('Jami son × piyoda yo‘li hisoblanganlar ulushi × ular orasida chegaradan uzoqdagilar ulushi. Kamida 80% uchun yo‘l zarur. Natija yaxlitlangan. Bu loyihadan foyda oluvchilar soni emas.','Общее число × доля с пешим маршрутом × доля за порогом среди них. Нужно покрытие от 80%. Результат округлён. Число будущих получателей услуг неизвестно.','Total × share with walking routes × share beyond the threshold among those routed. At least 80% route coverage is required. Counts are rounded. Actual beneficiaries depend on the proposed project.'))))
+  }
   const rows=[];
   function add(title,test,evidence,action){
    const status=test==null?unknown:test?t('Tekshirish kerak','Проверить','Review locally'):t('Mezonga tushmadi','Условие не выполнено','Condition not met');
