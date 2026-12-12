@@ -459,6 +459,10 @@ for name,j in [('green_periods',3),('built_periods',5)]:
 
 from statistics import median
 def check_review():
+    import csv
+    with open('research/education_accessibility/mahalla_school_access.csv') as f:
+        coverage = {r['mahalla_id']: r['routed_share_pct'] for r in csv.DictReader(f)}
+    inputs = {r[0]:r for r in _inv}
     total = 0
     for file in Path('web/atlas/living').glob('*.json'):
         district = json.loads(file.read_text())
@@ -468,6 +472,18 @@ def check_review():
             mid = row[0]
             award = district['overview'][mid][1]
             entry = district['review'][mid]
+            raw = inputs[mid]
+            for key, base, routes in [('school_gap',raw[5],raw[6]),('clinic_gap',raw[3],raw[7])]:
+                if row[5] or not base or not routes:
+                    assert key not in entry
+                    continue
+                school = key == 'school_gap'
+                routed = float(coverage[mid]) if school else routes[3]
+                within = routes[0 if school else 1]
+                count, beyond, unknown = entry[key]
+                assert count == base and 0 <= beyond <= count - unknown <= count
+                assert abs(unknown - base*(1-routed/100)) <= .500001
+                assert abs(beyond - base*routed/100*(1-within/100)) <= .500001
             if not row[5]:
                 assert entry['clinic'] == _care['access'].get(mid, [None, None])[1]
             if row[5] or not award or not award[0] or award[0] != award[1] or not entry['pop']:

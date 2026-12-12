@@ -1,4 +1,5 @@
 """Build district comparisons from the same screened inputs as investment planning."""
+import csv
 import json
 import gzip
 from collections import defaultdict
@@ -33,6 +34,14 @@ def save(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':'), allow_nan=False))
 
 coverage = json.loads((atlas/'budget/coverage.json').read_text())['districts']
+with open('research/education_accessibility/mahalla_school_access.csv', encoding='utf-8') as f:
+    school_routes = {x['mahalla_id']: x for x in csv.DictReader(f)}
+
+def reach(base, routed, within):
+    assert base > 0 and 80 <= routed <= 100 and 0 <= within <= 100
+    mapped = round(base * routed / 100)
+    return [base, round(base * routed * (100 - within) / 10000), base - mapped]
+
 centres = {r[0]:r[3:5] for r in json.loads((atlas/'shortlist.json').read_text())['rows']}
 clinics = [r for r in json.loads((web/'care/care.json').read_text())['sites'] if r[2] in ('outpatient','clinic','OP','OShP','MTP','MKTP','QOP','FAP') and r[5]]
 
@@ -83,6 +92,13 @@ for code, group in groups.items():
         comparable = verified and not r[12] and projects and projects == known and r[3]
         review[r[0]] = dict(pop=r[3], clinic=r[7][1] if r[7] else None,
                             per_person=amount/r[3] if comparable else None)
+        entry = review[r[0]]
+        if not r[12] and r[6] and r[5] and r[6][0] is not None:
+            route = school_routes[r[0]]
+            assert float(route['network_within_1000_routed_pct']) == r[6][0]
+            entry['school_gap'] = reach(r[5], float(route['routed_share_pct']), r[6][0])
+        if not r[12] and r[7] and r[3]:
+            entry['clinic_gap'] = reach(r[3], r[7][3], r[7][1])
         overview[r[0]] = [nearest(r[0]) if not r[12] else None, r[8] if verified else None]
         local.append([*r[:3], values+[r[4], r[6][0] if r[6] else None], r[9][0] if verified else None, r[12]])
     q = refs[code] = [reference(r[3][j] for r in local if not r[5]) for j in range(10)]
