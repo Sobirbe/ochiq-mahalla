@@ -470,10 +470,21 @@ PAGE_META = {
 def insight_page(page, meta=None, district=''):
     title, description = (escape(x) for x in (meta or PAGE_META.get(page, ('Ochiq Mahalla', ''))))
     head = f'<title>{title}</title>' + preview_tags(title, description)
+    if page == 'care':
+        head += ('<link rel="stylesheet" href="/assets/leaflet/leaflet.css">'
+                 '<script defer src="/assets/leaflet/leaflet.js"></script>')
     html = (Path('web/insight.html').read_text()
             .replace('data-page=""', f'data-page="{page}" data-district="{escape(district)}"')
             .replace('<title>Ochiq Mahalla</title>', head))
     return app.response_class(with_seo(html), mimetype='text/html')
+
+@app.get('/api/healthcare')
+def care_snapshot():
+    return assets('care/care.json')
+
+@app.get('/tibbiyot')
+def care_page():
+    return insight_page('care', ('Tibbiy xizmatlar · Ochiq Mahalla', 'Tibbiyot muassasalari va xarita qamrovi.'))
 
 @app.get('/ogohlantirish')
 def warning_page():
