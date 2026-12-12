@@ -456,3 +456,28 @@ for name,j in [('green_periods',3),('built_periods',5)]:
             assert 0<=before and 0<=after
             if j==3:
                 assert max(before,after)<=100
+
+from statistics import median
+def check_review():
+    total = 0
+    for file in Path('web/atlas/living').glob('*.json'):
+        district = json.loads(file.read_text())
+        sample = []
+        assert set(district['review']) == {r[0] for r in district['rows']}
+        for row in district['rows']:
+            mid = row[0]
+            award = district['overview'][mid][1]
+            entry = district['review'][mid]
+            if not row[5]:
+                assert entry['clinic'] == _care['access'].get(mid, [None, None])[1]
+            if row[5] or not award or not award[0] or award[0] != award[1] or not entry['pop']:
+                assert entry['per_person'] is None
+            else:
+                assert entry['per_person'] == award[2] / entry['pop']
+                sample.append(entry['per_person'])
+            total += 1
+        ref = district['funding_ref']
+        assert ref[0] == len(sample)
+        assert ref[2] == (median(sample) if len(sample) >= 10 else None)
+    assert total == 9471
+check_review()
