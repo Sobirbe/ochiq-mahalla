@@ -815,8 +815,8 @@ function renderSchools(){
  const N=SP.national,keys=Object.keys(SP.regions).sort((a,b)=>SP.regions[a].w1-SP.regions[b].w1);
  const bar=p=>h('span',{class:'om-bar-track'},h('span',{class:'om-bar-fill',style:`width:${Math.min(100,p).toFixed(1)}%`}));
  const name=id=>BYID&&BYID.get(id)?BYID.get(id):null;
- const results=h('ul',{class:'om-results'});
- const search=h('input',{type:'search',class:'om-search',placeholder:t('Mahalla nomi…','Название махалли…','Mahalla name…'),'aria-label':t('Mahalla qidirish','Поиск махалли','Search mahallas'),
+ const results=h('ul',{class:'om-school-matches',id:'schoolMatches','aria-live':'polite'});
+ const search=h('input',{type:'search','aria-controls':'schoolMatches',onkeydown:e=>{if(e.key==='Escape')results.replaceChildren()},placeholder:t('Mahalla nomi…','Название махалли…','Mahalla name…'),'aria-label':t('Mahalla qidirish','Поиск махалли','Search mahallas'),
   oninput:e=>{const q=norm(e.target.value.trim());results.replaceChildren();if(q.length<2)return;
    const hits=NAMES.filter(r=>norm(r[1]).includes(q)).slice(0,8);results.append(...hits.map(r=>h('li',null,h('a',{href:'/mahalla/'+r[0]+'?lang='+lang+'#tab=schools'},r[1],h('small',null,' '+distName(r[2])+' · '+regName(r[2]))))))}});
  app.replaceChildren(
@@ -827,7 +827,7 @@ function renderSchools(){
    h('div',{class:'om-stat'},h('strong',null,num(N.mean,0)+' m'),h('span',null,t('maktabga o‘rtacha piyoda yo‘l','средний пеший путь до школы','mean walking route to school'))),
    h('div',{class:'om-stat'},h('strong',null,num(N.schools,0)),h('span',null,t('davlat maktabi xaritada','государственных школ на карте','public schools mapped')),h('small',null,'Giga (UNICEF–ITU)')),
    h('div',{class:'om-stat'},h('strong',null,num(N.mahallas-N.mahallas_with,0)),h('span',null,t('mahallada o‘z maktabi yo‘q','махаллей без своей школы','mahallas with no school inside')),h('small',null,t(`${num(N.mahallas,0)} tadan`,`из ${num(N.mahallas,0)}`,`of ${num(N.mahallas,0)}`)))),
-  h('section',{class:'om-panel'},h('h2',null,t('Mahallangizni toping','Найдите свою махаллю','Find your mahalla')),search,results,
+  h('section',{class:'om-panel'},h('h2',null,t('Mahallangizni toping','Найдите свою махаллю','Find your mahalla')),h('div',{class:'om-search'},search,results),
    h('p',{class:'om-fine'},t('Yoki ','Или ','Or '),h('a',{href:'/xarita?lang='+lang+'&layer=edu_school_1km'},t('xaritada ko‘ring →','посмотрите на карте →','see the map →')))),
   h('section',{class:'om-panel'},h('h2',null,t('Hududlar bo‘yicha','По регионам','By region')),
    h('div',{class:'om-scroll'},h('table',{class:'om-table'},h('thead',null,h('tr',null,h('th',{scope:'col'},t('Hudud','Регион','Region')),h('th',{scope:'col'},t('1 km masofada','В пределах 1 км','Within 1 km')),h('th',{scope:'col'},t('2 km masofada','В пределах 2 км','Within 2 km')),h('th',{scope:'col'},t('O‘rtacha yo‘l','Средний путь','Mean route')),h('th',{scope:'col'},t('Maktablar','Школы','Schools')),h('th',{scope:'col'},t('Maktabsiz mahallalar','Махалли без школы','Mahallas without a school')))),
