@@ -89,7 +89,9 @@ def main():
                              known([p for p in group if p["cat"] == "schools"]),
                              known([p for p in group if p["cat"] == "health"]),
                              [round(r[1][j]) if not r[2][j] and r[1][j] is not None else None for j in context],
-                             1 if share else 2 if i in former else 0])
+                             1 if share else 2 if i in former else 0,
+                             live and b["link"].get(i, {}).get("m") in
+                             ("verified_name", "manually_verified", "located")])
             if not series:
                 continue
             assert len(series) == 21 and all(v is None or isfinite(v) and v >= 0 for v in series)

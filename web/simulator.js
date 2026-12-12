@@ -1,8 +1,8 @@
 // Compare independent alternatives using the same population surface and baseline.
 window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
- const [grid,schools,care]=await Promise.all(['grid/meta','atlas/schools','care/care'].map(x=>get('/assets/'+x+'.json')));
+ const [grid,schools,care]=await Promise.all(['grid/meta','atlas/schools','atlas/outpatient'].map(x=>get('/assets/'+x+'.json')));
  const root=document.getElementById('app'),tiles=new Set(grid.tiles),cache=new Map();
- const sites={school:schools.pts.map(p=>[p[1],p[0],p[5]]),clinic:care.sites.filter(p=>p[2]==='outpatient').map(p=>[p[3],p[4],p[1]])};
+ const sites={school:schools.pts.map(p=>[p[1],p[0],p[5]]),clinic:care.map(p=>p.slice(0,3))};
  const label=r=>r[1]+' · '+M.districts[r[2]][0]+' · '+M.regions[M.districts[r[2]][1]];
  const index=NAMES.map(r=>[r,norm(label(r))]);
  const title=t('Yangi obyekt uchun joy tanlash','Сравнить места для нового объекта','Compare proposed sites');
