@@ -237,3 +237,13 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
 .lv-glance b{text-decoration:underline}
 .lv-glance strong{font-size:clamp(18px,2vw,24px)}
 #omBudH{scroll-margin-top:86px}
+.hist-panel{margin:14px 0;border-block:1px solid #aacbc2;padding:3px 0}
+.hist-panel>summary{font-size:17px;color:#164b49}
+.hist-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.hist-pair .lv-cell{display:flex;align-items:flex-start}
+.hist-pair .hist-down{color:#963d18}
+.hist-year{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.hist-year input{flex:1;min-width:0;height:40px;accent-color:#126152}
+.hist-year output{font-size:21px;background:#164b49;color:white;padding:4px 10px;border-radius:7px}
+.hist-method{padding:10px 0;font-size:15px}
+@media(max-width:560px){.hist-pair{grid-template-columns:1fr;gap:7px}.hist-year{gap:6px}}

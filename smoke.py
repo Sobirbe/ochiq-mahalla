@@ -427,3 +427,32 @@ if quality.get('checks'):
     assert checks['details'] <= checks['collected']
     assert 0 <= checks['projects'] <= checks['winners']
 print('Open Budget release checks passed')
+
+# Only compare cover at equal spatial sampling. Keep gaps in the annual series.
+from statistics import median
+scales = dict(zip(core['ids'],core['scale'],strict=True))
+for f in Path('web/atlas/living').glob('*.json'):
+    local = json.loads(f.read_text())
+    assert local['years'] == list(range(2021,2026))
+    samples = local['series']
+    for mid,(step,hot,green,pair) in samples.items():
+        assert len(pair)==4
+        assert step == scales[mid] and step in (20,100)
+        assert len(hot)==len(green)==len(local['years'])
+        assert all(x is None or -1<=x<=1 for x in green)
+    for step in set(a[0] for a in samples.values()):
+        code = local['rows'][0][2]
+        for j in (1,3):
+            values = [r[3][j] for r in local['rows'] if not r[5] and scales[r[0]]==step and r[3][j] is not None]
+            ref = local['refs'][f'{code}/{step}'][j]
+            assert ref[0]==len(values) and ref[2]==(median(values) if len(values)>=10 else None)
+print('Annual records and sampling scale checks passed')
+for name,j in [('green_periods',3),('built_periods',5)]:
+    pair = client.get('/assets/atlas/'+name+'.json').get_json()
+    assert len(pair)==2 and all(len(s)==len(ids) for s in pair)
+    for before,after in zip(*pair):
+        assert (before is None)==(after is None)
+        if before is not None:
+            assert 0<=before and 0<=after
+            if j==3:
+                assert max(before,after)<=100

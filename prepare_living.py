@@ -1,5 +1,6 @@
 """Build district comparisons from the same screened inputs as investment planning."""
 import json
+import gzip
 from collections import defaultdict
 from pathlib import Path
 from statistics import quantiles
@@ -50,37 +51,62 @@ def nearest(i):
 out = atlas/'living'
 out.mkdir(exist_ok=True)
 refs, rows = {}, []
+scales = {}
+pairs = json.loads(gzip.decompress(Path('research/history_pairs.json.gz').read_bytes()))
+years = json.loads((passport/'meta.json').read_text())['history'][0]['years']
 for code, group in groups.items():
     filename = code.replace('+', '_') + '.json'
     source = json.loads((passport/'d'/filename).read_text())['mahallas']
-    local, overview = [], {}
+    local, overview, series = [], {}, {}
     cov = coverage.get(code, {})
     for r in group:
         a = source[r[0]]
+        scales[r[0]] = a[4]
+        series[r[0]] = [a[4], *a[3][:2]]
         values = []
         for key in keys:
             j = indices.index(key)
             x = a[1][j] if not a[2][j] else None
             values.append(None if x is None else round(x*(100 if key==keys[1] else 1), 2))
+        pair = pairs[r[0]]
+        if values[3] is None:
+            pair[:2] = [None,None]
+        else:
+            assert abs(pair[1]-pair[0]-values[3]) < .00501
+        if values[5] is None:
+            pair[2:] = [None,None]
+        else:
+            assert pair[2] and abs(100*(pair[3]/pair[2]-1)-values[5]) < .006, r[0]
+        series[r[0]].append(pair)
         verified = r[13]
         overview[r[0]] = [nearest(r[0]) if not r[12] else None, r[8] if verified else None]
         local.append([*r[:3], values+[r[4], r[6][0] if r[6] else None], r[9][0] if verified else None, r[12]])
     q = refs[code] = [reference(r[3][j] for r in local if not r[5]) for j in range(10)]
+    # Never pool cover estimates from the 20 m and 100 m sampling grids.
+    for scale in {scales[r[0]] for r in local}:
+        scoped = refs[f'{code}/{scale}'] = q.copy()
+        for j in (1,3):
+            scoped[j] = reference(r[3][j] for r in local if not r[5] and scales[r[0]] == scale)
+    for j in (1,3):
+        q[j] = reference([])
     for r in local:
-        r.append([] if r[5] else [i for i, yes in enumerate(flags(r[3],q,r[4])) if yes])
+        sample = refs[f'{code}/{scales[r[0]]}']
+        r.append([] if r[5] else [i for i, yes in enumerate(flags(r[3],sample,r[4])) if yes])
     rows.extend(local)
-    save(out/filename, dict(overview=overview, period=[cov.get("first"),cov.get("last")], rows=local, refs={code:q}, keys=keys, year=investment['year'], access=investment['access_date']))
-save(atlas/'living.json', dict(rows=rows, refs=refs, keys=keys, year=investment['year'], access=investment['access_date']))
-print('Districts, profiles and matches by rule',len(refs),len(rows),[sum(i in r[6] for r in rows) for i in range(5)])
+    save(out/filename, dict(series=series, years=years, overview=overview, period=[cov.get("first"),cov.get("last")], rows=local, refs={k:v for k,v in refs.items() if k.split('/')[0]==code}, keys=keys, year=investment['year'], access=investment['access_date']))
+save(atlas/'living.json', dict(rows=rows, refs={k:v for k,v in refs.items() if "/" not in k}, keys=keys, year=investment['year'], access=investment['access_date']))
+print('Districts, profiles and matches by rule',len(groups),len(rows),[sum(i in r[6] for r in rows) for i in range(5)])
 
 # Match the atlas ID order explicitly, retaining unknown eligibility as null.
 ids = json.loads((atlas/'core.json').read_text())['ids']
 by_id = {r[0]: r for r in rows}
+for name, offset in [('green_periods',0),('built_periods',2)]:
+    save(atlas/(name+'.json'), [[pairs[i][j] for i in ids] for j in (offset,offset+1)])
 assert set(ids) == set(by_id)
 for key, rule, pair in [('heat_green', 0, (0, 1)), ('growth_walk', 2, (8, 9))]:
     values = []
     for i in ids:
         row = by_id[i]
-        valid = not row[5] and all(row[3][j] is not None and refs[row[2]][j][0] >= 10 for j in pair)
+        valid = not row[5] and all(row[3][j] is not None and refs[f'{row[2]}/{scales[i]}'][j][0] >= 10 for j in pair)
         values.append(100 * int(rule in row[6]) if valid else None)
     save(atlas/'l'/f'{key}.json', values)
