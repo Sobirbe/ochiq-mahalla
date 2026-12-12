@@ -1,0 +1,119 @@
+// Shared by the healthcare page and the services tab. All names are rendered as text.
+(()=>{
+let snapshot,previous;
+const load=get=>snapshot||(snapshot=get('/api/healthcare').catch(e=>{snapshot=null;throw e}));
+function labels(t){return {
+ OShP:t('Oilaviy shifokor punkti','Пункт семейного врача','Family doctor post'),
+ OP:t('Oilaviy poliklinika','Семейная поликлиника','Family polyclinic'),
+ MTP:t('Mahalla tibbiyot punkti','Медпункт махалли','Mahalla medical post'),
+ hospital:t('Shifoxona','Больница','Hospital'),
+ other:t('Boshqa nuqtalar','Другие объекты','Other mapped sites'),
+ QVP:t('Eski QVP nomi','Старое название СВП','Legacy QVP name'),
+ TTB:t('Tibbiyot birlashmasi','Медобъединение','Medical association')
+}}
+const title=t=>t('Tibbiy xizmatlardan foydalanish imkoniyati','Доступность медицинских услуг','Healthcare accessibility');
+const caution=t=>t('Faoliyati tasdiqlanmagan. Nuqta yo‘qligi xizmat yo‘qligini anglatmaydi.','Работа не подтверждена. Отсутствие точки не означает отсутствие услуг.','Operation unconfirmed. Missing points do not imply missing services.');
+const explanation=t=>t('Piyoda 4 km/soat, 15 / 30 / 60 daqiqa. Yo‘li hisoblangan aholi orasida xaritadagi ambulatoriya nuqtasiga yetish ulushi','Пешком 4 км/ч, 15 / 30 / 60 минут. Доля населения с маршрутом до нанесённой амбулаторной точки в пределах времени','Walking at 4 km/h for 15 / 30 / 60 minutes. Share of routed population reaching a mapped outpatient point');
+const info=(t,a)=>a?explanation(t)+' · '+a.slice(0,3).join('% / ')+'% · '+t('Yo‘l qamrovi','Охват маршрутами','Routing coverage')+' '+a[3]+'% · WorldPop 2026 / OSM':t('Yo‘l vaqtini baholash uchun ma’lumot yetarli emas.','Недостаточно данных для оценки времени в пути.','Insufficient evidence to show travel times.');
+window.OMCareProfile=({h,t,lang,get,ID,c,kmDist})=>{
+ const url='/tibbiyot?lang='+lang+'&m='+ID,box=h('div'),card=h('article',{class:'om-card'},h('h3',null,h('a',{href:url},title(t))),h('p',null,caution(t)),box);
+ load(get).then(({sites,access})=>{
+  const eligible=sites.filter(r=>r[5]&&!['QVP','TTB'].includes(r[2]));
+  const inside=eligible.filter(r=>r[5]===ID);
+  const near=c?eligible.filter(r=>r[5]!==ID).map(r=>[r,kmDist(c,[r[4],r[3]])]).sort((a,b)=>a[1]-b[1]).slice(0,3):[];
+  const link=r=>h('a',{href:url+'&site='+r[0]},r[1]||labels(t)[r[2]]||r[2]);
+  box.replaceChildren(h('p',null,info(t,access[ID])),h('strong',null,t('Mahalla ichida','В махалле','Inside')+' · '+inside.length),h('ul',null,inside.map(r=>h('li',null,link(r)))),
+  h('strong',null,t('+ Tashqarida, markazdan to‘g‘ri masofa','+ За границей, от центра по прямой','+ Outside, straight line from centre')),h('ul',null,near.map(([r,d])=>h('li',null,'+ ',link(r),' · '+d.toFixed(1)+' km'))));
+ }).catch(()=>box.textContent=info(t));
+ return card;
+};
+window.OMCare=async({h,t,lang,get,M,Q,norm,NAMES})=>{
+ const {sites,access,stats}=await load(get);
+ previous?.remove();
+ const names=new Map(NAMES.map(([id,n,d])=>[id,[n,d]])),D=M.districts,R=M.regions;
+ const region=d=>R[D[d]?.[1]],loc=r=>names.get(r[5])||[],lab=labels(t),kind=r=>lab[r[2]]?r[2]:'other';
+ const colors={OShP:'#00675c',OP:'#20549e',MTP:'#69368d',hospital:'#992349',other:'#455969',QVP:'#725526',TTB:'#744535'};
+ const all=t('Barcha hududlar','Все регионы','All regions'),any=t('Barcha tumanlar','Все районы','All districts');
+ const opt=(v,s)=>h('option',{value:v},s),reg=h('select',{'aria-label':all},opt('',all),Object.keys(R).sort().map(k=>opt(k,R[k]))),dist=h('select',{'aria-label':any});
+ const query=t('Mahalla yoki muassasa','Махалля или учреждение','Mahalla or facility');
+ const input=h('input',{type:'search',placeholder:query,'aria-label':query}),results=h('div'),count=h('p'),table=h('div',{style:'overflow:auto'}),canvas=h('div',{style:'height:clamp(320px,55vh,620px);isolation:isolate'});
+ const checks=Object.keys(lab).map(k=>h('input',{type:'checkbox',value:k,checked:!['TTB','QVP'].includes(k)}));
+ const walk=h('select',{'aria-label':t('Piyoda','Пешком','Walking')},opt('',t('Piyoda · tajriba','Пешком · модель','Walking scenario')),Object.keys(stats).filter(d=>NAMES.some(([m,,code])=>code===d&&access[m])).map(d=>opt(d,D[d][0])));
+ const legend=h('p');
+ const root=document.getElementById('app'),ext=(url,s)=>h('a',{href:url,target:'_blank',rel:'noopener noreferrer'},s);
+ root.replaceChildren(h('h1',null,title(t)),h('p',null,caution(t),' · 12.12.2026 · ',ext('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors · ODbL')),
+ h('section',{class:'om-card'},h('div',{style:'display:flex;flex-wrap:wrap;gap:8px'},input,reg,dist),results,
+ h('div',{style:'display:flex;flex-wrap:wrap;gap:10px;margin-top:14px'},checks.map(el=>h('label',{style:'color:'+colors[el.value]},el,' '+lab[el.value]))),count,walk,legend,canvas),
+ h('p',null,h('a',{href:'/xarita?layer=health_map&lang='+lang},t('Ma’lumot bo‘shliqlari','Пробелы данных','Mapping gaps')),' · ',h('a',{href:'/tibbiyot-xaritasi?lang='+lang},t('Rasmiy sonlar','Официальные данные','Official comparison'))),
+ h('h2',null,t('Hudud bo‘yicha qamrov','Охват по территории','Geographic coverage')),h('p',null,t('B — nomi va manzili mos. Faqat chegarasi aniq nuqtalar. Jadval tur filtridan mustaqil.','B — совпадают название и адрес. Только однозначные границы. Таблица не зависит от типа.','B means name and address agree. Table includes all types with unambiguous boundaries.')),table);
+ for(const e of [reg,dist,input])e.style.cssText='max-width:100%;padding:9px;font:inherit';
+ const map=previous=L.map(canvas).setView([41.4,64.6],5),group=L.layerGroup().addTo(map);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18,attribution:'© Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
+ const xy=r=>[r[3],r[4]],label=r=>r[1]||lab[kind(r)],place=d=>d?D[d][0]+' · '+region(d):'';
+ function popup(r){
+  const [i,n,k,y,x,m,address,b,date,old]=r,[mn,d]=loc(r);
+  const src='https://www.openstreetmap.org/'+({n:'node',w:'way',r:'relation'})[i[0]]+'/'+i.slice(1);
+  return h('div',null,h('strong',null,label(r)),h('div',null,lab[kind(r)],' · ',k),m?h('a',{href:'/mahalla/'+m+'?lang='+lang},mn+' · '+place(d)):t('Chegara noaniq','Граница неясна','Boundary unresolved'),
+  h('div',null,address),old?h('div',null,t('Avval','Ранее','Formerly'),' · ',old):null,
+  h('p',null,b?t('B · Manzil mos','B · Адрес совпадает','B · Address matches'):t('Joy tasdiqlanmagan','Место не проверено','Location unverified'),' · ',t('Faoliyati noma’lum','Работа неизвестна','Operation unknown')),
+  ext(src,'OpenStreetMap · '+date),' · ',ext('https://yandex.uz/maps/?pt='+x+','+y+'&z=17','Yandex'),
+  ['QVP','TTB'].includes(k)?null:h('p',null,ext('https://www.openstreetmap.org/directions?to='+y+'%2C'+x,t('Yo‘lni tekshirish','Проверить маршрут','Check route externally'))));
+ }
+ let visible=[];
+ function focus(r){map.setView(xy(r),16,{animate:false});L.popup().setLatLng(xy(r)).setContent(popup(r)).openOn(map)}
+ function draw(){
+  group.clearLayers();const grid=new Map(),z=map.getZoom();
+  for(const r of visible){
+   if(!map.getBounds().pad(.15).contains(xy(r)))continue;
+   const p=map.project(xy(r)),key=z>=16?r[0]:Math.floor(p.x/48)+'_'+Math.floor(p.y/48);
+   if(!grid.has(key))grid.set(key,[]);grid.get(key).push(r)
+  }
+  for(const rows of grid.values()){
+   const r=rows[0],multi=rows.length>1,k=kind(r),color=multi?'#21364b':colors[k],text=multi?rows.length:({other:'●',hospital:'H',QVP:'◇',TTB:'T',OP:'OP',MTP:'M',OShP:'O'})[k];
+   const icon=L.divIcon({className:'om-care-dot',iconSize:[34,34],html:'<span style="display:grid;place-items:center;height:100%;border-radius:50%;border:2px solid white;color:white;font:bold 12px sans-serif;background:'+color+'">'+text+'</span>'});
+   const bounds=L.latLngBounds(rows.map(xy)),marker=L.marker(multi?bounds.getCenter():xy(r),{icon,title:multi?String(text):label(r)}).addTo(group);
+   if(multi)marker.on('click',()=>map.fitBounds(bounds,{maxZoom:16}));else marker.bindPopup(()=>popup(r))
+  }
+ }
+ let layer;
+ walk.onchange=async()=>{
+  const code=walk.value;
+  if(layer)map.removeLayer(layer);
+  legend.textContent='';
+  if(!code)return;
+  reg.value=D[code][1];districts();dist.value=code;input.value='';refresh();
+  try{
+   const data=await get('/assets/boundaries/'+code+'.json');
+   if(code!==walk.value)return;
+   legend.textContent=t('30 daqiqada yetish · jigarrang <50%, sariq 50–79%, yashil ≥80%, kulrang — noaniq. Nuqtalar soni rasmiy sondan ortiq.','За 30 минут · коричневый <50%, жёлтый 50–79%, зелёный ≥80%, серый — нет оценки. Точек больше официального числа.','Within 30 min · brown <50%, yellow 50–79%, teal ≥80%, grey unavailable. Mapped counts exceed official counts.')+' '+explanation(t);
+   layer=L.geoJSON(data,{style:f=>{
+    const a=access[f.properties.id];
+    return {color:'#364552',weight:1,fillOpacity:.62,fillColor:!a?'#bbb':a[1]<50?'#a24921':a[1]<80?'#ffcd57':'#19786b'}
+   },onEachFeature:(f,l)=>{const m=String(f.properties.id);l.bindPopup(()=>h('div',null,h('strong',null,names.get(m)?.[0]),h('p',null,info(t,access[m]))))}}).addTo(map);
+   map.stop();map.fitBounds(layer.getBounds(),{animate:false});
+  }catch(e){legend.textContent=info(t)}
+ };
+ function resetLayer(){walk.value='';walk.onchange()}
+ function districts(){dist.replaceChildren(opt('',any),Object.keys(D).filter(d=>!reg.value||D[d][1]===reg.value).sort().map(d=>opt(d,D[d][0])))}
+ function refresh(){
+  map.closePopup();
+  const ok=d=>dist.value?d===dist.value:!reg.value||D[d]?.[1]===reg.value,q=norm(input.value.trim()),types=checks.filter(e=>e.checked).map(e=>e.value);
+  visible=sites.filter(r=>ok(loc(r)[1])&&types.includes(kind(r))&&(!q||norm([label(r),r[6],...loc(r)].join(' ')).includes(q)));
+  const matches=q?NAMES.filter(([m,n,d])=>ok(d)&&norm(n).includes(q)).slice(0,5):[];
+  results.replaceChildren(...matches.map(([m,n,d])=>h('p',null,h('a',{href:'/mahalla/'+m+'?lang='+lang+'#tab=services'},n+' · '+place(d)),' — ',info(t,access[m]))),
+  ...(q?visible.slice(0,8).map(r=>h('button',{type:'button',onclick:()=>focus(r)},label(r)+' · '+(loc(r)[0]||r[0]))):[]));
+  count.textContent=t('Xaritadagi yozuvlar','Объекты на карте','Mapped records')+' · '+visible.length;
+  if(visible.length)map.fitBounds(visible.map(xy),{padding:[24,24],maxZoom:15,animate:false});draw();
+  const sums={};
+  for(const [d,a] of Object.entries(stats))if(ok(d)){
+   const key=reg.value||dist.value?D[d][0]+' · '+d:region(d),s=sums[key]??=[0,0,0,0];
+   s.forEach((v,j)=>s[j]+=a[j])
+  }
+  table.replaceChildren(h('table',null,h('thead',null,h('tr',null,[t('Hudud','Регион','Area'),t('Nuqtalar','Точки','Points'),t('Nuqtali mahallalar','С точками','With points'),t('Mahallalar','Махалли','Mahallas'),'B'].map(v=>h('th',null,v)))),h('tbody',null,Object.entries(sums).sort().map(([k,a])=>h('tr',null,[k,...a].map(v=>h('td',null,String(v))))))));
+ }
+ map.on('moveend',draw);reg.onchange=()=>{resetLayer();districts();refresh()};dist.onchange=()=>{resetLayer();refresh()};input.oninput=refresh;checks.forEach(e=>e.onchange=refresh);
+ const m=Q.get('m'),r=sites.find(s=>s[0]===Q.get('site'));
+ if(names.has(m)&&!r)reg.value=D[names.get(m)[1]][1];
+ districts();if(reg.value)dist.value=names.get(m)[1];refresh();if(r&&visible.includes(r))focus(r);
+};
+})();

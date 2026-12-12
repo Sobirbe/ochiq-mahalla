@@ -8,7 +8,7 @@ const SECTION={
  mahalla:'mahalla',passport:'mahalla',
  atlas:'map',
  regions:'areas',region:'areas',districts:'areas',district:'areas',
- schools:'topics',kids:'topics',shortlist:'topics',project:'topics',healthmap:'topics',warning:'topics',compare:'topics',
+ schools:'topics',kids:'topics',shortlist:'topics',project:'topics',care:'topics',healthmap:'topics',warning:'topics',compare:'topics',
  quality:'data',guide:'data',features:'data',data:'data',method:'data',news:'data',about:'data'};
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 function trayIds(extra){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(extra&&!ids.includes(String(extra)))ids=[...ids.slice(-3),String(extra)];return ids}
@@ -32,6 +32,7 @@ function render(opts){
   item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools',t('Piyoda borish masofasi, 7–13 yosh','Пешая доступность, 7–13 лет','Walking access, ages 7–13')),
   item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids',t('Navbat, qamrab olish va ehtiyoj','Очередь, охват и спрос','Waiting lists, coverage, demand')),
   item(q('/xarita',{health:'all'}),t('Tibbiyot muassasalari xaritada','Медучреждения на карте','Health facilities on the map'),false,t('Turi bo‘yicha saralang: oilaviy poliklinika, shifoxona…','Фильтр по типу: семейная медицина, больницы…','Filter by type: family medicine, hospitals…')),
+  item(q('/tibbiyot'),t('Tibbiy xizmatlar','Медицинские услуги','Healthcare access'),page==='care',t('Qidiruv va qamrov','Поиск и охват','Search and coverage')),
   item(q('/tibbiyot-xaritasi'),t('Tibbiyot: xarita va rasmiy son','Медпомощь: карта и официальное число','Health: map vs official count'),page==='healthmap',t('Xaritadagi va rasmiy sonlar farqi, tumanlar bo‘yicha','Разница между картой и официальными данными по районам','Mapped vs official counts by district')),
   item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Ekologik ogohlantirish signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
   el('hr'),
