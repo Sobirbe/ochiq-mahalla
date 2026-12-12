@@ -136,6 +136,38 @@ if os.environ.get('AIR_KEEPER', '1') == '1' and not os.environ.get('SMOKE'):
     threading.Thread(target=_air_keeper, daemon=True).start()
 
 
+@lru_cache(maxsize=2048)
+def _weather(lat, lon, quarter):
+    params = urlencode(dict(latitude=lat, longitude=lon, timezone="Asia/Tashkent",
+                            current="temperature_2m,weather_code,apparent_temperature"))
+    with urllib.request.urlopen("https://api.open-meteo.com/v1/forecast?" + params, timeout=6) as resp:
+        current = json.load(resp)["current"]
+    from datetime import datetime, timezone, timedelta
+    stamp = datetime.fromisoformat(current["time"]).replace(tzinfo=timezone(timedelta(hours=5)))
+    temp = float(current["temperature_2m"])
+    if not -100 < temp < 80 or not -900 <= time.time() - stamp.timestamp() <= 3600:
+        raise ValueError("Weather out of range or stale")
+    return dict(time=current["time"], temperature=temp, feels=current.get("apparent_temperature"),
+                code=current.get("weather_code"))
+
+
+@app.get('/api/weather')
+def weather_api():
+    try:
+        lat, lon = (round(float(request.args[k]), 2) for k in ("lat", "lon"))
+        if not (37 <= lat <= 46 and 55.5 <= lon <= 73.5):
+            abort(400)
+    except (KeyError, ValueError):
+        abort(400)
+    try:
+        data = _weather(lat, lon, int(time.time() // 900))
+    except (OSError, ValueError, KeyError, TypeError):
+        return jsonify(error="unavailable"), 503
+    result = jsonify(data)
+    result.headers["Cache-Control"] = "public, max-age=120"
+    return result
+
+
 @app.get('/api/air-now')
 def air_now_api():
     if request.args.get('regions'):
