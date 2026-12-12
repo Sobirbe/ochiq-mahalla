@@ -25,7 +25,7 @@ ob_district_id,ob_district,ob_region_id,ob_region,om_district_code,om_district,m
 21,Чимбой тумани,2,Қорақалпоғистон Республикаси,1735240,Chimboy tumani,verified_name,0.86,
 25,Шуманай тумани,2,Қорақалпоғистон Республикаси,1735243,Shumanay tumani,verified_name,0.92,
 22,Элликқалъа тумани,2,Қорақалпоғистон Республикаси,1735250,Yellikkala tumani,verified_by_mahallas,0.82,name differs; its mahallas are in this district
-13,Қонликўл тумани,2,Қорақалпоғистон Республикаси,1735218,Qanlikoʻl tumani,unmatched,0.55,"no district of this name, and its mahallas do not point to one district"
+13,Қонликўл тумани,2,Қорақалпоғистон Республикаси,1735218,Qanlikoʻl tumani,verified_name,0.55,"Qonliko‘l / Qanliko‘l alias. SOATO 1735218, stat.uz SOATO table p.119. Individual quarters matched separately."
 14,Қораўзак тумани,2,Қорақалпоғистон Республикаси,1735211,Qoraoʻzak tumani,verified_name,0.69,
 16,Қўнғирот тумани,2,Қорақалпоғистон Республикаси,1735215,Qoʻngʻirot tumani,verified_name,0.69,
 29,Андижон тумани,3,Андижон вилояти,1703203,Andijon tumani,verified_name,0.95,

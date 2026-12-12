@@ -139,6 +139,16 @@ def district_map(ob, meta, quarters, polys):
         share = sorted(((evidence(q, polys.get(c, [])), c) for c in codes), reverse=True)
         best, second = (share + [(0, ""), (0, "")])[:2]
         named = by_region.get(slug, {}).get(dname(d["title"]))
+        # SOATO 1735218, https://stat.uz/uploads/docs/SOATO%20enkbc.pdf#page=119
+        # Qonliko‘l (portal) / Qanliko‘l (atlas). Never expand this spelling rule nationally.
+        if (not named and slug == "qoraqalpogiston" and str(d["id"]) == "13"
+                and d["title"].strip() == "Қонликўл тумани"
+                and by_region[slug].get(dname("Qanliko‘l tumani")) == "1735218"
+                and best[1] == "1735218" and best[0] >= .5 and best[0] > second[0]):
+            rows.append({**base, "om_district_code": best[1], "om_district": meta[best[1]][0],
+                         "method": "verified_name", "mahalla_share": f"{best[0]:.2f}",
+                         "note": "Qonliko‘l / Qanliko‘l alias. SOATO 1735218, stat.uz SOATO table p.119. Individual quarters matched separately."})
+            continue
         if named:
             sh = dict((c, v) for v, c in share).get(named, 0)
             rows.append({**base, "om_district_code": named, "om_district": meta[named][0], "method": "verified_name", "mahalla_share": f"{sh:.2f}",
