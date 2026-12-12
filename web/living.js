@@ -136,11 +136,50 @@ window.OMLiving=(()=>{
   };
   return cards
  }
+ function assessment({h,t,num,lang},data,[id,,code,v,,excluded]){
+  const root=h('section',{class:'lv-panel',id:'assessment'},h('h2',null,t('Mahalliy investitsiya ehtiyojlari','Потребности в местных инвестициях','Local investment assessment')));
+  if(excluded){
+   root.append(t('Chegaralar yoki birlashuv aniqlashtirilgach baholanadi.','Оценка отложена до уточнения границ или объединения.','Assessment withheld pending boundary or merger checks.'));
+   return root
+  }
+  const {clinic,per_person:fund}=data.review[id], [n,,median]=data.funding_ref;
+  const school=v[9],green=v[3],built=v[5],growth=v[8],award=data.overview[id][1];
+  const unknown=t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data');
+  const pct=x=>x==null?'—':num(x,2)+'%';
+  const money=x=>num(x,0)+' '+t('so‘m','сум','UZS');
+  const rows=[];
+  function add(title,test,evidence,action){
+   const status=test==null?unknown:test?t('Tekshirish kerak','Проверить','Review locally'):t('Mezonga tushmadi','Условие не выполнено','Condition not met');
+   rows.push([test,h('details',{class:'lv-actions',open:test===true},
+    h('summary',null,title+' · '+status),h('div',null,evidence),test&&h('p',null,action))])
+  }
+  add(t('Maktab','Школа','School access'),school==null?null:school<50,
+   t('1 km piyoda masofadagi 7–13 yoshli bolalar','Дети 7–13 лет в пределах 1 км пешком','Children aged 7–13 within a 1 km walk')+' · '+pct(school)+' · '+data.access+
+   ' · '+t('Aholi o‘zgarishi','Изменение населения','Population change')+' '+(data.year-5)+'–'+data.year+' · '+pct(growth),
+   t('Yangi maktab taklifidan oldin yo‘llar, xavfsiz o‘tish joylari va bo‘sh o‘rinlarni tekshiring.','До предложения новой школы проверьте маршруты, переходы и свободные места.','Check walking routes, crossings and available seats before proposing a new school.'));
+  add(t('O‘simlik qoplami','Растительный покров','Vegetation cover'),green==null?null:green<0,
+   'Sentinel-2 · 2019–20 → 2024–26 · '+(green==null?'—':num(green,2)+t(' foiz bandi',' п.п.',' pp'))+
+   ' · '+t('Binolar maydoni prognozi','Прогноз изменения площади застройки','Projected footprint change')+' 2020–25 · '+pct(built),
+   t('Ekinlar va sug‘orishdagi o‘zgarishlarni aniqlang. Maktab yo‘llarida soya yetarlimi?','Проверьте изменения посевов и полива. Достаточно ли тени по пути в школу?','Check for changes in crops and irrigation. Is there enough shade on school routes?'));
+  add(t('Ambulatoriya','Амбулатория','Outpatient access'),clinic==null?null:clinic<50,
+   t('Yo‘li hisoblangan aholidan 30 daqiqada piyoda yetadiganlar','Доля жителей с рассчитанным маршрутом в пределах 30 минут пешком','Residents within a 30-minute walk among those with modelled routes')+' · '+pct(clinic),
+   t('Qabul vaqti, yo‘llar va xaritada yo‘q punktlarni tekshiring.','Проверьте часы приёма, маршруты и отсутствующие на карте пункты.','Verify opening hours, walking routes and facilities missing from the map.'));
+  add(t('Tashabbusli budjet','Инициативный бюджет','Participatory budget'),fund==null||median==null?null:fund<median,
+   [data.period.filter(Boolean).join('–'),fund==null?(!award?unknown:!award[0]?t('Mos loyiha topilmadi','Нет привязанных проектов','No linked awards'):unknown):
+    t('Jon boshiga tasdiqlangan','Одобрено на жителя','Approved per resident')+' '+money(fund),
+    t('Tuman medianasi','Медиана района','District median')+' '+(median==null?'—':money(median))+' (n='+n+')'].filter(Boolean).join(' · '),
+   t('Ajratma medianadan past. Loyiha ijrosi va boshqa mablag‘larni tekshiring.','Сумма ниже медианы. Проверьте исполнение проектов и другие источники средств.','Below median. Check project delivery and other funding sources before concluding there is a shortfall.'));
+  root.append(h('small',null,t('Joyida tekshirish mezonlari — piyoda qamrov 50% dan kam, o‘simlik ulushi kamaygan yoki ajratma tuman medianasidan past.','Условия проверки — пешая доступность ниже 50%, снижение доли растительности или сумма ниже медианы района.','Review triggers are walking coverage below 50%, any decline in vegetation cover or approvals below the district median.')),
+   ...rows.sort(([a],[b])=>(b??-1)-(a??-1)).map(x=>x[1]),
+   h('p',null,t('Bu dastlabki baho. Kichik farqlar tasodifiy bo‘lishi mumkin. Mediana uchun summalari to‘liq kamida 10 ta mahalla kerak. Ajratma haqiqiy xarajatni ko‘rsatmaydi.','Оценка предварительная. Малые различия могут быть случайными. Для медианы нужны полные суммы минимум по 10 махаллям. Одобрение не подтверждает расходы.','These are screening rules. Small changes may reflect noise. The median requires at least 10 mahallas with complete linked amounts. Approvals do not establish spending.')),
+   h('div',{class:'lv-links'},h('a',{href:'/tuman/'+encodeURIComponent(code)+'?lang='+lang+'#review'},t('Tumanni solishtirish','Сравнить в районе','Compare district')),h('a',{href:'/joy?lang='+lang+'&m='+id},t('Joylarni solishtirish','Сравнить места','Compare sites'))));
+  return root
+ }
  function mount(opts){
   const {h,t,get,CODE,ID,lang}=opts,el=h('div',null);
   load(get,CODE).then(data=>{
    const row=data.rows.find(r=>r[0]===ID);
-   el.replaceChildren(glance(opts,data,row),view(opts,data).panel(row))
+   el.replaceChildren(glance(opts,data,row),assessment(opts,data,row),view(opts,data).panel(row))
   }).catch(()=>el.replaceChildren(h('a',{href:'/muhit?lang='+lang+'&m='+ID},t('Yashash muhiti','Среда проживания','Living environment'))));
   return el
  }
