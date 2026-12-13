@@ -216,3 +216,5 @@
  .om-atlas:has(.om-atlas-detail .om-close) #atlasMap .leaflet-control-zoom{visibility:hidden}
  .om-atlas:has(.om-atlas-detail.is-min) #atlasMap .leaflet-control-zoom{visibility:visible;margin-bottom:160px}
 }
+
+@media(max-width:760px){.om-atlas-detail:has(.om-mobile-selection){max-height:none!important;padding:8px!important}.om-atlas-detail .om-mobile-selection{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center}.om-mobile-selection h2{font-size:17px;margin:0;overflow-wrap:break-word}.om-mobile-selection small{font-size:12px}.om-mobile-selection .om-close{position:static;min-width:40px;min-height:40px}.om-mobile-selection .om-btn{grid-column:1/-1;display:flex!important;min-height:40px}.om-atlas-detail.is-min .om-mobile-selection>*{display:revert}.om-atlas-map .leaflet-tile,.om-atlas-map canvas{transition:none!important}}

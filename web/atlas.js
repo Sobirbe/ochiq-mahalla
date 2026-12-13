@@ -221,10 +221,10 @@ const Choro=L.Renderer.extend({
  _initContainer(){this._container=document.createElement('canvas');this._ctx=this._container.getContext('2d')},
  _destroyContainer(){L.DomUtil.remove(this._container)},
  _update(){if(this._map._animatingZoom&&this._bounds)return;L.Renderer.prototype._update.call(this);
-  const b=this._bounds,size=b.getSize(),m=window.devicePixelRatio||1,c=this._container;
-  L.DomUtil.setPosition(c,b.min);c.width=m*size.x;c.height=m*size.y;c.style.width=size.x+'px';c.style.height=size.y+'px';
+  const b=this._bounds,size=b.getSize(),m=Math.min(window.devicePixelRatio||1,isPhone()?1.5:3),c=this._container;
+  L.DomUtil.setPosition(c,b.min);const w=Math.round(m*size.x),h=Math.round(m*size.y);if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;c.style.width=size.x+'px';c.style.height=size.y+'px';
   this._ctx.setTransform(m,0,0,m,0,0);this.draw()},
- draw(){const ctx=this._ctx,map=this._map;if(!ctx||!world||!classOf)return;const b=this._bounds,size=b.getSize();
+ draw(){const ctx=this._ctx,map=this._map;if(!ctx||!map||!this._bounds||!world||!classOf)return;const b=this._bounds,size=b.getSize();
   ctx.clearRect(0,0,size.x,size.y);const z=map.getZoom(),sc=Math.pow(2,z),o=map.getPixelOrigin().add(b.min),ox=o.x,oy=o.y;
   const vx0=(ox)/sc,vy0=(oy)/sc,vx1=(ox+size.x)/sc,vy1=(oy+size.y)/sc;
   const visible=i=>!(bbox[i*4+2]<vx0||bbox[i*4]>vx1||bbox[i*4+3]<vy0||bbox[i*4+1]>vy1);
@@ -462,10 +462,10 @@ function outline(i){if(exact){exact.remove();exact=null}if(i==null)return;const 
 function select(i,fly,skipCamera=false){
  const changed=selected!==i;
  if(!changed&&!sheetMin&&!fly&&!skipCamera)return;
- selected=i;sheetMin=false;
+ selected=i;sheetMin=isPhone()&&i!=null;
  if(changed){chrome();outline(level==='mahalla'?i:null);choro.draw()}
  renderDetail();
- if(!skipCamera&&i!=null){if(fly)zoomTo([i],14,isPhone());else if(isPhone())keepVisible(i)}
+ if(!skipCamera&&i!=null&&fly)zoomTo([i],14,isPhone());
  if(changed){setState(true);if(Q.get('view')==='citizen'){if(ptLayer){ptLayer.remove();ptLayer=null}syncPoints();syncHealth()}}
 }
 // Phones: the profile is a sheet over the lower map, so pan until the chosen place sits above it.
@@ -548,12 +548,17 @@ function mahallaValue(lay,i){const keep=level;level='mahalla';const v=displayed(
 function seriesAt(id,i){const l=layers.find(x=>x.id===id);if(!l)return null;if(!l.ready){ensure(l).then(queueDetail).catch(()=>{});return undefined}if(!l.series)return null;const k=l.years.indexOf(OY);return k<0?null:l.series[k][i]}
 function densityOf(i){return seriesAt('wp_density',i)}
 const detailPending=new Set();let detailFrame=0;
-function queueDetail(){if(!detailFrame)detailFrame=requestAnimationFrame(()=>{detailFrame=0;if(els?.detail&&selected!=null)renderDetail()})}
+function queueDetail(){if(isPhone()&&Q.get('view')==='citizen'&&level==='mahalla')return;if(!detailFrame)detailFrame=requestAnimationFrame(()=>{detailFrame=0;if(els?.detail&&selected!=null)renderDetail()})}
 function renderDetail(){
  const d=els.detail;
  if(selected==null){d.replaceChildren(h('div',{class:'om-detail-empty'},h('h2',null,t('Mahallani tanlang','Выберите махаллю','Select a mahalla')),
    h('p',null,t('Xaritadan mahallani tanlang yoki qidiruvdan foydalaning. Rang chap paneldagi tanlangan ko‘rsatkich qiymatini bildiradi.','Выберите махаллю на карте или воспользуйтесь поиском. Цветом обозначено значение показателя, выбранного на левой панели.','Select a mahalla on the map or use the search panel. Shading represents the indicator selected in the left panel.')),
    h('p',{class:'om-note'},t('Bu tadqiqot loyihasi: model va sun’iy yo‘ldosh asosidagi baholar mahallalar bo‘yicha rasmiy statistika o‘rnini bosmaydi.','Исследовательский проект: модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project: modelled and satellite-derived estimates do not substitute for official mahalla statistics.'))));d.hidden=false;return}
+ if(isPhone()&&Q.get('view')==='citizen'&&level==='mahalla'){
+ const i=selected,id=V.ids[i],q=new URLSearchParams({lang,view:'citizen'});
+ d.replaceChildren(h('div',{class:'om-mobile-selection'},h('div',null,h('h2',{id:'detailName'},V.name[i]),h('small',null,subName(i))),h('button',{type:'button',class:'om-close','aria-label':t('Yopish','Закрыть','Close'),onclick:()=>select(null)},'×'),h('a',{class:'om-btn om-btn-primary',href:'/mahalla/'+id+'?'+q},t('Mahallani ochish','Открыть махаллю','Open mahalla'))));
+ d.hidden=false;d.classList.add('is-min');d.setAttribute('aria-labelledby','detailName');return;
+ }
  const i=selected,lay=layer,v=shown[i],p=percentile(i),id=V.ids[i];
  const ind=k=>{const col=DETAIL[k];if(!col){if(!detailPending.has(k)){detailPending.add(k);file('ind_'+k).then(c=>{DETAIL[k]=c;queueDetail()}).catch(()=>{}).finally(()=>detailPending.delete(k))}return undefined}return col[i]};
  const sig=[0,1,2,3,4].filter(b=>V.flags[i]&(1<<b)).length;
@@ -683,7 +688,7 @@ async function main(){
  if(!['mahalla','tuman','hudud'].includes(level))level='mahalla';
  if((layer.official||layer.group==='district')&&level==='mahalla')level='tuman';  // district statistics: one value per district, shown per district  // trade is published per district/city and region only
  const mid=Q.get('m');if(mid){const i=V.ids.indexOf(mid);if(i>=0)selected=i}
- map=L.map('atlasMap',{zoomControl:false,touchZoom:true,dragging:true,doubleClickZoom:true,scrollWheelZoom:true,preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);
+ map=L.map('atlasMap',{zoomControl:false,touchZoom:true,dragging:true,doubleClickZoom:true,scrollWheelZoom:true,zoomAnimation:!isPhone(),fadeAnimation:!isPhone(),markerZoomAnimation:!isPhone(),preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);
  L.control.zoom({position:'bottomright',zoomInTitle:t('Yaqinlashtirish','Приблизить','Zoom in'),zoomOutTitle:t('Uzoqlashtirish','Отдалить','Zoom out')}).addTo(map);
  if(window.ResizeObserver){let w=map.getContainer().clientWidth,h=map.getContainer().clientHeight;const observer=new ResizeObserver(()=>{const el=map.getContainer();if(el.clientWidth===w&&el.clientHeight===h)return;w=el.clientWidth;h=el.clientHeight;map.invalidateSize({pan:false,animate:false,debounceMoveend:true})});observer.observe(map.getContainer())}
 map.on('moveend',syncLabels);window.__omMap=map;
@@ -698,7 +703,7 @@ map.on('moveend',syncLabels);window.__omMap=map;
   if(i!==hover){hover=i;choro.draw()}map.getContainer().style.cursor=i==null?'':'pointer';
   if(i==null){tip.hidden=true;return}tip.hidden=false;tip.replaceChildren(h('strong',null,groupName(i)),h('span',null,subName(i)),h('b',null,valueText(shown[i],layer)),layer.official?h('small',null,pick(layer.label)+' · '+yearLabel()+' · '+(level==='hudud'?t('hudud','регион','region'):t('tuman/shahar','район/город','district/city'))+' · '+t('mln AQSH dollari','млн долларов США','million US$')):'');
   const p=last.containerPoint,W=map.getSize().x;tip.style.left=Math.min(p.x+14,W-220)+'px';tip.style.top=(p.y+14)+'px'})});
- map.on('mouseout',()=>{hover=null;tip.hidden=true;choro.draw()});
+ map.on('mouseout',()=>{if(hover!=null){hover=null;choro.draw()}tip.hidden=true});
  map.on('click',e=>{const i=hit(e.latlng);if(i==null)return;select(i);document.body.classList.remove('om-show-panel')});
  chrome();renderPanel();refresh();
  if(selected!=null){zoomTo([selected],13,true);outline(level==='mahalla'?selected:null)}
