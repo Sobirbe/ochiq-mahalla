@@ -3,6 +3,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  const [data,budget]=await Promise.all(['investment','awards'].map(k=>get('/assets/atlas/'+k+'.json')));
  const root=document.getElementById('app'),D=M.districts,R=M.regions,rows=data.rows;
  const focus=rows.find(x=>x[0]===Q.get('m')),district=x=>D[x[2]],place=x=>district(x)[0]+' · '+R[district(x)[1]];
+ if(Q.get('report')==='1')return (await import('/assets/planning.js')).report({h,t,num,lang,get,M,Q,focus,root,data,budget});
  document.title=t('Investitsiya ustuvorliklari','Приоритеты инвестиций','Investment priorities')+' · Ochiq Mahalla';
  const option=(v,l)=>h('option',{value:v},l),select=(k,items)=>{const el=h('select',{id:'inv-'+k},items.map(x=>option(...x)));el.value=Q.get(k)||'';if(el.selectedIndex<0)el.selectedIndex=0;return el};
  const field=(l,el)=>h('label',null,l,el),all=t('Barchasi','Все','All');
