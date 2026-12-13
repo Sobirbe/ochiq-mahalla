@@ -1,4 +1,4 @@
-app = "ochiq-mahalla-sobirbe"
+app = "ochiq-mahalla"
 primary_region = "sin"
 
 [build]
