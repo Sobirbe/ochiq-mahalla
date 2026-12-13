@@ -260,7 +260,7 @@ def directory():
 def assets(name):
     # The image build stores gzip copies of large text assets next to the originals.
     compressed = safe_join('web', name + '.gz')
-    if request.accept_encodings['gzip'] and compressed and Path(compressed).is_file():
+    if request.accept_encodings['gzip'] and compressed and Path(compressed).is_file() and Path(compressed).stat().st_mtime >= Path('web', name).stat().st_mtime:
         response = send_from_directory('web', name + '.gz', mimetype=mimetypes.guess_type(name)[0] or 'application/octet-stream')
         response.headers['Content-Encoding'] = 'gzip'
         response.vary.add('Accept-Encoding')
