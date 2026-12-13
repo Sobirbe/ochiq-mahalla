@@ -8,7 +8,7 @@ const SECTION={
  mahalla:'mahalla',passport:'mahalla',
  atlas:'map',
  regions:'areas',region:'areas',districts:'areas',district:'areas',
- schools:'topics',kids:'topics',simulator:'topics',living:'topics',investment:'topics',shortlist:'topics',project:'topics',care:'topics',healthmap:'topics',warning:'topics',compare:'topics',
+ schools:'topics',kids:'topics',simulator:'planning',living:'topics',investment:'planning',shortlist:'planning',project:'planning',care:'topics',healthmap:'topics',warning:'topics',compare:'topics',
  quality:'data',guide:'data',features:'data',data:'data',method:'data',news:'data',about:'data'};
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 function trayIds(extra){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(extra&&!ids.includes(String(extra)))ids=[...ids.slice(-3),String(extra)];return ids}
@@ -36,12 +36,15 @@ function render(opts){
   item(q('/tibbiyot-xaritasi'),t('Tibbiyot: xarita va rasmiy son','Медпомощь: карта и официальное число','Health: map vs official count'),page==='healthmap',t('Xaritadagi va rasmiy sonlar farqi, tumanlar bo‘yicha','Разница между картой и официальными данными по районам','Mapped vs official counts by district')),
   item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Ekologik ogohlantirish signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
   el('hr'),
-  item(q('/loyiham'),t('Loyihamni xaritaga tushirish','Мой проект на карте','Map my project'),page==='project',t('Ro‘yxatingizni yuklang: qamrov va bo‘shliqlar','Загрузите список: охват и пробелы','Upload your sites: coverage and gaps')),
   item(q('/muhit'),t('Yashash muhiti','Среда проживания','Living environment'),page==='living',t('Issiqlik, o‘simliklar va xizmatlar','Жара, растительность и услуги','Heat, vegetation and services')),
-  item(q('/joy'),t('Yangi obyekt joyi','Выбор места','Compare sites'),page==='simulator',t('Maktab yoki klinika','Школа или клиника','School or clinic')),
-  item(q('/investitsiya'),t('Investitsiya ustuvorliklari','Приоритеты инвестиций','Investment priorities'),page==='investment',t('Aholi, xizmatlar va ajratmalar','Население, услуги и бюджет','Population, services and awards')),
-  item(q('/saralash'),t('Dala tekshiruvi uchun mahallalarni saralash','Отбор махаллей для выезда','Shortlist for field visits'),page==='shortlist',t('Maktabga piyoda masofa bo‘yicha nomzodlar','Кандидаты по доступности школ','Candidates by school access')),
   item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare',t('To‘rttagacha mahallani yonma-yon solishtirish','До четырёх махаллей рядом','Up to four side by side'))]);
+ const planning=dd('planning',t('Investitsiya','Инвестиции','Investment'),[
+  item(q('/investitsiya',{view:'district',...(dcode?{district:dcode}:{}),...(mid?{m:mid}:{})}),t('Tuman investitsiya xaritasi','Инвестиционная карта района','District investment dashboard'),page==='investment'&&location.search.includes('view=district')),
+  item(q('/investitsiya'),t('Investitsiya ustuvorliklari','Приоритеты инвестиций','Investment priorities'),page==='investment'&&!location.search.includes('view=district'),t('Aholi, xizmatlar va ajratmalar','Население, услуги и бюджет','Population, services and awards')),
+  item(q('/joy'),t('Yangi obyekt joyi','Выбор места','Compare sites'),page==='simulator',t('Maktab yoki klinika','Школа или клиника','School or clinic')),
+  item(q('/loyiham'),t('Loyihamni xaritaga tushirish','Мой проект на карте','Map my project'),page==='project',t('Ro‘yxatingizni yuklang: qamrov va bo‘shliqlar','Загрузите список: охват и пробелы','Upload your sites: coverage and gaps')),
+  item(q('/saralash'),t('Dala tekshiruvi uchun mahallalarni saralash','Отбор махаллей для выезда','Shortlist for field visits'),page==='shortlist',t('Maktabga piyoda masofa bo‘yicha nomzodlar','Кандидаты по доступности школ','Candidates by school access')),
+ ]);
  const data=dd('data',t('Ma’lumotlar','Данные','Data'),[
   item(q('/sifat'),t('Ma’lumotlar sifati','Качество данных','Data quality'),page==='quality',t('Chegaralar, aholi va budjet','Границы, население и бюджет','Boundaries, population and budget')),
   item(q('/imkoniyatlar'),t('Bu saytda nimalarni ko‘rish mumkin?','Что можно посмотреть на сайте?','What can you see on this site?'),page==='features',t('Imkoniyatlar va barcha ko‘rsatkichlar ro‘yxati','Возможности и список всех показателей','What you can do, and every indicator')),
@@ -56,7 +59,7 @@ function render(opts){
   link(mid?q('/mahalla/'+mid):q('/mahalla'),t('Mahalla','Махалля','Mahalla'),sec==='mahalla'),
   link(q('/xarita',mid?{m:mid}:null),t('Xarita','Карта','Map'),sec==='map'),
   link(dcode?q('/tuman/'+dcode):q('/hudud'),t('Hududlar','Регионы','Regions'),sec==='areas'),
-  topics,data);
+  topics,planning,data);
  const tag=document.getElementById('omTagline');if(tag)tag.textContent=t('O‘zbekiston mahallalari atlasi','Атлас махаллей Узбекистана','Atlas of Uzbekistan’s mahallas');
  const sk=document.getElementById('omSkip');if(sk)sk.textContent=t('Asosiy qismga o‘tish','Перейти к содержанию','Skip to content');
  const mb=document.getElementById('omMenuBtn');

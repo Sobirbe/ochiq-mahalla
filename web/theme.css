@@ -269,3 +269,69 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
 .future-grid .lv-cell div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:7px 0}
 .future-grid b{flex-shrink:0;font-variant-numeric:tabular-nums}
 @media(min-width:981px){.dr-list article{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Discovery and planning */
+@media screen {
+.om-top{background:white;gap:8px 18px}
+@media(min-width:1101px){
+ .om-brand:before{content:"";display:block;width:27px;height:27px;background:linear-gradient(90deg,transparent 45%,white 45% 55%,transparent 55%),linear-gradient(transparent 45%,white 45% 55%,transparent 55%),conic-gradient(#bd7041 25%,#194947 0 50%,#32857a 0 75%,#194947 0);border-radius:50% 50% 3px;transform:rotate(45deg);margin:0 9px 4px 0}
+}
+.om-insight .om-home-hero{grid-template-columns:1fr 1fr;gap:0;background:#103c40;border-radius:18px;margin:4px 0 18px;padding:0;align-items:stretch}
+.om-home-hero .om-home-copy{padding:clamp(22px,3vw,44px);justify-content:center;max-width:none;min-width:0}
+.om-home-copy #homeQ{font-size:clamp(34px,3.7vw,55px);line-height:1.06;margin:0;color:white;text-wrap:balance}
+.om-home-copy .om-lead{color:#dcece9;line-height:1.5}
+.om-home-copy .om-home-label,.home-lists summary{color:white}
+.om-home-copy .om-home-hint,.om-home-copy .om-home-geo span{color:#c0dcd7}
+.om-home-copy .om-home-hint{order:1}
+.om-home-copy .om-home-geo{order:2;margin-top:10px}
+.om-home-geo .om-btn{background:#c2f0dd;border:0;color:#103c40;font-weight:600;border-radius:8px}
+.om-home-geo .om-btn:hover{background:white}
+.om-home-copy :focus-visible:not(#homeMatches *){outline-color:#ffd788!important}
+.home-lists summary,.profile-tools summary,.inv-more summary{font-size:14px;font-weight:600;cursor:pointer;padding:7px 0}
+.home-lists select{min-width:0;width:100%;min-height:44px}
+.home-lists .om-find-cascade{display:grid;grid-template-columns:1fr;gap:6px}
+#homeMatches>*{flex:none}
+#homeMatches a{display:grid;padding:9px 15px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+#homeMatches a:is(:hover,:focus),#homeMatches button:hover{background:#e4f3ec;outline-offset:-3px}
+.om-home-hero .om-home-figure{border:1px solid #c5d8d5;border-radius:0 18px 18px 0;justify-content:center;align-items:center;padding:20px;background-color:#f7fcfa;background-image:linear-gradient(#38665d0d 1px,transparent 1px),linear-gradient(90deg,#38665d0d 1px,transparent 1px);background-size:32px 32px}
+.om-home-figure .om-home-map{background:none;padding:0;border:none;width:100%}
+.om-home-map img{max-height:355px;object-fit:contain}
+.om-home-figure .om-hero-legend{justify-content:center;text-align:center}
+.om-hero-legend ul{justify-content:center}
+.map-launch{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-top:4px;color:#135b54}
+.lv-tasks a{background:white;border:1px solid var(--line);color:#163d3a;display:grid;grid-template-columns:1fr auto;gap:14px}
+.lv-tasks a:hover{color:white}
+.lv-tasks svg{grid-column:1;width:27px;height:27px;stroke:#24776c;stroke-width:1.65;stroke-linejoin:round;fill:none}
+.lv-tasks a:hover svg{stroke:#bbe8d6}
+.lv-tasks a span{grid-area:1/2;color:inherit}
+.home-tools{display:block;width:fit-content;margin:-7px 0 20px auto;font-size:14px}
+.om-insight .om-bud{padding:clamp(16px,2vw,32px);border-left:5px solid #1b7166}
+.om-bud .om-stat strong{color:#145750}
+.profile-tools{margin:6px 0;color:#225752}
+.profile-tools .om-actions{background:white;padding:12px;border-radius:10px}
+.om-hero:has(+.profile-tools){align-items:center}
+.om-hero .om-actions .om-btn{border-radius:8px}
+.om-atlas-panel .om-search input,#inv-controls :is(select,input),#app #district-board :is(select,input){border:1px solid #9db7b1;border-radius:8px;background:white;min-height:44px}
+.om-atlas .om-atlas-legend{border-radius:10px;box-shadow:0 4px 18px #12393524}
+.om-atlas-legend .om-legend-head strong{color:#124d48}
+.om-atlas-panel .om-search input:focus{box-shadow:0 0 0 5px #daeee9}
+#inv-controls .inv-more{grid-column:1/-1;color:#174d48;border-top:1px solid var(--line);padding-top:5px}
+.inv-more>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+#district-board .db-stat,#app .inv-summary div{background:white;border-radius:9px;font-variant-numeric:tabular-nums}
+#district-board .db-stat b{font:600 1.45rem/1.3 Inter,system-ui}
+@media(max-width:900px){
+ .om-insight .om-home-hero{grid-template-columns:minmax(0,1fr)}
+ .om-home-hero .om-home-figure{border-radius:0 0 18px 18px;padding:14px}
+ .om-home-map img{max-height:230px}
+ .om-top{gap:6px}
+}
+@media(max-width:600px){
+ .om-home-hero .om-home-copy{padding:20px;gap:9px}
+ .om-home-copy .om-lead{font-size:15px}
+ .lv-tasks a{display:flex;align-items:start;flex-direction:column;justify-content:flex-start;gap:10px}
+ .lv-tasks a span{display:none}
+ .om-hero .om-actions{gap:5px}
+ .om-hero .om-actions .om-btn{padding:0 9px;font-size:13px}
+ #inv-controls :is(select,input),#app #district-board :is(select,input),.om-atlas-panel .om-search input{font-size:16px}
+}
+}
