@@ -252,7 +252,9 @@ window.OMLiving=(()=>{
   const {h,t,get,CODE,ID,lang}=opts,el=h('div',null);
   load(get,CODE).then(data=>{
    const row=data.rows.find(r=>r[0]===ID);
-   el.replaceChildren(glance(opts,data,row),assessment(opts,data,row),ahead(opts,data,row),view(opts,data).panel(row))
+   const workforce=h('section',{id:'workforce',class:'lv-panel'});
+   import('/assets/workforce.js').then(m=>m.show(workforce,opts)).catch(()=>workforce.remove());
+   el.replaceChildren(glance(opts,data,row),workforce,assessment(opts,data,row),ahead(opts,data,row),view(opts,data).panel(row))
   }).catch(()=>el.replaceChildren(h('a',{href:'/muhit?lang='+lang+'&m='+ID},t('Yashash muhiti','Среда проживания','Living environment'))));
   return el
  }

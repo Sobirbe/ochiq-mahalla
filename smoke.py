@@ -522,3 +522,20 @@ def check_review():
         assert ref[2] == (median(sample) if len(sample) >= 10 else None)
     assert total == 9471
 check_review()
+
+def check_workforce():
+    data = client.get('/assets/workforce.json').get_json()
+    areas = data['areas']
+    assert len(areas) == 206
+    assert len(data['rates']) == 15
+    assert all(set(r) == {str(y) for y in range(2010,2026)} for r in data['rates'].values())
+    assert sum('doctors' in r for r in areas.values()) == 166
+    for code, a in areas.items():
+        assert code[:4] in data['sources'] and code[:4] in data['rates']
+        if 'doctors' in a:
+            assert a['population'] > 0 and a['step'] in (1,10,100)
+            assert a['doctors'] % a['step'] == a['staff'] % a['staffStep'] == 0
+        else:
+            assert set(a) == {'name','date','year'}
+    assert all(k in areas for row in _inv for k in row[2].split('+'))
+check_workforce()
