@@ -352,3 +352,15 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
 .audit-options button[aria-pressed=true]{background:#114a46;color:white}
 .inv-audit summary{cursor:pointer;padding:10px 0;color:#174d48;font-weight:600}
 @media(max-width:480px){.inv-audit .audit-options{grid-template-columns:1fr 1fr}}
+.sp-fields,.sp-pair,.sp-results{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.sp-pair,.sp-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sp-fields label{display:flex;flex-direction:column;justify-content:end;gap:5px;font-size:14px;min-width:0}
+.sp-fields :is(input,select){width:100%;min-width:0;font:400 16px Inter,system-ui;background:white;color:inherit;min-height:44px;border:1px solid #8aa59f;border-radius:8px;padding:8px}
+.sp-fields input:invalid{border:2px solid #982948}
+.sp-results meter{width:100%;height:20px;accent-color:#146458}
+.sp-results li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.sp-results li div{font-size:14px;color:#164b49}
+.sp-results button[hidden]{display:none}
+.sp-results .om-panel,.sp-pair .om-panel{border-top:4px solid #196358;min-width:0}
+.sp-results .om-panel+section,.sp-pair .om-panel+section{border-top-color:#a65b26}
+@media(max-width:760px){.sp-pair,.sp-results{grid-template-columns:1fr;gap:0}}
