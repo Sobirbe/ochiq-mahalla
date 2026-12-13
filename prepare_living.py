@@ -105,6 +105,19 @@ for code, group in groups.items():
             entry['school_gap'] = reach(r[5], float(route['routed_share_pct']), r[6][0])
         if not r[12] and r[7] and r[3]:
             entry['clinic_gap'] = reach(r[3], r[7][3], r[7][1])
+        if not r[12] and r[3] and a[11] and a[11][11] == r[3]:
+            # Fixed age mix and route distribution. Scale before rounding counts.
+            outlook = []
+            for year in (2026, 2030, 2035):
+                pop = a[11][year-2015]
+                if not pop:
+                    break
+                children = round(r[5]*pop/r[3]) if r[5] is not None else None
+                school = reach(children, float(route['routed_share_pct']), r[6][0])[1] if children and 'school_gap' in entry else None
+                clinic = reach(pop, r[7][3], r[7][1])[1] if 'clinic_gap' in entry else None
+                outlook.append([pop, children, school, clinic])
+            if len(outlook) == 3:
+                entry['outlook'] = outlook
         history = {}
         if verified:
             for p in sector_projects.get(r[0], []):

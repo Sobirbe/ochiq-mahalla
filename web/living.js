@@ -221,11 +221,38 @@ window.OMLiving=(()=>{
    h('div',{class:'lv-links'},h('a',{href:'/tuman/'+encodeURIComponent(code)+'?lang='+lang+'#review'},t('Tumanni solishtirish','Сравнить в районе','Compare district')),h('a',{href:'/joy?lang='+lang+'&m='+id},t('Joylarni solishtirish','Сравнить места','Compare sites'))));
   return root
  }
+ function ahead({h,t,num,lang},data,[id,,code,v]){
+  const a=data.review[id].outlook;
+  if(!a)return null;
+  const labels=[t('Aholi','Жители','Residents'),t('7–13 yosh','7–13 лет','Ages 7–13'),
+   t('Maktabdan 1 km dan uzoqdagi bolalar','Дети дальше 1 км от школы','Children beyond 1 km from school'),
+   t('Ambulatoriyadan 30 daqiqadan uzoqdagi aholi','Жители дальше 30 минут от амбулатории','Residents beyond 30 minutes from outpatient care')];
+  const fmt=n=>n==null?'—':num(n,0);
+  const change=a[2][1]-a[0][1];
+  return h('section',{class:'lv-panel',id:'outlook'},
+   h('h2',null,t('2035-yilda talab qanday o‘zgarishi mumkin?','Как может измениться спрос к 2035 году?','How could demand change by 2035?')),
+   h('p',null,labels[1]+' · 2026 → 2035 · '+(change>0?'+':'')+fmt(change)+' · '+t('Maktab sig‘imi va smenalarni tekshiring.','Проверьте вместимость школ и сменность.','Check available seats and shifts.')),
+   h('div',{class:'future-grid'},[2026,2030,2035].map((year,i)=>h('div',{class:'lv-cell'},
+    h('b',null,year+' · '+(i?t('Ssenariy','Сценарий','Scenario'):t('Baho','Оценка','Estimate'))),
+    labels.map((label,j)=>h('div',null,h('span',null,label),h('b',null,fmt(a[i][j]))))))),
+   h('p',null,t('Yosh tarkibi va piyoda yo‘l qamrovi o‘zgarmasa. Faqat yo‘li hisoblanganlar uchun masofa baholangan. Chiziq — ma’lumot yetarli emas.',
+    'При неизменной возрастной структуре и пешей доступности. Расстояние оценено только для рассчитанных маршрутов. Прочерк означает нехватку данных.',
+    'Assumes unchanged age shares and walking access. Distance counts include only modelled routes. A dash means insufficient data.')),
+   h('details',null,h('summary',null,t('Hisoblash va cheklovlar','Расчёт и ограничения','Assumptions and limits')),
+    h('p',null,t('SIAT 246 va BMT WPP 2024 o‘rta ssenariysi. Tumanning mamlakat aholisidagi 2023–26 ulush tendensiyasi davom etadi. Mahalla ulushi o‘zgarmaydi.',
+     'SIAT 246 и средний сценарий ООН WPP 2024. Тренд доли района за 2023–26 годы продлён, доля махалли в районе постоянна.',
+     'SIAT 246 anchors national growth to 2026. The UN WPP 2024 medium path sets national totals. District shares follow 2023–26 trends scaled to those totals. Each mahalla keeps its district share.')),
+    h('p',null,t('SIAT 2837 bo‘yicha 7–13 yoshdagilar ulushi saqlanadi. Bu zarur o‘rinlar yoki bemorlar soni emas.',
+     'Доля детей 7–13 лет по SIAT 2837 постоянна. Оценки не определяют дефицит мест или число пациентов.',
+     'The 2026 share aged 7–13 from SIAT 2837 stays fixed. Enrolment, spare seats and patient visits are unknown. Local migration or new services could change these estimates.')),
+    h('a',{href:'https://population.un.org/wpp/'},'UN WPP 2024')),
+   h('div',{class:'lv-links'},h('a',{href:'/tuman/'+encodeURIComponent(code)+'?lang='+lang+'&sort=school35#review'},t('2035 · tumanda solishtirish','2035 · сравнить в районе','2035 · compare across district'))))
+ }
  function mount(opts){
   const {h,t,get,CODE,ID,lang}=opts,el=h('div',null);
   load(get,CODE).then(data=>{
    const row=data.rows.find(r=>r[0]===ID);
-   el.replaceChildren(glance(opts,data,row),assessment(opts,data,row),view(opts,data).panel(row))
+   el.replaceChildren(glance(opts,data,row),assessment(opts,data,row),ahead(opts,data,row),view(opts,data).panel(row))
   }).catch(()=>el.replaceChildren(h('a',{href:'/muhit?lang='+lang+'&m='+ID},t('Yashash muhiti','Среда проживания','Living environment'))));
   return el
  }

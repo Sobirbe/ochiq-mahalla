@@ -475,6 +475,18 @@ def check_review():
             award = district['overview'][mid][1]
             entry = district['review'][mid]
             raw = inputs[mid]
+            if row[5] or not raw[3]:
+                assert 'outlook' not in entry
+            else:
+                baseline, middle, end = entry['outlook']
+                assert baseline[:2] == [raw[3],raw[5]]
+                for k, field in enumerate(['school_gap','clinic_gap'],2):
+                    assert baseline[k] == entry.get(field,[None,None])[1]
+                    for scenario in (middle,end):
+                        assert scenario[1] == round(raw[5]*scenario[0]/raw[3])
+                        assert (scenario[k] is None) == (baseline[k] is None)
+                        if scenario[k] is not None:
+                            assert 0 <= scenario[k] <= scenario[3-k]
             schools, clinics, history = grouped[mid]
             for k, counts, idx, prefix, awards in [('school_gap',schools,1,'s',raw[9]),('clinic_gap',clinics,2,'c',raw[10])]:
                 if k not in entry:
