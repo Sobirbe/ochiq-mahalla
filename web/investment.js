@@ -13,6 +13,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   dist.value=d||'';if(dist.selectedIndex<0)dist.selectedIndex=0
  }
  districts(focus?.[2]||Q.get('district'));
+ const level=select('level',[['mahallas',t('Mahallalar','Махалли','Mahallas')],['districts',t('Tuman va shaharlar','Районы и города','Districts and cities')],['regions',t('Hududlar','Регионы','Regions')]]);
  const service=select('service',[['school',t('Maktab · 7–13 yosh','Школа · 7–13 лет','School · ages 7–13')],['clinic',t('Ambulatoriya · tajriba','Амбулатории · модель','Outpatient · experimental')]]);
  const limit=select('limit',[]),isClinic=()=>service.value==='clinic';
  function limits(v){
@@ -30,7 +31,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  const panel=h('div'),meta=h('div'),notice=h('p',{class:'om-note'}),summary=h('div',{class:'inv-summary'}),results=h('div');
  const integer=v=>v==null?'—':num(v,0),pct=v=>v==null?'—':num(v,1)+'%';
  const method=h('details',{class:'om-research'},h('summary',null,t('Hisoblash usuli va manbalar','Методика и источники','Methods and sources')),
- h('p',null,t('Maktablar uchun 7–13 yoshdagilar soni, tibbiyot uchun aholi bahosi piyoda yo‘li chegaradan uzun bo‘lganlar ulushiga ko‘paytiriladi. Ulush yo‘li hisoblanganlar orasida o‘lchangan.','Число детей 7–13 лет для школ или жителей для амбулаторий умножается на долю за порогом среди тех, для кого удалось построить маршрут.','Estimated children aged 7–13 for schools or residents for clinics are multiplied by the share beyond the threshold among people with modelled routes. This assumes similar access for unrouted residents.')),
+ h('p',null,t('Aholi bahosi × yo‘li hisoblanganlar ulushi × ular orasida chegaradan uzoqdagilar ulushi. Kamida 80% yo‘l qamrovi talab qilinadi. Mahalla baholari yaxlitlanib jamlanadi.','Оценка населения × доля с маршрутом × доля за порогом среди них. Охват маршрутов от 80%. Складываются округлённые оценки махаллей.','Estimated population × share with calculated routes × share beyond the threshold among those routed. Requires at least 80% route coverage. Totals sum rounded mahalla estimates.')),
  h('p',null,t('Chegarasi ustma-ust tushgan, birlashgan yoki yo‘l ma’lumoti yetarli bo‘lmagan mahallalar saralanmaydi. Aholi tuman ma’lumotidan taqsimlangan.','Не ранжируются пересекающиеся и объединённые территории и районы с недостаточными данными маршрутов. Население распределено из районных данных.','Overlapping boundaries, merger predecessors and insufficient route data are excluded from comparisons. Population is allocated from district statistics.')),
  h('p',null,t('Ajratmalar — bog‘langan g‘olib loyihalarning ma’lum summalari. Xarajatlar va barcha davlat investitsiyalari bu yerda aks etmaydi.','Указаны известные суммы по привязанным проектам-победителям, без оценки расходов и прочих госинвестиций.','Known awards on linked winning projects only. These figures do not measure spending or all public investment.'),' ',budget.first+'–'+budget.last+' · Open Budget '+budget.date+' · SIAT / Giga / OSM / WorldPop · '+data.access_date),
  h('a',{href:'/sifat?lang='+lang},t('Ma’lumotlar sifati','Качество данных','Data quality')));
@@ -47,20 +48,24 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  `),h('h1',null,t('Investitsiya ustuvorliklari','Приоритеты инвестиций','Investment priorities')),
  h('p',{class:'om-lead'},t('Qayerda xizmatga yetib borish qiyin? Joyiga chiqishdan oldin aholi o‘sishi va avvalgi ajratmalarni solishtiring.','Где труднее добраться до услуг? Сопоставьте рост населения и прошлые ассигнования перед выездом.','Where is access difficult? Compare population growth and earlier awards to plan field visits.')),
  h('section',{class:'om-panel',id:'inv-controls'},
- field(t('Xizmat','Услуга','Service'),service),field(t('Piyoda','Пешком','Walk threshold'),limit),field(t('Hudud','Регион','Region'),region),field(t('Tuman yoki shahar','Район или город','District or city'),dist),field(t('Qidiruv','Поиск','Search'),query),field(t('Sohadagi loyihalar','Проекты отрасли','Sector awards'),funding),field(t('Saralash','Сортировка','Sort by'),order),field(t('Qamrab olish farazi','Гипотеза охвата','Assumed reach'),scenario)),
+ field(t('Taqqoslash','Сравнить','Compare'),level),field(t('Xizmat','Услуга','Service'),service),field(t('Piyoda','Пешком','Walk threshold'),limit),field(t('Hudud','Регион','Region'),region),field(t('Tuman yoki shahar','Район или город','District or city'),dist),field(t('Qidiruv','Поиск','Search'),query),field(t('Sohadagi loyihalar','Проекты отрасли','Sector awards'),funding),field(t('Saralash','Сортировка','Sort by'),order),field(t('Qamrab olish farazi','Гипотеза охвата','Assumed reach'),scenario)),
  notice,summary,method,panel,meta,results);
  const stat=(l,v)=>h('div',null,l,h('strong',null,v));
  const award=([n,k,v])=>n?(v==null?'—':integer(v)+' '+t('so‘m','сум','UZS'))+' ('+k+'/'+n+')':t('Mos loyiha topilmadi','Нет привязанных проектов','No linked project');
  let page=0;
  function draw(){
+  const grouped=level.value!=='mahallas';
+  for(const o of order.options)o.disabled=grouped&&!['count','share'].includes(o.value);
+  if(order.selectedOptions[0]?.disabled)order.value='count';
   const clinic=isClinic(),q=norm(query.value.trim()),factor=Number(scenario.value)/100;
-  const params=new URLSearchParams({lang,funding:funding.value,service:service.value,limit:limit.value,order:order.value,reach:scenario.value});
+  const params=new URLSearchParams({lang,level:level.value,funding:funding.value,service:service.value,limit:limit.value,order:order.value,reach:scenario.value});
   if(region.value)params.set('region',region.value);if(dist.value)params.set('district',dist.value);if(q)params.set('q',query.value);
   if(focus&&dist.value===focus[2])params.set('m',focus[0]);
   history.replaceState(null,'','?'+params);
   const pool=rows.filter(r=>(funding.value==='all'||funding.value===(!r[13]?'pending':r[clinic?10:9][0]?'linked':'unknown'))&&(!region.value||district(r)[1]===region.value)&&(!dist.value||r[2]===dist.value)&&(!q||norm(r[1]).includes(q))).map(r=>{
    const access=r[clinic?7:6]?.[limit.selectedIndex],share=access==null?null:100-access;
-   return {r,share,count:share==null?null:Math.round(share*(clinic?r[3]:r[5])/100)}
+   const counts=data.priority[r[0]][clinic?1:0];
+   return {r,share,mapped:counts?.[0],count:counts?.[limit.selectedIndex+1]??null}
   });
   const valid=pool.filter(x=>x.count!=null),excluded=pool.length-valid.length;
   const key=x=>order.value==='growth'?x.r[4]??-Infinity:order.value==='population'?x.r[3]:order.value==='share'?x.share:x.count;
@@ -70,6 +75,55 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   summary.replaceChildren(stat(t('Baholangan','Оценено','Assessed'),integer(valid.length)+' / '+integer(pool.length)),stat(t('Baholanmagan','Без оценки','Unassessed'),integer(excluded)),stat(gap,valid.length?'≈ '+integer(total):'—'),stat(t('Faraziy qamrov','Сценарий охвата','Scenario reach')+' · '+scenario.value+'%',valid.length?'≈ '+integer(Math.round(total*factor)):'—'));
   if(order.value==='review')summary.replaceChildren(stat(t('Baholanmagan','Без оценки','Unassessed'),integer(excluded)+' / '+integer(pool.length)));
   if(funding.value==='unknown')notice.textContent+=' '+t('Mos loyiha topilmasa ham boshqa mablag‘ bo‘lishi mumkin.','Отсутствие привязки не означает отсутствие финансирования.','Missing links do not establish a lack of funding.');
+  if(grouped){
+   panel.replaceChildren();meta.replaceChildren();
+   const regional=level.value==='regions',groups=new Map();
+   for(const {r,count,mapped} of pool){
+    const code=regional?district(r)[1]:r[2];
+    if(!groups.has(code))groups.set(code,{code,total:0,n:0,gap:0,base:0,verified:0,years:{}});
+    const g=groups.get(code);
+    g.total++;
+    if(count==null)continue;
+    g.n++;g.gap+=count;g.base+=mapped;
+    if(!r[13])continue;
+    g.verified++;
+    for(const [k,v] of Object.entries(data.priority[r[0]][2])){
+     if(k[0]!== (clinic?'c':'s'))continue;
+     const a=g.years[k.slice(1)]??=[0,0,0];
+     v.forEach((x,i)=>a[i]+=x)
+    }
+   }
+   const score=g=>!g.n?-1:order.value==='share'?g.gap/g.base:g.gap;
+   const sorted=[...groups.values()].sort((a,b)=>score(b)-score(a)||b.n-a.n);
+   const sector=t('Sohaga ajratilgan','По сектору','Sector approvals');
+   panel.append(h('p',null,t('Faqat baholangan mahallalar. Foiz yo‘li hisoblanganlar orasida. Qamrov turlicha bo‘lsa, jami sonlarni ehtiyotkorlik bilan solishtiring. Ajratmalar yonida summasi ma’lum loyihalar / jami loyihalar ko‘rsatilgan.',
+    'Только оценённые махалли. Доля среди жителей с маршрутом. При разном охвате сравнивайте суммы осторожно. В скобках проекты с известной суммой / все проекты.',
+    'Counts and approvals cover assessed mahallas only. Percentages use people with calculated routes. Uneven coverage limits comparisons. Parentheses show projects with known amounts / linked projects.')));
+   const size=15;
+   const step=(n,label)=>h('button',{class:'om-btn',disabled:n<0||n*size>=sorted.length,onclick:()=>{page=n;draw();meta.scrollIntoView()}},label);
+   meta.replaceChildren(step(page-1,'←'),' '+(sorted.length?page+1:0)+' / '+Math.ceil(sorted.length/size)+' ',step(page+1,'→'));
+   results.replaceChildren(...sorted.slice(page*size,page*size+size).map(g=>{
+    const next=new URLSearchParams(params);
+    next.delete('m');next.set('level',regional?'districts':'mahallas');
+    next.set('region',regional?g.code:D[g.code][1]);
+    if(!regional)next.set('district',g.code);
+    const title=regional?R[g.code]:D[g.code][0]+' · '+R[D[g.code][1]];
+    const years=Object.keys(g.years).sort().reverse(),sum=[0,0,0];
+    years.forEach(y=>g.years[y].forEach((x,i)=>sum[i]+=x));
+    if(!sum[1])sum[2]=null;
+    return h('article',{class:'inv-row'},h('h3',null,h('a',{href:'?'+next},title+' →')),
+     h('div',{class:'inv-grid'},
+      stat(t('Baholangan mahallalar','Оценено махаллей','Mahallas assessed'),g.n+' / '+g.total),
+      stat(gap,g.n?'≈ '+integer(g.gap)+' · '+pct(100*g.gap/g.base):'—'),
+      stat(t('Yo‘li hisoblangan','С маршрутом','With routes'),g.n?'≈ '+integer(g.base):'—'),
+      stat(t('Faraziy qamrov','Сценарий охвата','Scenario reach')+' · '+scenario.value+'%',g.n?'≈ '+integer(Math.round(g.gap*factor)):'—')),
+     g.n>0&&h('small',null,t('Budjetga bog‘langan mahallalar','Сопоставлено с бюджетом','Verified budget matches')+' · '+g.verified+' / '+g.n),
+     g.n>0&&h('details',null,h('summary',null,sector+' · '+budget.first+'–'+budget.last+' · '+(g.verified?award(sum):pending)),
+      years.map(y=>{const [n,k,v]=g.years[y];return h('p',null,y+' · '+award([n,k,k?v:null]))})))
+   }));
+   if(!sorted.length)results.append(t('Natija yo‘q','Нет результатов','No results'));
+   return
+  }
   function card({r,share,count},pin=false){
    const [id,name,,pop,change]=r,[heat,flood]=r[11];
    const line=(l,v)=>h('div',null,l,h('b',null,v));
@@ -94,5 +148,10 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   if(!list.length)results.append(h('p',null,t('Natija yo‘q. Hududni yoki saralash usulini o‘zgartiring.','Нет результатов. Измените территорию или сортировку.','No results. Change the area or sorting option.')))
  }
  const reset=()=>{page=0;draw()};
- region.onchange=()=>{districts();reset()};service.onchange=()=>{limits();reset()};funding.onchange=limit.onchange=order.onchange=dist.onchange=scenario.onchange=query.oninput=reset;draw()
+ region.onchange=()=>{districts();reset()};service.onchange=()=>{limits();reset()};level.onchange=()=>{
+  if(level.value==='regions'){region.value='';districts()}
+  else if(level.value==='districts'){if(dist.value)region.value=D[dist.value][1];districts()}
+  reset()
+ };
+ funding.onchange=limit.onchange=order.onchange=dist.onchange=scenario.onchange=query.oninput=reset;draw()
 };

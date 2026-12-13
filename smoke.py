@@ -463,6 +463,8 @@ def check_review():
     with open('research/education_accessibility/mahalla_school_access.csv') as f:
         coverage = {r['mahalla_id']: r['routed_share_pct'] for r in csv.DictReader(f)}
     inputs = {r[0]:r for r in _inv}
+    grouped = json.loads(Path('web/atlas/investment.json').read_text())['priority']
+    assert grouped.keys() == inputs.keys()
     total = 0
     for file in Path('web/atlas/living').glob('*.json'):
         district = json.loads(file.read_text())
@@ -473,6 +475,17 @@ def check_review():
             award = district['overview'][mid][1]
             entry = district['review'][mid]
             raw = inputs[mid]
+            schools, clinics, history = grouped[mid]
+            for k, counts, idx, prefix, awards in [('school_gap',schools,1,'s',raw[9]),('clinic_gap',clinics,2,'c',raw[10])]:
+                if k not in entry:
+                    assert counts is None
+                else:
+                    base, beyond, missing = entry[k]
+                    assert counts[0] == base-missing and counts[idx] == beyond
+                    assert counts == sorted(counts, reverse=True) and min(counts) >= 0
+                annual = [v for y,v in history.items() if y.startswith(prefix)]
+                expected = [v or 0 for v in awards] if raw[13] else [0,0,0]
+                assert [sum(v[j] for v in annual) for j in range(3)] == expected
             for key, base, routes in [('school_gap',raw[5],raw[6]),('clinic_gap',raw[3],raw[7])]:
                 if row[5] or not base or not routes:
                     assert key not in entry
