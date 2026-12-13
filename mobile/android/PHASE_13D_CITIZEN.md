@@ -1,0 +1,2 @@
+# Citizen-first beta 0.4.0
+Start at /citizen, remove native header and rely on website navigation/language controls, retain native bottom navigation and saved profiles. Requires the web Citizen Mode deployment. Professional pages remain available. Test portrait widths 320–412 CSS pixels, all languages, profile category links and map, native language synchronization, location and saved profiles. Native labels may remain in the previous language until activity recreation; follow-up required. No actual device verification yet.
