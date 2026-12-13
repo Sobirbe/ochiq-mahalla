@@ -63,11 +63,17 @@ refs, rows = {}, []
 scales = {}
 pairs = json.loads(gzip.decompress(Path('research/history_pairs.json.gz').read_bytes()))
 years = json.loads((passport/'meta.json').read_text())['history'][0]['years']
+# Store all thresholds with the same rounding as the profile.
+def counts(base, routed, shares):
+    return [round(base*routed/100), *[reach(base, routed, s)[1] for s in shares]]
+
+priority = {}
 for code, group in groups.items():
     filename = code.replace('+', '_') + '.json'
     source = json.loads((passport/'d'/filename).read_text())['mahallas']
     local, overview, series, review = [], {}, {}, {}
     cov = coverage.get(code, {})
+    sector_projects = json.loads((atlas/'budget'/f'{code}.json').read_text())['projects'] if cov.get('scope') in ('live','pilot') else {}
     for r in group:
         a = source[r[0]]
         scales[r[0]] = a[4]
@@ -99,6 +105,20 @@ for code, group in groups.items():
             entry['school_gap'] = reach(r[5], float(route['routed_share_pct']), r[6][0])
         if not r[12] and r[7] and r[3]:
             entry['clinic_gap'] = reach(r[3], r[7][3], r[7][1])
+        history = {}
+        if verified:
+            for p in sector_projects.get(r[0], []):
+                if p['cat'] in ('schools', 'health'):
+                    key = ('s' if p['cat'] == 'schools' else 'c') + str(p['y'])
+                    totals = history.setdefault(key, [0, 0, 0])
+                    totals[0] += 1
+                    if p['grant'] is not None:
+                        totals[1] += 1
+                        totals[2] += p['grant']
+        priority[r[0]] = [
+            counts(r[5], float(route['routed_share_pct']), r[6]) if 'school_gap' in entry else None,
+            counts(r[3], r[7][3], r[7][:3]) if 'clinic_gap' in entry else None,
+            history]
         overview[r[0]] = [nearest(r[0]) if not r[12] else None, r[8] if verified else None]
         local.append([*r[:3], values+[r[4], r[6][0] if r[6] else None], r[9][0] if verified else None, r[12]])
     q = refs[code] = [reference(r[3][j] for r in local if not r[5]) for j in range(10)]
@@ -130,3 +150,6 @@ for key, rule, pair in [('heat_green', 0, (0, 1)), ('growth_walk', 2, (8, 9))]:
         valid = not row[5] and all(row[3][j] is not None and refs[f'{row[2]}/{scales[i]}'][j][0] >= 10 for j in pair)
         values.append(100 * int(rule in row[6]) if valid else None)
     save(atlas/'l'/f'{key}.json', values)
+
+investment['priority'] = priority
+save(atlas/'investment.json', investment)
