@@ -581,6 +581,14 @@ function citizenSection(section,link){
  if(section==='budget')return budgetSlot();
  return h('p',null,t('Batafsil aholi dinamikasi mutaxassislar rejimida.','Динамика населения в профессиональном режиме.','Population trends are available in Professional Mode.'));
 }
+function comparisonButton(){
+ return h('a',{class:'om-btn om-compare-entry',href:compareHref(ID)},t('Mahallalarni taqqoslash','Сравнить махалли','Compare mahallas'));
+}
+function comparisonDetails(){
+ const panel=h('details',{class:'om-research om-compare-details'},h('summary',null,t('O‘xshash mahallalar va tuman','Похожие махалли и район','Peer and district comparisons')));
+ panel.addEventListener('toggle',()=>{if(panel.open&&panel.children.length===1)panel.append(side(),window.OMPeer?OMPeer({h,t,num},row):'',districtContext())});
+ return panel;
+}
 function renderCitizen(app,r,dname,reg){
  const q=new URLSearchParams({lang,view:'citizen'}), section=new URLSearchParams(location.search).get('section')||'';
  const link=(path,params={},hash='')=>path+'?'+new URLSearchParams({...Object.fromEntries(q),...params})+hash;
@@ -595,7 +603,7 @@ function renderCitizen(app,r,dname,reg){
  mergedNote()||'',row[14]!==0?h('p',{class:'om-note'},t('Chegara aniqlashtirilishi kerak.','Граница требует проверки.','Boundary requires review.')):'',
  selected?h('section',{class:'citizen-section'},h('h2',null,t(...selected.slice(1))),section==='demo'?h('p',{class:'citizen-pop'},OY+': '+(p==null?'—':num(p,0))+' · '+t('taxminiy aholi','оценка населения','estimated population')):null,citizenSection(section,link)):
  [h('p',{class:'citizen-pop'},t('Taxminiy aholi','Оценка населения','Estimated population')+' · '+OY+': '+(p==null?'—':num(p,0))),h('small',null,t('Tuman rasmiy aholisidan taqsimlangan baho.','Оценка из официальной численности района.','Estimate allocated from official district population.')),h('div',{class:'citizen-grid'},h('a',{class:'citizen-tile',href:link('/xarita',{m:ID})},t('Xarita','Карта','Map')),h('a',{class:'citizen-tile',href:link('/mahalla')},t('Boshqa mahalla','Другая махалля','Another mahalla'))),cards],
- pro,h('a',{href:'/haqida?lang='+lang},t('Manbalar va loyiha haqida','Источники и о проекте','Sources and about'))));
+ selected?null:comparisonButton(),pro,h('a',{href:'/haqida?lang='+lang},t('Manbalar va loyiha haqida','Источники и о проекте','Sources and about'))));
 }
 function render(){
  document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
@@ -614,7 +622,7 @@ function render(){
   h('section',{class:'om-hero'},h('div',null,
     backLink()||'',h('nav',{class:'om-crumbs','aria-label':t('Joylashuv','Расположение','Location')},h('a',{href:'/?lang='+lang},'O‘zbekiston'),' › ',h('a',{href:'/hudud/'+reg+'?lang='+lang},M.regions[reg]),' › ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},dname)),
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
-   h('div',{class:'om-actions'},h('a',{class:'om-btn',href:'/investitsiya?report=1&lang='+lang+'&m='+ID},t('Investitsiya hisoboti','Инвестиционный отчёт','Planning report')),shareBtn,h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')))),
+   h('div',{class:'om-actions'},h('a',{class:'om-btn',href:'/investitsiya?report=1&lang='+lang+'&m='+ID},t('Investitsiya hisoboti','Инвестиционный отчёт','Planning report')),shareBtn,comparisonButton(),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')))),
   h('details',{class:'profile-tools'},h('summary',null,t('Fayllar, QR-kod va ma’lumotlar sifati','Файлы, QR-код и качество данных','Files, QR code and data quality')),
    h('div',{class:'om-actions'},dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),
     window.OMReport?h('button',{type:'button',class:'om-btn om-report-btn',onclick:e=>OMReport.open({place:r.name+', '+dname,id:ID,returnFocus:e.currentTarget})},t('Xato haqida xabar berish','Сообщить об ошибке','Report an error')):null,h('a',{href:'/sifat?lang='+lang+'&d='+encodeURIComponent(CODE)},t('Ma’lumotlar sifati','Качество данных','Data quality')),qr)),
@@ -624,9 +632,9 @@ function render(){
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
   mergedNote()||'',identityNote()||'',
   h('h2',{class:'om-detail-head'},t('Batafsil ko‘rsatkichlar','Подробные показатели','Detailed indicators')),
-  h('details',{class:'om-research'},h('summary',null,t('O‘xshash mahallalar va tuman','Похожие махалли и район','Peer and district comparisons')),window.OMPeer?OMPeer({h,t,num},row):'',districtContext()),
-  themeNav(),
-  h('div',{class:'om-body'},h('div',{class:'om-content'},tabContent()),side()),
+
+  comparisonDetails(),themeNav(),
+  h('div',{class:'om-body om-profile-body'},h('div',{class:'om-content'},tabContent())),
   h('h2',{class:'om-detail-head'},t('Boshqa mahallani tanlang','Выбрать другую махаллю','Choose another mahalla')),navigator());
  document.getElementById('omFoot').replaceChildren(h('span',null,t('Ma’lumotlar versiyasi','Выпуск данных','Data release')+' '+M.version.split('·').pop().trim()+' · '+t('Manbalar: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).','Источники: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).','Sources: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).')),' · ',h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation')));
  miniMap=null;bigMap=null;drawBigMap();if(tab==='schools')setTimeout(drawSchoolMap,0);
