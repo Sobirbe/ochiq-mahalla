@@ -237,7 +237,7 @@ def home():
 def directory():
     """Retired directory page (earlier version). Old shared links go to the matching passport, district or region."""
     lang = request.args.get('lang')
-    suffix = '?' + urlencode({'lang': lang}) if lang in ('uz', 'uzc', 'ru', 'en') else ''
+    suffix = '?' + urlencode({'lang': lang}) if lang in ('uz', 'uzc', 'ru', 'en', 'kaa') else ''
     mahalla, district = request.args.get('mahalla', ''), request.args.get('district', '')
     if mahalla in passport_ids():
         return redirect('/mahalla/' + mahalla + suffix, 301)
@@ -450,7 +450,7 @@ def uz_cyr(text):
     return 'Ochiq Mahalla'.join(conv(x) for x in text.split('Ochiq Mahalla'))
 
 
-HTML_LANG = {'uz': 'uz', 'uzc': 'uz-Cyrl', 'ru': 'ru', 'en': 'en'}
+HTML_LANG = {'uz': 'uz', 'kaa': 'kaa-Latn', 'uzc': 'uz-Cyrl', 'ru': 'ru', 'en': 'en'}
 
 
 def page_lang():
@@ -459,7 +459,7 @@ def page_lang():
 
 
 def seo_links(path=None):
-    """Canonical link for this language version and hreflang links to the other three."""
+    """Canonical link for this language version and hreflang links to the other languages."""
     root = request.url_root.rstrip('/')
     path = path or request.path
     url = lambda l: escape(root + path + ('' if l == 'uz' else ('&' if '?' in path else '?') + 'lang=' + l))
@@ -698,7 +698,7 @@ def planning_qr():
     from urllib.parse import urlencode
     lang = request.args.get('lang')
     m, district = request.args.get('m'), request.args.get('district')
-    if lang not in ('uz', 'uzc', 'ru', 'en') or (m is None) == (district is None):
+    if lang not in ('uz', 'uzc', 'ru', 'en', 'kaa') or (m is None) == (district is None):
         abort(400)
     if not re.fullmatch(r'[0-9]{6,7}' if m is not None else r'[0-9]{7}(?:\+[0-9]{7})?', m if m is not None else district):
         abort(400)

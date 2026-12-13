@@ -370,3 +370,9 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
 .sp-history p{overflow-wrap:anywhere}
 .sp-pair small:not(:empty){display:block;margin-top:12px;color:#145750}
 .sp-history details a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:520px){
+ .om-top .om-lang button{padding-inline:6px;min-width:32px;font-size:12.5px}
+ .om-top .om-menu-btn{font-size:0;gap:0;width:40px;justify-content:center;padding:0}
+ .om-top .om-brand span{font-size:16px}
+}
+@media(max-width:355px){.om-top .om-lang{flex-basis:100%;justify-content:center}}

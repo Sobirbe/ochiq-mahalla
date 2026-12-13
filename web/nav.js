@@ -55,7 +55,7 @@ function render(opts){
   item(q('/yangiliklar'),t('Yangiliklar','Что нового','What’s new'),page==='news'),
   item(q('/haqida'),t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'),page==='about')]);
  const nav=document.getElementById('omNav');if(!nav)return;
- nav.setAttribute('aria-label',t('Asosiy bo‘limlar','Основные разделы','Main sections'));document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
+ nav.setAttribute('aria-label',t('Asosiy bo‘limlar','Основные разделы','Main sections'));document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  nav.replaceChildren(
   link(mid?q('/mahalla/'+mid):q('/mahalla'),t('Mahalla','Махалля','Mahalla'),sec==='mahalla'),
   link(q('/xarita',mid?{m:mid}:null),t('Xarita','Карта','Map'),sec==='map'),

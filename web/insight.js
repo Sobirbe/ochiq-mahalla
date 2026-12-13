@@ -7,13 +7,13 @@ if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element
 const ordEn=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
 
 const PAGE=document.body.dataset.page;
-const LANGS=['uz','ru','en','uzc'];  // uz: Uzbek, 2026 Latin; uzc: Uzbek, Cyrillic (both converted by uzscript.js)
+const LANGS=['uz','ru','en','uzc','kaa'];  // uz: Uzbek, 2026 Latin; uzc: Uzbek, Cyrillic (both converted by uzscript.js)
 const Q=new URLSearchParams(location.search);
 let lang=Q.get('lang');
 if(!LANGS.includes(lang)){try{lang=localStorage.getItem('om-lang')}catch{}}
 if(!LANGS.includes(lang))lang='uz';
 if(window.UZS)UZS.watch(()=>lang);
-const LI=()=>lang==='uzc'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
+const LI=()=>lang==='uzc'||lang==='kaa'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>lang==='kaa'&&window.KAA?KAA.translate(uz):[uz,ru,en][LI()], pick=a=>lang==='kaa'&&window.KAA?KAA.translate(a[0]):a[LI()];
 const tx=(o,k)=>Array.isArray(o[k+'_i18n'])?pick(o[k+'_i18n']):o[k];
 const loc=()=>['uz-Latn-UZ','ru-RU','en-US'][LI()];
 function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
@@ -39,7 +39,7 @@ let M,NAMES,BYID,regionTotals;
 const distName=c=>M.districts[c][0], regName=c=>M.regions[M.districts[c][1]];
 
 function chrome(){
- document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
+ document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  window.OMNav&&OMNav.render({lang,t,page:PAGE,mahalla:tray[0]||null,district:DCODE&&PAGE==='district'?DCODE:null});
  document.getElementById('omFoot').replaceChildren(h('p',null,t('Bu tadqiqot loyihasi. Model va sun’iy yo‘ldosh asosidagi baholar mahallalar bo‘yicha rasmiy statistika o‘rnini bosmaydi.','Исследовательский проект. Модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project. Modelled and satellite-derived estimates do not substitute for official mahalla statistics.'),' ',h('span',null,t('Ma’lumotlar versiyasi','Выпуск данных','Data release')+' '+M.version.split('·').pop().trim()),' · ',h('a',{href:'/yangiliklar?lang='+lang},t('Yangiliklar','Что нового','What’s new')),' · ',h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'))));
@@ -360,12 +360,12 @@ function renderHome(){
   if(q.length<2)return;
   try{await ensureNames()}catch{if(document.activeElement!==input||norm(input.value.trim())!==q)return;results.replaceChildren(h('p',{role:'status'},t('Qidiruvni qayta urinib ko‘ring','Повторите поиск','Try searching again')));return}
   if(document.activeElement!==input||norm(input.value.trim())!==q)return;
-  const entry=([id,name,c])=>({id,name,c,key:norm(name),area:norm((id?distName(c)+' ':'')+regName(c))});
+  const entry=([id,name,c])=>({id,name,c,key:id?norm(name):UZS.place(name),area:UZS.place((id?distName(c)+' ':'')+regName(c))});
   index??=Object.entries(M.districts).map(([c,d])=>entry([null,d[0],c])).concat(NAMES.map(entry));
   const words=q.split(/\s+/),hits=[];
   for(const r of index){
    if(!words.some(w=>r.key.includes(w))||!words.every(w=>r.key.includes(w)||r.area.includes(w)))continue;
-   const score=r.key===q?0:r.key.startsWith(q+' ')?1:r.key.includes(q)?2:3;
+   const score=!r.id&&r.c.startsWith('1735')&&window.KAA&&[r.name,KAA.display(r.name)].some(n=>norm(n.split(' ')[0])===q)?(r.c==='1735401'?-2:-1):r.key===q?0:r.key.startsWith(q+' ')?1:r.key.includes(q)?2:3;
    hits.push({r,score})
   }
   hits.sort((a,b)=>a.score-b.score);

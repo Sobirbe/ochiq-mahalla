@@ -38,6 +38,7 @@ function cyrWord(w){
 }
 const WORD=/[A-Za-zʻ‘'`’ʼ]+(?:-[A-Za-zʻ‘'`’ʼ]+)*/g;
 function convert(text,mode){
+ if(mode==='kaa'&&window.KAA)return KAA.display(text);
  if(!text||mode!=='uz'&&mode!=='uzc'||!/[A-Za-z]/.test(text))return text;
  if(text.includes('Ochiq Mahalla'))return text.split('Ochiq Mahalla').map(x=>convert(x,mode)).join('Ochiq Mahalla');  // the project's name stays as registered
  return text.replace(/\S+/g,tok=>{
@@ -63,7 +64,7 @@ function walk(root,mode){
 }
 let busy=false;
 function watch(getLang){
- const mode=()=>{const l=getLang();return l==='uzc'?'uzc':l==='uz'?'uz':null};
+ const mode=()=>{const l=getLang();return l==='kaa'?'kaa':l==='uzc'?'uzc':l==='uz'?'uz':null};
  const run=nodes=>{const m=mode();if(!m||busy)return;busy=true;try{for(const n of nodes)walk(n,m)}finally{busy=false}};
  new MutationObserver(recs=>{const nodes=[];for(const r of recs){if(r.type==='characterData')nodes.push(r.target);else if(r.type==='attributes')nodes.push(r.target);else r.addedNodes.forEach(n=>nodes.push(n))}run(nodes)})
   .observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
@@ -72,7 +73,11 @@ function watch(getLang){
 }
 // Search key that ignores the script: 1995 Latin, 2026 Latin, Uzbek or Russian Cyrillic all fold to the same letters
 // (Russian spelling writes х for both x and h, к for both k and q, so those pairs fold together).
-const FOLD={а:'a',б:'b',в:'v',г:'g',ғ:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',қ:'k',л:'l',м:'m',н:'n',о:'o',ў:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ҳ:'x',ц:'s',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ö:'o',ğ:'g',ş:'sh',ç:'ch'};
-function fold(x){return String(x).toLowerCase().replace(/[а-яёўқғҳöğşç]/g,c=>FOLD[c]??c).replace(/[ʻʼ‘’'`]/g,'').replace(/h/g,'x').replace(/q/g,'k').replace(/ts/g,'s')}
-window.UZS={convert,watch,newLatin,cyrWord,fold};
+const FOLD={ә:'a',ү:'u',ө:'o',ң:'n',а:'a',б:'b',в:'v',г:'g',ғ:'g',д:'d',е:'e',ё:'yo',ж:'j',з:'z',и:'i',й:'y',к:'k',қ:'k',л:'l',м:'m',н:'n',о:'o',ў:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ҳ:'x',ц:'s',ч:'ch',ш:'sh',щ:'sh',ъ:'',ы:'i',ь:'',э:'e',ю:'yu',я:'ya',ö:'o',ğ:'g',ş:'sh',ç:'ch'};
+function fold(x){return String(x).toLowerCase().replace(/ı/g,'i').replace(/[áǵńóúí]/g,c=>c.normalize('NFD')[0]).replace(/[а-яёўқғҳәүөңöğşç]/g,c=>FOLD[c]??c).replace(/[ʻʼ‘’'`]/g,'').replace(/h/g,'x').replace(/q/g,'k').replace(/ts/g,'s')}
+function place(name){
+ const local=window.KAA?.display(name);
+ return fold(local&&local!==name?name+' '+local:name)
+}
+window.UZS={convert,watch,newLatin,cyrWord,fold,place};
 })();
