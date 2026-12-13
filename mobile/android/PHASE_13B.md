@@ -1,0 +1,2 @@
+# Phase 13B — mobile navigation
+Native brand header, persistent language selector (UZ Latin/Cyrillic, Karakalpak, Russian, English), bottom navigation and localized connection recovery. Existing remote website still renders map/profile content. Language selection reloads the starting map; web language synchronization and actual layout/performance require device tests. SDK bootstrap corrected following missing sdkmanager in build 49153105337. No measured speed improvement claimed. GPS, favourites, offline data, signed AAB remain future tasks.
