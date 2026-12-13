@@ -388,14 +388,17 @@ function showGeo(lat,lon,acc){geoPt=[lat,lon];
  geoLayer=L.layerGroup([L.circle(ll,{radius:Math.max(acc||0,15),color:'#1C2526',weight:1,dashArray:'3 3',fillColor:'#1C2526',fillOpacity:.06,interactive:false}),
   L.circleMarker(ll,{radius:6,color:'#fff',weight:2.5,fillColor:'#1C2526',fillOpacity:1,interactive:false})]).addTo(map);
  const i=hit(ll),a=Math.round(acc||0);
- if(i==null){map.setView(ll,Math.max(map.getZoom(),12));setGeoMsg(t('Siz turgan joyda xaritadagi mahalla topilmadi: joy O‘zbekistondan tashqarida yoki mahallalar chegarasi orasida bo‘lishi mumkin.','В этой точке махалля на карте не найдена: место может быть за пределами Узбекистана или между границами махаллей.','No mapped mahalla at this point: you may be outside Uzbekistan or between mahalla boundaries.'));return}
+ if(i==null){map.stop();map.setView(ll,Math.max(map.getZoom(),12),{animate:false});setGeoMsg(t('Siz turgan joyda xaritadagi mahalla topilmadi: joy O‘zbekistondan tashqarida yoki mahallalar chegarasi orasida bo‘lishi mumkin.','В этой точке махалля на карте не найдена: место может быть за пределами Узбекистана или между границами махаллей.','No mapped mahalla at this point: you may be outside Uzbekistan or between mahalla boundaries.'));return}
  if(level!=='mahalla'){level='mahalla';groupCache.clear();renderPanel();refresh()}
- geoHere=i;geoAcc=a;select(i);map.setView(ll,Math.max(map.getZoom(),15));
+ geoHere=i;geoAcc=a;map.stop();select(i,false,true);map.setView(ll,Math.max(map.getZoom(),15),{animate:false});
  setGeoMsg(t(`Siz ${V.name[i]} mahallasidasiz (taxminan; aniqlik ±${a} m).`,`Вы в махалле ${V.name[i]} (примерно; точность ±${a} м).`,`You are in ${V.name[i]} mahalla (approximately; accuracy ±${a} m).`)+(a>300?' '+t('Aniqlik past — qo‘shni mahallalarni ham tekshiring.','Точность низкая — проверьте и соседние махалли.','Accuracy is low; check the neighbouring mahallas too.'):' '+t('Chegaralar taxminiy.','Границы приблизительные.','Boundaries are approximate.')))}
+let locating=false;
 function locateMe(){
+ if(locating)return;
  if(!navigator.geolocation){setGeoMsg(t('Brauzeringiz joylashuvni aniqlay olmaydi.','Ваш браузер не умеет определять местоположение.','Your browser cannot determine location.'));return}
  setGeoMsg(t('Joylashuv aniqlanmoqda… Brauzer ruxsat so‘rasa, “Ruxsat berish”ni bosing.','Определяем местоположение… Если браузер спросит разрешение, нажмите «Разрешить».','Finding your location… If the browser asks, choose “Allow”.'));
- navigator.geolocation.getCurrentPosition(p=>showGeo(p.coords.latitude,p.coords.longitude,p.coords.accuracy),e=>setGeoMsg(geoText(e.code)),{enableHighAccuracy:true,timeout:20000,maximumAge:60000})}
+ locating=true;
+ navigator.geolocation.getCurrentPosition(p=>{locating=false;showGeo(p.coords.latitude,p.coords.longitude,p.coords.accuracy)},e=>{locating=false;setGeoMsg(geoText(e.code))},{enableHighAccuracy:true,timeout:20000,maximumAge:60000})}
 function renderPanel(){
  const list=h('div',{class:'om-layers'});
  const row=l=>h('label',{class:'om-layer'+(l===layer?' is-active':'')},h('input',{type:'radio',name:'layer',value:l.id,checked:l===layer,onchange:()=>chooseLayer(l)}),
@@ -456,10 +459,17 @@ function outline(i){if(exact){exact.remove();exact=null}if(i==null)return;const 
  get('/assets/boundaries/lo/'+encodeURIComponent(code.replaceAll('+','_'))+'.json').then(fc=>{if(selected!==i)return;const f=fc.features.find(x=>String(x.properties.id)===id);if(!f)return;
   exact=L.layerGroup([L.geoJSON(f,{interactive:false,style:{color:'#fff',weight:6.5,opacity:.95,fill:false}}),L.geoJSON(f,{interactive:false,style:{color:'#A3213D',weight:3.2,fill:false}})]).addTo(map);
   get('/assets/boundaries/u/'+encodeURIComponent(code.replaceAll('+','_'))+'.json').then(u=>{if(selected!==i||!exact)return;const g=u.features.find(x=>x.properties.id===id||x.properties.from.includes(id));if(g)exact.addLayer(L.geoJSON(g,{interactive:false,style:{color:'#1C2526',weight:2,dashArray:'6 5',fill:false}}))}).catch(()=>{});choro.draw()}).catch(()=>{})}
-function select(i,fly){selected=i;sheetMin=false;chrome();outline(level==='mahalla'?i:null);choro.draw();renderDetail();
- if(fly&&i!=null)zoomTo([i],14);else if(i!=null&&isPhone())keepVisible(i);setState(true);if(Q.get('view')==='citizen'){if(ptLayer){ptLayer.remove();ptLayer=null}syncPoints();syncHealth()}}
+function select(i,fly,skipCamera=false){
+ const changed=selected!==i;
+ if(!changed&&!sheetMin&&!fly&&!skipCamera)return;
+ selected=i;sheetMin=false;
+ if(changed){chrome();outline(level==='mahalla'?i:null);choro.draw()}
+ renderDetail();
+ if(!skipCamera&&i!=null){if(fly)zoomTo([i],14,isPhone());else if(isPhone())keepVisible(i)}
+ if(changed){setState(true);if(Q.get('view')==='citizen'){if(ptLayer){ptLayer.remove();ptLayer=null}syncPoints();syncHealth()}}
+}
 // Phones: the profile is a sheet over the lower map, so pan until the chosen place sits above it.
-function keepVisible(i){const ph=els.detail.hidden?0:Math.min(els.detail.offsetHeight,innerHeight*.5);map.panInside(boundsOf([i]).getCenter(),{paddingTopLeft:[24,70],paddingBottomRight:[24,ph+24]})}
+function keepVisible(i){const ph=els.detail.hidden?0:Math.min(els.detail.offsetHeight,innerHeight*.5);map.panInside(boundsOf([i]).getCenter(),{paddingTopLeft:[24,70],paddingBottomRight:[24,ph+24],animate:false})}
 function setSheet(min){sheetMin=min;els.detail.classList.toggle('is-min',min);const b=els.detail.querySelector('.om-sheet-btn');if(b){b.textContent=min?t('Ma’lumotni ochish','Показать данные','Show the profile'):t('Xaritaga qaytish','Вернуться к карте','Back to the map');b.setAttribute('aria-expanded',String(!min))}
  if(!min&&selected!=null)setTimeout(()=>keepVisible(selected),60)}
 let sheetMin=false;
@@ -523,8 +533,8 @@ function spark(lay,i){
    pj>=0?h('span',{class:'om-spark-key'},h('i',{class:'is-obs'}),t('kuzatilgan','наблюдение','observed'),h('i',{class:'is-proj'}),t('prognoz','прогноз','projection')):null));
 }
 const DETAIL={};
-let MERGED=null;fetch('/assets/atlas/mergers.json').then(r=>r.json()).then(o=>{MERGED=o;if(selected!=null)renderDetail()}).catch(()=>{});
-let OVERLAP=null;fetch('/assets/atlas/overlaps.json').then(r=>r.json()).then(o=>{OVERLAP=o;if(selected!=null)renderDetail()}).catch(()=>{});
+let MERGED=null;fetch('/assets/atlas/mergers.json').then(r=>r.json()).then(o=>{MERGED=o;if(selected!=null)queueDetail()}).catch(()=>{});
+let OVERLAP=null;fetch('/assets/atlas/overlaps.json').then(r=>r.json()).then(o=>{OVERLAP=o;if(selected!=null)queueDetail()}).catch(()=>{});
 // What a district- or region-level value is: a total, a median across its mahallas, etc.
 function aggPhrase(lay,i){const place=groupName(i),T=level==='tuman';
  if(lay.official)return T?t('Tuman/shahar bo‘yicha SIAT qiymati','Значение SIAT по району/городу','SIAT value for the district/city'):t('Hudud bo‘yicha SIAT qiymati','Значение SIAT по региону','SIAT value for the region');
@@ -535,15 +545,17 @@ function aggPhrase(lay,i){const place=groupName(i),T=level==='tuman';
  if(lay.agg==='mean')return t(`${place}: mahallalar o‘rtachasi`,`Среднее по махаллям: ${place}`,`Mean across mahallas in ${place}`);
  return t(`${place}: mahallalar medianasi`,`Медиана по махаллям: ${place}`,`Median across mahallas in ${place}`);}
 function mahallaValue(lay,i){const keep=level;level='mahalla';const v=displayed(lay,year??0)[i];level=keep;return v}
-function seriesAt(id,i){const l=layers.find(x=>x.id===id);if(!l)return null;if(!l.ready){ensure(l).then(()=>renderDetail()).catch(()=>{});return undefined}if(!l.series)return null;const k=l.years.indexOf(OY);return k<0?null:l.series[k][i]}
+function seriesAt(id,i){const l=layers.find(x=>x.id===id);if(!l)return null;if(!l.ready){ensure(l).then(queueDetail).catch(()=>{});return undefined}if(!l.series)return null;const k=l.years.indexOf(OY);return k<0?null:l.series[k][i]}
 function densityOf(i){return seriesAt('wp_density',i)}
+const detailPending=new Set();let detailFrame=0;
+function queueDetail(){if(!detailFrame)detailFrame=requestAnimationFrame(()=>{detailFrame=0;if(els?.detail&&selected!=null)renderDetail()})}
 function renderDetail(){
  const d=els.detail;
  if(selected==null){d.replaceChildren(h('div',{class:'om-detail-empty'},h('h2',null,t('Mahallani tanlang','Выберите махаллю','Select a mahalla')),
    h('p',null,t('Xaritadan mahallani tanlang yoki qidiruvdan foydalaning. Rang chap paneldagi tanlangan ko‘rsatkich qiymatini bildiradi.','Выберите махаллю на карте или воспользуйтесь поиском. Цветом обозначено значение показателя, выбранного на левой панели.','Select a mahalla on the map or use the search panel. Shading represents the indicator selected in the left panel.')),
    h('p',{class:'om-note'},t('Bu tadqiqot loyihasi: model va sun’iy yo‘ldosh asosidagi baholar mahallalar bo‘yicha rasmiy statistika o‘rnini bosmaydi.','Исследовательский проект: модельные и спутниковые оценки не заменяют официальную статистику махаллей.','Research project: modelled and satellite-derived estimates do not substitute for official mahalla statistics.'))));d.hidden=false;return}
  const i=selected,lay=layer,v=shown[i],p=percentile(i),id=V.ids[i];
- const ind=k=>{const col=DETAIL[k];if(!col){file('ind_'+k).then(c=>{DETAIL[k]=c;renderDetail()}).catch(()=>{});return undefined}return col[i]};
+ const ind=k=>{const col=DETAIL[k];if(!col){if(!detailPending.has(k)){detailPending.add(k);file('ind_'+k).then(c=>{DETAIL[k]=c;queueDetail()}).catch(()=>{}).finally(()=>detailPending.delete(k))}return undefined}return col[i]};
  const sig=[0,1,2,3,4].filter(b=>V.flags[i]&(1<<b)).length;
  const kp=(lab,val)=>h('div',{class:'om-mini'},h('span',null,lab),val==='—'?h('strong',{class:'om-na'},t('ma’lumot yo‘q','нет данных','no data')):h('strong',null,val));
  d.replaceChildren(
@@ -673,8 +685,8 @@ async function main(){
  const mid=Q.get('m');if(mid){const i=V.ids.indexOf(mid);if(i>=0)selected=i}
  map=L.map('atlasMap',{zoomControl:false,touchZoom:true,dragging:true,doubleClickZoom:true,scrollWheelZoom:true,preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);
  L.control.zoom({position:'bottomright',zoomInTitle:t('Yaqinlashtirish','Приблизить','Zoom in'),zoomOutTitle:t('Uzoqlashtirish','Отдалить','Zoom out')}).addTo(map);
- if(window.ResizeObserver){const observer=new ResizeObserver(()=>map.invalidateSize({pan:false,debounceMoveend:true}));observer.observe(map.getContainer())}
-map.on('zoomend moveend',syncLabels);window.__omMap=map;
+ if(window.ResizeObserver){let w=map.getContainer().clientWidth,h=map.getContainer().clientHeight;const observer=new ResizeObserver(()=>{const el=map.getContainer();if(el.clientWidth===w&&el.clientHeight===h)return;w=el.clientWidth;h=el.clientHeight;map.invalidateSize({pan:false,animate:false,debounceMoveend:true})});observer.observe(map.getContainer())}
+map.on('moveend',syncLabels);window.__omMap=map;
  map.createPane('choro').style.zIndex=350;map.createPane('labels').style.zIndex=450;map.getPane('labels').style.pointerEvents='none';
  const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_';
  L.tileLayer(ESRI+'Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,maxNativeZoom:16,attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
@@ -682,7 +694,7 @@ map.on('zoomend moveend',syncLabels);window.__omMap=map;
  choro=new Choro({pane:'choro',padding:0.4});choro.addTo(map);
  tip=h('div',{class:'om-tip',hidden:true});document.getElementById('atlasMap').append(tip);
  let raf=0,last=null;
- map.on('mousemove',e=>{last=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const i=hit(last.latlng);
+ map.on('mousemove',e=>{if(isPhone())return;last=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const i=hit(last.latlng);
   if(i!==hover){hover=i;choro.draw()}map.getContainer().style.cursor=i==null?'':'pointer';
   if(i==null){tip.hidden=true;return}tip.hidden=false;tip.replaceChildren(h('strong',null,groupName(i)),h('span',null,subName(i)),h('b',null,valueText(shown[i],layer)),layer.official?h('small',null,pick(layer.label)+' · '+yearLabel()+' · '+(level==='hudud'?t('hudud','регион','region'):t('tuman/shahar','район/город','district/city'))+' · '+t('mln AQSH dollari','млн долларов США','million US$')):'');
   const p=last.containerPoint,W=map.getSize().x;tip.style.left=Math.min(p.x+14,W-220)+'px';tip.style.top=(p.y+14)+'px'})});
