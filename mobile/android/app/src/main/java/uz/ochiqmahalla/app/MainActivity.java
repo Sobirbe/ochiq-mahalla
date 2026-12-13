@@ -1,6 +1,7 @@
 package uz.ochiqmahalla.app;
 
 import android.app.Activity;
+import android.annotation.TargetApi;
 import android.os.Bundle;
 import android.content.Intent;
 import android.net.Uri;
@@ -16,6 +17,11 @@ public class MainActivity extends Activity {
  private LinearLayout error;
  private ProgressBar progress;
  private Spinner language;
+ private boolean mainFrameFailed=false;
+ private long navigationStarted;
+ private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
+ private void loadPage(String url){mainFrameFailed=false;navigationStarted=android.os.SystemClock.elapsedRealtime();progress.setVisibility(View.VISIBLE);error.setVisibility(View.GONE);web.setVisibility(View.VISIBLE);web.loadUrl(url);}
+ private void showPageLanguage(String next){String current=web.getUrl();if(current==null||!trusted(Uri.parse(current)))current=ROOT+"/xarita";Uri u=Uri.parse(current);Uri.Builder b=u.buildUpon().clearQuery();for(String key:u.getQueryParameterNames())if(!"lang".equals(key)&&!"locate".equals(key))for(String value:u.getQueryParameters(key))b.appendQueryParameter(key,value);b.appendQueryParameter("lang",next);getPreferences(MODE_PRIVATE).edit().putString("language",""+next).putString("resume_url",b.build().toString()).apply();recreate();}
  private boolean locationArmed=false;
  private GeolocationPermissions.Callback pendingGeo;
  private String pendingOrigin;
@@ -41,40 +47,42 @@ public class MainActivity extends Activity {
  private String localized(String... labels){for(int i=0;i<codes.length;i++)if(codes[i].equals(lang))return labels[i];return labels[0];}
  private String retry=ROOT+"/xarita";
  private boolean trusted(Uri u){return "https".equals(u.getScheme()) && HOST.equalsIgnoreCase(u.getHost()) && (u.getPort()==-1||u.getPort()==443);}
- private void navigate(String path){if(!path.contains("locate=1"))locationArmed=false;error.setVisibility(View.GONE);web.setVisibility(View.VISIBLE);web.loadUrl(ROOT+path+(path.contains("?")?"&":"?")+"lang="+lang);}
- private Button button(String label, Runnable action){Button b=new Button(this);b.setText(label);b.setAllCaps(false);b.setOnClickListener(v->action.run());return b;}
+ private void navigate(String path){if(!path.contains("locate=1"))locationArmed=false;loadPage(ROOT+path+(path.contains("?")?"&":"?")+"lang="+lang);}
+ private Button button(String label, Runnable action){Button b=new Button(this);b.setText(label);b.setAllCaps(false);b.setMinHeight(dp(48));b.setTextSize(14);b.setTextColor(Color.rgb(20,79,59));b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(231,243,236)));b.setOnClickListener(v->action.run());return b;}
  @Override public void onCreate(Bundle state){
  super.onCreate(state);
  lang=getPreferences(MODE_PRIVATE).getString("language","uz");
  LinearLayout layout=new LinearLayout(this);layout.setOrientation(LinearLayout.VERTICAL);
  layout.setOnApplyWindowInsetsListener((v,i)->{v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i.consumeSystemWindowInsets();});
- LinearLayout heading=new LinearLayout(this);heading.setGravity(android.view.Gravity.CENTER_VERTICAL);heading.setPadding(16,8,12,8);heading.setBackgroundColor(Color.rgb(23,108,80));
- TextView title=new TextView(this);title.setText("Ochiq Mahalla");title.setTextSize(20);title.setTextColor(Color.WHITE);heading.addView(title,new LinearLayout.LayoutParams(0,-2,1));
- language=new Spinner(this);ArrayAdapter<String> adapter=new ArrayAdapter<>(this,android.R.layout.simple_spinner_dropdown_item,names);language.setAdapter(adapter);for(int i=0;i<codes.length;i++)if(codes[i].equals(lang))language.setSelection(i);heading.addView(language);layout.addView(heading);
+ LinearLayout heading=new LinearLayout(this);heading.setGravity(android.view.Gravity.CENTER_VERTICAL);heading.setPadding(dp(16),dp(8),dp(12),dp(8));heading.setBackgroundColor(Color.rgb(23,108,80));
+ ImageView mark=new ImageView(this);mark.setImageResource(uz.ochiqmahalla.app.R.drawable.app_icon);mark.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);heading.addView(mark,new LinearLayout.LayoutParams(dp(36),dp(36)));TextView title=new TextView(this);title.setPadding(dp(8),0,0,0);title.setText("Ochiq Mahalla");title.setTextSize(20);title.setTextColor(Color.WHITE);heading.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+ language=new Spinner(this);language.setMinimumHeight(dp(48));language.setContentDescription(localized("Til","Тил","Til","Язык","Language"));ArrayAdapter<String> adapter=new ArrayAdapter<String>(this,android.R.layout.simple_spinner_item,names){@Override public View getView(int position,View convertView,android.view.ViewGroup parent){TextView t=(TextView)super.getView(position,convertView,parent);t.setTextColor(Color.WHITE);return t;}};adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);language.setAdapter(adapter);for(int i=0;i<codes.length;i++)if(codes[i].equals(lang))language.setSelection(i);heading.addView(language);layout.addView(heading);
  LinearLayout bar=new LinearLayout(this);bar.setBackgroundColor(Color.rgb(231,243,236));
  for(Button b:new Button[]{button(localized("Mahalla","Маҳалла","Máhálle","Махалля","Mahalla"),()->navigate("/mahalla")),button(localized("Xarita","Харита","Karta","Карта","Map"),()->navigate("/xarita")),button(localized("Yana","Яна","Jáne","Ещё","More"),()->showTools())})bar.addView(b,new LinearLayout.LayoutParams(0,-2,1));
- progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);layout.addView(progress,new LinearLayout.LayoutParams(-1,6));
+ progress=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);layout.addView(progress,new LinearLayout.LayoutParams(-1,dp(3)));
  FrameLayout frame=new FrameLayout(this);layout.addView(frame,new LinearLayout.LayoutParams(-1,0,1));
  web=new WebView(this);frame.addView(web,new FrameLayout.LayoutParams(-1,-1));
- error=new LinearLayout(this);error.setOrientation(LinearLayout.VERTICAL);error.setGravity(android.view.Gravity.CENTER);error.setPadding(24,24,24,24);
- TextView msg=new TextView(this);msg.setText(localized("Internet aloqasini tekshiring va qayta urinib ko‘ring.","Интернет алоқасини текширинг ва қайта уриниб кўринг.","Internet baylanısın tekseriń.","Проверьте подключение к интернету.","Check your internet connection and try again."));error.addView(msg);
- error.addView(button(localized("Qayta urinish","Қайта уриниш","Qayta urınıw","Повторить","Retry"),()->{error.setVisibility(View.GONE);web.setVisibility(View.VISIBLE);web.loadUrl(retry);}));
+ error=new LinearLayout(this);error.setOrientation(LinearLayout.VERTICAL);error.setGravity(android.view.Gravity.CENTER);error.setPadding(dp(24),dp(24),dp(24),dp(24));
+ TextView msg=new TextView(this);msg.setTextSize(16);msg.setGravity(android.view.Gravity.CENTER);msg.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);msg.setText(localized("Internet aloqasini tekshiring va qayta urinib ko‘ring.","Интернет алоқасини текширинг ва қайта уриниб кўринг.","Internet baylanısın tekseriń.","Проверьте подключение к интернету.","Check your internet connection and try again."));error.addView(msg);
+ error.addView(button(localized("Qayta urinish","Қайта уриниш","Qayta urınıw","Повторить","Retry"),()->{loadPage(retry);}));
  frame.addView(error,new FrameLayout.LayoutParams(-1,-1));error.setVisibility(View.GONE);
- WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setGeolocationEnabled(true);
+ WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);s.setGeolocationEnabled(true);s.setCacheMode(WebSettings.LOAD_DEFAULT);s.setSupportMultipleWindows(false);s.setMediaPlaybackRequiresUserGesture(true);
  web.setWebChromeClient(new WebChromeClient(){@Override public void onGeolocationPermissionsShowPrompt(String origin,GeolocationPermissions.Callback callback){if(!trusted(Uri.parse(origin))||!trusted(Uri.parse(web.getUrl()==null?"":web.getUrl()))){callback.invoke(origin,false,false);return;}if(pendingGeo!=null){callback.invoke(origin,false,false);return;}pendingGeo=callback;pendingOrigin=origin;if(locationArmed){requestGeo();}else{new android.app.AlertDialog.Builder(MainActivity.this).setTitle(localized("Joylashuv","Жойлашув","Jaylasıw","Местоположение","Location")).setMessage(localized("Mahallani topish uchun joylashuvingizdan foydalanilsinmi?","Маҳаллани топиш учун жойлашувингиздан фойдаланилсинми?","Máhálleni tabıw ushın jaylasıwıńız kerek pe?","Разрешить определить местоположение для поиска махалли?","Allow location to find your mahalla?")).setPositiveButton(android.R.string.ok,(d,i)->requestGeo()).setNegativeButton(android.R.string.cancel,(d,i)->resolveGeo(false)).setOnCancelListener(d->resolveGeo(false)).show();}} @Override public void onGeolocationPermissionsHidePrompt(){resolveGeo(false);} @Override public void onProgressChanged(WebView v,int p){progress.setProgress(p);progress.setVisibility(p==100?View.GONE:View.VISIBLE);}});
  web.setWebViewClient(new WebViewClient(){
  @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){Uri u=r.getUrl();if(trusted(u))return false;if(r.isForMainFrame()&&"https".equals(u.getScheme())){try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception ignored){}}return true;}
- @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){if(trusted(Uri.parse(url))){retry=url;if(!"1".equals(Uri.parse(url).getQueryParameter("locate")))locationArmed=false;}}
+ @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){if(trusted(Uri.parse(url))){mainFrameFailed=false;navigationStarted=android.os.SystemClock.elapsedRealtime();retry=url;if(!"1".equals(Uri.parse(url).getQueryParameter("locate")))locationArmed=false;}}
+ @Override public void onPageFinished(WebView v,String url){if(!mainFrameFailed&&trusted(Uri.parse(url))){android.util.Log.d("OMPerformance","main_frame_finished_ms="+(android.os.SystemClock.elapsedRealtime()-navigationStarted));}}
+ @TargetApi(26) @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail detail){if(android.os.Build.VERSION.SDK_INT>=26){((android.view.ViewGroup)v.getParent()).removeView(v);v.destroy();web=null;recreate();return true;}return false;}
  @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame())fail();}
  @Override public void onReceivedHttpError(WebView v,WebResourceRequest r,WebResourceResponse e){if(r.isForMainFrame()&&e.getStatusCode()>=400)fail();}
  });
  layout.addView(bar);
- setContentView(layout);if(state==null||web.restoreState(state)==null)navigate("/xarita");
- language.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onNothingSelected(android.widget.AdapterView<?> p){} public void onItemSelected(android.widget.AdapterView<?> p,View v,int pos,long id){String next=codes[pos];if(next.equals(lang))return;lang=next;getPreferences(MODE_PRIVATE).edit().putString("language",lang).apply();recreate();}});
+ setContentView(layout);String resume=getPreferences(MODE_PRIVATE).getString("resume_url","");getPreferences(MODE_PRIVATE).edit().remove("resume_url").apply();if(trusted(Uri.parse(resume)))loadPage(resume);else if(state==null||web.restoreState(state)==null)navigate("/xarita");
+ language.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onNothingSelected(android.widget.AdapterView<?> p){} public void onItemSelected(android.widget.AdapterView<?> p,View v,int pos,long id){String next=codes[pos];if(next.equals(lang))return;showPageLanguage(next);}});
  }
- private void fail(){locationArmed=false;web.setVisibility(View.GONE);error.setVisibility(View.VISIBLE);progress.setVisibility(View.GONE);}
+ private void fail(){mainFrameFailed=true;locationArmed=false;web.setVisibility(View.GONE);error.setVisibility(View.VISIBLE);progress.setVisibility(View.GONE);}
  private void share(){String url=web.getUrl();if(url==null||!trusted(Uri.parse(url)))url=ROOT;Intent i=new Intent(Intent.ACTION_SEND);i.setType("text/plain");i.putExtra(Intent.EXTRA_TEXT,url);startActivity(Intent.createChooser(i,localized("Ulashish","Улашиш","Bólisiw","Поделиться","Share")));}
  @Override public void onBackPressed(){if(web.canGoBack()){error.setVisibility(View.GONE);web.setVisibility(View.VISIBLE);web.goBack();}else super.onBackPressed();}
- @Override protected void onSaveInstanceState(Bundle b){web.saveState(b);super.onSaveInstanceState(b);}
- @Override protected void onDestroy(){web.destroy();super.onDestroy();}
+ @Override protected void onSaveInstanceState(Bundle b){if(web!=null)web.saveState(b);super.onSaveInstanceState(b);}
+ @Override protected void onDestroy(){if(web!=null){resolveGeo(false);web.stopLoading();web.destroy();}super.onDestroy();}
 }
