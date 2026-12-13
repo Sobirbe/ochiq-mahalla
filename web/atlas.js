@@ -463,6 +463,7 @@ async function chooseLayer(l){if(l.group==='health'&&!healthFilter){healthFilter
  const panelPicker=els.panel.querySelector('.layer-picker');if(panelPicker)panelPicker.open=false;
  layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(l.proj===OY?OY:2025);if(l.id==='green_periods')year=1;else if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh();els.panel.querySelector('.layer-picker>summary')?.focus({preventScroll:true})}
 
+let legendExpanded=false;
 function renderLegend(){
  const lay=layer,cols=lay.colors,u=unitFor(lay),isChange=mode==='change'&&lay.years;
  const lab=(j)=>{const a=breaks[j-1],b=breaks[j];if(lay.fixedBreaks&&!isChange&&lay.flag!=null)return j===0?t('yo‘q','нет','none'):j===cols.length-1?'≥'+fmt(a,u):fmt(a,u)+'–'+fmt(b,u);
@@ -489,7 +490,10 @@ function renderLegend(){
  if(coverLayer(lay)&&level!=='mahalla')parts.push(h('p',null,t('Faqat 20 m namunalar medianasi','Медиана выборки 20 м','Median of 20 m samples only')));
  if(lay.id.startsWith('ghsl_built'))parts.push(h('p',null,t('2025 · model prognozi','2025 · модельный прогноз','2025 · model projection')));
  parts.push(h('p',{class:'om-legend-src'},badge(lay.kind),' ',Array.isArray(lay.source)?pick(lay.source):lay.source||''));
- els.legend.replaceChildren(...parts);
+ const toggle=h('button',{type:'button',class:'om-legend-toggle','aria-expanded':String(legendExpanded),'aria-controls':'omLegendContent',onclick:()=>{legendExpanded=!legendExpanded;els.legend.classList.toggle('is-expanded',legendExpanded);toggle.setAttribute('aria-expanded',String(legendExpanded));toggle.textContent=legendExpanded?t('Shartli belgilarni yopish','Свернуть легенду','Hide legend'):t('Shartli belgilar','Легенда','Legend');}},legendExpanded?t('Shartli belgilarni yopish','Свернуть легенду','Hide legend'):t('Shartli belgilar','Легенда','Legend'));
+ const content=h('div',{class:'om-legend-content',id:'omLegendContent'},...parts);
+ els.legend.classList.toggle('is-expanded',legendExpanded);
+ els.legend.replaceChildren(toggle,content);
 }
 let playTimer=null;
 function play(){const lay=layer;if(!lay.years)return;playing=true;if(year>=lay.years.length-1)year=mode==='change'?1:0;renderLegend();
