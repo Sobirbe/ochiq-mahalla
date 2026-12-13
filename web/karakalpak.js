@@ -17,6 +17,7 @@
  const pattern=new RegExp('(?<![\\p{L}])(?:'+Object.keys(places).join('|')+')(?![\\p{L}])','gu');
  const display=s=>typeof s==='string'?(s==='O‘zbekiston'?'Ózbekstan':s.replace(pattern,k=>places[k])):s;
  const words={
+ 'Mahalla bo‘limlari':'Máhálle bólimleri','Tuman profili':'Rayon profili',
  'Joylashuvingiz faqat brauzeringizda ishlatiladi, serverga yuborilmaydi va saqlanmaydi.':'Jaylasqan jerińiz tek brauzerde qollanıladı, serverge jiberilmeydi hám saqlanbaydı.',
  'Xaritani bo‘yash':'Kartanı reńge boyaw','Qaysi darajada':'Qaysı dárejede','Ko‘rsatkich':'Kórsetkish',
  'Asosiy qatlamlar; rang bitta ko‘rsatkichni ifodalaydi':'Tiykarǵı qatlamlar. Reń bir kórsetkishti bildiredi.',
