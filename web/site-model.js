@@ -108,10 +108,20 @@ export async function populationModel(get){
   for(const group of groups.values()){
    const mid=median(group.map(f=>f.count).filter(Number.isFinite));
    const funded=median(group.map(f=>f.rate).filter(Number.isFinite));
+   const rates=group.map(f=>f.sector).filter(Number.isFinite);
+   const sectorMid=median(rates);
    for(const f of group){
     f.mid=mid;f.funded=funded;
     f.high=mid!=null&&f.count>mid;
+    f.sectorMid=sectorMid;f.sectorN=rates.length;
+    // Disjoint categories among above-median walking gaps. Missing links never count as zero.
     f.check=f.high&&f.none;
+    f.uncertain=f.high&&!f.none&&(sectorMid==null||f.sector==null);
+    if(f.high&&!f.none&&!f.uncertain){
+     f.above=f.sector>sectorMid;
+     f.below=f.sector<sectorMid;
+     f.equal=f.sector===sectorMid
+    }
     f.low=f.high&&f.rate!=null&&funded!=null&&f.rate<funded
    }
   }
