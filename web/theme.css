@@ -438,3 +438,9 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
  #app select:not([multiple]):not([size]) option:is(:checked,:hover,:focus){background:#eef8fc;color:#076883}
 }
 }
+
+/* Project evidence is prose, not a two-column metric. Keep every child readable on narrow screens. */
+.lv-cell.sector-projects{display:flex;flex-direction:column;align-items:stretch;min-width:0;overflow-wrap:break-word;word-break:normal}
+.lv-cell.sector-projects>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:normal}
+.lv-cell.sector-projects details{width:100%;box-sizing:border-box}
+@media(max-width:720px){.lv-cell.sector-projects{display:flex;gap:8px;padding:12px}.lv-cell.sector-projects small{grid-column:auto;grid-row:auto}.lv-cell.sector-projects a{align-self:flex-start}}
