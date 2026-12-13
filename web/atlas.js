@@ -7,13 +7,13 @@ const OY=+'{{OY}}'||2026;
 (function(){
 const ordEn=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
 
-const LANGS=['uz','ru','en','uzc'];  // uz: Uzbek, 2026 Latin; uzc: Uzbek, Cyrillic (both converted by uzscript.js)
+const LANGS=['uz','ru','en','uzc','kaa'];  // uz: Uzbek, 2026 Latin; uzc: Uzbek, Cyrillic (both converted by uzscript.js)
 const Q=new URLSearchParams(location.search);
 let lang=Q.get('lang');
 if(!LANGS.includes(lang)){try{lang=localStorage.getItem('om-lang')}catch{}}
 if(!LANGS.includes(lang))lang='uz';
 if(window.UZS)UZS.watch(()=>lang);
-const LI=()=>lang==='uzc'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
+const LI=()=>lang==='uzc'||lang==='kaa'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>lang==='kaa'&&window.KAA?KAA.translate(uz):[uz,ru,en][LI()], pick=a=>lang==='kaa'&&window.KAA?KAA.translate(a[0]):a[LI()];
 const loc=()=>['uz-Latn-UZ','ru-RU','en-US'][LI()];
 function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 const SVG='http://www.w3.org/2000/svg';
@@ -426,8 +426,12 @@ function search(q){
  q=q.trim().toLocaleLowerCase();els.results.replaceChildren();if(q.length<2)return;
  const norm=x=>window.UZS?UZS.fold(x):x.toLocaleLowerCase().replace(/[ʻʼ‘’'`]/g,'');const nq=norm(q);const hits=[];
  searchNames??=V.name.map(norm);
+ if(window.KAA)for(const [code,d] of Object.entries(M.districts)){
+  if(!code.startsWith('1735')||![d[0],KAA.display(d[0])].some(n=>norm(n.split(' ')[0])===nq))continue;
+  const i=V.dist.indexOf(code);if(i>=0)code==='1735401'?hits.unshift(~i):hits.push(~i)
+ }
  for(let i=0;i<V.ids.length&&hits.length<8;i++)if(searchNames[i].includes(nq))hits.push(i);
- if(hits.length<8)for(const [code,d] of Object.entries(M.districts))if(norm(d[0]).includes(nq)&&hits.length<8){const i=V.dist.indexOf(code);if(i>=0)hits.push(~i)}
+ if(hits.length<8)for(const [code,d] of Object.entries(M.districts))if(UZS.place(d[0]).includes(nq)&&hits.length<8){const i=V.dist.indexOf(code);if(i>=0&&!hits.includes(~i))hits.push(~i)}
  els.results.replaceChildren(...hits.map(x=>{const i=x<0?~x:x,isD=x<0;
   return h('button',{type:'button',role:'option',onclick:()=>{els.results.replaceChildren();if(isD)zoomTo(sameGroupBy('tuman',i));else select(i,true)}},
    h('strong',null,isD?M.districts[V.dist[i]][0]:V.name[i]),h('span',null,isD?M.regions[M.districts[V.dist[i]][1]]:M.districts[V.dist[i]][0]))}));
@@ -620,7 +624,7 @@ function guide(step){
 }
 function chrome(){
  document.getElementById('atlasPanel')?.setAttribute('aria-label',t('Qatlamlar','Слои','Layers'));document.querySelector('.om-atlas-map')?.setAttribute('aria-label',t('Xarita','Карта','Map'));
- document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;document.title=t('Xarita','Карта','Map')+' · Ochiq Mahalla';
+ document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;document.title=t('Xarita','Карта','Map')+' · Ochiq Mahalla';
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  window.OMNav&&OMNav.render({lang,t,page:'atlas',mahalla:selected!=null?V.ids[selected]:null,district:selected!=null?V.dist[selected]:null});
  els.tools.replaceChildren(h('button',{type:'button',class:'om-btn',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share')),

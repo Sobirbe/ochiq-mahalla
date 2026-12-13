@@ -10,7 +10,7 @@ const load=()=>P||(P=fetch('/assets/atlas/trade.json').then(r=>{if(!r.ok)throw E
 const IX={e:0,i:1,t:2,b:3};
 
 function env(o){
- const {h,t,lang}=o,L=lang==='uzc'?'uz':lang;
+ const {h,t,lang}=o,L=lang==='kaa'||lang==='uzc'?'uz':lang;
  const loc=lang==='en'?'en-US':'ru-RU';
  const f1=v=>v==null?'—':(v<0?'−':'')+new Intl.NumberFormat(loc,{minimumFractionDigits:1,maximumFractionDigits:1}).format(Math.abs(v));
  const unitLong=()=>t('mln AQSH dollari','млн долларов США','million US dollars');

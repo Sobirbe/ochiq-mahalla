@@ -8,12 +8,12 @@ const OY=+'{{OY}}'||2026;
 const ordEn=n=>{const v=n%100;return n+(v>=11&&v<=13?'th':['th','st','nd','rd'][n%10]||'th')};
 
 const body=document.body, ID=body.dataset.mahalla, CODE=body.dataset.district;
-const LANGS=['uz','ru','en','uzc'];  // uz: Uzbek, 2026 Latin; uzc: Uzbek, Cyrillic (both converted by uzscript.js)
+const LANGS=['uz','ru','en','uzc','kaa'];  // uz: Uzbek, 2026 Latin; uzc: Uzbek, Cyrillic (both converted by uzscript.js)
 let lang=new URLSearchParams(location.search).get('lang');
 if(!LANGS.includes(lang)){try{lang=localStorage.getItem('om-lang')}catch{}}
 if(!LANGS.includes(lang))lang='uz';
 if(window.UZS)UZS.watch(()=>lang);
-const LI=()=>lang==='uzc'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>[uz,ru,en][LI()], pick=a=>a[LI()];
+const LI=()=>lang==='uzc'||lang==='kaa'?0:LANGS.indexOf(lang), t=(uz,ru,en)=>lang==='kaa'&&window.KAA?KAA.translate(uz):[uz,ru,en][LI()], pick=a=>lang==='kaa'&&window.KAA?KAA.translate(a[0]):a[LI()];
 const tx=(o,k)=>Array.isArray(o[k+'_i18n'])?pick(o[k+'_i18n']):o[k];
 const loc=()=>["uz-Latn-UZ","ru-RU","en-US"][LI()];
 function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat(Infinity))if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
@@ -84,7 +84,7 @@ function overlapNote(){if(!OVERLAP.length)return null;const top=OVERLAP.slice().
   t('. Foiz — kichikroq poligonning qoplangan qismi. Aholi va boshqa yig‘indilar ikki marta hisoblangan bo‘lishi mumkin.','. Процент — доля меньшего полигона. Население и другие суммы могут учитываться дважды.','. The percentage is the share of the smaller polygon. Population and other totals may be counted twice.'),' ',
   h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Batafsil →','Подробнее →','Details →')))}
 function renderChooser(){
- document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;document.title=t('Mahalla pasportlari','Паспорта махаллей','Mahalla passports')+' · Ochiq Mahalla';
+ document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;document.title=t('Mahalla pasportlari','Паспорта махаллей','Mahalla passports')+' · Ochiq Mahalla';
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  window.OMNav&&OMNav.render({lang,t,page:'mahalla'});
  const n=Object.values(M.districts).length;navEl=null;
@@ -522,7 +522,7 @@ async function share(btn){
 // Navigation between mahallas: search across the whole country, region > district > mahalla selectors,
 // and previous/next within the district. The national names index (~90 KB) loads only when it is used.
 let NAMES=null,namesP=null,navEl=null,navLang=null;
-const nnorm=x=>String(x).toLocaleLowerCase().replace(/[ʻʼ‘’'`\s.,-]/g,'');
+const nnorm=x=>UZS.fold(x).replace(/[ʻʼ‘’'`\s.,-]/g,'');
 const ensureNames=()=>namesP=namesP||get('/assets/atlas/names.json').then(n=>NAMES=n);
 const mhref=id=>'/mahalla/'+encodeURIComponent(id)+'?lang='+lang;
 const byName=(a,b)=>a[1].localeCompare(b[1],loc());
@@ -538,7 +538,7 @@ function navigator(){
   try{await ensureNames()}catch{res.append(h('li',{class:'om-nsearch-empty'},t('Qidiruv ro‘yxatini yuklab bo‘lmadi.','Не удалось загрузить список.','The search index could not be loaded.')));return}
   if(nnorm(e.target.value.trim())!==q)return;
   const hits=[],add=f=>{for(const r of NAMES){if(hits.length>=10)break;if(!hits.includes(r)&&f(r))hits.push(r)}};
-  add(r=>String(r[0])===raw);add(r=>nnorm(r[1]).startsWith(q));add(r=>nnorm(r[1]).includes(q));add(r=>nnorm(dn(r[2])).includes(q));
+  add(r=>String(r[0])===raw);add(r=>nnorm(r[1]).startsWith(q));add(r=>nnorm(r[1]).includes(q));add(r=>nnorm(UZS.place(dn(r[2]))).includes(q));
   res.append(...(hits.length?hits.map(r=>h('li',null,h('a',{href:mhref(r[0])},h('strong',null,r[1]),h('small',null,dn(r[2])+' · '+(M.regions[(M.districts[r[2]]||[])[1]]||''))))):[h('li',{class:'om-nsearch-empty'},t('Hech narsa topilmadi.','Ничего не найдено.','No matches.'))]))};
  const input=h('input',{type:'search',class:'om-nsearch-input',autocomplete:'off',spellcheck:'false','aria-controls':'omNavRes',
   placeholder:t('Istalgan mahallani nomi yoki tumani bo‘yicha qidiring','Найти любую махаллю по названию или району','Find any mahalla by name or district'),
@@ -569,7 +569,7 @@ function navigator(){
   n>1?h('div',{class:'om-nsteps'},step(prev,'prev'),h('span',{class:'om-npos'},t(`${dname()}: ${n} tadan ${i+1}-mahalla`,`${dname()}: ${i+1} из ${n}`,`${dname()}: ${i+1} of ${n}`)),step(next,'next')):null);
  return navEl}
 function render(){
- document.documentElement.lang=lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
+ document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
  window.OMNav&&OMNav.render({lang,t,page:'passport',mahalla:ID,district:CODE});
  if(!row){document.getElementById('app').replaceChildren(h('p',null,t('Mahalla topilmadi.','Махалля не найдена.','Mahalla not found.')));return}
