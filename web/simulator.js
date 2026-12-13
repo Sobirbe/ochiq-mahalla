@@ -1,8 +1,8 @@
 // Compare independent alternatives using the same population surface and baseline.
 window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
- const [grid,schools,care]=await Promise.all(['grid/meta','atlas/schools','atlas/outpatient'].map(x=>get('/assets/'+x+'.json')));
- const root=document.getElementById('app'),tiles=new Set(grid.tiles),cache=new Map();
- const sites={school:schools.pts.map(p=>[p[1],p[0],p[5]]),clinic:care.map(p=>p.slice(0,3))};
+ const {populationModel}=await import('/assets/site-model.js');
+ const {grid,tiles,sites,care,tile,centre,population,search}=await populationModel(get);
+ const root=document.getElementById('app');
  const label=r=>r[1]+' · '+M.districts[r[2]][0]+' · '+M.regions[M.districts[r[2]][1]];
  const index=NAMES.map(r=>[r,norm(label(r))]);
  const title=t('Yangi obyekt uchun joy tanlash','Сравнить места для нового объекта','Compare proposed sites');
@@ -20,11 +20,12 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
  let active='A',selected=null,points={},revision=0,requestId=0;
  const clear=action(t('Nuqtalarni o‘chirish','Убрать точки','Clear pins'),()=>{points={};buttons[0].click();draw()});
  const local=h('section',{id:'site-local','aria-live':'polite'});
+ const reportLink=h('a',{class:'om-btn'},t('Dastlabki investitsiya taklifi','Предварительное предложение','Preliminary investment proposal'));
  const automatic=action(t('Qamrovni oshiradigan joylarni topish','Подобрать точки для расширения охвата','Find sites to expand coverage'),suggest);
  root.replaceChildren(h('h1',null,title),
   h('p',null,t('Mahallani toping. Joylarni avtomatik tanlang yoki xaritada A joyni belgilang, keyin B ni tanlab ikkinchi joyni belgilang.','Выберите автоматический подбор или отметьте точку A на карте. Выберите B и отметьте второе место.','Find a mahalla. Use the automatic search or tap the map to place A. Select B and tap again to compare a second site.')),
   h('div',{class:'lv-grid lv-controls'},h('div',{class:'site-search'},field(t('Mahalla','Махалля','Mahalla'),input),matches),field(t('Obyekt','Объект','Facility'),service),field(t('To‘g‘ri chiziq bo‘yicha radius','Радиус по прямой','Straight-line radius'),radius)),
-  place,h('div',{class:'lv-links site-controls'},automatic,buttons,clear,action(t('Xarita markazini tanlash','Выбрать центр карты','Use map centre'),()=>setPin(map.getCenter())),
+  place,h('div',{class:'lv-links site-controls'},automatic,reportLink,buttons,clear,action(t('Xarita markazini tanlash','Выбрать центр карты','Use map centre'),()=>setPin(map.getCenter())),
    action(t('Doiralarni ko‘rish','Показать круги','Fit circles'),()=>{
     const circles=Object.values(points).map(p=>p.toBounds(2000*Number(radius.value)));
     if(circles.length)map.fitBounds(circles.reduce((a,b)=>a.extend(b)),{padding:[12,12]})
@@ -40,21 +41,6 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
  const bounds=L.layerGroup().addTo(map),marks=L.layerGroup().addTo(map);
  const colors={A:'#a11c45',B:'#254fc3'};
  const distance=(a,b)=>map.distance(a,b);
- function tile(key){
-  if(!cache.has(key))cache.set(key,fetch('/assets/grid/'+key+'.bin').then(async r=>{
-   if(!r.ok)throw Error(key);
-   const buf=await r.arrayBuffer();
-   if(buf.byteLength!==28800)throw Error(key);
-   return new DataView(buf)
-  }).catch(e=>{cache.delete(key);throw e}));
-  return cache.get(key)
- }
- const centre=(x,y,i)=>[grid.north-(y*120+Math.floor(i/120)+.5)*grid.dy,grid.west+(x*120+i%120+.5)*grid.dx];
- function population(data,i){
-  const bits=data.getUint16(i*2,true),exp=bits>>10;
-  if(exp>=31)throw Error('Invalid population cell');
-  return exp?(1+(bits&1023)/1024)*2**(exp-15):bits*2**-24
- }
  async function estimate(p,R,near,other){
   const cx=(p.lng-grid.west)/grid.dx,cy=(grid.north-p.lat)/grid.dy;
   const keys=[];
@@ -75,19 +61,6 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
   }));
   return [Math.round(total),Math.round(total-covered),Math.round(shared)]
  }
- // Only count WorldPop cell centres in the selected polygon, including holes and islands.
- function inside([y,x],polygons){
-  return polygons.some(rings=>{
-   let hit=false;
-   for(const ring of rings){
-    for(let i=0,j=ring.length-1;i<ring.length;j=i++){
-     const [a,b]=ring[i],[c,d]=ring[j];
-     if((b>y)!==(d>y)&&x<a+(c-a)*(y-b)/(d-b))hit=!hit
-    }
-   }
-   return hit
-  })
- }
  let geometry,investment;
  async function suggest(){
   if(!selected)return input.focus();
@@ -102,33 +75,11 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
    if(stale())return;
    const row=rows.find(r=>r[0]===selected[0]);
    if(!row||row[12]||!row[3])return local.replaceChildren(unavailable);
-   const box=area.getBounds(),polys=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;
-   const col=x=>Math.floor((x-grid.west)/(grid.dx*120)),line=y=>Math.floor((grid.north-y)/(grid.dy*120));
-   const keys=[];
-   for(let x=col(box.getWest());x<=col(box.getEast());x++)
-    for(let y=line(box.getNorth());y<=line(box.getSouth());y++)
-     if(tiles.has(x+'_'+y))keys.push([x,y]);
-   if(keys.length>36)return local.replaceChildren(t('Hudud juda katta. Nuqtalarni qo‘lda tanlang.','Большая территория. Укажите точки вручную.','Area too large for automatic search. Place pins manually.'));
-   const cells=[];
-   for(const [x,y] of keys){
-    const data=await tile(x+'_'+y);
-    if(stale())return;
-    for(let i=0;i<14400;i++){
-     const w=population(data,i);
-     if(!w)continue;
-     const p=centre(x,y,i);
-     if(!box.contains(p)||!inside(p,polys))continue;
-     cells.push({p,w})
-    }
-   }
-   const sum=list=>list.reduce((n,c)=>n+c.w,0);
-   const total=sum(cells);
-   if(total<1)return local.replaceChildren(unavailable);
-   const nearby=sites[type].filter(([y,x])=>y>=box.getSouth()-.06&&y<=box.getNorth()+.06&&x>=box.getWest()-.09&&x<=box.getEast()+.09);
-   const outside=cells.filter(c=>!nearby.some(s=>distance(s,c.p)<=R));
-   // Use the same baseline guard as the manual simulator for each candidate.
-   const possible=cells.filter(c=>nearby.some(s=>distance(s,c.p)<=2*R));
-   if(!possible.length&&type==='clinic'&&care.length){
+   const solution=await search(geometry,type,R,stale);
+   if(stale())return;
+   const {A,B,n,a,both,total,sample,possible,remaining,outside,sum,box,missing,large}=solution;
+   if(large)return local.replaceChildren(t('Hudud juda katta. Nuqtalarni qo‘lda tanlang.','Большая территория. Укажите точки вручную.','Area too large for automatic search. Place pins manually.'));
+   if(missing&&type==='clinic'&&care.length){
     const centre=box.getCenter();
     const [y,x,name,id]=care.reduce((a,b)=>distance(centre,a.slice(0,2))<=distance(centre,b.slice(0,2))?a:b);
     const target=L.latLng(y,x);
@@ -139,30 +90,10 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
      h('a',{href:'/tibbiyot?lang='+lang+'&site='+encodeURIComponent(id)},title),' · '+num(distance(centre,target)/1000,1)+' km · '+t('to‘g‘ri chiziq bo‘yicha','по прямой','straight line'));
     return
    }
-   if(!possible.length)return local.replaceChildren(t('Yaqin atrofdagi mavjud obyektlar xaritada topilmadi. Qo‘shimcha qamrovni hisoblab bo‘lmaydi.','Нет нанесённых объектов рядом. Прирост не оценён.','No nearby mapped facilities to establish a baseline. Additional reach withheld.'));
-   const sample=Math.min(160,possible.length);
-   const candidates=Array.from({length:sample},(_,i)=>{
-    const [y,x]=possible[Math.floor((i+.5)*possible.length/sample)].p;
-    return L.latLng(+y.toFixed(6),+x.toFixed(6))
-   });
-   async function best(pool){
-    let winner=null,gain=0;
-    for(let i=0;i<candidates.length;i++){
-     if(i%16===0){await new Promise(resolve=>setTimeout(resolve,0));if(stale())return}
-     const p=candidates[i],value=sum(pool.filter(c=>distance(c.p,p)<=R));
-     if(value>gain){winner=p;gain=value}
-    }
-    return winner
-   }
-   const A=await best(outside);
-   if(stale())return;
-   const rest=A?outside.filter(c=>distance(c.p,A)>R):outside;
-   const B=rest.length&&A?await best(rest):null;
-   if(stale())return;
-   const remaining=B?rest.filter(c=>distance(c.p,B)>R):rest;
+   if(missing)return local.replaceChildren(t('Yaqin atrofdagi mavjud obyektlar xaritada topilmadi. Qo‘shimcha qamrovni hisoblab bo‘lmaydi.','Нет нанесённых объектов рядом. Прирост не оценён.','No nearby mapped facilities to establish a baseline. Additional reach withheld.'));
+   if(!total)return local.replaceChildren(unavailable);
    points=A?(B?{A,B}:{A}):{};
    draw(true);
-   const n=sum(outside),a=n-sum(rest),both=n-sum(remaining);
    const metric=(name,value)=>h('div',{class:'lv-cell'},name,h('strong',null,'≈ '+num(value,0)));
    local.replaceChildren(h('h3',null,row[1]+' · '+t('Faqat shu mahalla aholisi','Только жители этой махалли','Selected mahalla residents only')+' · '+radius.value+' km'),
     h('div',{class:'lv-grid'},
@@ -196,6 +127,8 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
  function draw(auto=false){
   if(auto!==true)local.replaceChildren();
   automatic.disabled=!selected;
+  reportLink.style.display=selected&&auto===true?'':'none';
+  if(selected)reportLink.href='/investitsiya?'+new URLSearchParams({report:1,m:selected[0],service:service.value,km:radius.value,lang});
   const token=++revision,R=+radius.value*1000,type=service.value;
   marks.clearLayers();result.replaceChildren();
   notice.textContent=t('Barcha yoshlar · taxminiy masofa, piyoda yo‘l emas. Xarita to‘liq bo‘lmasa, yangi qamrov ortiqcha baholanadi.','Все возрасты · по прямой, без расчёта маршрутов. Неполная карта завышает прирост.','All ages · straight-line proximity only. Missing facilities can inflate estimated gains.');

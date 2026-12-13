@@ -699,9 +699,14 @@ def planning_qr():
     m, district = request.args.get('m'), request.args.get('district')
     if lang not in ('uz', 'uzc', 'ru', 'en') or (m is None) == (district is None):
         abort(400)
-    if not re.fullmatch(r'[0-9]{7}' if m is not None else r'[0-9]{7}(?:\+[0-9]{7})?', m if m is not None else district):
+    if not re.fullmatch(r'[0-9]{6,7}' if m is not None else r'[0-9]{7}(?:\+[0-9]{7})?', m if m is not None else district):
         abort(400)
     params = {'report': 1, 'lang': lang, 'm' if m else 'district': m or district}
+    if m and 'service' in request.args:
+        service, km = request.args['service'], request.args.get('km', '1')
+        if service not in ('school', 'clinic') or km not in ('1', '2', '3'):
+            abort(400)
+        params.update(service=service, km=km)
     url = 'https://observatory-production-619cf493.up.railway.app/investitsiya?' + urlencode(params)
     return small_svg(createBarcodeDrawing('QR', value=url, width=144, height=144).asString('svg'))
 
