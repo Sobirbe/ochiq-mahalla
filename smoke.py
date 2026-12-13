@@ -82,6 +82,34 @@ assert client.get('/xarita').status_code == 200 and b'atlas.js' in client.get('/
 atlas_shapes = json.loads(Path('web/atlas/shapes.json').read_text())
 atlas_values = json.loads(Path('web/atlas/values.json').read_text())
 assert atlas_shapes['ids'] == atlas_values['ids'] and len(atlas_values['ids']) == 9471
+# Every detailed polygon must round-trip with its original index.
+def check_map_cache():
+    import re
+    page = Path('web/atlas.html').read_text()
+    match = re.search(r'id="atlas-start".*?/cached/([a-f0-9]{24})\.json" data-wp="([a-f0-9]{24})"', page)
+    assert match, 'missing atlas preload'
+    def read(key):
+        raw = Path('web/atlas/cached', key + '.json').read_bytes()
+        assert hashlib.sha256(raw).hexdigest()[:24] == key
+        return json.loads(raw)
+    boot, wp = match.groups()
+    _, core, low, _, parts = read(boot)
+    assert core['ids'] == low['ids'] == atlas_shapes['ids']
+    assert read(wp) == json.loads(Path('web/atlas/l/wp.json').read_text())
+    assert len(parts) == len(set(core['dist']))
+    seen = set()
+    for west, south, east, north, key in parts:
+        assert west <= east and south <= north
+        for idx, geometry in read(key):
+            assert idx not in seen and geometry == atlas_shapes['g'][idx]
+            seen.add(idx)
+    assert len(seen) == len(core['ids'])
+    assert 'immutable' in client.get('/assets/atlas/cached/'+boot+'.json').headers['Cache-Control']
+
+
+if Path('web/atlas/cached').exists():
+    check_map_cache()
+
 assert all(len(col) == 9471 for col in atlas_values['ind'] + atlas_values['wp'] + atlas_values['svc'])
 print('Passports, early-warning signals, real-data downloads, research rows and static assets passed.')
 

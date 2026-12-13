@@ -51,11 +51,13 @@ const COUNT_UNITS=['people','m2'];
 
 // Layer data is fetched on demand (web/atlas/l/*.json); annual series are stored relative to the
 // column's last known value and decoded here (see split() in prepare_atlas.py).
+const start=document.getElementById('atlas-start');
+const cached=key=>'/assets/atlas/cached/'+key+'.json';
 const FILES=new Map();
-const file=name=>{if(!FILES.has(name))FILES.set(name,get('/assets/atlas/l/'+name+'.json').catch(e=>{FILES.delete(name);throw e}));return FILES.get(name)};
+const file=name=>{if(!FILES.has(name))FILES.set(name,get(name==='wp'&&start?cached(start.dataset.wp):'/assets/atlas/l/'+name+'.json').catch(e=>{FILES.delete(name);throw e}));return FILES.get(name)};
 function undelta(d){const last=new Array(d[0].length).fill(null);return d.map(year=>year.map((x,k)=>{const v=x==null?null:last[k]==null?x:last[k]+x;if(v!=null)last[k]=v;return v}))}
-const seriesFile=name=>{const key='~'+name;if(!FILES.has(key))FILES.set(key,file(name).then(undelta));return FILES.get(key)};
-async function ensure(lay){if(lay.ready||!lay.load)return;if(!lay.loading)lay.loading=lay.load().then(()=>{lay.ready=true});await lay.loading}
+const seriesFile=name=>{const key='~'+name;if(!FILES.has(key))FILES.set(key,file(name).then(undelta).catch(e=>{FILES.delete(key);throw e}));return FILES.get(key)};
+async function ensure(lay){if(lay.ready||!lay.load)return;if(!lay.loading)lay.loading=lay.load().then(()=>{lay.ready=true}).catch(e=>{lay.loading=null;throw e});await lay.loading}
 function buildLayers(){
  const L=[],n=V.ids.length,area=V.area;
  const years16=Array.from({length:21},(_,i)=>2015+i);
@@ -172,14 +174,42 @@ function paletteFor(lay,br,isChange){
 
 // ---------- canvas choropleth renderer ----------
 let world=null,bbox=null,grid=null;const GS=0.08;
-function prepareGeometry(){
+function prepareGeometry(rows){
+ // Update only the new polygons and their spatial index entries.
+ if(!rows){world=[];bbox=new Float64Array(S.g.length*4);grid=new Map()}
+ function buckets(i,visit){
+  const k=i*4;
+  for(let x=Math.floor(bbox[k]/GS);x<=Math.floor(bbox[k+2]/GS);x++)
+   for(let y=Math.floor(bbox[k+1]/GS);y<=Math.floor(bbox[k+3]/GS);y++)visit(x+','+y)
+ }
  const q=S.q,toX=lon=>(lon+180)/360*256,toY=lat=>{const r=lat*Math.PI/180;return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*256};
- world=[];bbox=new Float64Array(S.g.length*4);grid=new Map();
- S.g.forEach((polys,i)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ function project(polys,i){
+  if(rows)buckets(i,k=>{const cell=grid.get(k);if(cell)cell.delete(i)});
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   const out=polys.map(rings=>rings.map(flat=>{const a=new Float64Array(flat.length);let x=flat[0],y=flat[1];
    for(let j=0;j<flat.length;j+=2){if(j){x+=flat[j];y+=flat[j+1]}const X=toX(x/q),Y=toY(y/q);a[j]=X;a[j+1]=Y;if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}return a}));
-  world.push(out);bbox.set([x0,y0,x1,y1],i*4);
-  for(let gx=Math.floor(x0/GS);gx<=Math.floor(x1/GS);gx++)for(let gy=Math.floor(y0/GS);gy<=Math.floor(y1/GS);gy++){const k=gx+','+gy;let c=grid.get(k);if(!c)grid.set(k,c=[]);c.push(i)}});
+  world[i]=out;bbox.set([x0,y0,x1,y1],i*4);
+  buckets(i,k=>{if(!grid.has(k))grid.set(k,new Set());grid.get(k).add(i)})
+ }
+ if(rows){for(const [i,g] of rows)project(g,i)}else S.g.forEach(project)
+}
+function watchDetail(parts){
+ const requested=new Set();
+ let timer,frame;
+ const load=()=>{
+  if(map.getZoom()<11)return;
+  const view=map.getBounds().pad(.12);
+  for(const [w,s,e,n,key] of parts){
+   if(requested.has(key)||!view.intersects([[s,w],[n,e]]))continue;
+   requested.add(key);
+   get(cached(key)).then(rows=>{
+    prepareGeometry(rows);
+    if(!frame)frame=requestAnimationFrame(()=>{frame=0;choro.draw()})
+   }).catch(err=>{requested.delete(key);console.warn(err)})
+  }
+ };
+ map.on('moveend',()=>{clearTimeout(timer);timer=setTimeout(load,120)});
+ load()
 }
 function inside(i,X,Y){if(X<bbox[i*4]||X>bbox[i*4+2]||Y<bbox[i*4+1]||Y>bbox[i*4+3])return false;let c=false;
  for(const rings of world[i])for(const r of rings){for(let j=0,k=r.length-2;j<r.length;k=j,j+=2){const yi=r[j+1],yk=r[k+1];if((yi>Y)!==(yk>Y)&&X<(r[k]-r[j])*(Y-yi)/(yk-yi)+r[j])c=!c}}return c}
@@ -257,12 +287,32 @@ function syncLabels(){
   return L.marker([la,lo],{icon:L.divIcon({className:'om-ptlabel',html:el,iconSize:null,iconAnchor:[0,0]}),interactive:false,keyboard:false})})).addTo(map);
 }
 const ptTip=txt=>{const el=document.createElement('div');el.className='om-pttip';for(const [i,line] of String(txt).split('\n').entries()){const d=document.createElement(i?'small':'strong');d.textContent=line;el.append(d)}return el};
+// Keep individual markers for the viewport plus a pan margin. Reuse them on small moves.
+function pointWindow(rows,create){
+ const group=L.layerGroup().addTo(map),renderer=L.canvas({padding:.3}),active=new Map();
+ function update(){
+  const b=map.getBounds().pad(.25),south=b.getSouth(),north=b.getNorth(),west=b.getWest(),east=b.getEast();
+  for(const row of rows){
+   const marker=active.get(row);
+   if(row[0]>=south&&row[0]<=north&&row[1]>=west&&row[1]<=east){
+    if(!marker)active.set(row,create(row,renderer).addTo(group))
+   }else if(marker){group.removeLayer(marker);active.delete(row)}
+  }
+ }
+ group.on('remove',()=>{map.off('moveend',update);renderer.remove();active.clear()});
+ update();map.on('moveend',update);
+ return group
+}
 async function syncPoints(){
  const kind=ptsKind();
  if(kind!==ptKind&&ptLayer){ptLayer.remove();ptLayer=null;syncLabels()}
  ptKind=kind;if(!kind||ptLayer)return;
  try{const pts=await points(kind);if(ptsKind()!==kind||ptLayer)return;
-  const r=L.canvas({padding:.3});ptLayer=L.layerGroup(pts.map(p=>OMGlyph.marker([p[0],p[1]],{renderer:r,glyph:kind==='school'?'school':'kg',fillColor:p[3]}).bindTooltip(ptTip(p[2]),{direction:'top',offset:[0,-4]}))).addTo(map);syncLabels()}catch(err){console.warn(err)}}
+  ptLayer=pointWindow(pts,(p,renderer)=>OMGlyph.marker([p[0],p[1]],{renderer,glyph:kind==='school'?'school':'kg',fillColor:p[3]})
+   .bindTooltip(()=>ptTip(p[2]),{direction:'top',offset:[0,-4]}));
+  syncLabels()
+ }catch(err){console.warn(err)}
+}
 function refresh(){classify();choro.draw();renderLegend();renderDetail();setState();syncPoints()}
 
 const healthTypes={
@@ -301,17 +351,16 @@ async function syncHealth(){
   const data=await healthData;
   if(ticket!==healthRequest)return;
   const rows=data.filter(row=>healthFilter==='all'||row[2]===healthFilter||row[6]===healthFilter);
-  healthMarkers=L.layerGroup().addTo(map);healthShown=[];const hr=L.canvas({padding:.3});
-  for(const [lat,lon,type,name,speciality,key] of rows){
+  const color=type=>type==='hospital'?'#B42318':'#1B64BE';
+  healthShown=rows.map(([lat,lon,type,name])=>[lat,lon,shortName(name||pick(healthTypes[type])),color(type)]);
+  healthMarkers=pointWindow(rows,([lat,lon,type,name,speciality,key],renderer)=>
+   OMGlyph.marker([lat,lon],{renderer,glyph:'health',dot:5,fillColor:color(type),bubblingMouseEvents:false})
+    .bindPopup(()=>{
    const osmType={n:'node',w:'way',r:'relation'}[key[0]];
-   const popup=h('div',null,h('strong',null,name||pick(healthTypes[type])),h('div',null,pick(healthTypes[type])),
+   return h('div',null,h('strong',null,name||pick(healthTypes[type])),h('div',null,pick(healthTypes[type])),
     speciality?h('div',null,speciality.replace(/_/g,' ')):null,
     h('a',{href:'https://www.openstreetmap.org/'+osmType+'/'+key.slice(1),target:'_blank',rel:'noopener'},'OpenStreetMap'));
-   const col=type==='hospital'?'#B42318':'#1B64BE';
-   OMGlyph.marker([lat,lon],{renderer:hr,glyph:'health',dot:5,fillColor:col,bubblingMouseEvents:false}).bindPopup(popup)
-    .bindTooltip(ptTip((name||pick(healthTypes[type]))+'\n'+pick(healthTypes[type])+(speciality?' · '+speciality.replace(/_/g,' '):'')),{direction:'top',offset:[0,-4]}).addTo(healthMarkers);
-   healthShown.push([lat,lon,shortName(name||pick(healthTypes[type])),col]);
-  }
+    }).bindTooltip(()=>ptTip((name||pick(healthTypes[type]))+'\n'+pick(healthTypes[type])+(speciality?' · '+speciality.replace(/_/g,' '):'')),{direction:'top',offset:[0,-4]}));
   status.textContent=' · '+num(rows.length,0)+' · © OpenStreetMap contributors';
   syncLabels();
  }catch(err){
@@ -372,10 +421,12 @@ function renderPanel(){
   group('pgPlaces',t('Xaritadagi joylar','Места на карте','Places on the map'),placesControl()));
  syncHealth();
 }
+let searchNames;
 function search(q){
  q=q.trim().toLocaleLowerCase();els.results.replaceChildren();if(q.length<2)return;
  const norm=x=>window.UZS?UZS.fold(x):x.toLocaleLowerCase().replace(/[ʻʼ‘’'`]/g,'');const nq=norm(q);const hits=[];
- for(let i=0;i<V.ids.length&&hits.length<8;i++)if(norm(V.name[i]).includes(nq))hits.push(i);
+ searchNames??=V.name.map(norm);
+ for(let i=0;i<V.ids.length&&hits.length<8;i++)if(searchNames[i].includes(nq))hits.push(i);
  if(hits.length<8)for(const [code,d] of Object.entries(M.districts))if(norm(d[0]).includes(nq)&&hits.length<8){const i=V.dist.indexOf(code);if(i>=0)hits.push(~i)}
  els.results.replaceChildren(...hits.map(x=>{const i=x<0?~x:x,isD=x<0;
   return h('button',{type:'button',role:'option',onclick:()=>{els.results.replaceChildren();if(isD)zoomTo(sameGroupBy('tuman',i));else select(i,true)}},
@@ -386,8 +437,8 @@ function sameGroupBy(lv,i){const keep=level;level=lv;const a=sameGroup(i);level=
 function boundsOf(ids){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const i of ids){x0=Math.min(x0,bbox[i*4]);y0=Math.min(y0,bbox[i*4+1]);x1=Math.max(x1,bbox[i*4+2]);y1=Math.max(y1,bbox[i*4+3])}
  return L.latLngBounds(map.unproject([x0,y1],0),map.unproject([x1,y0],0))}
 const isPhone=()=>matchMedia('(max-width:760px)').matches;
-function zoomTo(ids,maxZoom){const ph=isPhone()&&els.detail&&!els.detail.hidden?Math.min(els.detail.offsetHeight,innerHeight*.5):0;
- map.flyToBounds(boundsOf(ids),{paddingTopLeft:[40,ph?70:40],paddingBottomRight:[40,ph?ph+24:40],maxZoom:maxZoom||14,duration:.6})}
+function zoomTo(ids,maxZoom,instant=false){const ph=isPhone()&&els.detail&&!els.detail.hidden?Math.min(els.detail.offsetHeight,innerHeight*.5):0;
+ map[instant?'fitBounds':'flyToBounds'](boundsOf(ids),{paddingTopLeft:[40,ph?70:40],paddingBottomRight:[40,ph?ph+24:40],maxZoom:maxZoom||14,duration:.6,animate:!instant})}
 let exact=null;
 function outline(i){if(exact){exact.remove();exact=null}if(i==null)return;const code=V.dist[i],id=V.ids[i];
  get('/assets/boundaries/lo/'+encodeURIComponent(code.replaceAll('+','_'))+'.json').then(fc=>{if(selected!==i)return;const f=fc.features.find(x=>String(x.properties.id)===id);if(!f)return;
@@ -453,7 +504,7 @@ function spark(lay,i){
   h('figcaption',null,h('span',null,lay.years[0]+': '+fmt(pts[0],lay.unit,true)+' → '+lay.years.at(-1)+': '+fmt(pts.at(-1),lay.unit,true)),
    pj>=0?h('span',{class:'om-spark-key'},h('i',{class:'is-obs'}),t('kuzatilgan','наблюдение','observed'),h('i',{class:'is-proj'}),t('prognoz','прогноз','projection')):null));
 }
-const DETAIL={},DETAIL_KEYS=['population_2026_conditional','ghsl_population_change','sentinel_vegetation_fraction'];
+const DETAIL={};
 let MERGED=null;fetch('/assets/atlas/mergers.json').then(r=>r.json()).then(o=>{MERGED=o;if(selected!=null)renderDetail()}).catch(()=>{});
 let OVERLAP=null;fetch('/assets/atlas/overlaps.json').then(r=>r.json()).then(o=>{OVERLAP=o;if(selected!=null)renderDetail()}).catch(()=>{});
 // What a district- or region-level value is: a total, a median across its mahallas, etc.
@@ -582,8 +633,15 @@ function rerenderAll(){chrome();renderPanel();refresh();if(guideStep>=0)guide(gu
 async function main(){
  els={panel:document.getElementById('atlasPanel'),legend:document.getElementById('atlasLegend'),detail:document.getElementById('atlasDetail'),tools:document.getElementById('atlasTools')};
  for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}rerenderAll()});
- // Fast first view: small core file and coarse (~200 m) shapes; the detailed shapes follow in the background.
- [M,V,S,OF]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/atlas/core.json'),get('/assets/atlas/shapes_lo.json'),get('/assets/atlas/official_flags.json').catch(()=>null)]);
+ // Start independent work before decoding the overview.
+ if(['wp_pop','wp_density'].includes(Q.get('layer')||'wp_pop'))seriesFile('wp').catch(()=>{});
+ let parts;
+ if(start){
+  try{[M,V,S,OF,parts]=await get(start.href)}catch(err){console.warn(err)}
+ }
+ if(!parts){
+  [M,V,S,OF]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/atlas/core.json'),get('/assets/atlas/shapes_lo.json'),get('/assets/atlas/official_flags.json').catch(()=>null)]);
+ }
  if(V.ids.join()!==S.ids.join())throw Error('atlas files out of sync');
  buildLayers();prepareGeometry();
  layer=layers.find(l=>l.id===Q.get('layer'))||layers[0];if(layer.group==='health'&&!healthFilter)healthFilter='all';
@@ -607,16 +665,24 @@ async function main(){
  map.on('mouseout',()=>{hover=null;tip.hidden=true;choro.draw()});
  map.on('click',e=>{const i=hit(e.latlng);if(i==null)return;select(i);document.body.classList.remove('om-show-panel')});
  chrome();renderPanel();refresh();
- if(selected!=null){zoomTo([selected],13);outline(level==='mahalla'?selected:null)}
+ if(selected!=null){zoomTo([selected],13,true);outline(level==='mahalla'?selected:null)}
  let handoff=null;try{handoff=JSON.parse(sessionStorage.getItem('om-geo'));sessionStorage.removeItem('om-geo')}catch{}
  if(handoff&&isFinite(handoff.lat)&&isFinite(handoff.lon)&&Date.now()-(handoff.at||0)<120000)showGeo(handoff.lat,handoff.lon,handoff.acc);
  else if(Q.get('locate')==='1')locateMe();
- // Full-detail shapes (~0.9 MB) only where they add something: on fast connections at once, on slow,
- // data-saving or small-screen devices only once the user zooms in to street level.
- const conn=navigator.connection||{},lean=conn.saveData||/(^|-)(2g|3g)$/.test(conn.effectiveType||'')||innerWidth<700;
- let fullRequested=false;const loadFull=()=>{if(fullRequested)return;fullRequested=true;get('/assets/atlas/shapes.json').then(full=>{if(full.ids.join()!==V.ids.join())return;S=full;prepareGeometry();choro.draw()}).catch(err=>{fullRequested=false;console.warn(err)})};
- if(!lean)loadFull();else{const z=()=>{if(map.getZoom()>=11){loadFull();map.off('zoomend',z)}};map.on('zoomend',z);z()}
- for(const k of DETAIL_KEYS)file('ind_'+k).catch(()=>{});
+ if(parts)watchDetail(parts);
+ else{
+  // Local builds without the partitioning step still support street zoom.
+  let loading=false;
+  const fallback=()=>{
+   if(loading||map.getZoom()<11)return;
+   loading=true;
+   get('/assets/atlas/shapes.json').then(full=>{
+    if(full.ids.join()!==V.ids.join())throw Error('atlas files out of sync');
+    S=full;prepareGeometry();choro.draw();map.off('moveend',fallback)
+   }).catch(()=>{loading=false})
+  };
+  map.on('moveend',fallback);fallback()
+ }
  addEventListener('keydown',e=>{if(e.key==='Escape'){if(guideStep>=0){guide(-1);return}select(null);document.body.classList.remove('om-show-panel')}});
  let seen=null;try{seen=localStorage.getItem('om-guide')}catch{}
  if(!seen&&!Q.get('m')&&!handoff&&Q.get('locate')!=='1')setTimeout(()=>guide(0),600);

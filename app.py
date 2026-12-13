@@ -35,7 +35,8 @@ def headers(response):
     # Static files change only on deploy: let browsers keep them and revalidate by ETag (cheap 304s).
     # Pages and generated downloads stay uncached.
     if request.path.startswith('/assets/') and response.status_code in (200, 304):
-        response.headers['Cache-Control'] = 'public, no-cache'
+        immutable = re.fullmatch(r'/assets/atlas/cached/[a-f0-9]{24}\.json', request.path)
+        response.headers['Cache-Control'] = 'public, max-age=31536000, immutable' if immutable else 'public, no-cache'
     elif response.headers.pop('X-Cacheable', None):
         response.headers['Cache-Control'] = 'public, max-age=86400'
     else:
