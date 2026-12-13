@@ -561,7 +561,7 @@ function navigator(){
  regSel.addEventListener('change',()=>{opts(disSel,districtsOf(regSel.value),'',t('Tumanni tanlang…','Выберите район…','Choose a district…'));fillMah('')});
  disSel.addEventListener('change',()=>fillMah(disSel.value));
  mahSel.addEventListener('change',()=>{if(mahSel.value&&mahSel.value!==ID)location.href=mhref(mahSel.value)});
- const step=(x,dir)=>h('a',{class:'om-btn om-nstep',href:mhref(x[0]),rel:dir,'aria-label':(dir==='prev'?t('Oldingi','Предыдущая','Previous'):t('Keyingi','Следующая','Next'))+': '+x[1]},dir==='prev'?'‹ ':'',h('span',null,x[1]),dir==='next'?' ›':'');
+ const step=(x,dir)=>h('a',{class:'om-btn om-nstep',href:mhref(x[0]),rel:dir,'aria-label':(dir==='prev'?t('Oldingi','Предыдущая','Previous'):t('Keyingi','Следующая','Next'))+': '+x[1]},h('span',{class:'om-narrow','aria-hidden':'true'},dir==='prev'?'‹':'›'),h('span',{class:'om-nstep-name'},x[1]));
  navEl=h('section',{class:'om-navigator','aria-label':t('Mahallalarni ketma-ket ko‘rish','Навигация по махаллям','Browse mahallas')},
   h('div',{class:'om-nsearch'},input,res),
   h('div',{class:'om-ncascade'},regSel,disSel,mahSel),
@@ -636,7 +636,7 @@ function render(){
   comparisonDetails(),themeNav(),
   h('div',{class:'om-body om-profile-body'},h('div',{class:'om-content'},tabContent())),
   h('h2',{class:'om-detail-head'},t('Boshqa mahallani tanlang','Выбрать другую махаллю','Choose another mahalla')),navigator());
- document.getElementById('omFoot').replaceChildren(h('span',null,t('Ma’lumotlar versiyasi','Выпуск данных','Data release')+' '+M.version.split('·').pop().trim()+' · '+t('Manbalar: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).','Источники: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).','Sources: GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).')),' · ',h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation')));
+ document.getElementById('omFoot').replaceChildren(h('div',{class:'om-foot-compact'},h('span',null,t('Ma’lumotlar','Данные','Data')+' · '+M.version.split('·').pop().trim()),h('details',{class:'om-foot-sources'},h('summary',null,t('Manbalar','Источники','Sources')),h('p',null,'GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).'),h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation')))));
  miniMap=null;bigMap=null;drawBigMap();if(tab==='schools')setTimeout(drawSchoolMap,0);
 }
 // Kindergarten tab: official SIAT children aged 3-5 allocated to the mahalla, regional coverage,
