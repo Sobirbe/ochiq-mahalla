@@ -540,7 +540,7 @@ def check_workforce():
     assert all(k in areas for row in _inv for k in row[2].split('+'))
 check_workforce()
 
-for params in ('lang=uz&m=2209056','lang=en&district=1714401%2B1714212'):
+for params in ('lang=uz&m=306001&service=school&km=2','lang=uz&m=2209056&service=clinic&km=1','lang=uz&m=2209056','lang=en&district=1714401%2B1714212'):
     assert client.get('/planning-qr?'+params).mimetype == 'image/svg+xml'
-for params in ('lang=en&m=https://example.com','lang=en&m=2209056&district=1722214','lang=invalid&m=2209056'):
+for params in ('lang=uz&m=2209056&service=invalid','lang=uz&m=2209056&service=school&km=4','lang=en&m=https://example.com','lang=en&m=2209056&district=1722214','lang=invalid&m=2209056'):
     assert client.get('/planning-qr?'+params).status_code == 400

@@ -36,36 +36,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  h('p',null,t('Chegarasi ustma-ust tushgan, birlashgan yoki yo‘l ma’lumoti yetarli bo‘lmagan mahallalar saralanmaydi. Aholi tuman ma’lumotidan taqsimlangan.','Не ранжируются пересекающиеся и объединённые территории и районы с недостаточными данными маршрутов. Население распределено из районных данных.','Overlapping boundaries, merger predecessors and insufficient route data are excluded from comparisons. Population is allocated from district statistics.')),
  h('p',null,t('Ajratmalar — bog‘langan g‘olib loyihalarning ma’lum summalari. Xarajatlar va barcha davlat investitsiyalari bu yerda aks etmaydi.','Указаны известные суммы по привязанным проектам-победителям, без оценки расходов и прочих госинвестиций.','Known awards on linked winning projects only. These figures do not measure spending or all public investment.'),' ',budget.first+'–'+budget.last+' · Open Budget '+budget.date+' · SIAT / Giga / OSM / WorldPop · '+data.access_date),
  h('a',{href:'/sifat?lang='+lang},t('Ma’lumotlar sifati','Качество данных','Data quality')));
- // Recompute from the full district before applying search, funding or paging.
- function comparisons(clinic,index){
-  const groups=new Map(),facts=new Map();
-  const median=a=>{
-   if(a.length<3)return null;
-   a.sort((a,b)=>a-b);
-   return (a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2
-  };
-  for(const r of rows){
-   const [id,,code,pop]=r,sector=r[clinic?10:9],all=r[8];
-   const reliable=!r[12]&&r[13];
-   const rate=([n,k,v])=>reliable&&pop>0&&n>0&&n===k&&Number.isFinite(v)?v/pop:null;
-   const count=!r[12]?data.priority[id][clinic?1:0]?.[index+1]??null:null;
-   const f={count,rate:rate(all),sector:rate(sector),repeat:reliable&&sector[0]>=2,none:reliable&&!sector[0],empty:reliable&&!all[0]};
-   facts.set(id,f);
-   if(!groups.has(code))groups.set(code,[]);
-   groups.get(code).push(f)
-  }
-  for(const group of groups.values()){
-   const mid=median(group.map(f=>f.count).filter(Number.isFinite));
-   const funded=median(group.map(f=>f.rate).filter(Number.isFinite));
-   for(const f of group){
-    f.mid=mid;f.funded=funded;
-    f.high=mid!=null&&f.count>mid;
-    f.check=f.high&&f.none;
-    f.low=f.high&&f.rate!=null&&funded!=null&&f.rate<funded
-   }
-  }
-  return facts
- }
+ const {comparisons}=await import('/assets/site-model.js');
  const filters=[
   ['all',all],
   ['check',t('Qatnovi uzoq aholi soni medianadan yuqori, sohada loyiha topilmadi','Выше медианы, нет проекта в отрасли','Above median gap, no sector winner')],
@@ -116,7 +87,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   for(const o of order.options)o.disabled=grouped&&!['count','share'].includes(o.value);
   if(order.selectedOptions[0]?.disabled)order.value='count';
   const clinic=isClinic(),q=norm(query.value.trim()),factor=Number(scenario.value)/100;
-  const facts=comparisons(clinic,limit.selectedIndex);
+  const facts=comparisons(data,clinic,limit.selectedIndex);
   const params=new URLSearchParams({lang,screen:screen.value,level:level.value,funding:funding.value,service:service.value,limit:limit.value,order:order.value,reach:scenario.value});
   if(region.value)params.set('region',region.value);if(dist.value)params.set('district',dist.value);if(q)params.set('q',query.value);
   if(focus&&dist.value===focus[2])params.set('m',focus[0]);
@@ -241,7 +212,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
     details.dataset.loaded='1';
     for(const run of [environment,staffing,nearby])run().catch(()=>body.append(p(unavailable)))
    });
-   body.append(h('a',{href:'?report=1&lang='+lang+'&m='+id},t('Manbalar va ma’lumotnoma','Источники и отчёт','Sources and report')));
+   body.append(h('a',{href:'?report=1&lang='+lang+'&m='+id+'&service='+service.value+'&km='+(clinic?1:limit.value)},t('Investitsiya taklifi va manbalar','Источники и отчёт','Proposal and sources')));
    return details
   }
   function card({r,share,count},pin=false){

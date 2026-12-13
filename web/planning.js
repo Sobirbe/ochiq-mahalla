@@ -12,7 +12,8 @@ export async function report({h,t,num,lang,get,M,Q,focus,root,data,budget}){
  const rows=areas.filter(r=>!r[5]&&d.review[r[0]].outlook);
  const fmt=x=>num(x,0),link=(href,label)=>h('a',{href},label);
  const profile='/mahalla/'+focus?.[0]+'?lang='+lang,dist='/tuman/'+encodeURIComponent(code)+'?lang='+lang;
- const ref=focus?{m:focus[0]}:{district:code};
+ const service=Q.get('service')==='clinic'?'clinic':'school',km=['1','2','3'].includes(Q.get('km'))?Q.get('km'):'1';
+ const ref=focus?{m:focus[0],service,km}:{district:code};
  const qr='/planning-qr?'+new URLSearchParams({lang,...ref});
  const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tashkent'}).format(new Date()).replaceAll('/','.');
  const heading=h('header',null,
@@ -168,5 +169,16 @@ export async function report({h,t,num,lang,get,M,Q,focus,root,data,budget}){
   h('nav',{class:'lv-links'},link(dist+'#review',t('Mahallalarni solishtirish','Сравнить махалли','Compare mahallas')),
    link('/investitsiya?lang='+lang+'&district='+encodeURIComponent(code),t('Ssenariylar','Сценарии','Scenarios'))));
  sheet.append(check);
+ if(focus){
+  const proposal=h('div',{id:'proposal'},h('div',{class:'folio'},name+' · '+date));
+  sheet.append(proposal);
+  try{
+   const {build}=await import('/assets/proposal.js');
+   await build({proposal,focus,service,km,lang,h,t,num,get,data,budget,section,link})
+  }catch(e){
+   console.error(e);
+   proposal.append(h('p',null,t('Joylashuvni baholab bo‘lmadi. Ma’lumotlarni joyida tekshirish lozim.','Оценка размещения недоступна.','Site assessment unavailable. Verify locally.')))
+  }
+ }
  display()
 }
