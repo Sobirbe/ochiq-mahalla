@@ -345,3 +345,10 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
 .need-grid strong{font-size:24px;font-variant-numeric:tabular-nums}
 .need-grid article b:last-child{display:block;margin-top:8px;color:#135e51;font-size:14px}
 .need-plan .om-btn{padding-block:8px}
+.inv-audit .audit-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:9px;margin:14px 0}
+.audit-options button{background:#f1f7f4;color:#144641;border:1px solid #bdd2cc;border-radius:9px;padding:12px;text-align:left;font:500 14px/1.4 Inter,system-ui;cursor:pointer;overflow-wrap:anywhere}
+.audit-options b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.audit-options button:hover{border-color:#135c54}
+.audit-options button[aria-pressed=true]{background:#114a46;color:white}
+.inv-audit summary{cursor:pointer;padding:10px 0;color:#174d48;font-weight:600}
+@media(max-width:480px){.inv-audit .audit-options{grid-template-columns:1fr 1fr}}

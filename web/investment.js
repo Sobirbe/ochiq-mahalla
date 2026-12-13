@@ -45,12 +45,27 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  const {comparisons}=await import('/assets/site-model.js');
  const filters=[
   ['all',all],
-  ['check',t('Qatnovi uzoq aholi soni medianadan yuqori, sohada loyiha topilmadi','Выше медианы, нет проекта в отрасли','Above median gap, no sector winner')],
-  ['low',t('Qatnovi uzoq aholi soni medianadan yuqori, jon boshiga ajratma medianadan past','Выше медианы, меньше средств на жителя','Above median gap, lower awards per resident')],
+  ['high',t('Qatnovi uzoq aholi soni tuman medianasidan yuqori','Число жителей за порогом выше медианы района','Above district median walking gap')],
+  ['above',t('Sohaga jon boshiga ajratma yuqori','Выше медианы на жителя','Higher sector awards per resident')],
+  ['below',t('Sohaga jon boshiga ajratma past','Ниже медианы на жителя','Lower sector awards per resident')],
+  ['equal',t('Ajratma medianaga teng','На уровне медианы','At the sector median')],
+  ['check',t('Sohada mos loyiha topilmadi','Нет привязанной победы в отрасли','No linked sector winner')],
+  ['uncertain',t('Ajratmani taqqoslab bo‘lmaydi','Средства несопоставимы','Funding comparison unavailable')],
+  ['low',t('Barcha sohalar bo‘yicha jon boshiga ajratma past, qatnovi uzoq aholi soni yuqori','Выше медианы, меньше средств на жителя по всем отраслям','Above median gap, lower all-sector awards per resident')],
   ['repeat',t('Sohada kamida ikkita g‘olib loyiha','От двух побед в отрасли','Two or more sector wins')],
   ['empty',t('Hech bir sohada loyiha topilmadi','Нет побед в любой отрасли','No linked winner in any sector')]
  ];
- const screen=select('screen',filters);
+ const cases=filters.slice(2,7);
+ const screen=select('screen',filters.map(([key,label])=>[key,cases.some(([k])=>k===key)?filters[1][1]+' · '+label:label]));
+ const audit=h('section',{class:'om-panel inv-audit'});
+ const buttons=h('div',{class:'audit-options'});
+ audit.append(h('h2',null,t('Qatnov qiyin bo‘lgan mahallalarga qancha mablag‘ ajratilgan?','Сколько выделено махаллям с долгим пешим маршрутом?','How do approved amounts compare where walks are longer?')),
+  h('p',null,t('Tanlangan masofa yoki vaqtdan uzoqda yashovchilar soni tuman medianasidan yuqori bo‘lgan mahallalar. Tanlangan soha bo‘yicha jon boshiga ajratmalarni solishtiring.','Здесь число людей за выбранным порогом выше медианы района. Сравните одобренные суммы на жителя в выбранной отрасли.','These mahallas have more people beyond the selected walking threshold than the district median. Compare approved amounts per resident in the selected sector.')),
+  buttons,
+  h('small',null,'Open Budget · '+budget.first+'–'+budget.last+' · '+t('Summalar xarajatni yoki loyiha samarasini ko‘rsatmaydi. Mos loyiha topilmasa ham, boshqa mablag‘lar bo‘lishi mumkin.','Одобрение не подтверждает расходы или эффект. Возможны другие источники финансирования.','Approvals alone cannot establish spending or impact. Other financing may exist.')),
+  h('details',null,h('summary',null,t('Qaysi mahallalar solishtirildi?','Какие махалли сравниваются?','Which mahallas are compared?')),
+   h('p',null,t('Har bir tumanda qatnov bo‘yicha kamida uchta baho kerak. Ajratmalar medianasi uchun shu sohada g‘olib loyihalari tasdiqlangan, barcha summalari va aholi soni ma’lum kamida uchta mahalla kerak. Hisobda hudud va nom bo‘yicha tanlov saqlanadi.','Для каждой медианы нужны минимум три махалли района. Для отраслевой медианы учитываются только подтверждённые победители с полными суммами и известным населением. Счётчики учитывают территорию и поиск.','Each district median requires at least three eligible mahallas. The funding median uses confirmed sector winners with complete amounts divided by local population. Counts follow area and name filters.')),
+   h('p',null,t('Maktab uchun 7–13 yoshli bolalar, tibbiyot uchun barcha aholi hisobga olinadi. Avval loyiha maqsadi, bajarilgan ishlar va qatnovdagi o‘zgarishlarni tekshiring.','Для школ учитываются дети 7–13 лет, для медицины — все жители. Проверьте цель, исполнение и изменение маршрутов.','Walk estimates cover ages 7–13 for schools and all residents for healthcare. Check project scope, completion and before-and-after routes.'))));
  const guide=h('details',{class:'inv-row'},h('summary',null,t('Ehtiyoj va ajratmalar qanday solishtiriladi?','Как сравниваются потребности и средства?','How are needs and awards compared?')),
   h('p',null,t('Tanlangan masofadan yoki vaqtdan uzoqda yashovchilar soni tumandagi baholangan mahallalar medianasidan oshsa, ehtiyoj yuqori deb belgilanadi. Qidiruv va saralash medianani o‘zgartirmaydi. Har bir taqqoslash uchun kamida uchta mahalla kerak.',
   'Повышенная потребность означает, что число людей за выбранным порогом выше медианы оценённых махаллей района. Поиск не меняет базу. Для каждой медианы нужно не менее трёх наблюдений.',
@@ -87,7 +102,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  h('details',{class:'inv-more',open:[funding,screen,order,scenario].some(el=>el.selectedIndex>0)},
  h('summary',null,t('Ajratmalar, saralash va qamrov','Финансирование, сортировка и охват','Funding, sorting and reach')),
  h('div',null,field(t('Sohadagi loyihalar','Проекты отрасли','Sector awards'),funding),field(t('Ehtiyoj va ajratmalar','Потребности и средства','Needs and awards'),screen),field(t('Saralash','Сортировка','Sort by'),order),field(t('Qamrab olish farazi','Гипотеза охвата','Assumed reach'),scenario)))),
- board,guide,notice,summary,method,panel,meta,results);
+ audit,board,guide,notice,summary,method,panel,meta,results);
  const stat=(l,v)=>h('div',null,l,h('strong',null,v));
  const award=([n,k,v])=>n?(v==null?'—':integer(v)+' '+t('so‘m','сум','UZS'))+' ('+k+'/'+n+')':t('Mos loyiha topilmadi','Нет привязанных проектов','No linked project');
  let page=0;
@@ -104,7 +119,22 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   for(const k of ['region','district','m'])if(params.has(k))view.set(k,params.get(k));
   board.href='?'+view;
   history.replaceState(null,'','?'+params);
-  const pool=rows.filter(r=>(screen.value==='all'||facts.get(r[0])[screen.value])&&(funding.value==='all'||funding.value===(!r[13]?'pending':r[clinic?10:9][0]?'linked':'unknown'))&&(!region.value||district(r)[1]===region.value)&&(!dist.value||r[2]===dist.value)&&(!q||norm(r[1]).includes(q))).map(r=>{
+  const area=rows.filter(r=>(!region.value||district(r)[1]===region.value)&&(!dist.value||r[2]===dist.value)&&(!q||norm(r[1]).includes(q)));
+  const counts={high:0};
+  for(const r of area){
+   const f=facts.get(r[0]);
+   if(!f.high)continue;
+   counts.high++;
+   for(const [key] of cases)if(f[key])counts[key]=(counts[key]||0)+1
+  }
+  buttons.replaceChildren(...filters.slice(1,7).map(([key,label])=>{
+   const active=screen.value===key&&funding.value==='all'&&!grouped&&order.value!=='review';
+   return h('button',{type:'button','aria-pressed':String(active),onclick:()=>{
+    level.value='mahallas';funding.value='all';order.value='count';screen.value=active?'all':key;
+    reset();buttons.querySelectorAll('button')[filters.findIndex(([k])=>k===key)-1].focus({preventScroll:true})
+   }},h('b',null,integer(counts[key]||0)),key==='high'?t('Jami','Всего','Total'):label)
+  }));
+  const pool=area.filter(r=>(screen.value==='all'||facts.get(r[0])[screen.value])&&(funding.value==='all'||funding.value===(!r[13]?'pending':r[clinic?10:9][0]?'linked':'unknown'))).map(r=>{
    const access=r[clinic?7:6]?.[limit.selectedIndex],share=access==null?null:100-access;
    const counts=data.priority[r[0]][clinic?1:0];
    return {r,share,mapped:counts?.[0],count:counts?.[limit.selectedIndex+1]??null}
@@ -177,7 +207,8 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
    const details=h('details',{class:'inv-evidence'},h('summary',null,t('Joyida nimani tekshirish kerak? Yaqin mahallalar bilan solishtirish','Что проверить на месте? Сравнить с соседями','Field checks and nearby comparisons')),body);
    if(f.count>0)body.append(p(clinic?t('Avval poliklinika va tibbiyot punktlarining manzillari va ish vaqtini aniqlang. Qatnov qiyin bo‘lgan joylarda sayyor qabul imkoniyatini o‘rganing.','Уточните адреса и часы приёма. Рассмотрите выездной приём.','Verify clinic locations and hours, then assess mobile visits for hard-to-reach areas.'):
     t('Maktabga qatnov yo‘llari, smenalar va bo‘sh o‘rinlarni tekshiring.','Проверьте маршруты, смены и свободные места в школах.','Check school routes, shifts and available places.')));
-   if(f.check||f.low)body.append(p(t('Taklif kiritishdan oldin boshqa dasturlar hisobidan ajratilgan mablag‘larni ham tekshiring.','До подачи заявки проверьте другие источники средств.','Check other funding programmes before proposing a project.')));
+   if(f.above)body.append(p(t('Ajratma yo‘lni qisqartirishga mo‘ljallanganmi? Ishlar tugagan sanani qatnov bahosi bilan solishtiring.','Была ли цель сократить путь? Сверьте дату завершения с датой оценки.','Was the project meant to shorten journeys? Check completion against the assessment date.')));
+   if(f.check||f.low||f.below)body.append(p(t('Taklif kiritishdan oldin boshqa dasturlar hisobidan ajratilgan mablag‘larni ham tekshiring.','До подачи заявки проверьте другие источники средств.','Check other funding programmes before proposing a project.')));
    const file=code.replaceAll('+','_')+'.json';
    const unavailable=t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data');
    async function environment(){
@@ -241,7 +272,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
     h('small',null,t('Barcha sohalar','Все отрасли','All sectors'),' · ',r[13]?award(r[8]):pending,' · ',t('summa ma’lum / jami loyihalar','с известной суммой / всего','known amounts / projects')),
     !r[12]&&h('section',{class:'inv-local'},
      h('strong',null,filters.filter(([k])=>f[k]).map(a=>a[1]).join(' · ')),
-     h('div',{class:'inv-grid'},line(gap+' · '+typical,f.mid==null?'—':num(f.mid,1)),line(per,money(f.rate)),line(per+' · '+typical,money(f.funded)),line(sectorPer,money(f.sector))),
+     h('div',{class:'inv-grid'},line(gap+' · '+typical,f.mid==null?'—':num(f.mid,1)),line(per,money(f.rate)),line(per+' · '+typical,money(f.funded)),line(sectorPer,money(f.sector)),line(sectorPer+' · '+typical+' (n='+f.sectorN+')',money(f.sectorMid))),
      h('small',null,'Open Budget · '+budget.first+'–'+budget.last+' · '+t('Chiziq hisoblash uchun ma’lumot yetarli emasligini bildiradi.','Прочерк означает недостаток данных.','A dash means insufficient data.')),
      evidence(r)),
     h('details',null,h('summary',null,t('Iqlimni tekshirish','Проверка климата','Climate checks')),
