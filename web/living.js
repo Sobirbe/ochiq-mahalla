@@ -97,7 +97,7 @@ window.OMLiving=(()=>{
      h('span',null,t('Tuman medianasi','Медиана района','District median')+' '+fmt(med,i)+(med==null?'':' · n='+q[i][0])),
      h('small',null,notes[i]+([1,3].includes(i)?' · '+data.series[id][0]+' m':'')),data.keys[i]&&h('a',{href:'/xarita'+link+'&layer='+data.keys[i]},t('Xaritada →','На карте →','Map →')))
    }
-   return h('section',{class:'lv-panel'},
+   return h('section',{class:'lv-panel lv-environment'},
     h('h2',null,title),h('div',{class:'lv-grid'},[0,1,2].map(metric)),
     historyPanel(),
     excluded?h('p',null,t('Chegara yoki birlashuv sababli taqqoslash yo‘q.','Сравнение отключено из-за границ или объединения.','Comparison withheld due to boundary overlap or merger.')):
@@ -165,12 +165,57 @@ window.OMLiving=(()=>{
   box.append(h('small',null,t('G‘oliblar ro‘yxati','Список победителей','Award list')+' · '+cov.retrieved+' · '+t('Ajratma va qayd etilgan holat. Amaldagi holatni tekshiring.','Указаны одобренные суммы и статус из записи. Проверьте текущий статус.','Approved amounts and recorded statuses. Verify current progress.')));
   return box
  }
- function assessment({h,t,num,lang},data,[id,,code,v,,excluded]){
-  const root=h('section',{class:'lv-panel',id:'assessment'},h('h2',null,t('Mahalliy investitsiya ehtiyojlari','Потребности в местных инвестициях','Local investment assessment')));
+ // Compare only modelled walking gaps. Each denominator is different.
+ function priorities({h,t,num,lang},data,[id,,code,v,,,flags]){
+  const {school_gap,clinic_gap}=data.review[id];
+  const groups=[
+   [school_gap,t('Maktabgacha 1 km dan uzoq yo‘l','До школы более 1 км','Over 1 km to school'),t('7–13 yoshli bolalar','Дети 7–13 лет','Children aged 7–13')],
+   [clinic_gap,t('Tibbiyot punktigacha 30 daqiqadan ortiq yo‘l','До медпункта более 30 минут','Over 30 minutes to primary care'),t('Aholi','Жители','Residents')]
+  ];
+  const available=groups.filter(([g])=>Number.isFinite(g?.[1]));
+  const output=h('div',{class:'need-grid','aria-live':'polite'});
+  const choice=h('select',{onchange:draw},[25,50,75].map(n=>h('option',{value:n},n+'%')));
+  function draw(){
+   const share=Number(choice.value)/100;
+   const values=groups.map(([g])=>Number.isFinite(g?.[1])?Math.round(g[1]*share):null);
+   output.replaceChildren(...groups.map(([g,title,who],i)=>{
+    const higher=available.length===2&&values[i]>values[1-i];
+    return h('article',{class:higher?'need-high':''},h('b',null,title),
+     values[i]==null?h('p',null,t('Yo‘l haqida ma’lumot yetarli emas.','Недостаточно данных о маршрутах.','Insufficient route data.')):
+      [h('p',null,who+' · ≈ '+num(g[1],0)),
+       h('strong',null,'≈ '+num(values[i],0)+' '+t('kishi','чел.','people')),
+       h('small',null,t('Yo‘li qisqarishi mumkin','Путь может сократиться','Could have a shorter walk')),
+       higher&&h('b',null,t('Bu farazda ko‘proq odam qamrab olinadi','При этом условии охват больше','Higher reach under this assumption'))])
+   }))
+  }
+  draw();
+  const award=data.overview[id][1];
+  const grants=!award?t('Loyihalarning mahallaga aloqasi aniqlanmagan','Привязка не подтверждена','Project matching unverified'):
+   !award[0]?t('Mos g‘olib loyiha topilmadi','Нет привязанных победителей','No linked winners'):
+   t('G‘olib loyihalar','Проекты-победители','Winning projects')+' · '+num(award[0],0)+' · '+
+   (award[2]==null?t('Summa noma’lum','Сумма неизвестна','Amount unknown'):num(award[2],0)+' '+t('so‘m','сум','UZS'))+
+   ' ('+t('summasi ma’lum','с известной суммой','known amounts')+' '+award[1]+'/'+award[0]+')';
+  return h('div',{class:'need-plan'},
+   h('h3',null,t('Kimlarning piyoda yo‘lini qisqartirish mumkin?','Кому можно сократить пеший путь?','Whose walk could be shortened?')),
+   available.length>0&&h('label',null,t('Uzoqda yashovchilarning qancha qismini qamrab olish mumkin deb hisoblaysiz?','Какую долю живущих дальше порога удастся охватить?','What share of those beyond each threshold could an improvement reach?'),' ',choice),
+   output,
+   h('small',null,t('Hisoblash usuli — belgilangan masofa yoki vaqtdan uzoqda yashovchilar soni tanlangan foizga ko‘paytiriladi.','Расчёт — число живущих за пределами порога умножается на выбранную долю.','Calculation uses the estimated count beyond each walking threshold multiplied by your selected share.'),' '),
+   h('small',null,t('Bu taxminiy hisob. Bolalar ham aholi tarkibiga kiradi. Sonlarni qo‘shmang. Xarajatlar va shifokorlar mavjudligi hisobga olinmagan.','Это сценарий. Дети входят в число жителей. Не складывайте оценки. Затраты и наличие врачей не учтены.','These scenarios overlap because residents include children. Do not add the estimates. Costs and doctor availability are unknown.')),
+   h('p',null,h('b',null,'Open Budget · '+data.period.filter(Boolean).join('–')),' · ',grants,' · ',
+    t('Ajratilgan mablag‘ning qancha qismi sarflanganini alohida tekshiring.','Расходы нужно проверять отдельно.','Check actual spending separately.'),' ',
+    h('a',{href:'#omBudH'},t('Loyihalarni ko‘rish','Смотреть проекты','Review projects'))),
+   flags.includes(0)&&h('p',null,t('Yer yuzasi issiq, o‘simlik qoplami siyrak. Maktab yo‘llari va bekatlarda soya yetarliligini tekshiring.','Поверхность горячее, зелени меньше. Проверьте тень у остановок и на пути в школу.','Hotter ground and less vegetation. Check shade at bus stops and on school routes.')),
+   v[3]<=-0.01&&h('p',null,t('2019–2020 va 2024–2026 yillar solishtirilganda o‘simlik bilan qoplangan maydon ulushi kamaygan. Ekin almashinuvi va sug‘orishni tekshiring.','Доля растительного покрова снизилась между 2019–2020 и 2024–2026 годами. Проверьте севооборот и полив.','Vegetation cover fell between 2019–2020 and 2024–2026. Check crop rotation and irrigation.'),' (−',num(-v[3],2),t(' foiz bandi',' п.п.',' pp'),')'),
+   h('a',{class:'om-btn',href:'/investitsiya?'+new URLSearchParams({lang,m:id,district:code,view:'district'})},t('Tumandagi mahallalar bilan solishtirish','Сравнить с махаллями района','Compare across the district')+' →'))
+ }
+ function assessment(opts,data,row){
+  const {h,t,num,lang}=opts,[id,,code,v,,excluded]=row;
+  const root=h('section',{class:'lv-panel',id:'assessment'},h('h2',null,t('Mahallamning ustuvor ehtiyojlari','Приоритеты моей махалли','My mahalla’s priorities')));
   if(excluded){
    root.append(t('Chegaralar yoki birlashuv aniqlashtirilgach baholanadi.','Оценка отложена до уточнения границ или объединения.','Assessment withheld pending boundary or merger checks.'));
    return root
   }
+  root.append(priorities(opts,data,row));
   const {clinic,per_person:fund}=data.review[id], [n,,median]=data.funding_ref;
   const school=v[9],green=v[3],built=v[5],growth=v[8],award=data.overview[id][1];
   const unknown=t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data');
@@ -254,7 +299,7 @@ window.OMLiving=(()=>{
    const row=data.rows.find(r=>r[0]===ID);
    const workforce=h('section',{id:'workforce',class:'lv-panel'});
    import('/assets/workforce.js').then(m=>m.show(workforce,opts)).catch(()=>workforce.remove());
-   el.replaceChildren(glance(opts,data,row),workforce,assessment(opts,data,row),ahead(opts,data,row),view(opts,data).panel(row))
+   el.replaceChildren(glance(opts,data,row),assessment(opts,data,row),workforce,ahead(opts,data,row),view(opts,data).panel(row))
   }).catch(()=>el.replaceChildren(h('a',{href:'/muhit?lang='+lang+'&m='+ID},t('Yashash muhiti','Среда проживания','Living environment'))));
   return el
  }
@@ -289,14 +334,15 @@ window.OMLiving=(()=>{
  }
  function shortcuts({h,t}){
   const items=[
-   ['.lv-panel',t('Yashash muhiti','Среда','Environment')],
+   ['#assessment',t('Ustuvor ehtiyojlar','Приоритеты','Priorities')],
+   ['.lv-environment',t('Yashash muhiti','Среда','Environment')],
    ['.om-bud',t('Budjet','Бюджет','Budget')],
    ['schools',t('Maktab','Школы','Schools')],
    ['kids',t('Bog‘cha','Детсады','Preschools')],
    ['services',t('Tibbiyot','Медицина','Healthcare')],
    ['sources',t('Manbalar','Источники','Sources')]];
   return h('nav',{class:'lv-jump'},items.map(([key,label])=>h('button',{type:'button',onclick:()=>{
-   const tab=!key.startsWith('.');
+   const tab=!/^[.#]/.test(key);
    if(tab)document.querySelector('.om-tabcards a[href="#tab='+key+'"]')?.click();
    const el=document.querySelector(tab?'.om-body':key);
    if(el){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView()}
