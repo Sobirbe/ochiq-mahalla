@@ -47,14 +47,14 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
   }).catch(e=>{cache.delete(key);throw e}));
   return cache.get(key)
  }
- async function estimate(p,R,near){
+ async function estimate(p,R,near,other){
   const cx=(p.lng-grid.west)/grid.dx,cy=(grid.north-p.lat)/grid.dy;
   const keys=[];
   // 30 cells on either side exceeds 3 km anywhere in Uzbekistan.
   for(let x=Math.floor((cx-30)/120);x<=Math.floor((cx+30)/120);x++)
    for(let y=Math.floor((cy-30)/120);y<=Math.floor((cy+30)/120);y++)
     if(tiles.has(x+'_'+y))keys.push([x,y]);
-  let total=0,covered=0;
+  let total=0,covered=0,shared=0;
   await Promise.all(keys.map(async([x,y])=>{
    const data=await tile(x+'_'+y);
    for(let i=0;i<14400;i++){
@@ -64,10 +64,11 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
     if(distance(cell,p)>R)continue;
     const exp=bits>>10,weight=exp?(1+(bits&1023)/1024)*2**(exp-15):bits*2**-24;
     total+=weight;
-    if(near.some(site=>distance(cell,site)<=R))covered+=weight
+    if(near.some(site=>distance(cell,site)<=R))covered+=weight;
+    else if(other&&distance(cell,other)<=R)shared+=weight
    }
   }));
-  return [Math.round(total),Math.round(covered)]
+  return [Math.round(total),Math.round(total-covered),Math.round(shared)]
  }
  function setPin(p){
   if(!selected)return input.focus();
@@ -85,6 +86,32 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
   legend.textContent='● '+t('Yaqindagi mavjud obyektlar','Ближайшие объекты','Mapped facilities nearby')+' · '+(type==='clinic'?'OpenStreetMap · '+t('qamrov cheklangan','неполные данные','incomplete coverage'):'Giga');
   const url=new URL(location.href);url.search=new URLSearchParams({lang,service:type,km:radius.value});
   if(selected)url.searchParams.set('m',selected[0]);
+  const estimates={};
+  function compare(){
+   if(!estimates.A||!estimates.B)return;
+   const [a,b]=[estimates.A,estimates.B];
+   const panel=h('section',{class:'lv-cell site-comparison',style:'grid-column:1/-1;background:#e2efea'});
+   result.prepend(panel);
+   if(!a.valid||!b.valid){
+    panel.append(t('Ikkala joy uchun ham aholi va mavjud obyektlar haqida ma’lumot kerak.','Для сравнения нужны данные о жителях и объектах для обеих точек.','Both sites need population and nearby facility data for comparison.'));
+    return
+   }
+   const shared=Math.min(a.shared,a.gain,b.gain);
+   const both=a.gain+b.gain-shared;
+   const line=(label,n)=>h('div',null,label+' ≈ ',h('b',null,num(n,0)));
+   const delta=Math.abs(a.gain-b.gain);
+   panel.append(h('b',null,t('Qo‘shimcha qamrov · barcha yoshlar','Дополнительный охват · все возрасты','Additional reach · all ages')),
+    h('strong',null,'A + B ≈ '+num(both,0)),
+    h('div',null,delta?(a.gain>b.gain?'A':'B')+' · '+t('ko‘proq aholi','больше жителей','more residents')+' ≈ '+num(delta,0):
+     t('Ikkala variant teng','Одинаковый охват','Equal estimated reach')),
+    line('A',a.gain),line('B',b.gain),
+    line(t('Faqat A','Только A','A only'),a.gain-shared),
+    line(t('Faqat B','Только B','B only'),b.gain-shared),
+    line(t('Ikkalasiga ham yaqin','Рядом с обеими точками','Near both'),shared),
+    h('small',null,t('Umumiy qism bir marta hisoblanadi. Qo‘shni mahallalar ham kiradi. Sig‘im va piyoda yo‘llar hisobga olinmaydi.',
+     'Пересечение учтено один раз. Включены соседние махалли. Вместимость и пешие маршруты не учтены.',
+     'Overlapping areas count once. Includes neighbouring mahallas. Capacity and walking routes are excluded.')))
+  }
   const drawn=new Set();
   for(const key of ['A','B']){
    const p=points[key];if(!p)continue;
@@ -97,8 +124,10 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
    L.circle(p,{radius:R,color:colors[key],weight:2,fillOpacity:.08,interactive:false}).addTo(marks);
    L.circleMarker(p,{radius:7,color:colors[key],fillOpacity:1,interactive:false}).bindTooltip(key,{permanent:true,direction:'top'}).addTo(marks);
    const card=h('article',{class:'lv-cell',style:'border-top:4px solid '+colors[key]},key+' …');result.append(card);
-   estimate(p,R,near).then(([total,known])=>{
+   estimate(p,R,near,key==="A"?points.B:null).then(([total,gain,shared])=>{
     if(token!==revision)return;
+    estimates[key]={gain,shared,valid:total>0&&near.length>0};
+    compare();
     if(!near.length){
      card.replaceChildren(h('b',null,key+' · '+p.lat.toFixed(5)+', '+p.lng.toFixed(5)),
       h('strong',null,total?'≈ '+num(total,0):'—'),
@@ -107,9 +136,9 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
      return
     }
     card.replaceChildren(h('b',null,key+' · '+p.lat.toFixed(5)+', '+p.lng.toFixed(5)),
-     total?h('strong',null,'≈ '+num(total-known,0)):null,
+     total?h('strong',null,'≈ '+num(gain,0)):null,
      total?t('Shu radiusda mavjud obyekt bo‘lmagan aholi','Жители без объекта в таком радиусе','Residents without a mapped facility this close'):t('Kataklarda aholi aniqlanmadi','Население в ячейках не выявлено','No populated cells detected'),
-     total>0&&h('p',null,t('Doiradagi aholi','В круге','Inside circle')+' ≈ '+num(total,0),h('br'),t('Mavjud obyekt yaqinida','Уже рядом с объектом','Already near a facility')+' ≈ '+num(known,0)))
+     total>0&&h('p',null,t('Doiradagi aholi','В круге','Inside circle')+' ≈ '+num(total,0),h('br'),t('Mavjud obyekt yaqinida','Уже рядом с объектом','Already near a facility')+' ≈ '+num(total-gain,0)))
    }).catch(()=>{if(token===revision)card.textContent=t('Ma’lumot yuklanmadi','Данные не загрузились','Grid unavailable')})
   }
   if(!result.childElementCount)result.append(h('p',null,t('Nuqtani belgilang','Поставьте точку','Place a pin to estimate coverage.')));
