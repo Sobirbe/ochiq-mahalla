@@ -335,3 +335,4 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
  #inv-controls :is(select,input),#app #district-board :is(select,input),.om-atlas-panel .om-search input{font-size:16px}
 }
 }
+@media screen{.profile-tools .om-qr{display:block;width:96px;height:96px}}
