@@ -99,7 +99,7 @@ async function load(){
  if(!ID){M=await get('/assets/passport/meta.json');renderChooser();return}
  [M,D]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/passport/d/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json')]);
  row=D.mahallas[ID];
- get('/assets/boundaries/lo/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{FC=fc;geometry=fc.features.find(f=>String(f.properties.id)===ID);drawMap();drawBigMap();if(tab==='schools')render()}).catch(()=>{});
+ get('/assets/boundaries/lo/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{FC=fc;geometry=fc.features.find(f=>String(f.properties.id)===ID);drawMap();drawBigMap();if(tab==='schools'||tab==='services')render()}).catch(()=>{});
  get('/assets/atlas/overlaps.json').then(o=>{OVERLAP=o[ID]||[];if(OVERLAP.length)render()}).catch(()=>{});
  get('/assets/atlas/official_flags.json').then(o=>{if(o.ogir_districts.includes(CODE)){OGIR=true;render()}}).catch(()=>{});
  get('/assets/atlas/mergers.json').then(o=>{MG=o;if(o.ids[ID])MERGED={row:o.ids[ID],sources:o.sources};render()}).catch(()=>{});
@@ -524,7 +524,7 @@ async function share(btn){
 let NAMES=null,namesP=null,navEl=null,navLang=null;
 const nnorm=x=>UZS.fold(x).replace(/[ʻʼ‘’'`\s.,-]/g,'');
 const ensureNames=()=>namesP=namesP||get('/assets/atlas/names.json').then(n=>NAMES=n);
-const mhref=id=>'/mahalla/'+encodeURIComponent(id)+'?lang='+lang;
+const mhref=id=>'/mahalla/'+encodeURIComponent(id)+'?lang='+lang+(new URLSearchParams(location.search).get('view')==='citizen'?'&view=citizen':'');
 const byName=(a,b)=>a[1].localeCompare(b[1],loc());
 const dname=()=>CODE?district()[0]:'';
 function opts(sel,list,cur,ph){sel.replaceChildren(h('option',{value:''},ph),...list.map(([v,l])=>h('option',{value:v,selected:v===cur},l)))}
@@ -568,26 +568,34 @@ function navigator(){
   h('p',{class:'om-nmap'},h('a',{href:'/xarita?lang='+lang+(ID?'&m='+ID:'')},t('Yoki xaritadan tanlang: istalgan mahallani bosing →','Или выберите на карте: нажмите на любую махаллю →','Or pick on the map: click any mahalla →'))),
   n>1?h('div',{class:'om-nsteps'},step(prev,'prev'),h('span',{class:'om-npos'},t(`${dname()}: ${n} tadan ${i+1}-mahalla`,`${dname()}: ${i+1} из ${n}`,`${dname()}: ${i+1} of ${n}`)),step(next,'next')):null);
  return navEl}
+function citizenSection(section,link){
+ const loading=()=>h('p',{class:'om-loading'},t('Yuklanmoqda…','Загрузка…','Loading…'));
+ const note=(uz,ru,en)=>h('p',{class:'om-note'},t(uz,ru,en));
+ const map=(params)=>h('a',{class:'citizen-tile',href:link('/xarita',{m:ID,...params})},t('Xaritada ko‘rish','На карте','View on map'));
+ const osm=(lat,lon)=>h('a',{href:'https://www.openstreetmap.org/?mlat='+encodeURIComponent(lat)+'&mlon='+encodeURIComponent(lon)+'#map=17/'+lat+'/'+lon,target:'_blank',rel:'noopener'},t('Xaritada ochish','Открыть на карте','Open on map'));
+ const list=rows=>h('ul',{class:'citizen-list'},rows.map(x=>h('li',null,h('strong',null,x.name),x.inside?h('small',null,t('Mahalla ichida','В махалле','Inside the mahalla')):null,h('span',null,num(x.d,1)+' km'),x.addr?h('small',null,x.addr):null,osm(x.lat,x.lon))));
+ const distance=()=>note('Masofa mahalla markazidan to‘g‘ri chiziq bo‘yicha.','Расстояние по прямой от центра махалли.','Straight-line distance from the mahalla centre.');
+ if(section==='schools'){tab='schools';if(!SCH){loadSchools();return loading()}if(SCH.error)return note('Maktablar ma’lumotlari yuklanmadi.','Не удалось загрузить школы.','School data could not be loaded.');const ns=geometry?nearSchools():null;if(!ns)return loading();const all=[...ns.inside,...ns.near].slice(0,10);return [map({places:'school'}),h('p',null,t('Xaritada belgilangan mahalla ichidagi maktablar','Школы на карте внутри махалли','Mapped schools inside the mahalla')+': '+ns.inside.length),list(all.map(x=>({name:schoolLabel(x.p),inside:x.inside,d:x.d,lat:x.p[1],lon:x.p[0]}))),distance(),note('Manba: Giga. Xususiy maktablar ro‘yxatga kirmagan.','Источник: Giga. Частные школы не включены.','Source: Giga. Private schools are not included.')]}
+ if(section==='kids'){tab='kids';if(!KIDS){loadKids();return loading()}if(KIDS.error||!KIDS.row)return note('Bog‘chalar ma’lumotlari mavjud emas.','Данные о детсадах недоступны.','Kindergarten data unavailable.');const [,,lat,lon]=KIDS.row;if(!Number.isFinite(lat)||!Number.isFinite(lon))return note('Joylashuv ma’lumoti yo‘q.','Нет координат.','Location unavailable.');const near=KIDS.pts.map(p=>({name:p[3]||p[5]||t('Nomsiz','Без названия','Unnamed'),lat:p[0],lon:p[1],d:kmDist([lon,lat],[p[1],p[0]])})).sort((a,b)=>a.d-b.d).slice(0,5);return [map({places:'kg'}),list(near),distance(),note('Manba: OpenStreetMap. Ro‘yxat to‘liq emas; yaqinroq bog‘cha bo‘lishi mumkin.','Источник: OpenStreetMap. Список неполный; ближе могут быть другие сады.','Source: OpenStreetMap. Coverage is incomplete; closer kindergartens may exist.')]}
+ if(section==='services'){tab='services';return [map({health:'all'}),nearClinics()||note('Klinikalar ro‘yxati hozircha mavjud emas.','Список клиник пока недоступен.','Clinic list currently unavailable.'),h('a',{class:'citizen-tile',href:link('/tibbiyot',{m:ID})},t('Boshqa tibbiyot muassasalari','Другие медицинские учреждения','Other healthcare facilities'))]}
+ if(section==='budget')return budgetSlot();
+ return h('p',null,t('Batafsil aholi dinamikasi mutaxassislar rejimida.','Динамика населения в профессиональном режиме.','Population trends are available in Professional Mode.'));
+}
 function renderCitizen(app,r,dname,reg){
  const q=new URLSearchParams({lang,view:'citizen'}), section=new URLSearchParams(location.search).get('section')||'';
  const link=(path,params={},hash='')=>path+'?'+new URLSearchParams({...Object.fromEntries(q),...params})+hash;
- const self=(s)=>link('/mahalla/'+ID,{section:s});
- const groups=[['schools','Maktablar','Школы','Schools'],['kids','Bog‘chalar','Детские сады','Kindergartens'],['services','Tibbiyot va xizmatlar','Медицина и услуги','Healthcare & services'],['budget','Ochiq budjet','Открытый бюджет','Open Budget'],['demo','Aholi','Население','Population']];
- const selected=groups.find(x=>x[0]===section);
- const p=POPY(OY);
- const cards=h('div',{class:'citizen-grid'},groups.map(([k,...labels])=>h('a',{class:'citizen-tile',href:self(k),'aria-current':section===k?'page':null},t(...labels),' →')));
+ const self=s=>link('/mahalla/'+ID,{section:s});
+ const groups=[['schools','Maktablar','Школы','Schools'],['kids','Bog‘chalar','Детские сады','Kindergartens'],['services','Tibbiyot','Медицина','Healthcare'],['budget','Ochiq budjet','Открытый бюджет','Open Budget'],['demo','Aholi','Население','Population']];
+ const selected=groups.find(x=>x[0]===section),p=POPY(OY);
+ const cards=h('div',{class:'citizen-grid'},groups.map(([k,...labels])=>h('a',{class:'citizen-tile',href:self(k)},t(...labels),' →')));
+ const pro=h('a',{class:'citizen-tile citizen-pro',href:'/mahalla/'+ID+'?lang='+lang+'&view=professional'+(['schools','kids','services','demo'].includes(section)?'#tab='+section:'')},t('Batafsil tahlil','Подробный анализ','Detailed analysis'));
  app.replaceChildren(h('div',{class:'citizen-profile'},
-  h('a',{href:link('/citizen')},t('← Asosiy sahifa','← Главная','← Home')),
-  h('h1',null,r.name),h('p',{class:'citizen-location'},M.regions[reg]+' · '+dname),
-  h('p',{class:'citizen-pop'},t('Taxminiy aholi','Оценка населения','Estimated population')+' · '+OY+': '+(p==null?'—':num(p,0))),
-  h('small',null,t('Tuman rasmiy aholisidan taqsimlangan baho.','Оценка из официальной численности района.','Estimate allocated from official district population.')),
-  mergedNote()||'',row[14]!==0?h('p',{class:'om-note'},t('Chegara aniqlashtirilishi kerak.','Граница требует проверки.','Boundary requires review.')):'',
-  h('div',{class:'citizen-grid'},h('a',{class:'citizen-tile',href:link('/xarita',{m:ID})},t('Xaritada ko‘rish','На карте','View map')),h('a',{class:'citizen-tile',href:link('/mahalla')},t('Boshqa mahalla','Другая махалля','Another mahalla'))),
-  cards,
-  selected?h('section',{class:'citizen-section'},h('h2',null,t(...selected.slice(1))),h('a',{href:link('/mahalla/'+ID)},t('← Bo‘limlar','← Разделы','← Sections')),section==='budget'?budgetSlot():section==='demo'?h('p',null,t('Batafsil aholi dinamikasi mutaxassislar rejimida.','Динамика населения в профессиональном режиме.','Population trends are available in Professional Mode.')):(tab=section,tabContent())):'',
-  h('a',{class:'citizen-tile citizen-pro',href:'/mahalla/'+ID+'?lang='+lang+'&view=professional'},t('Mutaxassislar uchun · batafsil tahlil','Для специалистов · полный анализ','Professional Mode · full analysis')),
-  h('a',{href:'/haqida?lang='+lang},t('Manbalar va loyiha haqida','Источники и о проекте','Sources and about'))));
- if(section==='schools')setTimeout(drawSchoolMap,0);
+ h('a',{href:selected?link('/mahalla/'+ID):link('/citizen')},selected?t('← Bo‘limlar','← Разделы','← Sections'):t('← Asosiy sahifa','← Главная','← Home')),
+ h('h1',null,r.name),h('p',{class:'citizen-location'},M.regions[reg]+' · '+dname),
+ mergedNote()||'',row[14]!==0?h('p',{class:'om-note'},t('Chegara aniqlashtirilishi kerak.','Граница требует проверки.','Boundary requires review.')):'',
+ selected?h('section',{class:'citizen-section'},h('h2',null,t(...selected.slice(1))),section==='demo'?h('p',{class:'citizen-pop'},OY+': '+(p==null?'—':num(p,0))+' · '+t('taxminiy aholi','оценка населения','estimated population')):null,citizenSection(section,link)):
+ [h('p',{class:'citizen-pop'},t('Taxminiy aholi','Оценка населения','Estimated population')+' · '+OY+': '+(p==null?'—':num(p,0))),h('small',null,t('Tuman rasmiy aholisidan taqsimlangan baho.','Оценка из официальной численности района.','Estimate allocated from official district population.')),h('div',{class:'citizen-grid'},h('a',{class:'citizen-tile',href:link('/xarita',{m:ID})},t('Xarita','Карта','Map')),h('a',{class:'citizen-tile',href:link('/mahalla')},t('Boshqa mahalla','Другая махалля','Another mahalla'))),cards],
+ pro,h('a',{href:'/haqida?lang='+lang},t('Manbalar va loyiha haqida','Источники и о проекте','Sources and about'))));
 }
 function render(){
  document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
