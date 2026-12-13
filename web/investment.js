@@ -23,6 +23,12 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   limit.value=values.includes(v)?v:isClinic()?'30':'1'
  }
  limits(Q.get('limit'));
+ const boardTitle=t('Tuman investitsiya xaritasi','Инвестиционная карта района','District investment dashboard');
+ if(Q.get('view')==='district'){
+  const {dashboard}=await import('/assets/district-investment.js');
+  return dashboard({root,boardTitle,h,t,num,lang,get,M,Q,norm,data,budget,region,dist,districts,service,limit,limits,field})
+ }
+ const board=h('a',{class:'om-btn om-btn-primary'},boardTitle+' →');
  const growth=t('Aholi o‘sishi','Рост населения','Population growth'),gap=t('Tanlangan masofa yoki vaqtdan oshganlar','За порогом','Beyond threshold');
  const order=select('order',[['count',gap+' · '+t('soni','число','count')],['share',gap+' · %'],['growth',growth],['population',t('Aholi','Население','Population')],['review',t('Baholanmaganlar','Без оценки','Unassessed only')]]);
  const query=h('input',{type:'search',value:Q.get('q')||'',placeholder:t('Mahalla nomi','Название махалли','Mahalla name')});
@@ -78,7 +84,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  h('p',{class:'om-lead'},t('Qayerda xizmatga yetib borish qiyin? Joyiga chiqishdan oldin aholi o‘sishi va avvalgi ajratmalarni solishtiring.','Где труднее добраться до услуг? Сопоставьте рост населения и прошлые ассигнования перед выездом.','Where is access difficult? Compare population growth and earlier awards to plan field visits.')),
  h('section',{class:'om-panel',id:'inv-controls'},
  field(t('Taqqoslash','Сравнить','Compare'),level),field(t('Xizmat','Услуга','Service'),service),field(t('Piyoda','Пешком','Walk threshold'),limit),field(t('Hudud','Регион','Region'),region),field(t('Tuman yoki shahar','Район или город','District or city'),dist),field(t('Qidiruv','Поиск','Search'),query),field(t('Sohadagi loyihalar','Проекты отрасли','Sector awards'),funding),field(t('Ehtiyoj va ajratmalar','Потребности и средства','Needs and awards'),screen),field(t('Saralash','Сортировка','Sort by'),order),field(t('Qamrab olish farazi','Гипотеза охвата','Assumed reach'),scenario)),
- guide,notice,summary,method,panel,meta,results);
+ board,guide,notice,summary,method,panel,meta,results);
  const stat=(l,v)=>h('div',null,l,h('strong',null,v));
  const award=([n,k,v])=>n?(v==null?'—':integer(v)+' '+t('so‘m','сум','UZS'))+' ('+k+'/'+n+')':t('Mos loyiha topilmadi','Нет привязанных проектов','No linked project');
  let page=0;
@@ -91,6 +97,9 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   const params=new URLSearchParams({lang,screen:screen.value,level:level.value,funding:funding.value,service:service.value,limit:limit.value,order:order.value,reach:scenario.value});
   if(region.value)params.set('region',region.value);if(dist.value)params.set('district',dist.value);if(q)params.set('q',query.value);
   if(focus&&dist.value===focus[2])params.set('m',focus[0]);
+  const view=new URLSearchParams({view:'district',lang,service:service.value,limit:limit.value});
+  for(const k of ['region','district','m'])if(params.has(k))view.set(k,params.get(k));
+  board.href='?'+view;
   history.replaceState(null,'','?'+params);
   const pool=rows.filter(r=>(screen.value==='all'||facts.get(r[0])[screen.value])&&(funding.value==='all'||funding.value===(!r[13]?'pending':r[clinic?10:9][0]?'linked':'unknown'))&&(!region.value||district(r)[1]===region.value)&&(!dist.value||r[2]===dist.value)&&(!q||norm(r[1]).includes(q))).map(r=>{
    const access=r[clinic?7:6]?.[limit.selectedIndex],share=access==null?null:100-access;
@@ -146,6 +155,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
     years.forEach(y=>g.years[y].forEach((x,i)=>sum[i]+=x));
     if(!sum[1])sum[2]=null;
     return h('article',{class:'inv-row'},h('h3',null,h('a',{href:'?'+next},title+' →')),
+     !regional&&h('a',{href:'?'+new URLSearchParams({view:'district',lang,district:g.code,service:service.value,limit:limit.value})},boardTitle),
      h('div',{class:'inv-grid'},
       stat(t('Baholangan mahallalar','Оценено махаллей','Mahallas assessed'),g.n+' / '+g.total),
       stat(gap,g.n?'≈ '+integer(g.gap)+' · '+pct(100*g.gap/g.base):'—'),

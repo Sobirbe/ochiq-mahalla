@@ -493,6 +493,14 @@ def check_review():
     inputs = {r[0]:r for r in _inv}
     grouped = json.loads(Path('web/atlas/investment.json').read_text())['priority']
     assert grouped.keys() == inputs.keys()
+    # The dashboard keeps project history even when a walking estimate is missing.
+    assert client.get('/assets/district-investment.js').status_code == 200
+    for mid, record in inputs.items():
+        if record[12] or not record[13]:
+            continue
+        for sector, col in (('s', 9), ('c', 10)):
+            annual = [v for k, v in grouped[mid][2].items() if k.startswith(sector)]
+            assert [sum(v[j] for v in annual) for j in range(3)] == [x or 0 for x in record[col]], mid
     total = 0
     for file in Path('web/atlas/living').glob('*.json'):
         district = json.loads(file.read_text())
