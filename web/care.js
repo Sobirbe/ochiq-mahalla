@@ -59,19 +59,21 @@ window.OMCare=async({h,t,lang,get,M,Q,norm,NAMES})=>{
   opt('',t('Barcha chegaralar','Все границы','All boundary statuses')),
   Object.keys(reasons).filter(k=>counts[k]).map(k=>opt(k,reasons[k]+' · '+counts[k])));
  const query=t('Mahalla yoki muassasa','Махалля или учреждение','Mahalla or facility');
- const input=h('input',{type:'search',placeholder:query,'aria-label':query}),results=h('div'),count=h('p'),table=h('div',{style:'overflow:auto'}),canvas=h('div',{style:'height:clamp(320px,55vh,620px);isolation:isolate'});
+ const input=h('input',{type:'search',placeholder:query,'aria-label':query}),results=h('div'),count=h('p'),table=h('div',{style:'overflow:auto'}),canvas=h('div',{class:'care-map',style:'height:clamp(320px,55vh,620px);isolation:isolate'}),selection=h('section',{class:'care-selection',hidden:true,'aria-live':'polite'});
  const checks=Object.keys(lab).map(k=>h('input',{type:'checkbox',value:k,checked:!['TTB','QVP'].includes(k)}));
  const walk=h('select',{'aria-label':t('Piyoda','Пешком','Walking')},opt('',t('Piyoda · tajriba','Пешком · модель','Walking scenario')),Object.keys(stats).filter(d=>NAMES.some(([m,,code])=>code===d&&access[m])).map(d=>opt(d,D[d][0])));
  const legend=h('p');
  const root=document.getElementById('app'),ext=(url,s)=>h('a',{href:url,target:'_blank',rel:'noopener noreferrer'},s);
- root.replaceChildren(h('h1',null,title(t)),h('p',null,caution(t),' · 12.12.2026 · ',ext('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors · ODbL')),
+ root.classList.add('care-page');
+ root.replaceChildren(h('h1',null,title(t)),h('details',{class:'care-intro'},h('summary',null,t('Ma’lumot haqida','О данных','About the data')),h('p',null,caution(t),' · 12.12.2026 · ',ext('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors · ODbL'))),
  h('section',{class:'om-card'},h('div',{style:'display:flex;flex-wrap:wrap;gap:8px'},input,reg,dist,status),h('small',null,t('Masalan, oilaviy poliklinika, OShP, QVP yoki tuman nomini kiriting. QVP eski nom bo‘lib, muassasa hozir ishlayotganini tasdiqlamaydi.','Поиск по названию, району, OShP или СВП. СВП — старое обозначение, работа не подтверждена.','Search by name, district, OShP or QVP. Legacy QVP names do not confirm current operation.')),results,
- h('div',{style:'display:flex;flex-wrap:wrap;gap:10px;margin-top:14px'},checks.map(el=>h('label',{style:'color:'+colors[el.value]},el,' '+lab[el.value]))),count,walk,legend,canvas),
- h('p',null,h('a',{href:'/xarita?layer=health_map&lang='+lang},t('Ma’lumot bo‘shliqlari','Пробелы данных','Mapping gaps')),' · ',h('a',{href:'/tibbiyot-xaritasi?lang='+lang},t('Rasmiy sonlar','Официальные данные','Official comparison'))),
+ h('div',{style:'display:flex;flex-wrap:wrap;gap:10px;margin-top:14px'},checks.map(el=>h('label',{style:'color:'+colors[el.value]},el,' '+lab[el.value]))),count,canvas,selection,h('details',{class:'care-advanced'},h('summary',null,t('Piyoda yo‘l tahlili','Анализ пеших маршрутов','Walking analysis')),walk,legend)),
+ h('p',{class:'care-research-links'},h('a',{href:'/xarita?layer=health_map&lang='+lang},t('Ma’lumot bo‘shliqlari','Пробелы данных','Mapping gaps')),' · ',h('a',{href:'/tibbiyot-xaritasi?lang='+lang},t('Rasmiy sonlar','Официальные данные','Official comparison'))),
  h('details',{class:'care-coverage om-research'},h('summary',null,t('Hudud bo‘yicha qamrov · batafsil','Охват по территории · подробнее','Geographic coverage · details')),h('p',null,t('B — nomi va manzili mos. Faqat chegarasi aniq nuqtalar. Jadval tur filtridan mustaqil.','B — совпадают название и адрес. Только однозначные границы. Таблица не зависит от типа.','B means name and address agree. Table includes all types with unambiguous boundaries.')),h('div',{class:'care-coverage-scroll',tabindex:'0',role:'region','aria-label':t('Hududlar jadvali','Таблица территорий','Geographic coverage table')},table)));
  for(const e of [reg,dist,input,status])e.style.cssText='max-width:100%;padding:9px;font:inherit';
- const map=previous=L.map(canvas).setView([41.4,64.6],5),group=L.layerGroup().addTo(map);
+ const map=previous=L.map(canvas,{touchZoom:true,dragging:true,zoomControl:false}).setView([41.4,64.6],5),group=L.layerGroup().addTo(map);
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:18,attribution:'© Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
+ L.control.zoom({position:'bottomright'}).addTo(map);
  const xy=r=>[r[3],r[4]],label=r=>r[1]||lab[kind(r)],place=d=>d?D[d][0]+' · '+region(d):'';
  function popup(r){
   const [i,n,k,y,x,m,address,b,date,old]=r,[mn,d]=loc(r);
@@ -87,7 +89,17 @@ window.OMCare=async({h,t,lang,get,M,Q,norm,NAMES})=>{
   ['QVP','TTB'].includes(k)?null:h('p',null,ext('https://www.openstreetmap.org/directions?to='+y+'%2C'+x,t('Yo‘lni tekshirish','Проверить маршрут','Check route externally'))));
  }
  let visible=[];
- function focus(r){map.setView(xy(r),16,{animate:false});L.popup().setLatLng(xy(r)).setContent(popup(r)).openOn(map)}
+ function showFacility(r){
+  if(!matchMedia('(max-width:760px)').matches){L.popup({maxWidth:300,maxHeight:240}).setLatLng(xy(r)).setContent(popup(r)).openOn(map);return}
+  map.closePopup();selection.hidden=false;
+  const [i,n,k,y,x,m,address,b,date,old]=r,[mn,d]=loc(r);
+  selection.replaceChildren(h('div',{class:'care-selection-head'},h('strong',null,label(r)),h('button',{type:'button','aria-label':t('Yopish','Закрыть','Close'),onclick:()=>{selection.hidden=true;selection.replaceChildren()}},'×')),
+   h('p',null,lab[kind(r)],m?' · '+mn+' · '+place(d):''),address?h('p',null,address):null,
+   h('small',null,b?t('Manzil mos. Faoliyati noma’lum.','Адрес совпадает. Работа неизвестна.','Address matches. Operation unknown.'):t('Joy va faoliyat tasdiqlanmagan.','Место и работа не подтверждены.','Location and operation unverified.')),
+   h('div',{class:'care-selection-links'},ext('https://www.openstreetmap.org/?mlat='+y+'&mlon='+x+'#map=17/'+y+'/'+x,'OpenStreetMap'),ext('https://yandex.uz/maps/?pt='+x+','+y+'&z=17','Yandex')),
+   h('details',null,h('summary',null,t('Batafsil ma’lumot','Подробнее','Details')),popup(r)));
+ }
+ function focus(r){map.setView(xy(r),16,{animate:false});showFacility(r)}
  function draw(){
   group.clearLayers();const grid=new Map(),z=map.getZoom();
   for(const r of visible){
@@ -99,7 +111,7 @@ window.OMCare=async({h,t,lang,get,M,Q,norm,NAMES})=>{
    const r=rows[0],multi=rows.length>1,k=kind(r),color=multi?'#21364b':colors[k],text=multi?rows.length:({outpatient:'P',clinic:'K',other:'●',hospital:'H',QVP:'◇',TTB:'T',OP:'OP',MTP:'M',OShP:'O'})[k];
    const icon=L.divIcon({className:'om-care-dot',iconSize:[34,34],html:'<span style="display:grid;place-items:center;height:100%;border-radius:50%;border:2px solid white;color:white;font:bold 12px sans-serif;background:'+color+'">'+text+'</span>'});
    const bounds=L.latLngBounds(rows.map(xy)),marker=L.marker(multi?bounds.getCenter():xy(r),{icon,title:multi?String(text):label(r)}).addTo(group);
-   if(multi)marker.on('click',()=>map.fitBounds(bounds,{maxZoom:16}));else marker.bindPopup(()=>popup(r))
+   if(multi)marker.on('click',()=>map.fitBounds(bounds,{maxZoom:16}));else marker.on('click',()=>showFacility(r))
   }
  }
  let layer;
@@ -147,7 +159,7 @@ window.OMCare=async({h,t,lang,get,M,Q,norm,NAMES})=>{
  }
  enableLegacy();
  function refresh(){
-  map.closePopup();
+  map.closePopup();selection.hidden=true;selection.replaceChildren();
   const ok=d=>dist.value?d===dist.value:!reg.value||D[d]?.[1]===reg.value,q=norm(input.value.trim()),types=checks.filter(e=>e.checked).map(e=>e.value);
   const terms=words(q),op=norm('OP');
   visible=sites.filter(r=>{
