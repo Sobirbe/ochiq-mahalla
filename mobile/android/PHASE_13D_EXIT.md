@@ -1,0 +1,2 @@
+# Android 0.4.1 — Back and exit
+Back navigates web history outside the citizen homepage, or returns to that homepage if no history exists. At the citizen homepage, the first Back shows a localized prompt; the second within two seconds opens a localized Exit/Cancel dialog. Timeout, navigation and pausing reset the sequence. Exit finishes the activity, without forced process termination. Corrected initial launch route to /citizen. Test Android button and gesture navigation, expiry, cancellation, deep links, and all five languages on device.

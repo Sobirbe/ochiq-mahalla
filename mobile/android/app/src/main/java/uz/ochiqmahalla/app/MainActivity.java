@@ -20,7 +20,7 @@ public class MainActivity extends Activity {
  private boolean mainFrameFailed=false;
  private long navigationStarted;
  private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
- private void loadPage(String url){mainFrameFailed=false;navigationStarted=android.os.SystemClock.elapsedRealtime();progress.setVisibility(View.VISIBLE);error.setVisibility(View.GONE);web.setVisibility(View.VISIBLE);web.loadUrl(url);}
+ private void loadPage(String url){lastExitBack=-1;mainFrameFailed=false;navigationStarted=android.os.SystemClock.elapsedRealtime();progress.setVisibility(View.VISIBLE);error.setVisibility(View.GONE);web.setVisibility(View.VISIBLE);web.loadUrl(url);}
  private void showPageLanguage(String next){String current=web.getUrl();if(current==null||!trusted(Uri.parse(current)))current=ROOT+"/xarita";Uri u=Uri.parse(current);Uri.Builder b=u.buildUpon().clearQuery();for(String key:u.getQueryParameterNames())if(!"lang".equals(key)&&!"locate".equals(key))for(String value:u.getQueryParameters(key))b.appendQueryParameter(key,value);b.appendQueryParameter("lang",next);getPreferences(MODE_PRIVATE).edit().putString("language",""+next).putString("resume_url",b.build().toString()).apply();recreate();}
  private boolean locationArmed=false;
  private GeolocationPermissions.Callback pendingGeo;
@@ -70,19 +70,50 @@ public class MainActivity extends Activity {
  web.setWebChromeClient(new WebChromeClient(){@Override public void onGeolocationPermissionsShowPrompt(String origin,GeolocationPermissions.Callback callback){if(!trusted(Uri.parse(origin))||!trusted(Uri.parse(web.getUrl()==null?"":web.getUrl()))){callback.invoke(origin,false,false);return;}if(pendingGeo!=null){callback.invoke(origin,false,false);return;}pendingGeo=callback;pendingOrigin=origin;if(locationArmed){requestGeo();}else{new android.app.AlertDialog.Builder(MainActivity.this).setTitle(localized("Joylashuv","Жойлашув","Jaylasıw","Местоположение","Location")).setMessage(localized("Mahallani topish uchun joylashuvingizdan foydalanilsinmi?","Маҳаллани топиш учун жойлашувингиздан фойдаланилсинми?","Máhálleni tabıw ushın jaylasıwıńız kerek pe?","Разрешить определить местоположение для поиска махалли?","Allow location to find your mahalla?")).setPositiveButton(android.R.string.ok,(d,i)->requestGeo()).setNegativeButton(android.R.string.cancel,(d,i)->resolveGeo(false)).setOnCancelListener(d->resolveGeo(false)).show();}} @Override public void onGeolocationPermissionsHidePrompt(){resolveGeo(false);} @Override public void onProgressChanged(WebView v,int p){progress.setProgress(p);progress.setVisibility(p==100?View.GONE:View.VISIBLE);}});
  web.setWebViewClient(new WebViewClient(){
  @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){Uri u=r.getUrl();if(trusted(u))return false;if(r.isForMainFrame()&&"https".equals(u.getScheme())){try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception ignored){}}return true;}
- @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){if(trusted(Uri.parse(url))){mainFrameFailed=false;navigationStarted=android.os.SystemClock.elapsedRealtime();retry=url;if(!"1".equals(Uri.parse(url).getQueryParameter("locate")))locationArmed=false;}}
+ @Override public void onPageStarted(WebView v,String url,android.graphics.Bitmap icon){lastExitBack=-1;if(trusted(Uri.parse(url))){mainFrameFailed=false;navigationStarted=android.os.SystemClock.elapsedRealtime();retry=url;if(!"1".equals(Uri.parse(url).getQueryParameter("locate")))locationArmed=false;}}
  @Override public void onPageFinished(WebView v,String url){if(!mainFrameFailed&&trusted(Uri.parse(url))){android.util.Log.d("OMPerformance","main_frame_finished_ms="+(android.os.SystemClock.elapsedRealtime()-navigationStarted));}}
  @TargetApi(26) @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail detail){if(android.os.Build.VERSION.SDK_INT>=26){((android.view.ViewGroup)v.getParent()).removeView(v);v.destroy();web=null;recreate();return true;}return false;}
  @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame())fail();}
  @Override public void onReceivedHttpError(WebView v,WebResourceRequest r,WebResourceResponse e){if(r.isForMainFrame()&&e.getStatusCode()>=400)fail();}
  });
  layout.addView(bar);
- setContentView(layout);String resume=getPreferences(MODE_PRIVATE).getString("resume_url","");getPreferences(MODE_PRIVATE).edit().remove("resume_url").apply();if(trusted(Uri.parse(resume)))loadPage(resume);else if(state==null||web.restoreState(state)==null)navigate("/xarita");
+ setContentView(layout);String resume=getPreferences(MODE_PRIVATE).getString("resume_url","");getPreferences(MODE_PRIVATE).edit().remove("resume_url").apply();if(trusted(Uri.parse(resume)))loadPage(resume);else if(state==null||web.restoreState(state)==null)navigate("/citizen");
  language.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){public void onNothingSelected(android.widget.AdapterView<?> p){} public void onItemSelected(android.widget.AdapterView<?> p,View v,int pos,long id){String next=codes[pos];if(next.equals(lang))return;showPageLanguage(next);}});
  }
  private void fail(){mainFrameFailed=true;locationArmed=false;web.setVisibility(View.GONE);error.setVisibility(View.VISIBLE);progress.setVisibility(View.GONE);}
  private void share(){String url=web.getUrl();if(url==null||!trusted(Uri.parse(url)))url=ROOT;Intent i=new Intent(Intent.ACTION_SEND);i.setType("text/plain");i.putExtra(Intent.EXTRA_TEXT,url);startActivity(Intent.createChooser(i,localized("Ulashish","Улашиш","Bólisiw","Поделиться","Share")));}
- @Override public void onBackPressed(){if(web.canGoBack()){error.setVisibility(View.GONE);web.setVisibility(View.VISIBLE);web.goBack();}else super.onBackPressed();}
+ private long lastExitBack=-1;
+ private android.app.AlertDialog exitDialog;
+ @Override public void onBackPressed(){
+  if(exitDialog!=null&&exitDialog.isShowing())return;
+  if(web==null)return;
+  String current=web.getUrl();
+  Uri uri=Uri.parse(current==null?"":current);
+  boolean home=trusted(uri)&&"/citizen".equals(uri.getPath());
+  if(!home&&web.canGoBack()){
+   lastExitBack=-1;error.setVisibility(View.GONE);web.setVisibility(View.VISIBLE);web.goBack();return;
+  }
+  if(!home){lastExitBack=-1;navigate("/citizen");return;}
+  String selected=uri.getQueryParameter("lang");
+  if(java.util.Arrays.asList(codes).contains(selected))lang=selected;
+  long now=android.os.SystemClock.elapsedRealtime();
+  if(lastExitBack<0||now-lastExitBack>2000){
+   lastExitBack=now;
+   toast(localized("Chiqish uchun Orqaga tugmasini yana bosing.","Чиқиш учун Орқага тугмасини яна босинг.","Shıǵıw ushın Artqa túymesin jáne basıń.","Нажмите «Назад» ещё раз для выхода.","Press Back again to exit."));
+   return;
+  }
+  lastExitBack=-1;
+  exitDialog=new android.app.AlertDialog.Builder(this)
+   .setTitle(localized("Ilovadan chiqish","Иловадан чиқиш","Qosımshadan shıǵıw","Выход из приложения","Exit app"))
+   .setMessage(localized("Ilovani yopmoqchimisiz?","Иловани ёпмоқчимисиз?","Qosımshanı jabıwdı qáleysiz be?","Закрыть приложение?","Do you want to close the app?"))
+   .setNegativeButton(localized("Bekor qilish","Бекор қилиш","Biykar etiw","Отмена","Cancel"),null)
+   .setPositiveButton(localized("Chiqish","Чиқиш","Shıǵıw","Выйти","Exit"),(d,i)->finish())
+   .create();
+  exitDialog.setOnDismissListener(d->{lastExitBack=-1;exitDialog=null;});
+  exitDialog.show();
+ }
+ @Override protected void onPause(){lastExitBack=-1;super.onPause();}
+
  @Override protected void onSaveInstanceState(Bundle b){if(web!=null)web.saveState(b);super.onSaveInstanceState(b);}
  @Override protected void onDestroy(){if(web!=null){resolveGeo(false);web.stopLoading();web.destroy();}super.onDestroy();}
 }
