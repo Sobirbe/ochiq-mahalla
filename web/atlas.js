@@ -277,7 +277,7 @@ function shortName(n){n=String(n||'').replace(/\s+/g,' ').trim();return n.length
 let labelLayer=null,healthShown=[];const LABEL_ZOOM=14,LABEL_MAX=300;
 function syncLabels(){
  if(labelLayer){labelLayer.remove();labelLayer=null}
- if(!map||map.getZoom()<LABEL_ZOOM)return;
+ if(!map||map.getZoom()<LABEL_ZOOM||(isPhone()&&Q.get('view')==='citizen'))return;
  const b=map.getBounds().pad(.05),rows=[];
  if(ptLayer&&PTS[ptKind])for(const p of PTS[ptKind])if(p[4]&&b.contains([p[0],p[1]]))rows.push([p[0],p[1],p[4],p[3]]);
  for(const r of healthShown)if(r[2]&&b.contains([r[0],r[1]]))rows.push(r);
@@ -292,7 +292,14 @@ function pointWindow(rows,create){
  const group=L.layerGroup().addTo(map),renderer=L.canvas({padding:.3}),active=new Map();
  function update(){
   const b=map.getBounds().pad(.25),south=b.getSouth(),north=b.getNorth(),west=b.getWest(),east=b.getEast();
-  for(const row of rows){
+  let candidates=rows;
+  if(Q.get('view')==='citizen'&&selected!=null&&level==='mahalla'&&Q.get('nearby')!=='all'){
+   const center=boundsOf([selected]).getCenter(),inside=[],outside=[];
+   for(const row of rows){const ll=L.latLng(row[0],row[1]);const d=center.distanceTo(ll);if(hit(ll)===selected)inside.push(row);else if(d<=(healthFilter?(row[2]==='hospital'?5000:3000):1000))outside.push({row,d})}
+   outside.sort((x,y)=>x.d-y.d);candidates=[...inside,...outside.filter(x=>!healthFilter||x.row[2]!=='hospital').slice(0,3).map(x=>x.row),...(healthFilter?outside.filter(x=>x.row[2]==='hospital').slice(0,2).map(x=>x.row):[])];
+  }
+  const keep=new Set(candidates);for(const [row,marker] of active)if(!keep.has(row)){group.removeLayer(marker);active.delete(row)}
+  for(const row of candidates){
    const marker=active.get(row);
    if(row[0]>=south&&row[0]<=north&&row[1]>=west&&row[1]<=east){
     if(!marker)active.set(row,create(row,renderer).addTo(group))
@@ -450,7 +457,7 @@ function outline(i){if(exact){exact.remove();exact=null}if(i==null)return;const 
   exact=L.layerGroup([L.geoJSON(f,{interactive:false,style:{color:'#fff',weight:6.5,opacity:.95,fill:false}}),L.geoJSON(f,{interactive:false,style:{color:'#A3213D',weight:3.2,fill:false}})]).addTo(map);
   get('/assets/boundaries/u/'+encodeURIComponent(code.replaceAll('+','_'))+'.json').then(u=>{if(selected!==i||!exact)return;const g=u.features.find(x=>x.properties.id===id||x.properties.from.includes(id));if(g)exact.addLayer(L.geoJSON(g,{interactive:false,style:{color:'#1C2526',weight:2,dashArray:'6 5',fill:false}}))}).catch(()=>{});choro.draw()}).catch(()=>{})}
 function select(i,fly){selected=i;sheetMin=false;chrome();outline(level==='mahalla'?i:null);choro.draw();renderDetail();
- if(fly&&i!=null)zoomTo([i],14);else if(i!=null&&isPhone())keepVisible(i);setState(true)}
+ if(fly&&i!=null)zoomTo([i],14);else if(i!=null&&isPhone())keepVisible(i);setState(true);if(Q.get('view')==='citizen'){if(ptLayer){ptLayer.remove();ptLayer=null}syncPoints();syncHealth()}}
 // Phones: the profile is a sheet over the lower map, so pan until the chosen place sits above it.
 function keepVisible(i){const ph=els.detail.hidden?0:Math.min(els.detail.offsetHeight,innerHeight*.5);map.panInside(boundsOf([i]).getCenter(),{paddingTopLeft:[24,70],paddingBottomRight:[24,ph+24]})}
 function setSheet(min){sheetMin=min;els.detail.classList.toggle('is-min',min);const b=els.detail.querySelector('.om-sheet-btn');if(b){b.textContent=min?t('Ma’lumotni ochish','Показать данные','Show the profile'):t('Xaritaga qaytish','Вернуться к карте','Back to the map');b.setAttribute('aria-expanded',String(!min))}
@@ -489,6 +496,7 @@ function renderLegend(){
  if(lay.svc)parts.push(h('p',{class:'om-proj'},t('Kulrang: baho yo‘q yoki yo‘l aholining 80 foizidan kamrog‘i uchun topilgan. 0% — model natijasi, muassasa yo‘qligining isboti emas.','Серый: нет оценки или охват маршрутами ниже 80%. 0% — модельный результат, а не доказательство отсутствия учреждения.','Grey: no estimate, or routing coverage below 80%. 0% is a modelled result, not proof that no facility exists.')));
  if(coverLayer(lay)&&level!=='mahalla')parts.push(h('p',null,t('Faqat 20 m namunalar medianasi','Медиана выборки 20 м','Median of 20 m samples only')));
  if(lay.id.startsWith('ghsl_built'))parts.push(h('p',null,t('2025 · model prognozi','2025 · модельный прогноз','2025 · model projection')));
+ if(Q.get('view')==='citizen'&&selected!=null&&(healthFilter||ptsKind())){const u=new URL(location.href);const all=Q.get('nearby')==='all';if(all)u.searchParams.delete('nearby');else u.searchParams.set('nearby','all');parts.push(h('a',{href:u.pathname+u.search},all?t('Faqat yaqin muassasalar','Только ближайшие учреждения','Nearby facilities only'):t('Barcha muassasalarni ko‘rsatish','Показать все учреждения','Show all facilities')))}
  parts.push(h('p',{class:'om-legend-src'},badge(lay.kind),' ',Array.isArray(lay.source)?pick(lay.source):lay.source||''));
  const toggle=h('button',{type:'button',class:'om-legend-toggle','aria-expanded':String(legendExpanded),'aria-controls':'omLegendContent',onclick:()=>{legendExpanded=!legendExpanded;els.legend.classList.toggle('is-expanded',legendExpanded);toggle.setAttribute('aria-expanded',String(legendExpanded));toggle.textContent=legendExpanded?t('Shartli belgilarni yopish','Свернуть легенду','Hide legend'):t('Shartli belgilar','Легенда','Legend');}},legendExpanded?t('Shartli belgilarni yopish','Свернуть легенду','Hide legend'):t('Shartli belgilar','Легенда','Legend'));
  const content=h('div',{class:'om-legend-content',id:'omLegendContent'},...parts);
