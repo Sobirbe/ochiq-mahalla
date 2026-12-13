@@ -341,12 +341,14 @@ window.OMLiving=(()=>{
    ['kids',t('Bog‘cha','Детсады','Preschools')],
    ['services',t('Tibbiyot','Медицина','Healthcare')],
    ['sources',t('Manbalar','Источники','Sources')]];
-  return h('nav',{class:'lv-jump'},items.map(([key,label])=>h('button',{type:'button',onclick:()=>{
+  const menu=h('details',{class:'om-compact lv-sections'},h('summary',null,t('Mahalla bo‘limlari','Разделы махалли','Profile sections')),h('nav',{class:'lv-jump'},items.map(([key,label])=>h('button',{type:'button',onclick:()=>{
+   menu.open=false;
    const tab=!/^[.#]/.test(key);
    if(tab)document.querySelector('.om-tabcards a[href="#tab='+key+'"]')?.click();
    const el=document.querySelector(tab?'.om-body':key);
    if(el){el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView()}
-  }},label)))
+  }},label))));
+  return menu
  }
  return {mount,page,shortcuts}
 })();

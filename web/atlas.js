@@ -415,9 +415,10 @@ function renderPanel(){
   group('pgColour',t('Xaritani bo‘yash','Раскраска карты','Colour the map'),
    h('p',{class:'om-field-label',id:'pgLevel'},t('Qaysi darajada','По какому уровню','By which level')),
    h('div',{class:'om-seg',role:'group','aria-labelledby':'pgLevel'},levels.map(([k,lab])=>h('button',{type:'button','aria-pressed':String(level===k),onclick:()=>{level=k;groupCache.clear();outline(level==='mahalla'?selected:null);renderPanel();refresh()}},pick(lab)))),
-   h('p',{class:'om-field-label'},t('Ko‘rsatkich','Показатель','Indicator')),
+   h('details',{class:'om-compact layer-picker',open:!!els.panel.querySelector('.layer-picker[open]')},
+   h('summary',null,pick(layer.label)),
    h('p',{class:'om-panel-note'},showAll?t(`Barcha ${layers.length} ta qatlam; rang bitta ko‘rsatkichni ifodalaydi`,`Все ${layers.length} слоёв; цвет показывает один показатель`,`All ${layers.length} layers; colour shows one indicator`):t('Asosiy qatlamlar; rang bitta ko‘rsatkichni ifodalaydi','Основные слои; цвет показывает один показатель','Main layers; colour shows one indicator')),
-   list,toggle),
+   list,toggle)),
   group('pgPlaces',t('Xaritadagi joylar','Места на карте','Places on the map'),placesControl()));
  syncHealth();
 }
@@ -459,7 +460,8 @@ let sheetMin=false;
 let pending=0;
 async function chooseLayer(l){if(l.group==='health'&&!healthFilter){healthFilter='all';placeKind='none'}else if(l.points&&!healthFilter&&placeKind==='none'){placeKind=null}const ticket=++pending;if(!l.ready&&l.load){els.legend.classList.add('is-loading');try{await ensure(l)}catch(err){console.error(err);els.legend.classList.remove('is-loading');return}els.legend.classList.remove('is-loading');if(ticket!==pending)return}
  if((l.official||l.group==='district')&&level==='mahalla'){level='tuman';groupCache.clear();outline(null)}
- layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(l.proj===OY?OY:2025);if(l.id==='green_periods')year=1;else if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh()}
+ const panelPicker=els.panel.querySelector('.layer-picker');if(panelPicker)panelPicker.open=false;
+ layer=l;if(l.years){year=Math.min(year??l.years.length,l.years.length)-1;const cur=l.years.indexOf(l.proj===OY?OY:2025);if(l.id==='green_periods')year=1;else if(cur>=0)year=cur}else year=null;if(!l.years)mode='value';stop(true);renderPanel();refresh();els.panel.querySelector('.layer-picker>summary')?.focus({preventScroll:true})}
 
 function renderLegend(){
  const lay=layer,cols=lay.colors,u=unitFor(lay),isChange=mode==='change'&&lay.years;
@@ -607,12 +609,15 @@ const GUIDE=[
  ['.om-seg',['Darajani o‘zgartiring','Смените уровень','Switch the level'],['Mahalla, tuman yoki hudud bo‘yicha ko‘ring. Tuman va hudud uchun qiymatlar qo‘shiladi yoki mediana olinadi.','Смотрите по махаллям, районам или регионам. Для районов и регионов значения суммируются или берётся медиана.','View by mahalla, district or region. Districts and regions show totals or medians.']],
  ['.om-atlas-legend',['Rang va yillar','Цвета и годы','Colours and years'],['Pastdagi shartli belgilar ranglarni tushuntiradi. Yillik qatlamlarda ▶ tugmasi va surgich bor, “O‘zgarish” esa birinchi yildan beri o‘zgarishni ko‘rsatadi.','Легенда внизу объясняет цвета. У годовых слоёв есть кнопка ▶ и ползунок, а «Изменение» показывает разницу с первым годом.','The legend explains the colours. Annual layers have ▶ and a slider; “Change” shows the difference since the first year.']],
  ['#atlasMap',['Mahallani bosing','Нажмите на махаллю','Click a mahalla'],['Mahalla ustiga bosing — o‘ng tomonda qisqacha ma’lumot hamda to‘liq pasport va taqqoslash havolalari chiqadi. Havolani boshqalarga yuborish mumkin.','Нажмите на махаллю — справа появится карточка со ссылками на паспорт и сравнение. Ссылкой можно поделиться.','Click a mahalla for a card with links to its full passport and comparison. The link can be shared.']]];
-let guideStep=-1,guideEl=null;
+let guideStep=-1,guideEl=null,guideOpenedLayers=false;
 function guide(step){
+ const picker=els.panel.querySelector('.layer-picker');
+ if(guideOpenedLayers){picker.open=false;guideOpenedLayers=false}
  document.querySelectorAll('.om-guide-target').forEach(n=>n.classList.remove('om-guide-target'));
  guideEl&&guideEl.remove();guideEl=null;guideStep=step;
  if(step<0||step>=GUIDE.length){try{localStorage.setItem('om-guide','1')}catch{}return}
  const [sel,title,body]=GUIDE[step],target=document.querySelector(sel);
+ if(sel==='.om-layers'&&!picker.open){picker.open=true;guideOpenedLayers=true}
  if(sel==='.om-layers'&&matchMedia('(max-width:760px)').matches)document.body.classList.add('om-show-panel');
  if(sel!=='.om-layers'&&sel!=='.om-seg')document.body.classList.remove('om-show-panel');
  target&&target.classList.add('om-guide-target');
