@@ -14,6 +14,11 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   dist.value=d||'';if(dist.selectedIndex<0)dist.selectedIndex=0
  }
  districts(focus?.[2]||Q.get('district'));
+ if(Q.get('view')==='plan'){
+  const {show}=await import('/assets/school-plan.js');
+  return show({root,h,t,num,lang,M,Q,data,region,dist,districts,field})
+ }
+ const plan=h('a',{class:'om-btn'},t('Maktabga qatnov uchun budjetni rejalashtirish','Бюджет доступности школ','Plan a school access budget')+' →');
  const level=select('level',[['mahallas',t('Mahallalar','Махалли','Mahallas')],['districts',t('Tuman va shaharlar','Районы и города','Districts and cities')],['regions',t('Hududlar','Регионы','Regions')]]);
  const service=select('service',[['school',t('Maktab · 7–13 yosh','Школа · 7–13 лет','School · ages 7–13')],['clinic',t('Poliklinika yoki tibbiyot punkti · tajriba','Амбулатории · модель','Outpatient · experimental')]]);
  const limit=select('limit',[]),isClinic=()=>service.value==='clinic';
@@ -102,7 +107,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  h('details',{class:'inv-more',open:[funding,screen,order,scenario].some(el=>el.selectedIndex>0)},
  h('summary',null,t('Ajratmalar, saralash va qamrov','Финансирование, сортировка и охват','Funding, sorting and reach')),
  h('div',null,field(t('Sohadagi loyihalar','Проекты отрасли','Sector awards'),funding),field(t('Ehtiyoj va ajratmalar','Потребности и средства','Needs and awards'),screen),field(t('Saralash','Сортировка','Sort by'),order),field(t('Qamrab olish farazi','Гипотеза охвата','Assumed reach'),scenario)))),
- audit,board,guide,notice,summary,method,panel,meta,results);
+ audit,board,plan,guide,notice,summary,method,panel,meta,results);
  const stat=(l,v)=>h('div',null,l,h('strong',null,v));
  const award=([n,k,v])=>n?(v==null?'—':integer(v)+' '+t('so‘m','сум','UZS'))+' ('+k+'/'+n+')':t('Mos loyiha topilmadi','Нет привязанных проектов','No linked project');
  let page=0;
@@ -118,6 +123,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   const view=new URLSearchParams({view:'district',lang,service:service.value,limit:limit.value});
   for(const k of ['region','district','m'])if(params.has(k))view.set(k,params.get(k));
   board.href='?'+view;
+  plan.href='?'+new URLSearchParams({lang,view:'plan',region:region.value,district:dist.value,km:clinic?'1':limit.value});
   history.replaceState(null,'','?'+params);
   const area=rows.filter(r=>(!region.value||district(r)[1]===region.value)&&(!dist.value||r[2]===dist.value)&&(!q||norm(r[1]).includes(q)));
   const counts={high:0};
