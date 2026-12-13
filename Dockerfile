@@ -56,6 +56,8 @@ RUN python prepare_health_check.py
 COPY research/openbudget research/openbudget
 COPY prepare_budget.py .
 RUN python prepare_budget.py
+COPY prepare_benchmarks.py .
+RUN python prepare_benchmarks.py
 COPY prepare_quality.py .
 RUN python prepare_quality.py
 COPY prepare_care_geography.py .

@@ -44,20 +44,28 @@ export function show({root,h,t,num,lang,M,Q,data,region,dist,districts,field}){
    field(t('Bitta loyiha narxi','Цена проекта','Cost per project')+' · '+unit,cost),
    field(t('Uzoqdan qatnaydigan bolalar qamrovi','Охват детей за порогом','Share of children beyond threshold reached')+' (%)',share),
    field(t('Tanlash usuli','Отбор','Selection'),strategy)));
-  return {cost,share,strategy,box,name}
+  const note=h('small',{role:'status'});
+  cost.addEventListener('input',()=>{note.textContent=''});
+  box.append(note);
+  return {cost,share,strategy,box,name,note}
  });
  const source=h('a',{class:'om-btn'},t('Qatnov va ajratmalarni tekshirish','Проверить доступ и финансирование','Review access and funding'));
- const form=h('div',null,controls,h('div',{class:'sp-pair'},plans.map(p=>p.box)));
+ const box=h('div',null,'…');
+ const historyPanel=h('details',{class:'om-panel sp-history'},h('summary',null,t('Open Budget loyihalariga qancha mablag‘ ajratilgan?','Какие суммы одобрены в Open Budget?','Compare historical Open Budget awards')),box);
+ historyPanel.addEventListener('toggle',()=>{
+  if(historyPanel.open)import('/assets/benchmarks.js').then(m=>m.mount({box,h,t,num,M,region,dist,plans,field,draw})).catch(()=>{box.textContent=t('Ma’lumot yuklanmadi.','Данные не загружены.','Data unavailable.')})
+ },{once:true});
+ const form=h('div',null,h('div',{class:'sp-pair'},plans.map(p=>p.box)));
  root.replaceChildren(h('h1',null,title),h('p',{class:'om-lead'},t('Ajratilgan budjet doirasida 7–13 yoshli nechta bolaning maktabga yo‘lini qisqartirish mumkin?','Для скольких детей 7–13 лет можно сократить путь в школу в рамках бюджета?','How many children aged 7–13 could have a shorter walk to school within this budget?')),
   h('p',{class:'om-note'},t('Dastlabki narxlar va qamrov foizlari misol uchun berilgan. Mahalliy smetaga qarab o‘zgartiring. Ikki reja muqobil, natijalarni qo‘shmang.','Цены и охват даны для примера. Введите местные оценки. Планы альтернативные, результаты не суммируются.','Example costs and reach percentages are hypothetical. Replace them with local estimates. These plans are alternatives. Do not add their results.')),
-  form,status,output,source,
+  controls,historyPanel,form,status,output,source,
   h('details',{class:'om-research'},h('summary',null,t('Hisoblash usuli va cheklovlar','Методика и ограничения','Method and limitations')),
    h('p',null,t('Har bir rejada bitta mahallaga ko‘pi bilan bitta loyiha ajratiladi. Loyiha narxi bir xil. Masofadan uzoqda yashovchi bolalar soni qamrov foiziga ko‘paytiriladi va yaxlitlanadi. Avval bunday bolalar eng ko‘p mahallalar tanlanadi. Navbat usulida har bir tumandan bittadan mahalla tanlanib, keyin navbat takrorlanadi.','В каждом плане не более одного проекта одинаковой стоимости на махаллю. Число детей за порогом умножается на долю охвата и округляется. Отбор идёт по убыванию числа детей. При чередовании выбирается одна махалля на район за каждый круг.','Each plan allows one equal-cost project per mahalla. Multiply the estimated children beyond the threshold by the assumed share and round per mahalla. Largest gaps go first. Taking turns selects one mahalla per district per round, largest gaps first within each round.')),
    h('p',null,t('Bolalar soni tuman ma’lumotidan aholi ulushiga qarab hisoblangan. Yo‘li noma’lum bolalar, chegaralari ustma-ust tushgan yoki birlashgan mahallalar chiqarib tashlangan. Yo‘llar, maktab sig‘imi, qo‘shni hududlarga ta’sir va avvalgi loyihalarni joyida tekshiring.','Число детей оценено по доле населения района. Не учтены неизвестные маршруты, пересечения границ и прежние единицы после слияния. Проверьте маршруты, вместимость, влияние на соседей и прошлые проекты.','Children are estimated from district age totals and population shares. Unknown routes, overlapping boundaries and merger predecessors are excluded. Verify routes, school capacity, cross-boundary effects and prior projects locally.'),' · ',data.access_date)));
  function draw(){
   output.replaceChildren();
   const params=new URLSearchParams({lang,view:'plan'});
-  for(const el of form.querySelectorAll('input,select')){
+  for(const el of [total,km,region,dist,...form.querySelectorAll('input,select')]){
    if(!el.validity.valid){
     status.textContent=t('Belgilangan oraliqda butun son kiriting.','Введите целое число в указанном диапазоне.','Enter a whole number in range.')+' '+el.min+'–'+el.max;
     return
@@ -92,6 +100,6 @@ export function show({root,h,t,num,lang,M,Q,data,region,dist,districts,field}){
      h('p',null,!assessed?t('Ma’lumot yetarli emas','Недостаточно данных','Insufficient data'):+total.value<+plans[i].cost.value?t('Budjet bitta loyihaga ham yetmaydi.','Бюджета не хватает на один проект.','Budget below one project cost.'):t('Qamrov yaxlitlanganda nolga teng.','Охват после округления равен нулю.','No positive reach after rounding.')),list,more))
   })
  }
- form.addEventListener('input',e=>{if(e.target===region)districts();draw()});
+ for(const group of [controls,form])group.addEventListener('input',e=>{if(e.target===region)districts();draw()});
  draw()
 }
