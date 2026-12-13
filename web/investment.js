@@ -15,7 +15,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
  }
  districts(focus?.[2]||Q.get('district'));
  const level=select('level',[['mahallas',t('Mahallalar','Махалли','Mahallas')],['districts',t('Tuman va shaharlar','Районы и города','Districts and cities')],['regions',t('Hududlar','Регионы','Regions')]]);
- const service=select('service',[['school',t('Maktab · 7–13 yosh','Школа · 7–13 лет','School · ages 7–13')],['clinic',t('Ambulatoriya · tajriba','Амбулатории · модель','Outpatient · experimental')]]);
+ const service=select('service',[['school',t('Maktab · 7–13 yosh','Школа · 7–13 лет','School · ages 7–13')],['clinic',t('Poliklinika yoki tibbiyot punkti · tajriba','Амбулатории · модель','Outpatient · experimental')]]);
  const limit=select('limit',[]),isClinic=()=>service.value==='clinic';
  function limits(v){
   const values=isClinic()?['15','30','60']:['1','2'];
@@ -130,7 +130,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
   const key=x=>order.value==='growth'?x.r[4]??-Infinity:order.value==='population'?x.r[3]:order.value==='share'?x.share:x.count;
   const list=order.value==='review'?pool.filter(x=>x.count==null):valid.sort((a,b)=>key(b)-key(a)||b.count-a.count||a.r[0].localeCompare(b.r[0]));
   const total=valid.reduce((s,x)=>s+x.count,0);
-  notice.textContent=(clinic?t('Faqat xaritadagi ambulatoriya nuqtalari, 4 km/soat. Faoliyati va ma’lumot to‘liqligi tasdiqlanmagan.','Только нанесённые амбулатории, 4 км/ч. Работа и полнота данных не подтверждены.','Mapped outpatient points at 4 km/h. Operation and completeness are unverified.'):t('7–13 yoshdagi bolalar uchun maktabgacha piyoda yo‘l bahosi.','Оценка пути до школы для детей 7–13 лет.','Estimated school walks for children aged 7–13.'))+' '+t('Faraziy qamrov natija kafolati emas.','Сценарий охвата не гарантирует результата.','Assumed reach is a scenario, not a predicted impact.');
+  notice.textContent=(clinic?t('Faqat xaritadagi birlamchi tibbiyot muassasalari, 4 km/soat. Faoliyati va ma’lumot to‘liqligi tasdiqlanmagan.','Только нанесённые амбулатории, 4 км/ч. Работа и полнота данных не подтверждены.','Mapped outpatient points at 4 km/h. Operation and completeness are unverified.'):t('7–13 yoshdagi bolalar uchun maktabgacha piyoda yo‘l bahosi.','Оценка пути до школы для детей 7–13 лет.','Estimated school walks for children aged 7–13.'))+' '+t('Faraziy qamrov natija kafolati emas.','Сценарий охвата не гарантирует результата.','Assumed reach is a scenario, not a predicted impact.');
   if(clinic){
    const coverage=integer([...facts.values()].filter(f=>f.count!=null).length)+' / '+integer(rows.length);
    notice.textContent+=' '+t('Respublika bo‘yicha baholangan mahallalar','Охват по стране','National coverage')+' · '+coverage
@@ -191,7 +191,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
    const [id,,code,,change]=r,f=facts.get(id);
    const body=h('div'),p=x=>h('p',null,x);
    const details=h('details',{class:'inv-evidence'},h('summary',null,t('Joyida nimani tekshirish kerak? Yaqin mahallalar bilan solishtirish','Что проверить на месте? Сравнить с соседями','Field checks and nearby comparisons')),body);
-   if(f.count>0)body.append(p(clinic?t('Avval ambulatoriya manzillari va ish vaqtini aniqlang. Qatnov qiyin bo‘lgan joylarda sayyor qabul imkoniyatini o‘rganing.','Уточните адреса и часы приёма. Рассмотрите выездной приём.','Verify clinic locations and hours, then assess mobile visits for hard-to-reach areas.'):
+   if(f.count>0)body.append(p(clinic?t('Avval poliklinika va tibbiyot punktlarining manzillari va ish vaqtini aniqlang. Qatnov qiyin bo‘lgan joylarda sayyor qabul imkoniyatini o‘rganing.','Уточните адреса и часы приёма. Рассмотрите выездной приём.','Verify clinic locations and hours, then assess mobile visits for hard-to-reach areas.'):
     t('Maktabga qatnov yo‘llari, smenalar va bo‘sh o‘rinlarni tekshiring.','Проверьте маршруты, смены и свободные места в школах.','Check school routes, shifts and available places.')));
    if(f.check||f.low)body.append(p(t('Taklif kiritishdan oldin boshqa dasturlar hisobidan ajratilgan mablag‘larni ham tekshiring.','До подачи заявки проверьте другие источники средств.','Check other funding programmes before proposing a project.')));
    const file=code.replaceAll('+','_')+'.json';

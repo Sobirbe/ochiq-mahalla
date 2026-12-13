@@ -123,7 +123,7 @@ window.OMLiving=(()=>{
   const cards=h('section',{class:'lv-grid lv-glance'},
    tile(t('Maktabga piyoda','Пешком до школы','School access'),walk==null?'—':num(walk,1)+'%',
     walk==null?na:t('7–13 yosh · 1 km ichida','7–13 лет · в пределах 1 км','Ages 7–13 within 1 km on foot')+' · '+data.access,'#tab=schools'),
-   tile(t('Eng yaqin ambulatoriya','Ближайшая амбулатория','Nearest mapped outpatient site'),site?'≈ '+num(site[1],2)+' km':'—',
+   tile(t('Eng yaqin birlamchi tibbiyot muassasasi','Ближайшая амбулатория','Nearest mapped outpatient site'),site?'≈ '+num(site[1],2)+' km':'—',
     site?[site[2],t('Markazdan to‘g‘ri chiziqda · xarita to‘liq emas','По прямой от центра · карта неполная','Straight line from centre · incomplete map')].filter(Boolean).join(' · '):na,
     '/tibbiyot?lang='+lang+'&m='+ID+(site?'&site='+encodeURIComponent(site[0]):'')),
    tile(t('Tashabbusli budjet','Инициативный бюджет','Participatory budget'),amount==null?'—':num(amount,0)+' '+t('so‘m','сум','UZS'),
@@ -152,7 +152,7 @@ window.OMLiving=(()=>{
   }
   const questions={
    schools:['Bu ishlar maktabgacha piyoda yo‘lni qisqartiradimi?','Сократят ли работы пеший путь до школы?','Would the work shorten the walk to school?'],
-   health:['Loyiha yaqinroq ambulatoriya xizmatini ta’minlaydimi?','Станет ли амбулаторная помощь ближе?','Would this bring outpatient care closer?'],
+   health:['Loyiha aholiga birlamchi tibbiy yordam olishni osonlashtiradimi?','Станет ли амбулаторная помощь ближе?','Would this bring outpatient care closer?'],
    landscaping:['Loyiha o‘simlik kamaygan joylarni qamraydimi?','Охватывает ли проект места сокращения растительности?','Does the project cover areas where vegetation declined?']
   };
   box.append(h('b',null,t(...questions[cat])),h('small',null,t('Faqat soha mos. Natija tekshirilmagan.','Совпадает только отрасль. Эффект не проверен.','Sector match only. Impact is unverified.')));
@@ -189,7 +189,7 @@ window.OMLiving=(()=>{
    root.append(h('div',{class:'lv-grid'},gap(school_gap,true),gap(clinic_gap,false)),
     h('details',null,h('summary',null,t('Bu sonlar qanday hisoblangan?','Как рассчитаны эти числа?','How are these counts estimated?')),
      school_gap&&h('p',null,t('SIAT 2837 bo‘yicha tumandagi 7–13 yoshli bolalar soni mahallaning 2026-yilgi taxminiy aholi ulushiga ko‘ra taqsimlanadi.','Число детей 7–13 лет в районе по SIAT 2837 распределено по доле махалли в оценке населения района на 2026 год.','The district total for ages 7–13 (SIAT 2837) is allocated by the mahalla’s share of estimated 2026 district population.')),
-     clinic_gap&&h('p',null,t('Ambulatoriya uchun 2026-yilgi aholi bahosi va xaritadagi punktlar ishlatiladi.','Для амбулаторий использованы оценка населения на 2026 год и нанесённые на карту пункты.','Outpatient estimates use the 2026 population estimate and mapped facilities.')),
+     clinic_gap&&h('p',null,t('Tibbiy xizmat qamrovini hisoblashda 2026-yilgi aholi bahosi va xaritadagi punktlar ishlatiladi.','Для амбулаторий использованы оценка населения на 2026 год и нанесённые на карту пункты.','Outpatient estimates use the 2026 population estimate and mapped facilities.')),
      h('p',null,t('Jami son × piyoda yo‘li hisoblanganlar ulushi × ular orasida chegaradan uzoqdagilar ulushi. Kamida 80% uchun yo‘l zarur. Natija yaxlitlangan. Bu loyihadan foyda oluvchilar soni emas.','Общее число × доля с пешим маршрутом × доля за порогом среди них. Нужно покрытие от 80%. Результат округлён. Число будущих получателей услуг неизвестно.','Total × share with walking routes × share beyond the threshold among those routed. At least 80% route coverage is required. Counts are rounded. Actual beneficiaries depend on the proposed project.'))))
   }
   const rows=[];
@@ -207,7 +207,7 @@ window.OMLiving=(()=>{
    'Sentinel-2 · 2019–20 → 2024–26 · '+(green==null?'—':num(green,2)+t(' foiz bandi',' п.п.',' pp'))+
    ' · '+t('Binolar maydoni prognozi','Прогноз изменения площади застройки','Projected footprint change')+' 2020–25 · '+pct(built),
    t('Ekinlar va sug‘orishdagi o‘zgarishlarni aniqlang. Maktab yo‘llarida soya yetarlimi?','Проверьте изменения посевов и полива. Достаточно ли тени по пути в школу?','Check for changes in crops and irrigation. Is there enough shade on school routes?'));
-  add('health',t('Ambulatoriya','Амбулатория','Outpatient access'),clinic==null?null:clinic<50,
+  add('health',t('Birlamchi tibbiy yordam','Амбулатория','Outpatient access'),clinic==null?null:clinic<50,
    t('Yo‘li hisoblangan aholidan 30 daqiqada piyoda yetadiganlar','Доля жителей с рассчитанным маршрутом в пределах 30 минут пешком','Residents within a 30-minute walk among those with modelled routes')+' · '+pct(clinic),
    t('Qabul vaqti, yo‘llar va xaritada yo‘q punktlarni tekshiring.','Проверьте часы приёма, маршруты и отсутствующие на карте пункты.','Verify opening hours, walking routes and facilities missing from the map.'));
   add(null,t('Tashabbusli budjet','Инициативный бюджет','Participatory budget'),fund==null||median==null?null:fund<median,
@@ -226,7 +226,7 @@ window.OMLiving=(()=>{
   if(!a)return null;
   const labels=[t('Aholi','Жители','Residents'),t('7–13 yosh','7–13 лет','Ages 7–13'),
    t('Maktabdan 1 km dan uzoqdagi bolalar','Дети дальше 1 км от школы','Children beyond 1 km from school'),
-   t('Ambulatoriyadan 30 daqiqadan uzoqdagi aholi','Жители дальше 30 минут от амбулатории','Residents beyond 30 minutes from outpatient care')];
+   t('Birlamchi tibbiyot muassasasidan 30 daqiqadan uzoqdagi aholi','Жители дальше 30 минут от амбулатории','Residents beyond 30 minutes from outpatient care')];
   const fmt=n=>n==null?'—':num(n,0);
   const change=a[2][1]-a[0][1];
   return h('section',{class:'lv-panel',id:'outlook'},

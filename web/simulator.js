@@ -9,7 +9,7 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
  document.title=title+' · Ochiq Mahalla';
  const field=(s,x)=>h('label',null,s,x),opt=(v,s)=>h('option',{value:v},s);
  const input=h('input',{type:'search',placeholder:'Gultepa',autocomplete:'off'}),matches=h('div',{class:'site-matches'});
- const service=h('select',null,opt('school',t('Maktab','Школа','School')),opt('clinic',t('Ambulatoriya','Амбулатория','Outpatient clinic')));
+ const service=h('select',null,opt('school',t('Maktab','Школа','School')),opt('clinic',t('Poliklinika yoki tibbiyot punkti','Амбулатория','Outpatient clinic')));
  service.value=Q.get('service')==='clinic'?'clinic':'school';
  const radius=h('select',null,[1,2,3].map(x=>opt(x,x+' km')));
  if(['1','2','3'].includes(Q.get('km')))radius.value=Q.get('km');
@@ -128,6 +128,17 @@ window.OMSite=async({h,t,num,lang,get,M,Q,norm,NAMES})=>{
    const outside=cells.filter(c=>!nearby.some(s=>distance(s,c.p)<=R));
    // Use the same baseline guard as the manual simulator for each candidate.
    const possible=cells.filter(c=>nearby.some(s=>distance(s,c.p)<=2*R));
+   if(!possible.length&&type==='clinic'&&care.length){
+    const centre=box.getCenter();
+    const [y,x,name,id]=care.reduce((a,b)=>distance(centre,a.slice(0,2))<=distance(centre,b.slice(0,2))?a:b);
+    const target=L.latLng(y,x);
+    const title=name||service.selectedOptions[0].textContent;
+    L.circleMarker(target,{radius:8,color:'#165f51',fillOpacity:1}).bindTooltip(h('span',null,title),{permanent:true,direction:'top'}).addTo(marks);
+    map.fitBounds(L.latLngBounds(box.getSouthWest(),box.getNorthEast()).extend(target),{padding:[42,42]});
+    local.replaceChildren(h('p',null,t('Yaqin atrofda hisoblash uchun yetarli ma’lumot yo‘q. Hisobga kiritilgan muassasalar orasida mahalla xaritasining markaziga eng yaqini','Недостаточно данных для расчёта. Ближайшая точка к центру карты махалли','Insufficient data for an estimate. Closest site in the model to the mahalla map centre')),
+     h('a',{href:'/tibbiyot?lang='+lang+'&site='+encodeURIComponent(id)},title),' · '+num(distance(centre,target)/1000,1)+' km · '+t('to‘g‘ri chiziq bo‘yicha','по прямой','straight line'));
+    return
+   }
    if(!possible.length)return local.replaceChildren(t('Yaqin atrofdagi mavjud obyektlar xaritada topilmadi. Qo‘shimcha qamrovni hisoblab bo‘lmaydi.','Нет нанесённых объектов рядом. Прирост не оценён.','No nearby mapped facilities to establish a baseline. Additional reach withheld.'));
    const sample=Math.min(160,possible.length);
    const candidates=Array.from({length:sample},(_,i)=>{

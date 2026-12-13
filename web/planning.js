@@ -83,7 +83,7 @@ export async function report({h,t,num,lang,get,M,Q,focus,root,data,budget}){
   return display()
  }
  const coverage=n=>n+' / '+areas.length;
- const labels=[t('Aholi','Жители','Residents'),t('7–13 yosh','Дети 7–13 лет','Children aged 7–13'),t('Eng yaqin maktabga yetish uchun 1 km dan ortiq yo‘l yuradigan bolalar','Дети дальше 1 км от школы','Children beyond a 1 km school walk'),t('Ambulatoriyaga piyoda 30 daqiqadan ko‘proq vaqtda yetib boradigan aholi','Более 30 мин до амбулатории','Residents beyond a 30-minute outpatient walk')];
+ const labels=[t('Aholi','Жители','Residents'),t('7–13 yosh','Дети 7–13 лет','Children aged 7–13'),t('Eng yaqin maktabga yetish uchun 1 km dan ortiq yo‘l yuradigan bolalar','Дети дальше 1 км от школы','Children beyond a 1 km school walk'),t('Birlamchi tibbiyot muassasasiga piyoda 30 daqiqadan ko‘proq vaqtda yetib boradigan aholi','Более 30 мин до амбулатории','Residents beyond a 30-minute outpatient walk')];
  const path=r=>d.review[r[0]].outlook;
  const samples=labels.map((_,i)=>rows.filter(r=>path(r).every(y=>y[i]!=null)));
  const total=(i,y)=>samples[i].reduce((s,r)=>s+path(r)[y][i],0);
@@ -161,7 +161,7 @@ export async function report({h,t,num,lang,get,M,Q,focus,root,data,budget}){
   check.append(h('b',null,labels[j]+' · 2026'),
    h('ol',null,top.map(r=>h('li',null,link('/mahalla/'+r[0]+'?lang='+lang+'#assessment',r[1]),' ≈ '+fmt(path(r)[0][j])))),
    h('p',null,j===2?t('Maktabga qatnov yo‘llari, piyodalar o‘tish joylari, dars smenalari va mavjud bo‘sh o‘rinlarni o‘rganish tavsiya etiladi.','Проверьте маршруты, переходы, смены и свободные места.','Check routes, crossings, shifts and spare seats.'):
-   t('Ambulatoriyaga qatnov yo‘llari va bemorlarni qabul qilish jadvalini o‘rganish lozim.','Уточните часы приёма и маршруты.','Verify opening hours and routes.')))
+   t('Birlamchi tibbiyot muassasasiga qatnov yo‘llari va bemorlarni qabul qilish jadvalini o‘rganish lozim.','Уточните часы приёма и маршруты.','Verify opening hours and routes.')))
  }
  check.append(h('p',null,t('Shifokorlarga bo‘lgan ehtiyojni aniqlash uchun ish jadvali, bo‘sh ish o‘rinlari va kunlik bemorlar sonini birgalikda tahlil qilish lozim.','Уточните графики врачей, вакансии и поток пациентов.','Check physician schedules, vacancies and patient volumes.')),
   !focus?h('small',null,t('Har bir xizmat bo‘yicha belgilangan masofa yoki vaqt chegarasidan tashqarida yashovchilar soni eng ko‘p bo‘lgan uchtagacha mahalla ko‘rsatilgan.','До трёх махаллей с наибольшим числом людей за порогом по каждой услуге.','Up to three mahallas per service by estimated number beyond the threshold.')):'',
