@@ -4,15 +4,19 @@ export async function report({h,t,num,lang,get,M,Q,focus,root,data,budget}){
  if((Q.has('m')&&!focus)||!Object.hasOwn(D,code))return root.replaceChildren(t('Hudud topilmadi','Территория не найдена','Area unavailable'));
  const [d,staff]=await Promise.all([get('/assets/atlas/living/'+code.replaceAll('+','_')+'.json'),import('/assets/workforce.js')]);
  const title=t('Investitsiya hisoboti','Инвестиционный отчёт','Local investment report');
- const name=[focus?.[1],D[code][0],M.regions[D[code][1]]].filter(Boolean).join(' · ');
+ const territory=focus?t(focus[1]+' mahallasi','Махалля '+focus[1],focus[1]+' mahalla'):D[code][0];
+ const context=[focus&&D[code][0],M.regions[D[code][1]]].filter(Boolean).join(' · ');
+ const name=territory+' · '+context;
  document.title=name+' · '+title;
  const areas=d.rows.filter(r=>!focus||r[0]===focus[0]);
  const rows=areas.filter(r=>!r[5]&&d.review[r[0]].outlook);
  const fmt=x=>num(x,0),link=(href,label)=>h('a',{href},label);
  const profile='/mahalla/'+focus?.[0]+'?lang='+lang,dist='/tuman/'+encodeURIComponent(code)+'?lang='+lang;
- const heading=h('header',null,h('small',null,'Ochiq Mahalla · '+title),h('h1',null,name),
+ const heading=h('header',null,h('small',null,'Ochiq Mahalla · '+title),h('h1',null,territory),h('b',null,context),
   h('nav',{class:'lv-links'},link(focus?profile:dist,t('Sahifaga qaytish','Вернуться','Back to profile')),
    h('button',{type:'button',class:'om-btn',onclick:()=>window.print()},t('Chop etish','Печать','Print report'))));
+ const figure=h('figure',{id:'territory-map',style:'margin:18px 0;break-inside:avoid'},h('figcaption',null,name));
+ const mapReady=import('/assets/report-map.js').then(m=>m.prepare({figure,code,focus,h,t,get,name})).catch(()=>null);
  const workforce=h('section',{class:'lv-panel'});
  await staff.show(workforce,{h,t,num,get,CODE:code});
  const sheet=h('article',{id:'planning'},h('style',null,`
@@ -25,11 +29,17 @@ export async function report({h,t,num,lang,get,M,Q,focus,root,data,budget}){
  #planning small{display:block}
  @media(max-width:520px){#planning table{font-size:12px}#planning section{padding:9px}#planning th:first-child{width:37%}}
  @media print{body>*:not(#app),#planning nav{display:none!important}#app,#planning{max-width:none;margin:0;padding:0;font-size:10pt}#planning section{break-inside:avoid;background:white;margin:10px 0;padding:8px}#planning h1{font-size:18pt}}
- `),heading);
+ `),heading,figure);
+ const mount=await mapReady;
+ function display(){
+  root.replaceChildren(sheet);
+  try{if(mount){mount();return}}catch(e){console.error(e)}
+  figure.append(link(focus?profile:dist,t('Xaritani sahifada ochish','Карта на странице','View map on profile')))
+ }
  const section=(label,...kids)=>h('section',null,h('h2',null,label),...kids);
  if(!rows.length){
   sheet.append(h('p',null,t('Chegaralar yoki birlashuv sababli mahalliy baho berilmadi.','Оценка недоступна из-за границ или объединения.','Local estimates withheld for boundary or merger checks.')),workforce);
-  return root.replaceChildren(sheet)
+  return display()
  }
  const coverage=n=>n+' / '+areas.length;
  const labels=[t('Aholi','Жители','Residents'),t('7–13 yosh','Дети 7–13 лет','Children aged 7–13'),t('Maktabdan 1 km dan uzoqdagi bolalar','Дети дальше 1 км от школы','Children beyond a 1 km school walk'),t('Ambulatoriyadan 30 daqiqadan uzoqdagi aholi','Более 30 мин до амбулатории','Residents beyond a 30-minute outpatient walk')];
@@ -44,7 +54,7 @@ export async function report({h,t,num,lang,get,M,Q,focus,root,data,budget}){
   h('p',null,t('2026 — baho. 2030 va 2035 — yosh tarkibi va piyoda qamrov o‘zgarmagan ssenariy. Faqat hisoblangan yo‘llar.',
    '2026 — оценка. В 2030 и 2035 годах доли возрастных групп и пешая доступность фиксированы. Только рассчитанные маршруты.',
    '2026 is estimated. The 2030 and 2035 scenarios hold age shares and walking access constant. Distance counts include only modelled routes.')),
-  h('small',null,'SIAT 246, 2837 · UN WPP 2024 · '+t('Maktab yo‘llari','Школьные маршруты','School routes')+' · '+data.access)));
+  h('small',null,'SIAT 246, 2837 · UN WPP 2024 · '+t('Maktab yo‘llari','Школьные маршруты','School routes')+' · '+data.access_date)));
  sheet.append(workforce);
  const observed=rows.filter(r=>r[3][3]!=null&&r[3][5]!=null);
  const pressure=observed.filter(r=>r[3][3]<0&&r[3][5]>0);
@@ -83,5 +93,5 @@ export async function report({h,t,num,lang,get,M,Q,focus,root,data,budget}){
   h('nav',{class:'lv-links'},link(dist+'#review',t('Mahallalarni solishtirish','Сравнить махалли','Compare mahallas')),
    link('/investitsiya?lang='+lang+'&district='+encodeURIComponent(code),t('Ssenariylar','Сценарии','Scenarios'))));
  sheet.append(check);
- root.replaceChildren(sheet)
+ display()
 }

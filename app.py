@@ -502,7 +502,7 @@ PAGE_META = {
 def insight_page(page, meta=None, district=''):
     title, description = (escape(x) for x in (meta or PAGE_META.get(page, ('Ochiq Mahalla', ''))))
     head = f'<title>{title}</title>' + preview_tags(title, description)
-    if page in ('care','simulator'):
+    if page in ('care','simulator') or (page == 'investment' and request.args.get('report') == '1'):
         head += ('<link rel="stylesheet" href="/assets/leaflet/leaflet.css">'
                  '<script defer src="/assets/leaflet/leaflet.js"></script>')
     html = (Path('web/insight.html').read_text()
