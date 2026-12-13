@@ -691,6 +691,21 @@ def research_record(identifier):
         line = f.read(hit[1]).decode('utf-8').rstrip('\r')
     return next(csv.DictReader([index['header'], line]))
 
+@app.get('/planning-qr')
+def planning_qr():
+    from reportlab.graphics.barcode import createBarcodeDrawing
+    from urllib.parse import urlencode
+    lang = request.args.get('lang')
+    m, district = request.args.get('m'), request.args.get('district')
+    if lang not in ('uz', 'uzc', 'ru', 'en') or (m is None) == (district is None):
+        abort(400)
+    if not re.fullmatch(r'[0-9]{7}' if m is not None else r'[0-9]{7}(?:\+[0-9]{7})?', m if m is not None else district):
+        abort(400)
+    params = {'report': 1, 'lang': lang, 'm' if m else 'district': m or district}
+    url = 'https://observatory-production-619cf493.up.railway.app/investitsiya?' + urlencode(params)
+    return small_svg(createBarcodeDrawing('QR', value=url, width=144, height=144).asString('svg'))
+
+
 @app.get('/qr')
 def page_qr():
     """QR code for a passport link on this site (only /mahalla/ paths, so it cannot point elsewhere)."""

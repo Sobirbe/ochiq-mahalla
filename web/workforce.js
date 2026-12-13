@@ -4,10 +4,10 @@ export async function show(root,{h,t,num,get,CODE}){
  cache??=get('/assets/workforce.json').catch(e=>{cache=null;throw e});
  const {areas,sources,rates}=await cache;
  const link=(href,label)=>h('a',{href,target:'_blank',rel:'noopener'},label);
- const title=t('Tuman yoki shahar bo‘yicha shifokorlar','Врачи района или города','Doctors in the district or city');
- const rate=t('10 ming aholiga shifokorlar','Врачей на 10 тыс. жителей','Doctors per 10,000 residents');
+ const title=t('Hududdagi tibbiyot xodimlari','Врачи района или города','Doctors in the district or city');
+ const rate=t('Har 10 ming aholiga to‘g‘ri keladigan shifokorlar soni','Врачей на 10 тыс. жителей','Doctors per 10,000 residents');
  const cell=(name,value,detail)=>h('div',{class:'lv-cell'},h('b',null,name),h('strong',null,value),h('small',null,detail));
- const precision=n=>n===1?t('Kishi','Человек','Persons'):t('Yaxlitlash qadami','Шаг округления','Rounding increment')+' · '+n;
+ const precision=n=>n===1?t('Kishi','Человек','Persons'):t(n+' kishigacha yaxlitlangan','Шаг округления · '+n,'Rounding increment · '+n);
  const count=(n,step)=>(step>1?'≈ ':'')+num(n,0);
  const keys=CODE.split('+'),region=CODE.slice(0,4);
  function area(k){
@@ -19,7 +19,7 @@ export async function show(root,{h,t,num,get,CODE}){
    h('div',{class:'lv-grid'},
     cell(t('Barcha shifokorlar','Все врачи','Doctors · all specialties'),count(a.doctors,a.step),precision(a.step)),
     cell(rate,'≈ '+num(a.doctors*10000/a.population,1),t('Aholi','Население','Residents')+' ≈ '+num(a.population,0)+' · 01.01.'+(a.year+1)),
-    cell(t('O‘rta tibbiyot xodimlari','Средний медперсонал','Mid-level medical staff'),count(a.staff,a.staffStep),precision(a.staffStep)+' · '+t('Hamshiralardan kengroq toifa','Включает и другие профессии помимо медсестёр','Includes nurses and other occupations'))),
+    cell(t('O‘rta tibbiyot xodimlari','Средний медперсонал','Mid-level medical staff'),count(a.staff,a.staffStep),precision(a.staffStep)+' · '+t('Hamshiralar va boshqa o‘rta tibbiyot xodimlari','Включает и другие профессии помимо медсестёр','Includes nurses and other occupations'))),
    h('p',null,'SIAT · '+a.year+' · '+rate+' · '+t('Hudud','Регион','Region')+' '+num(rates[region][a.year])+' · '+t('O‘zbekiston','Узбекистан','Uzbekistan')+' '+num(rates['1700'][a.year])))
  }
  const [doc,staff]=sources[region];
