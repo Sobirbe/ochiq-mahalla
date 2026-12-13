@@ -233,6 +233,11 @@ def home():
     return insight_page('home')
 
 
+@app.get('/citizen')
+def citizen_home():
+    return send_from_directory('web', 'citizen.html')
+
+
 @app.get('/malumotlar')
 def directory():
     """Retired directory page (earlier version). Old shared links go to the matching passport, district or region."""

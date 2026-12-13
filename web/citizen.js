@@ -1,0 +1,15 @@
+'use strict';
+const langs=['uz','uzc','kaa','ru','en'],q=new URLSearchParams(location.search),sel=document.getElementById('lang');let lang=q.get('lang')||localStorage.getItem('om-lang')||'uz';if(!langs.includes(lang))lang='uz';sel.value=lang;
+const labels=[
+['Mahallangizni toping','Маҳаллангизни топинг','Máhálleńizdi tabıń','Найдите свою махаллю','Find your mahalla'],
+['Kerakli xizmatlar va ma’lumotlar bir joyda.','Керакли хизматлар ва маълумотлар бир жойда.','Kerekli xızmetler hám maǵlıwmatlar bir jerde.','Услуги и сведения в одном месте.','Local services and information in one place.'],
+['Mahalla nomi bo‘yicha qidirish','Маҳалла номи бўйича қидириш','Máhálle ataması boyınsha izlew','Поиск по названию','Search by name'],
+['Joylashuv orqali topish','Жойлашув орқали топиш','Jaylasıw arqalı tabıw','Найти по местоположению','Find by location'],
+['Xarita','Харита','Karta','Карта','Map'],['Maktablar','Мактаблар','Mektepler','Школы','Schools'],['Bog‘chalar','Боғчалар','Baqshalar','Детские сады','Kindergartens'],['Tibbiyot','Тиббиёт','Medicina','Медицина','Healthcare'],
+['Mutaxassislar uchun · batafsil tahlil','Мутахассислар учун · батафсил таҳлил','Qánigeler ushın · tolıq analiz','Для специалистов · полный анализ','Professional Mode · full analysis'],
+['Mustaqil axborot platformasi. Ma’lumotlar qamrovi hududga qarab farq qiladi.','Мустақил ахборот платформаси. Маълумотлар қамрови ҳудудга қараб фарқ қилади.','Ǵárezsiz maǵlıwmat platforması. Qamtıw aymaqqa qarap ózgeredi.','Независимая информационная платформа. Полнота данных зависит от территории.','Independent information platform. Coverage varies by area.'],
+['Loyiha va manbalar','Лойиҳа ва манбалар','Joybar hám derekler','О проекте и источниках','About and sources'],
+['Ochiq budjet · mahallani tanlang','Очиқ бюджет · маҳаллани танланг','Ashıq byudjet · máhálleni saylań','Открытый бюджет · выберите махаллю','Open Budget · choose a mahalla']];
+function url(path,params={}){return path+'?'+new URLSearchParams({lang,view:'citizen',...params})}
+function render(){document.documentElement.lang=lang;const t=i=>labels[i][langs.indexOf(lang)],set=(id,i,href)=>{const e=document.getElementById(id);e.textContent=t(i);if(href)e.href=href};set('welcome',0);set('intro',1);set('find',2,url('/mahalla'));set('gps',3,url('/xarita',{locate:'1'}));set('pro',8,'/?lang='+lang+'&view=professional');set('note',9);set('about',10,'/haqida?lang='+lang);document.getElementById('tiles').replaceChildren(...[[4,url('/xarita')],[5,url('/xarita',{places:'school'})],[6,url('/xarita',{places:'kg'})],[7,url('/xarita',{health:'all'})],[11,url('/mahalla')]].map(([i,href])=>{const a=document.createElement('a');a.textContent=t(i);a.href=href;return a}))}
+sel.addEventListener('change',()=>{lang=sel.value;localStorage.setItem('om-lang',lang);render()});render();

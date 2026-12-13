@@ -568,6 +568,27 @@ function navigator(){
   h('p',{class:'om-nmap'},h('a',{href:'/xarita?lang='+lang+(ID?'&m='+ID:'')},t('Yoki xaritadan tanlang: istalgan mahallani bosing →','Или выберите на карте: нажмите на любую махаллю →','Or pick on the map: click any mahalla →'))),
   n>1?h('div',{class:'om-nsteps'},step(prev,'prev'),h('span',{class:'om-npos'},t(`${dname()}: ${n} tadan ${i+1}-mahalla`,`${dname()}: ${i+1} из ${n}`,`${dname()}: ${i+1} of ${n}`)),step(next,'next')):null);
  return navEl}
+function renderCitizen(app,r,dname,reg){
+ const q=new URLSearchParams({lang,view:'citizen'}), section=new URLSearchParams(location.search).get('section')||'';
+ const link=(path,params={},hash='')=>path+'?'+new URLSearchParams({...Object.fromEntries(q),...params})+hash;
+ const self=(s)=>link('/mahalla/'+ID,{section:s});
+ const groups=[['schools','Maktablar','Школы','Schools'],['kids','Bog‘chalar','Детские сады','Kindergartens'],['services','Tibbiyot va xizmatlar','Медицина и услуги','Healthcare & services'],['budget','Ochiq budjet','Открытый бюджет','Open Budget'],['demo','Aholi','Население','Population']];
+ const selected=groups.find(x=>x[0]===section);
+ const p=POPY(OY);
+ const cards=h('div',{class:'citizen-grid'},groups.map(([k,...labels])=>h('a',{class:'citizen-tile',href:self(k),'aria-current':section===k?'page':null},t(...labels),' →')));
+ app.replaceChildren(h('div',{class:'citizen-profile'},
+  h('a',{href:link('/citizen')},t('← Asosiy sahifa','← Главная','← Home')),
+  h('h1',null,r.name),h('p',{class:'citizen-location'},M.regions[reg]+' · '+dname),
+  h('p',{class:'citizen-pop'},t('Taxminiy aholi','Оценка населения','Estimated population')+' · '+OY+': '+(p==null?'—':num(p,0))),
+  h('small',null,t('Tuman rasmiy aholisidan taqsimlangan baho.','Оценка из официальной численности района.','Estimate allocated from official district population.')),
+  mergedNote()||'',row[14]!==0?h('p',{class:'om-note'},t('Chegara aniqlashtirilishi kerak.','Граница требует проверки.','Boundary requires review.')):'',
+  h('div',{class:'citizen-grid'},h('a',{class:'citizen-tile',href:link('/xarita',{m:ID})},t('Xaritada ko‘rish','На карте','View map')),h('a',{class:'citizen-tile',href:link('/mahalla')},t('Boshqa mahalla','Другая махалля','Another mahalla'))),
+  cards,
+  selected?h('section',{class:'citizen-section'},h('h2',null,t(...selected.slice(1))),h('a',{href:link('/mahalla/'+ID)},t('← Bo‘limlar','← Разделы','← Sections')),section==='budget'?budgetSlot():section==='demo'?h('p',null,t('Batafsil aholi dinamikasi mutaxassislar rejimida.','Динамика населения в профессиональном режиме.','Population trends are available in Professional Mode.')):(tab=section,tabContent())):'',
+  h('a',{class:'citizen-tile citizen-pro',href:'/mahalla/'+ID+'?lang='+lang+'&view=professional'},t('Mutaxassislar uchun · batafsil tahlil','Для специалистов · полный анализ','Professional Mode · full analysis')),
+  h('a',{href:'/haqida?lang='+lang},t('Manbalar va loyiha haqida','Источники и о проекте','Sources and about'))));
+ if(section==='schools')setTimeout(drawSchoolMap,0);
+}
 function render(){
  document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
@@ -576,6 +597,7 @@ function render(){
  const r=R(),[dname,reg]=district();
  document.title=r.name+' · '+dname+' · Ochiq Mahalla';
  const app=document.getElementById('app');
+ if(new URLSearchParams(location.search).get('view')==='citizen'){renderCitizen(app,r,dname,reg);return;}
  const shareBtn=h('button',{type:'button',class:'om-btn om-btn-primary',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share'));
  const qr=h('img',{class:'om-qr',alt:t('Pasport QR-kodi','QR-код паспорта','Passport QR code'),src:'/qr?path='+encodeURIComponent('/mahalla/'+ID+'?lang='+lang),width:'96',height:'96'});
  const dl=(fmt,label)=>h('a',{class:'om-btn',href:'/download/'+fmt+'?'+new URLSearchParams({district:CODE,mahalla:ID,lang})},label);
