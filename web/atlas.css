@@ -204,3 +204,15 @@
  .om-atlas-tools .om-btn{font-size:12px;padding:6px 9px}
  #atlasMap .leaflet-control-attribution{font-size:9px;max-width:100%;white-space:normal;line-height:1.25}
 }
+
+/* Keep map gestures and controls reachable beneath floating UI. */
+.om-atlas-tools{pointer-events:none}.om-atlas-tools>*{pointer-events:auto}
+#atlasMap.leaflet-touch-zoom.leaflet-touch-drag{touch-action:none}
+#atlasMap .leaflet-control-zoom a{touch-action:manipulation}
+@media(max-width:760px){
+ #atlasMap .leaflet-bottom.leaflet-right .leaflet-control-zoom{margin-right:10px;margin-bottom:68px}
+ #atlasMap .leaflet-control-zoom a{width:44px;height:44px;line-height:44px}
+ .om-atlas:has(.om-atlas-legend.is-expanded) #atlasMap .leaflet-control-zoom{visibility:hidden}
+ .om-atlas:has(.om-atlas-detail .om-close) #atlasMap .leaflet-control-zoom{visibility:hidden}
+ .om-atlas:has(.om-atlas-detail.is-min) #atlasMap .leaflet-control-zoom{visibility:visible;margin-bottom:160px}
+}

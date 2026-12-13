@@ -663,7 +663,10 @@ async function main(){
  if(!['mahalla','tuman','hudud'].includes(level))level='mahalla';
  if((layer.official||layer.group==='district')&&level==='mahalla')level='tuman';  // district statistics: one value per district, shown per district  // trade is published per district/city and region only
  const mid=Q.get('m');if(mid){const i=V.ids.indexOf(mid);if(i>=0)selected=i}
- map=L.map('atlasMap',{zoomControl:true,preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);map.on('zoomend moveend',syncLabels);window.__omMap=map;
+ map=L.map('atlasMap',{zoomControl:false,touchZoom:true,dragging:true,doubleClickZoom:true,scrollWheelZoom:true,preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);
+ L.control.zoom({position:'bottomright',zoomInTitle:t('Yaqinlashtirish','Приблизить','Zoom in'),zoomOutTitle:t('Uzoqlashtirish','Отдалить','Zoom out')}).addTo(map);
+ if(window.ResizeObserver){const observer=new ResizeObserver(()=>map.invalidateSize({pan:false,debounceMoveend:true}));observer.observe(map.getContainer())}
+map.on('zoomend moveend',syncLabels);window.__omMap=map;
  map.createPane('choro').style.zIndex=350;map.createPane('labels').style.zIndex=450;map.getPane('labels').style.pointerEvents='none';
  const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_';
  L.tileLayer(ESRI+'Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,maxNativeZoom:16,attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
@@ -698,7 +701,7 @@ async function main(){
  }
  addEventListener('keydown',e=>{if(e.key==='Escape'){if(guideStep>=0){guide(-1);return}select(null);document.body.classList.remove('om-show-panel')}});
  let seen=null;try{seen=localStorage.getItem('om-guide')}catch{}
- if(!seen&&!Q.get('m')&&!handoff&&Q.get('locate')!=='1')setTimeout(()=>guide(0),600);
+ if(!seen&&Q.get('view')!=='citizen'&&!Q.get('m')&&!handoff&&Q.get('locate')!=='1')setTimeout(()=>guide(0),600);
 }
 main().catch(err=>{console.error(err);document.getElementById('atlasMap').append(h('p',{class:'om-error'},t('Xaritani yuklab bo‘lmadi. Iltimos, sahifani qayta yuklang.','Не удалось загрузить карту. Пожалуйста, перезагрузите страницу.','The map could not be loaded. Please reload the page.')))});
 })();
