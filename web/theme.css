@@ -263,3 +263,9 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
 .dr .lv-links{margin-top:14px}
 @media(max-width:980px){.dr-list article{grid-template-columns:repeat(3,minmax(0,1fr))}.dr-name{grid-column:1/-1}.dr-buttons{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.dr-tools{grid-template-columns:1fr}.dr-buttons button{flex-direction:column;align-items:start;overflow-wrap:anywhere;padding:8px}.dr-list article{grid-template-columns:repeat(2,minmax(0,1fr))}.dr-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.future-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:10px}
+.future-grid .lv-cell{display:flex;flex-direction:column;border-top:3px solid #735899}
+.future-grid .lv-cell:first-child{border-color:#176858}
+.future-grid .lv-cell div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:7px 0}
+.future-grid b{flex-shrink:0;font-variant-numeric:tabular-nums}
+@media(min-width:981px){.dr-list article{grid-template-columns:repeat(5,minmax(0,1fr))}}

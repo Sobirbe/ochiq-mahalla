@@ -9,11 +9,16 @@ window.OMReview=async({h,t,num,norm,get,lang,code,review,setUrl})=>{
   ['built',t('Binolar maydoni o‘zgarishi','Изменение площади застройки','Building footprint change'),'%','> 0',x=>x>0],
   ['school',t('Maktab · 1 km','Школа · 1 км','School · 1 km'),'%','< 50%',x=>x<50],
   ['clinic',t('Ambulatoriya · 30 daq.','Амбулатория · 30 мин','Outpatient · 30 min'),'%','< 50%',x=>x<50],
-  ['funds',t('Jon boshiga ajratma','На жителя','Awards per resident'),money,t('< mediana','< медианы','< median'),x=>median!=null&&x<median]
+  ['funds',t('Jon boshiga ajratma','На жителя','Awards per resident'),money,t('< mediana','< медианы','< median'),x=>median!=null&&x<median],
+  ['school35',t('1 km dan uzoqdagi bolalar','Дети дальше 1 км','Children beyond 1 km'),'','Δ 2026–35 > 0',x=>x>0],
+  ['clinic35',t('30 daqiqadan uzoqdagi aholi','Жители дальше 30 мин','Residents beyond 30 min'),'','Δ 2026–35 > 0',x=>x>0],
+  ['heat35',t('Qo‘shimcha issiq kunlar','Доп. жаркие дни','Extra hot days'),'','2031–40 ≥ 25',x=>x>=25]
  ];
  const all=data.rows.map(([id,name,,v,,excluded])=>{
   const {pop,clinic,per_person}=data.review[id],award=data.overview[id][1];
-  return {id,name,pop,excluded,award,values:[v[8],v[3],v[5],v[9],clinic,per_person]}
+  const a=data.review[id].outlook;
+  const delta=j=>a?.[2][j]==null||a[0][j]==null?null:a[2][j]-a[0][j];
+  return {id,name,pop,excluded,award,values:[v[8],v[3],v[5],v[9],clinic,per_person,delta(2),delta(3),v[7]]}
  });
  const rows=all.filter(r=>!r.excluded);
  const usable=(r,j)=>r.values[j]!=null&&(j!==5||median!=null);
@@ -28,7 +33,7 @@ window.OMReview=async({h,t,num,norm,get,lang,code,review,setUrl})=>{
  });
  const query=h('input',{type:'search',placeholder:t('Mahalla nomi','Название махалли','Mahalla name')});
  const order=h('select',null,h('option',{value:'name'},t('Nomi','Название','Name')),
-  metrics.map(([key,label],j)=>h('option',{value:key},label+(j===0||j===2?' ↓':' ↑'))));
+  metrics.map(([key,label],j)=>h('option',{value:key},label+(j===0||j===2||j>=6?' ↓':' ↑'))));
  if(metrics.some(x=>x[0]===params.get('sort')))order.value=params.get('sort');
  const count=h('p',{'aria-live':'polite'}),list=h('div',{class:'dr-list'});
  const reset=h('button',{type:'button',class:'om-btn',onclick:()=>{buttons.forEach(b=>b.setAttribute('aria-pressed','false'));query.value='';order.value='name';draw()}},t('Tozalash','Сбросить','Reset'));
@@ -37,11 +42,11 @@ window.OMReview=async({h,t,num,norm,get,lang,code,review,setUrl})=>{
   const x=r.values[j];
   if(x==null&&j===5)return !r.award?t('Moslik noaniq','Привязка неясна','Unverified match'):r.award[0]?t('Summa to‘liq emas','Сумма неполная','Incomplete amount'):t('Mos loyiha yo‘q','Нет привязки','No linked award');
   if(x==null)return '—';
-  return (x>0&&j<3?'+':'')+num(x,j===5?0:2)+metrics[j][2]
+  return (x>0&&(j<3||j>=6)?'+':'')+num(x,j>=5&&j<=7?0:2)+metrics[j][2]
  }
  function card(r){
   return h('article',null,h('div',{class:'dr-name'},profile(r),h('small',null,t('Aholi','Жители','Residents')+' ≈ '+num(r.pop,0))),
-   metrics.map(([,label],j)=>h('div',{class:match(r,j)?'dr-hit':''},h('small',null,label),h('b',null,value(r,j)),
+   metrics.map(([,label],j)=>h('div',{class:match(r,j)?'dr-hit':''},h('small',null,label+(j>=6&&j<=7?' · Δ 2026–35':j===8?' · 2031–40':'')),h('b',null,value(r,j)),
     j===1?h('small',null,'Sentinel-2 · '+data.series[r.id][0]+' m'):j===2?h('small',null,t('Prognoz','Прогноз','Projection')):j===5&&r.award?.[0]?h('small',null,t('Loyihalar','Проекты','Projects')+' · '+r.award[0]):null)))
  }
  function draw(limit=8){
@@ -54,7 +59,7 @@ window.OMReview=async({h,t,num,norm,get,lang,code,review,setUrl})=>{
    if(j>=0){
     const x=a.values[j],y=b.values[j];
     if((x==null)!==(y==null))return x==null?1:-1;
-    if(x!=null&&x!==y)return (j===0||j===2)?y-x:x-y
+    if(x!=null&&x!==y)return (j===0||j===2||j>=6)?y-x:x-y
    }
    return a.name.localeCompare(b.name)
   });
@@ -69,6 +74,9 @@ window.OMReview=async({h,t,num,norm,get,lang,code,review,setUrl})=>{
  review.replaceChildren(h('h2',null,t('Qaysi mahallalarni joyida o‘rganish kerak?','Какие махалли стоит проверить на месте?','Which mahallas need a closer look?')),
   h('p',null,t('Bir yoki bir nechta shartni tanlang. Har bir son — shartga mos mahallalar / baholangan mahallalar. Barcha tanlangan shartlar birga qo‘llanadi.','Выберите одно или несколько условий. Числа показывают совпадения из числа оценённых махаллей. Применяются все выбранные условия.','Select one or more conditions. Each count shows matches out of mahallas with usable data. Results must meet every selected condition.')),
   h('div',{class:'dr-buttons'},buttons),
+  h('small',null,t('Δ — yosh tarkibi va piyoda qamrov o‘zgarmasa, chegaradan uzoqdagilar sonining o‘zgarishi. Issiq kunlar — SSP2-4.5, 1991–2020 ga nisbatan yiliga. 25 kun shartli mezon.',
+   'Δ — изменение числа людей за порогом при неизменной возрастной структуре и пешей доступности. Жаркие дни за год относительно 1991–2020, SSP2-4.5. Порог 25 дней условный.',
+   'Δ shows the change in people beyond walking thresholds with age shares and access held constant. Extra hot days per year compare 2031–40 with 1991–2020 under SSP2-4.5. The 25-day screen is illustrative.')),
   h('p',null,t('Jon boshiga ajratma medianasi','Медиана на жителя','Median awards per resident')+' · '+(median==null?'—':num(median,0)+money)+' · n='+n),
   h('details',null,h('summary',null,t('Hisoblash usuli va davrlar','Методика и периоды','Methods and dates')),
    h('p',null,(data.year-5)+'–'+data.year+' · '+t('Aholi bahosi. O‘simlik qoplami ekinlarni ham qamraydi (2019–20 → 2024–26). Farqning statistik ahamiyati tekshirilmagan. GHSL 2020 → 2025 — model prognozi.','Оценка населения. Растительность включает посевы (2019–20 → 2024–26). Статистическая значимость не проверялась. GHSL 2020 → 2025 — модельный прогноз.','Estimated population change. Vegetation includes crops (2019–20 → 2024–26). Changes are directional and have not been tested for statistical significance. GHSL 2020 → 2025 uses a projected endpoint.')),
