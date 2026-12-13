@@ -249,7 +249,7 @@ window.OMInvestment=async({h,t,num,lang,get,M,Q,norm})=>{
    const f=facts.get(id);
    const line=(l,v)=>h('div',null,l,h('b',null,v));
    return h('article',{class:'inv-row'},h('h3',null,pin?t('Tanlangan · ','Выбрано · ','Selected · '):'',h('a',{href:'/mahalla/'+id+'?lang='+lang},name)),h('small',null,place(r)),
-    h('a',{href:'/joy?lang='+lang+'&m='+id+'&service='+(clinic?'clinic':'school')},t('Xaritada joy tanlash →','Выбрать место на карте →','Test a location →')),
+    h('a',{href:'/joy?lang='+lang+'&m='+id+'&service='+(clinic?'clinic':'school')+'&auto=1&km='+(clinic?1:limit.value)},t('Xaritada joylarni solishtirish →','Сравнить места на карте →','Compare sites on map →')),
     count==null?h('p',null,r[12]===1?t('Chegaralar kesishadi','Пересечение границ','Boundary overlap'):r[12]===2?t('Birlashgan mahalla','Объединённая махалля','Merger predecessor'):t('Baholash uchun ma’lumot yetarli emas','Недостаточно данных','Insufficient data for this service')):
     h('div',{class:'inv-grid'},line(gap,'≈ '+integer(count)+' · '+pct(share)),line(t('Faraziy qamrov','Сценарий охвата','Scenario reach'),'≈ '+integer(Math.round(count*factor))),line(t('Aholi','Население','Population')+' '+data.year,integer(pop)),line((data.year-5)+'–'+data.year+' · '+growth,pct(change))),
     count==null?null:h('meter',{min:0,max:100,value:share,'aria-label':gap}),
