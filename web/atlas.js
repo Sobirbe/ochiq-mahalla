@@ -174,7 +174,9 @@ function paletteFor(lay,br,isChange){
 
 // ---------- canvas choropleth renderer ----------
 let world=null,bbox=null,grid=null;const GS=0.08;
+let geometryVersion=0;
 function prepareGeometry(rows){
+ geometryVersion++;
  // Update only the new polygons and their spatial index entries.
  if(!rows){world=[];bbox=new Float64Array(S.g.length*4);grid=new Map()}
  function buckets(i,visit){
@@ -219,12 +221,20 @@ function hit(latlng){const r=latlng.lat*Math.PI/180;const X=(latlng.lng+180)/360
 let hatch=null;
 const Choro=L.Renderer.extend({
  _initContainer(){this._container=document.createElement('canvas');this._ctx=this._container.getContext('2d')},
- _destroyContainer(){L.DomUtil.remove(this._container)},
+ _destroyContainer(){if(this._paintFrame)cancelAnimationFrame(this._paintFrame);this._paintFrame=0;L.DomUtil.remove(this._container)},
  _update(){if(this._map._animatingZoom&&this._bounds)return;L.Renderer.prototype._update.call(this);
   const b=this._bounds,size=b.getSize(),m=Math.min(window.devicePixelRatio||1,isPhone()?1.5:3),c=this._container;
   L.DomUtil.setPosition(c,b.min);const w=Math.round(m*size.x),h=Math.round(m*size.y);if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;c.style.width=size.x+'px';c.style.height=size.y+'px';
-  this._ctx.setTransform(m,0,0,m,0,0);this.draw()},
- draw(){const ctx=this._ctx,map=this._map;if(!ctx||!map||!this._bounds||!world||!classOf)return;const b=this._bounds,size=b.getSize();
+  this._ctx.setTransform(m,0,0,m,0,0);
+  // Paint immediately after resizing the canvas so no blank frame is presented.
+  if(this._paintFrame)cancelAnimationFrame(this._paintFrame);
+  this._paintFrame=0;this._paintMap()},
+ draw(){
+  if(!isPhone())return this._paintMap();
+  if(this._paintFrame)return;
+  this._paintFrame=requestAnimationFrame(()=>{this._paintFrame=0;this._paintMap()});
+ },
+ _paintMap(){const ctx=this._ctx,map=this._map;if(!ctx||!map||!this._bounds||!world||!classOf)return;const b=this._bounds,size=b.getSize();
   ctx.clearRect(0,0,size.x,size.y);const z=map.getZoom(),sc=Math.pow(2,z),o=map.getPixelOrigin().add(b.min),ox=o.x,oy=o.y;
   const vx0=(ox)/sc,vy0=(oy)/sc,vx1=(ox+size.x)/sc,vy1=(oy+size.y)/sc;
   const visible=i=>!(bbox[i*4+2]<vx0||bbox[i*4]>vx1||bbox[i*4+3]<vy0||bbox[i*4+1]>vy1);
@@ -289,14 +299,19 @@ function syncLabels(){
 const ptTip=txt=>{const el=document.createElement('div');el.className='om-pttip';for(const [i,line] of String(txt).split('\n').entries()){const d=document.createElement(i?'small':'strong');d.textContent=line;el.append(d)}return el};
 // Keep individual markers for the viewport plus a pan margin. Reuse them on small moves.
 function pointWindow(rows,create){
+ let lastKey=null,candidates=rows;
  const group=L.layerGroup().addTo(map),renderer=L.canvas({padding:.3}),active=new Map();
  function update(){
   const b=map.getBounds().pad(.25),south=b.getSouth(),north=b.getNorth(),west=b.getWest(),east=b.getEast();
-  let candidates=rows;
+  const key=JSON.stringify([geometryVersion,selected,level,healthFilter,Q.get('nearby')]);
+  if(lastKey!==key){
+   candidates=rows;
   if(Q.get('view')==='citizen'&&selected!=null&&level==='mahalla'&&Q.get('nearby')!=='all'){
    const center=boundsOf([selected]).getCenter(),inside=[],outside=[];
    for(const row of rows){const ll=L.latLng(row[0],row[1]);const d=center.distanceTo(ll);if(hit(ll)===selected)inside.push(row);else if(d<=(healthFilter?(row[2]==='hospital'?5000:3000):1000))outside.push({row,d})}
    outside.sort((x,y)=>x.d-y.d);candidates=[...inside,...outside.filter(x=>!healthFilter||x.row[2]!=='hospital').slice(0,3).map(x=>x.row),...(healthFilter?outside.filter(x=>x.row[2]==='hospital').slice(0,2).map(x=>x.row):[])];
+  }
+   lastKey=key;
   }
   const keep=new Set(candidates);for(const [row,marker] of active)if(!keep.has(row)){group.removeLayer(marker);active.delete(row)}
   for(const row of candidates){
@@ -307,6 +322,7 @@ function pointWindow(rows,create){
   }
  }
  group.on('remove',()=>{map.off('moveend',update);renderer.remove();active.clear()});
+ group.refreshSelection=update;
  update();map.on('moveend',update);
  return group
 }
@@ -388,9 +404,9 @@ function showGeo(lat,lon,acc){geoPt=[lat,lon];
  geoLayer=L.layerGroup([L.circle(ll,{radius:Math.max(acc||0,15),color:'#1C2526',weight:1,dashArray:'3 3',fillColor:'#1C2526',fillOpacity:.06,interactive:false}),
   L.circleMarker(ll,{radius:6,color:'#fff',weight:2.5,fillColor:'#1C2526',fillOpacity:1,interactive:false})]).addTo(map);
  const i=hit(ll),a=Math.round(acc||0);
- if(i==null){map.stop();map.setView(ll,Math.max(map.getZoom(),12),{animate:false});setGeoMsg(t('Siz turgan joyda xaritadagi mahalla topilmadi: joy O‘zbekistondan tashqarida yoki mahallalar chegarasi orasida bo‘lishi mumkin.','В этой точке махалля на карте не найдена: место может быть за пределами Узбекистана или между границами махаллей.','No mapped mahalla at this point: you may be outside Uzbekistan or between mahalla boundaries.'));return}
+ if(i==null){map.setView(ll,Math.max(map.getZoom(),12),{animate:false});setGeoMsg(t('Siz turgan joyda xaritadagi mahalla topilmadi: joy O‘zbekistondan tashqarida yoki mahallalar chegarasi orasida bo‘lishi mumkin.','В этой точке махалля на карте не найдена: место может быть за пределами Узбекистана или между границами махаллей.','No mapped mahalla at this point: you may be outside Uzbekistan or between mahalla boundaries.'));return}
  if(level!=='mahalla'){level='mahalla';groupCache.clear();renderPanel();refresh()}
- geoHere=i;geoAcc=a;map.stop();select(i,false,true);map.setView(ll,Math.max(map.getZoom(),15),{animate:false});
+ geoHere=i;geoAcc=a;select(i,false,true);map.setView(ll,Math.max(map.getZoom(),15),{animate:false});
  setGeoMsg(t(`Siz ${V.name[i]} mahallasidasiz (taxminan; aniqlik ±${a} m).`,`Вы в махалле ${V.name[i]} (примерно; точность ±${a} м).`,`You are in ${V.name[i]} mahalla (approximately; accuracy ±${a} m).`)+(a>300?' '+t('Aniqlik past — qo‘shni mahallalarni ham tekshiring.','Точность низкая — проверьте и соседние махалли.','Accuracy is low; check the neighbouring mahallas too.'):' '+t('Chegaralar taxminiy.','Границы приблизительные.','Boundaries are approximate.')))}
 let locating=false;
 function locateMe(){
@@ -452,7 +468,7 @@ function sameGroupBy(lv,i){const keep=level;level=lv;const a=sameGroup(i);level=
 function boundsOf(ids){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const i of ids){x0=Math.min(x0,bbox[i*4]);y0=Math.min(y0,bbox[i*4+1]);x1=Math.max(x1,bbox[i*4+2]);y1=Math.max(y1,bbox[i*4+3])}
  return L.latLngBounds(map.unproject([x0,y1],0),map.unproject([x1,y0],0))}
 const isPhone=()=>matchMedia('(max-width:760px)').matches;
-function zoomTo(ids,maxZoom,instant=false){const ph=isPhone()&&els.detail&&!els.detail.hidden?Math.min(els.detail.offsetHeight,innerHeight*.5):0;
+function zoomTo(ids,maxZoom,instant=false){instant=instant||isPhone();const ph=isPhone()&&els.detail&&!els.detail.hidden?Math.min(els.detail.offsetHeight,innerHeight*.5):0;
  map[instant?'fitBounds':'flyToBounds'](boundsOf(ids),{paddingTopLeft:[40,ph?70:40],paddingBottomRight:[40,ph?ph+24:40],maxZoom:maxZoom||14,duration:.6,animate:!instant})}
 let exact=null;
 function outline(i){if(exact){exact.remove();exact=null}if(i==null)return;const code=V.dist[i],id=V.ids[i];
@@ -466,7 +482,7 @@ function select(i,fly,skipCamera=false){
  if(changed){chrome();outline(level==='mahalla'?i:null);choro.draw()}
  renderDetail();
  if(!skipCamera&&i!=null&&fly)zoomTo([i],14,isPhone());
- if(changed){setState(true);if(Q.get('view')==='citizen'){if(ptLayer){ptLayer.remove();ptLayer=null}syncPoints();syncHealth()}}
+ if(changed){setState(true);if(Q.get('view')==='citizen'){if(ptLayer)ptLayer.refreshSelection();else syncPoints();if(healthMarkers)healthMarkers.refreshSelection();else syncHealth()}}
 }
 // Phones: the profile is a sheet over the lower map, so pan until the chosen place sits above it.
 function keepVisible(i){const ph=els.detail.hidden?0:Math.min(els.detail.offsetHeight,innerHeight*.5);map.panInside(boundsOf([i]).getCenter(),{paddingTopLeft:[24,70],paddingBottomRight:[24,ph+24],animate:false})}
@@ -688,9 +704,9 @@ async function main(){
  if(!['mahalla','tuman','hudud'].includes(level))level='mahalla';
  if((layer.official||layer.group==='district')&&level==='mahalla')level='tuman';  // district statistics: one value per district, shown per district  // trade is published per district/city and region only
  const mid=Q.get('m');if(mid){const i=V.ids.indexOf(mid);if(i>=0)selected=i}
- map=L.map('atlasMap',{zoomControl:false,touchZoom:true,dragging:true,doubleClickZoom:true,scrollWheelZoom:true,zoomAnimation:!isPhone(),fadeAnimation:!isPhone(),markerZoomAnimation:!isPhone(),preferCanvas:true,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);
+ map=L.map('atlasMap',{zoomControl:false,touchZoom:true,dragging:true,doubleClickZoom:true,scrollWheelZoom:true,zoomAnimation:!isPhone(),fadeAnimation:!isPhone(),markerZoomAnimation:!isPhone(),preferCanvas:true,trackResize:!window.ResizeObserver,minZoom:5,maxZoom:17,zoomSnap:0.5,attributionControl:true}).setView([41.4,64.5],6);
  L.control.zoom({position:'bottomright',zoomInTitle:t('Yaqinlashtirish','Приблизить','Zoom in'),zoomOutTitle:t('Uzoqlashtirish','Отдалить','Zoom out')}).addTo(map);
- if(window.ResizeObserver){let w=map.getContainer().clientWidth,h=map.getContainer().clientHeight;const observer=new ResizeObserver(()=>{const el=map.getContainer();if(el.clientWidth===w&&el.clientHeight===h)return;w=el.clientWidth;h=el.clientHeight;map.invalidateSize({pan:false,animate:false,debounceMoveend:true})});observer.observe(map.getContainer())}
+ if(window.ResizeObserver){let w=map.getContainer().clientWidth,h=map.getContainer().clientHeight;let resizeFrame;const observer=new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{const el=map.getContainer();if(!el.clientWidth||!el.clientHeight||el.clientWidth===w&&el.clientHeight===h)return;w=el.clientWidth;h=el.clientHeight;map.invalidateSize({pan:false,animate:false,debounceMoveend:true})})});observer.observe(map.getContainer())}
 map.on('moveend',syncLabels);window.__omMap=map;
  map.createPane('choro').style.zIndex=350;map.createPane('labels').style.zIndex=450;map.getPane('labels').style.pointerEvents='none';
  const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_';
