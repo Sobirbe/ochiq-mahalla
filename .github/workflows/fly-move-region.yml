@@ -1,0 +1,46 @@
+name: Move Fly.io machine to Frankfurt
+# One-off, run by hand (Actions → this workflow → Run workflow) after FLY_API_TOKEN is set.
+# Clones the running machine into fra with its /data volume restored from the latest snapshot (visit statistics
+# and contact messages), checks that it is healthy, then destroys the old machine. The old volume is kept
+# (a few cents a month) until it is deleted by hand, so nothing is lost if the snapshot was missing.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: false
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      APP: ochiq-mahalla
+      TARGET: fra
+    steps:
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Clone into Frankfurt and retire the old machine
+        run: |
+          set -euo pipefail
+          flyctl machines list -a "$APP" --json > machines.json
+          if jq -e --arg t "$TARGET" 'any(.[]; .region == $t)' machines.json >/dev/null; then
+            echo "A machine already runs in $TARGET:"; jq -r '.[] | "\(.id) \(.region) \(.state)"' machines.json; exit 0
+          fi
+          OLD=$(jq -r '.[0].id' machines.json)
+          echo "Old machine: $OLD ($(jq -r '.[0].region' machines.json))"
+          flyctl volumes list -a "$APP"
+          if ! flyctl machine clone "$OLD" -a "$APP" --region "$TARGET" --from-snapshot last; then
+            echo "::warning::Clone with snapshot failed; cloning with an empty volume (old volume is kept)."
+            flyctl machine clone "$OLD" -a "$APP" --region "$TARGET"
+          fi
+          flyctl machines list -a "$APP"
+          for i in $(seq 1 30); do
+            NEW_STATE=$(flyctl machines list -a "$APP" --json | jq -r --arg t "$TARGET" '[.[] | select(.region == $t)][0] | (.checks // []) | map(.status) | join(",")')
+            echo "fra checks: $NEW_STATE"; [ "$NEW_STATE" = "passing" ] && break; sleep 10
+          done
+          [ "$NEW_STATE" = "passing" ] || { echo "::error::New machine is not healthy; old machine left running."; exit 1; }
+          flyctl machine destroy "$OLD" -a "$APP" --force
+          curl -fsS "https://$APP.fly.dev/healthz"
+          flyctl machines list -a "$APP"
+          flyctl volumes list -a "$APP"
