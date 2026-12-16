@@ -713,7 +713,7 @@ def planning_qr():
         if service not in ('school', 'clinic') or km not in ('1', '2', '3'):
             abort(400)
         params.update(service=service, km=km)
-    url = 'https://observatory-production-619cf493.up.railway.app/investitsiya?' + urlencode(params)
+    url = request.url_root.rstrip('/') + '/investitsiya?' + urlencode(params)  # same host as the page, like /qr
     return small_svg(createBarcodeDrawing('QR', value=url, width=144, height=144).asString('svg'))
 
 
