@@ -1,0 +1,35 @@
+name: Mahalla budget collection (Open Budget)
+# Downloads every mahalla's neighbourhood-budget totals (balance, income by type and year, spending by category
+# and year) from new.openbudget.uz with research/openbudget/mahalla_fund.py at one request per second. A full pass
+# takes two or three runs; it is repeated weekly. Only sums and counts are committed, never payment details.
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mahalla-fund
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect (about 5 hours at most)
+        run: python3 -u research/openbudget/mahalla_fund.py --budget 17500
+      - name: Commit
+        if: always()
+        run: |
+          cat research/openbudget/fund/status.json | python3 -c "import json,sys;s=json.load(sys.stdin);s.pop('todo',None);print(s)" >> "$GITHUB_STEP_SUMMARY" || true
+          git config user.name "openbudget-bot"; git config user.email "openbudget-bot@users.noreply.github.com"
+          git add research/openbudget/fund
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Mahalla budget data ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep 10
+          done
+          echo "::error::Mahalla budget snapshot could not be saved"
+          exit 1
