@@ -745,7 +745,7 @@ function placeFinder(){
  const or=()=>h('span',{class:'om-find-or','aria-hidden':'true'},t('yoki','или','or'));
  return h('div',{class:'om-find om-place-find'},h('h2',{class:'om-find-h'},t('Joyni tanlang: hudud, tuman, shahar yoki mahalla','Выберите место: регион, район, город или махалля','Choose a place: region, district, city or mahalla')),
   h('div',{class:'om-find-ways'},
-   way(t('Nomi bo‘yicha','По названию','By name'),h('div',{class:'om-search om-home-search',onkeydown:keys,onfocusout:e=>{if(!e.currentTarget.contains(e.relatedTarget))close()}},input,results)),or(),
+   way(t('Nomi bo‘yicha','По названию','By name'),h('div',{class:'om-search om-home-search',onkeydown:e=>{if(e.key==='Escape')results.replaceChildren()},onfocusout:e=>{if(!e.currentTarget.contains(e.relatedTarget))setTimeout(()=>results.replaceChildren(),150)}},input,results)),or(),
    way(t('Ro‘yxatdan (istalgan bosqichda to‘xtashingiz mumkin)','Из списка (на любом уровне)','From the lists (stop at any level)'),h('div',{class:'om-find-cascade'},rSel,dSel,mSel),open),or(),
    way(t('Xaritada','На карте','On the map'),h('div',{class:'om-place-maps'},
     h('a',{class:'om-btn om-btn-lime',href:'/xarita?lang='+lang+'&level=hudud'},t('Hududlar xaritasi →','Карта регионов →','Map of regions →')),
