@@ -1,5 +1,6 @@
 import csv
 import gzip
+import hashlib
 from html import escape
 import io
 import json
@@ -26,17 +27,43 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 font = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 
+ASSET_REF = re.compile(r'(["\'])/assets/([\w./-]+\.(?:js|css))(?:\?v=[\w.-]*)?(?=["\'])')
+_asset_versions = {}
+
+
+def asset_version(name):
+    """First 10 hex digits of the file's MD5, or '' if it does not exist (files are fixed for the life of a release)."""
+    if name not in _asset_versions:
+        path = safe_join('web', name)
+        _asset_versions[name] = hashlib.md5(Path(path).read_bytes()).hexdigest()[:10] if path and Path(path).is_file() else ''
+    return _asset_versions[name]
+
+
+def versioned(name):
+    version = asset_version(name)
+    return '?v=' + version if version else ''
+
+
 @app.after_request
 def headers(response):
     response.headers.update({'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'})
     # Public pages are open to search engines; the admin page, the API and generated downloads are not.
     if request.path.startswith(('/admin', '/api/', '/download/', '/research/', '/qr', '/view-qr')):
         response.headers['X-Robots-Tag'] = 'noindex'
-    # Static files change only on deploy: let browsers keep them and revalidate by ETag (cheap 304s).
+    # Pages name their scripts and stylesheets with a content hash (?v=…), so browsers keep them for a year and
+    # a deploy that changes a file changes its address. Without it every page view re-checked ~40 files, one slow
+    # round trip each from Uzbekistan.
+    if response.mimetype == 'text/html' and response.status_code == 200 and not response.direct_passthrough:
+        response.set_data(ASSET_REF.sub(lambda m: m.group(1) + '/assets/' + m.group(2) + versioned(m.group(2)), response.get_data(as_text=True)))
+    # Other static files change only on deploy: browsers keep them and revalidate by ETag (cheap 304s).
     # Pages and generated downloads stay uncached.
     if request.path.startswith('/assets/') and response.status_code in (200, 304):
-        immutable = re.fullmatch(r'/assets/atlas/cached/[a-f0-9]{24}\.json', request.path)
-        response.headers['Cache-Control'] = 'public, max-age=31536000, immutable' if immutable else 'public, no-cache'
+        name = request.path[len('/assets/'):]
+        immutable = (re.fullmatch(r'/assets/atlas/cached/[a-f0-9]{24}\.json', request.path)
+                     or (request.args.get('v') and request.args.get('v') == asset_version(name)))
+        pinned = name.startswith(('fonts/', 'leaflet/'))  # fixed package versions in the Dockerfile
+        response.headers['Cache-Control'] = ('public, max-age=31536000, immutable' if immutable
+                                             else 'public, max-age=2592000' if pinned else 'public, no-cache')
     elif response.headers.pop('X-Cacheable', None):
         response.headers['Cache-Control'] = 'public, max-age=86400'
     else:
@@ -235,7 +262,7 @@ def home():
 
 @app.get('/citizen')
 def citizen_home():
-    return send_from_directory('web', 'citizen.html')
+    return app.response_class(Path('web/citizen.html').read_text(), mimetype='text/html')
 
 
 @app.get('/malumotlar')
