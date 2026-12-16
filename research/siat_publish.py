@@ -5,7 +5,7 @@ script downloads the current version from SIAT and compares it with the one in u
 
   unchanged                       -> nothing happens
   plausible change                -> the file is replaced (the workflow then rebuilds the whole site in Docker,
-                                     including smoke.py, before committing; Railway deploys the commit)
+                                     including smoke.py, before committing; Fly.io deploys the commit)
   anything unusual                -> the new file is kept in research/siat/pending/ and reported for review;
                                      the site keeps the file in use
 

@@ -258,7 +258,13 @@ print('Open-data catalogue passed.')
 # What's new and health facility map gaps.
 news = json.loads(Path('web/changelog.json').read_text())
 assert news and all(len(e['title']) == 3 and len(e['text']) == 3 and e['date'] for e in news)
-assert client.get('/yangiliklar').status_code == 200 and client.get('/tibbiyot-xaritasi').status_code == 200
+assert client.get('/yangiliklar').status_code == 200 and b'data-page="healthmap"' in client.get('/tibbiyot?tab=official').data
+# Healthcare is one page: earlier addresses redirect to its tabs and keep their parameters.
+_r = client.get('/tibbiyot-xaritasi?region=03&lang=ru')
+assert _r.status_code == 301 and _r.headers['Location'].startswith('/tibbiyot?') and 'tab=official' in _r.headers['Location'] and 'region=03' in _r.headers['Location']
+assert 'tab=check' in client.get('/tibbiyot-tekshiruv').headers['Location']
+assert b'data-page="care"' in client.get('/tibbiyot').data and b'data-page="care"' in client.get('/tibbiyot?tab=bogus').data
+assert b'?tab=official' in client.get('/tibbiyot?tab=official').data  # canonical keeps the tab
 print('News and health-map pages passed.')
 
 # Uzbek scripts (uzscript.py mirrors web/uzscript.js): 2026 Latin (Law OʻRQ-1184) and Cyrillic.
@@ -285,7 +291,7 @@ assert all(r[6] is None or 0 <= r[6] <= 100 for r in _sl['rows'])
 print('shortlist ok')
 assert client.get('/loyiham').status_code == 200 and b'data-page="project"' in client.get('/loyiham').data
 print('project page ok')
-for _p, _pg in (('/hamkorlik', 'pilot'), ('/tibbiyot-tekshiruv', 'healthcheck')):
+for _p, _pg in (('/hamkorlik', 'pilot'), ('/tibbiyot?tab=check', 'healthcheck')):
     assert client.get(_p).status_code == 200 and f'data-page="{_pg}"'.encode() in client.get(_p).data, _p
 _hc = json.loads(Path('web/atlas/health_check.json').read_text())
 assert len(_hc['rows']) == len(json.loads(Path('web/health-points.json').read_text())) and len(_hc['coverage']) == 205

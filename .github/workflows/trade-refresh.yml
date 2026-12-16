@@ -2,7 +2,7 @@ name: Foreign trade source check (SIAT 2360, 2361)
 # Quarterly check of the official annual export and import tables: 1 January, 1 April, 1 July and 1 October at
 # 09:00 Asia/Tashkent (04:00 UTC; GitHub schedules are UTC). The same command runs by hand (Run workflow) to apply a
 # known SIAT correction between checks, and locally: python3 research/trade_refresh.py
-# A valid change is committed to main (Railway rebuilds the site from it); a candidate that fails validation is
+# A valid change is committed to main (Fly.io rebuilds the site from it); a candidate that fails validation is
 # kept on a review branch with an issue; a failed request fails the job (GitHub e-mails the failure) and only the
 # "last attempted" time in status.json changes.
 on:

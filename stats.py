@@ -5,7 +5,7 @@ addresses and no user agents are stored. A daily visitor key is a SHA-256 of (IP
 for that day, deleted the next day); it is used to count distinct visitors per day and the raw values
 are never written. Known bots are not counted.
 
-Storage is SQLite in $DATA_DIR (a Railway volume in production). Without $DATA_DIR the database lives in
+Storage is SQLite in $DATA_DIR (a Fly.io volume mounted at /data in production). Without $DATA_DIR the database lives in
 /tmp and is lost on every deploy. The owner reads both statistics and contact messages at
 /admin?token=$ADMIN_TOKEN; without $ADMIN_TOKEN the admin page is disabled.
 """
@@ -159,7 +159,7 @@ def admin_html(days=30, token=''):
     table = lambda items, head: '<table><tr>' + ''.join(f'<th>{h}</th>' for h in head) + '</tr>' + ''.join(
         '<tr>' + ''.join(f'<td{" class=n" if isinstance(c, int) else ""}>{e(c)}</td>' for c in r) + '</tr>' for r in items) + '</table>'
     msg_html = ''.join(f'<article><header><b>{e(m[1])}</b> · {e(m[2]) or "—"} · <a href="mailto:{e(m[3])}">{e(m[3])}</a> · {e(m[4])} · {e(m[0])}</header><p>{e(m[5])}</p><small>{e(m[7])} {e(m[6])}</small></article>' for m in msgs) or '<p>No messages yet.</p>'
-    store = 'persistent volume' if os.environ.get('DATA_DIR') else 'temporary storage (reset on every deploy: set DATA_DIR to a Railway volume)'
+    store = 'persistent volume' if os.environ.get('DATA_DIR') else 'temporary storage (reset on every deploy: set DATA_DIR to a persistent volume)'
     return f'''<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Ochiq Mahalla · admin</title>
 <style>body{{font:14px/1.5 Inter,system-ui,sans-serif;margin:24px;color:#13302A;max-width:1100px}}h1{{font-size:22px}}h2{{font-size:16px;margin-top:28px}}
 table{{border-collapse:collapse;margin:8px 0}}td,th{{border-bottom:1px solid #DCE4DD;padding:4px 10px;text-align:left}}.n{{text-align:right}}

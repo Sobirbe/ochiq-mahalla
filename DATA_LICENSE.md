@@ -6,7 +6,7 @@ https://creativecommons.org/licenses/by/4.0/
 
 Suggested citation:
 Shukurov, S. (2026). Ochiq Mahalla: An open data observatory for Uzbekistan's mahallas (Data release <date>)
-[Data set and web application]. https://observatory-production-619cf493.up.railway.app
+[Data set and web application]. https://ochiq-mahalla.fly.dev
 
 Third-party sources keep their own terms:
 - Layers derived from OpenStreetMap (facilities, road network): © OpenStreetMap contributors, ODbL 1.0.

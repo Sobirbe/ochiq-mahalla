@@ -1,0 +1,33 @@
+name: Deploy to Fly.io
+# Every commit on main is built from the Dockerfile (data preparation and smoke.py included) and deployed to
+# https://ochiq-mahalla.fly.dev. Needs the repository secret FLY_API_TOKEN:
+#   fly tokens create deploy -a ochiq-mahalla   → GitHub → Settings → Secrets and variables → Actions → New secret
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fly-deploy
+  cancel-in-progress: false   # never interrupt a deploy half-way; the next one starts after it
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for the deploy token
+        id: token
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "::error::FLY_API_TOKEN is not set. Create it with 'fly tokens create deploy -a ochiq-mahalla' and add it as a repository secret."
+            exit 1
+          fi
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - name: Build and deploy
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: flyctl deploy --remote-only --app ochiq-mahalla --wait-timeout 600

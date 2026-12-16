@@ -14,4 +14,4 @@ Status: Under development.
 ## Licence and citation
 Data, maps and reports: CC BY 4.0 (see `DATA_LICENSE.md`); code: MIT (see `LICENSE`).
 Cite as: Shukurov, S. (2026). *Ochiq Mahalla: An open data observatory for Uzbekistan's mahallas* (Data release <date>)
-[Data set and web application]. https://observatory-production-619cf493.up.railway.app — details on `/haqida`.
+[Data set and web application]. https://ochiq-mahalla.fly.dev — details on `/haqida`.

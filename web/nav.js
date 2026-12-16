@@ -8,7 +8,7 @@ const SECTION={
  mahalla:'mahalla',passport:'mahalla',
  atlas:'map',
  regions:'areas',region:'areas',districts:'areas',district:'areas',
- schools:'topics',kids:'topics',simulator:'planning',living:'topics',investment:'planning',shortlist:'planning',project:'planning',care:'topics',healthmap:'topics',warning:'topics',compare:'mahalla',
+ schools:'topics',kids:'topics',simulator:'planning',living:'topics',investment:'planning',shortlist:'planning',project:'planning',care:'topics',healthmap:'topics',healthcheck:'topics',warning:'topics',compare:'mahalla',
  quality:'data',guide:'data',features:'data',data:'data',method:'data',news:'data',about:'data'};
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 function trayIds(extra){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(extra&&!ids.includes(String(extra)))ids=[...ids.slice(-3),String(extra)];return ids}
@@ -56,6 +56,19 @@ if(setLanguage){
  if(!Object.hasOwn(languageNames,initial))try{initial=localStorage.getItem('om-lang')}catch{}
  setLanguage(Object.hasOwn(languageNames,initial)?initial:'uz')
 }
+// The healthcare page has three tabs (one address, /tibbiyot) and a shortcut to the map's health layer.
+const HEALTH=['care','healthmap','healthcheck'];
+function healthTabs(page,q,t,mid){
+ document.getElementById('omSubnav')?.remove();
+ const app=document.getElementById('app');
+ if(!HEALTH.includes(page)||!app)return;
+ const tab=(href,label,on)=>el('a',{href,'aria-current':on?'page':null},label);
+ app.before(el('nav',{class:'om-subnav',id:'omSubnav','aria-label':t('Tibbiy xizmatlar bo‘limlari','Разделы медицинских услуг','Healthcare sections')},
+  tab(q('/tibbiyot',mid?{m:mid}:null),t('Qidiruv va qamrov','Поиск и охват','Search and coverage'),page==='care'),
+  tab(q('/tibbiyot',{tab:'official'}),t('Xarita va rasmiy son','Карта и официальные данные','Map vs official count'),page==='healthmap'),
+  tab(q('/tibbiyot',{tab:'check'}),t('Muassasalarni tekshirish','Проверка учреждений','Facility check'),page==='healthcheck'),
+  tab(q('/xarita',{health:'all',...(mid?{m:mid}:{})}),t('Xaritada ko‘rish ↗','На карте ↗','View on the map ↗'),false)))
+}
 let wired=false;
 function wire(){if(wired)return;wired=true;
  document.addEventListener('click',e=>{if(!e.target.closest('.om-dd'))closeAll()});
@@ -94,8 +107,7 @@ function render(opts){
  const topics=dd('topics',t('Mavzular','Темы','Topics'),[
   item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools',t('Piyoda borish masofasi, 7–13 yosh','Пешая доступность, 7–13 лет','Walking access, ages 7–13')),
   item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids',t('Navbat, qamrab olish va ehtiyoj','Очередь, охват и спрос','Waiting lists, coverage, demand')),
-  item(q('/tibbiyot'),t('Tibbiy xizmatlar','Медицинские услуги','Healthcare access'),page==='care',t('Qidiruv va qamrov','Поиск и охват','Search and coverage')),
-  item(q('/tibbiyot-xaritasi'),t('Tibbiyot: xarita va rasmiy son','Медпомощь: карта и официальное число','Health: map vs official count'),page==='healthmap',t('Xaritadagi va rasmiy sonlar farqi, tumanlar bo‘yicha','Разница между картой и официальными данными по районам','Mapped vs official counts by district')),
+  item(q('/tibbiyot'),t('Tibbiy xizmatlar','Медицинские услуги','Healthcare'),HEALTH.includes(page),t('Qidiruv, qamrov, rasmiy son va tekshiruv','Поиск, охват, официальные данные и проверка','Search, coverage, official counts and checks')),
   item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Ekologik ogohlantirish signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
   el('hr'),
   item(q('/muhit'),t('Yashash muhiti','Среда проживания','Living environment'),page==='living',t('Issiqlik, o‘simliklar va xizmatlar','Жара, растительность и услуги','Heat, vegetation and services')),
@@ -130,6 +142,7 @@ function render(opts){
    item(q('/hudud'),t('Barcha hududlar','Все регионы','All regions'),page==='regions'),
    item(q('/tuman'),t('Tuman va shaharlar','Районы и города','Districts and cities'),page==='districts')]),
   topics,planning,data);
+ healthTabs(page,q,t,mid);
  const tag=document.getElementById('omTagline');if(tag)tag.textContent=t('O‘zbekiston mahallalari atlasi','Атлас махаллей Узбекистана','Atlas of Uzbekistan’s mahallas');
  const sk=document.getElementById('omSkip');if(sk)sk.textContent=t('Asosiy qismga o‘tish','Перейти к содержанию','Skip to content');
  const mb=document.getElementById('omMenuBtn');

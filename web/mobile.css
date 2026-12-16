@@ -1,18 +1,18 @@
 /* Shared portrait-first rules. Desktop unaffected. */
 @media(max-width:760px){
  html{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
- body{font-size:15px;line-height:1.5}
+ body{font-size:16.5px;line-height:1.5}
  .om-top{padding:6px 10px;gap:6px;min-height:52px;flex-shrink:0}
  .om-brand-txt{min-width:0}.om-brand-txt>small{display:none}
- .om-brand span{font-size:17px;line-height:1.2}
+ .om-brand span{font-size:18px;line-height:1.2}
  .om-page{padding:12px 10px;min-width:0;max-width:100%;box-sizing:border-box}
  .om-page h1,.om-hero h1{font-size:25px;line-height:1.2;overflow-wrap:break-word}
  .om-page h2,.om-detail-head{font-size:20px;line-height:1.3;margin:12px 0 8px}
- .om-page h3{font-size:17px;line-height:1.35}
+ .om-page h3{font-size:18px;line-height:1.35}
  .om-page p{margin-block:6px 10px}
  .om-card,.om-panel,.om-signalsec,.om-overview,.om-navigator{padding:10px;min-width:0;max-width:100%;box-sizing:border-box}
  .om-grid,.om-body,.om-overview,.om-signalsec-grid{grid-template-columns:minmax(0,1fr);gap:10px}
- .om-page :is(input,select,textarea){max-width:100%;min-width:0;box-sizing:border-box;font-size:16px}
+ .om-page :is(input,select,textarea){max-width:100%;min-width:0;box-sizing:border-box;font-size:17px}
  .om-page :is(button,.om-btn),.om-top button{min-height:44px;max-width:100%}
  .om-page :is(.om-btn,.om-card,.lv-cell){word-break:normal;overflow-wrap:break-word}
  .om-page .lv-cell:not(.sector-projects){min-width:0}
@@ -20,13 +20,13 @@
  .om-page .lv-tasks{grid-template-columns:repeat(2,minmax(0,1fr))}
  .om-mobile-table{width:100%;max-width:100%;min-width:0;overflow:auto;max-height:48dvh;overscroll-behavior:contain;border:1px solid var(--line,#c8d6cf);border-radius:6px}
  .om-mobile-table table{width:max-content;min-width:100%;max-width:none;table-layout:auto}
- .om-mobile-table :is(th,td){padding:8px 10px;min-width:80px;overflow-wrap:normal;word-break:normal;font-size:13px}
+ .om-mobile-table :is(th,td){padding:8px 10px;min-width:80px;overflow-wrap:normal;word-break:normal;font-size:15px}
  .om-mobile-table th{position:sticky;top:0;background:var(--plate,#fff);z-index:1}
  .om-page details>summary{min-height:40px;cursor:pointer;line-height:1.4}
  .om-page details:not([open])>summary{margin-bottom:0}
- .om-foot{padding:8px 10px 12px;font:12px/1.4 system-ui,sans-serif}
- .leaflet-container .leaflet-control-attribution{font-size:10px;line-height:1.25;white-space:normal}
- .leaflet-popup-content{font-size:13px;line-height:1.4;max-width:calc(100vw - 100px);overflow-wrap:break-word}
+ .om-foot{padding:8px 10px 12px;font:14px/1.4 system-ui,sans-serif}
+ .leaflet-container .leaflet-control-attribution{font-size:12px;line-height:1.25;white-space:normal}
+ .leaflet-popup-content{font-size:15px;line-height:1.4;max-width:calc(100vw - 100px);overflow-wrap:break-word}
  .leaflet-popup-content-wrapper{border-radius:8px}
  .om-page img:not(.leaflet-tile):not(.leaflet-marker-icon){max-width:100%}
  .om-page .om-mobile-footer-details>summary{min-height:32px;cursor:pointer}

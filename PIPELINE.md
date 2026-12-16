@@ -73,7 +73,7 @@ the build checks that district populations add up to the national total. Dataset
 `.github/workflows/mahalla-count.yml` downloads SIAT dataset 4620 every Monday and runs
 `research/mahalla_count.py`. No change: nothing happens. A plausible change (national total within 8%,
 no district moving by more than 35%, every district still present) is committed to `main` with a report
-in the commit message and logged in `research/siat/mahallas/history.csv`; Railway rebuilds and the
+in the commit message and logged in `research/siat/mahallas/history.csv`; Fly.io rebuilds and the
 district profiles, the district index and the methodology page pick up the new count from
 `web/atlas/mahalla_count.json`. Anything else goes to a `mahalla-count-review-*` branch and an issue.
 The workflow can also be started by hand (Actions → "Official mahalla count" → Run workflow).
@@ -122,7 +122,7 @@ Six badges are used on the map, passports, PDFs and the methodology page: Rasmiy
 ## Automatic updates
 Every source that publishes on a schedule is checked by a GitHub Actions workflow. A plausible change is rebuilt
 into the whole site (Docker build, all build checks and `smoke.py`) and committed to `main` only if that build
-passes; Railway then deploys it. Anything unusual goes to a review branch and an issue, and the site keeps what it has.
+passes; Fly.io then deploys it. Anything unusual goes to a review branch and an issue, and the site keeps what it has.
 
 | Data | Workflow | When | Script and checks |
 |---|---|---|---|
