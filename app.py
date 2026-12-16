@@ -21,7 +21,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 
 app = Flask(__name__, static_folder=None)
-# Railway terminates HTTPS at its proxy: trust one hop so absolute links (QR, PDF, previews) use https.
+# Fly.io (like Railway before it) terminates HTTPS at its proxy: trust one hop so absolute links (QR, PDF, previews) use https.
 from werkzeug.middleware.proxy_fix import ProxyFix
 app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
 font = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
@@ -342,10 +342,6 @@ def quality_page():
 def news_page():
     return insight_page('news', ('Yangiliklar · Ochiq Mahalla', 'Ochiq Mahalla: ma’lumotlar yangilanishi, hisoblash usulidagi o‘zgarishlar va yangi imkoniyatlar.'))
 
-@app.get('/tibbiyot-xaritasi')
-def health_map_page():
-    return insight_page('healthmap', ('Tibbiyot muassasalari xaritasidagi bo‘shliqlar · Ochiq Mahalla', 'Har bir tumanda OpenStreetMap’dagi poliklinikalar rasmiy ambulator muassasalar soni bilan solishtiriladi.'))
-
 @app.get('/yuklash')
 def data_page():
     return insight_page('data', ('Ochiq ma’lumotlar · Ochiq Mahalla', 'Ochiq Mahalla jadvallarini CSV formatida yuklab oling: mahalla aholisi, tuman va hudud statistikasi, bolalar, maktabga piyoda yo‘l, ko‘rsatkichlar izohi (CC BY 4.0).'))
@@ -467,6 +463,8 @@ def seo_links(path=None):
     """Canonical link for this language version and hreflang links to the other languages."""
     root = request.url_root.rstrip('/')
     path = path or request.path
+    if path == '/tibbiyot' and request.args.get('tab') in HEALTH_TABS:  # each healthcare tab is its own page
+        path += '?tab=' + request.args['tab']
     url = lambda l: escape(root + path + ('' if l == 'uz' else ('&' if '?' in path else '?') + 'lang=' + l))
     out = f'<link rel="canonical" href="{url(page_lang())}">'
     out += ''.join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{url(l)}">' for l in HTML_LANG)
@@ -520,9 +518,30 @@ def insight_page(page, meta=None, district=''):
 def care_snapshot():
     return assets('care/care.json')
 
+HEALTH_TABS = {'official': 'healthmap', 'check': 'healthcheck'}
+
+
 @app.get('/tibbiyot')
 def care_page():
+    """One healthcare page: search and coverage (default), map vs official count (?tab=official), facility check (?tab=check)."""
+    page = HEALTH_TABS.get(request.args.get('tab', ''))
+    if page == 'healthmap':
+        return insight_page('healthmap', ('Tibbiyot: xarita va rasmiy son · Ochiq Mahalla', 'Har bir tumanda OpenStreetMap’dagi poliklinikalar rasmiy ambulator muassasalar soni bilan solishtiriladi.'))
+    if page == 'healthcheck':
+        return insight_page('healthcheck')
     return insight_page('care', ('Tibbiy xizmatlar · Ochiq Mahalla', 'Tibbiyot muassasalari va xarita qamrovi.'))
+
+
+def _health_redirect(tab):
+    args = request.args.to_dict(flat=False)
+    args['tab'] = [tab]
+    return redirect('/tibbiyot?' + urlencode(args, doseq=True), 301)
+
+
+@app.get('/tibbiyot-xaritasi')
+def health_map_page():
+    """Earlier address; now a tab of /tibbiyot."""
+    return _health_redirect('official')
 
 @app.get('/ogohlantirish')
 def warning_page():
@@ -568,7 +587,8 @@ def pilot_page():
 
 @app.get('/tibbiyot-tekshiruv')
 def health_check_page():
-    return insight_page('healthcheck')
+    """Earlier address; now a tab of /tibbiyot."""
+    return _health_redirect('check')
 
 @app.get('/bogchalar')
 def kids_page():
@@ -610,7 +630,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/joy', '/muhit', '/investitsiya', '/saralash', '/loyiham', '/hamkorlik', '/tibbiyot-tekshiruv', '/imkoniyatlar', '/qollanma', '/yangiliklar', '/tibbiyot-xaritasi', '/haqida']
+    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/tibbiyot', '/joy', '/muhit', '/investitsiya', '/saralash', '/loyiham', '/hamkorlik', '/imkoniyatlar', '/qollanma', '/yangiliklar', '/haqida']
     paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
     paths += ['/tuman/' + code for code in passport_meta()['districts']]
     paths += ['/mahalla/' + mid for mid in passport_ids()]

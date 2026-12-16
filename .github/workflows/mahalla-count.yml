@@ -1,6 +1,6 @@
 name: Official mahalla count (SIAT 4620)
 # Weekly check of the National Statistics Committee's official number of mahallas by district.
-# Plausible changes are committed to main (Railway then rebuilds the site); anything unusual is pushed
+# Plausible changes are committed to main (Fly.io then rebuilds the site); anything unusual is pushed
 # to a review branch and reported in an issue instead. See research/mahalla_count.py for the checks.
 on:
   schedule:

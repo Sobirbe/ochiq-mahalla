@@ -2,7 +2,7 @@
 if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...k){return rc.apply(this,k.filter(c=>c!=null&&c!==false))};Element.prototype.__omRC=1}
 'use strict';
 // Pilot workflow for international organisations: the offer page (/hamkorlik), primary healthcare verification
-// (/tibbiyot-tekshiruv), the reviewer step of the school shortlist and the field-visit pack (A4 brief, spreadsheet,
+// (/tibbiyot?tab=check), the reviewer step of the school shortlist and the field-visit pack (A4 brief, spreadsheet,
 // local re-import). Loaded only on those pages by insight.js.
 // Privacy: a partner's spreadsheet and the filled field forms are read in this browser tab only. They are never
 // sent to the server, written to the URL, put in the enquiry form or stored in localStorage; reviewer decisions on
@@ -295,7 +295,7 @@ function offer(){
     '/saralash?lang='+lang+'&r='+dReg(P.d||ex)+'&dd='+(P.d||ex)+'&n='+P.n,t('Ochiq ma’lumot bilan sinab ko‘rish','Попробовать на открытых данных','Try with public data')),
    card(t('Birlamchi tibbiyot','Первичная медпомощь','Primary healthcare'),t('Qaysi birlamchi tibbiyot muassasalari xaritada bor, qaysi yozuvlarni tekshirish kerak va tuman qayerda ro‘yxatni tasdiqlashga yordam berishi kerak?','Какие учреждения первичной помощи уже на карте, какие записи нужно проверить и где району стоит помочь сверить список?','Which primary healthcare locations are already mapped, which records need checking, and where should the district help us verify the facility list?'),
     [t('Xaritadagi muassasalar ro‘yxati: turi, mahallasi, manbasi va sanasi','Список учреждений на карте: вид, махалля, источник и дата','A list of mapped facilities with type, mahalla, source and date'),t('Sizning ro‘yxatingiz bilan solishtirish va tekshirish navbati','Сверка с вашим списком и очередь проверки','A reconciliation with your facility list and a verification queue'),t('Dala tashriflari va joyiga bormasdan tekshiruvlar alohida; tuman uchun savollar','Выезды и проверки без выезда отдельно; вопросы для района','Field stops and desk checks kept apart, with questions for the district')],
-    '/tibbiyot-tekshiruv?lang='+lang+'&d='+(P.d||ex),t('Ochiq ma’lumot bilan sinab ko‘rish','Попробовать на открытых данных','Try with public data'))),
+    '/tibbiyot?tab=check&lang='+lang+'&d='+(P.d||ex),t('Ochiq ma’lumot bilan sinab ko‘rish','Попробовать на открытых данных','Try with public data'))),
   h('section',{class:'om-panel'},h('h2',null,t('Odatiy ish hajmi','Стандартный объём работ','Standard engagement')),h('ul',{class:'om-limits'},
    [t('Bitta tuman.','Один район.','One district.'),t('Hamkorning bitta jadvali (agar bo‘lsa).','Одна таблица партнёра (если есть).','One partner spreadsheet, if available.'),t('Kelishilgan sondagi dala tekshiruvlari.','Согласованное число полевых проверок.','An agreed number of field checks.'),t('O‘zbek va ingliz tilidagi qisqa ma’lumot.','Справка на узбекском и английском.','A briefing in Uzbek and English.'),t('Bitta muhokama uchrashuvi.','Одна встреча для обсуждения.','One review meeting.'),t('Bitta tuzatish.','Одна доработка.','One revision.')].map(x=>h('li',null,x))),
    h('p',{class:'om-fine'},t('Safar xarajatlari, qo‘shimcha tumanlar va yangi ma’lumot yig‘ish alohida kelishiladi. Natijalar tashrif uchun asos bo‘ladi; ular davlat idoralari tomonidan tasdiqlangan ma’lumot emas.','Поездки, дополнительные районы и сбор новых данных согласуются отдельно. Результаты обосновывают выезд; это не данные, утверждённые государственными органами.','Travel, extra districts and new data collection are scoped separately. Results support planning a visit; they are not data approved by any government body.'))),
@@ -303,7 +303,7 @@ function offer(){
    h('p',{class:'om-fine'},t('Umumiy savollar uchun: ','Общие вопросы: ','General questions: '),h('a',{href:'/haqida?lang='+lang+'#contact'},t('aloqa sahifasi','страница контактов','contact page')))));
 }
 
-// =============== primary healthcare verification (/tibbiyot-tekshiruv) ===============
+// =============== primary healthcare verification (/tibbiyot?tab=check) ===============
 function hcRows(){const c=HC.cols,ix=k=>c.indexOf(k);return HC._rows||(HC._rows=HC.rows.map(r=>({key:r[ix('key')],lat:r[ix('lat')],lon:r[ix('lon')],group:r[ix('group')],name:r[ix('name')],sub:r[ix('sub')],sec:r[ix('sec')],mid:r[ix('mahalla')],dist:r[ix('district')],addr:r[ix('addr')],flags:r[ix('flags')],dup:r[ix('dup_of')]})))}
 function mName(id){const r=BYID&&(BYID.get(id)||BYID.get(+id));return r?r[1]:''}
 function hReasons(r,L,byKey){const tt=T(L),out=[];

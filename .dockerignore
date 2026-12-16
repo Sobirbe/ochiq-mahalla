@@ -1,0 +1,9 @@
+# Not used by the Dockerfile: keep the build upload small (Fly.io sends the whole context to its builder).
+.git
+.github
+docs
+pilot
+tests
+android
+**/__pycache__
+*.pyc

@@ -2,7 +2,7 @@ name: Official statistics refresh (SIAT)
 # Weekly: downloads every SIAT file the site uses (research/siat/current/raw) and compares it with the one
 # in use (research/siat_publish.py). Plausible changes, including a newly published year, are rebuilt into
 # the full site image (all build checks and smoke.py) and committed to main only if that build passes;
-# Railway then deploys them. Anything unusual, or a change that breaks the build, goes to a review branch
+# Fly.io then deploys them. Anything unusual, or a change that breaks the build, goes to a review branch
 # and an issue, and the site keeps the files in use.
 on:
   schedule:
