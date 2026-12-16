@@ -588,3 +588,8 @@ for params in ('lang=uz&m=306001&service=school&km=2','lang=uz&m=2209056&service
     assert client.get('/planning-qr?'+params).mimetype == 'image/svg+xml'
 for params in ('lang=uz&m=2209056&service=invalid','lang=uz&m=2209056&service=school&km=4','lang=en&m=https://example.com','lang=en&m=2209056&district=1722214','lang=invalid&m=2209056'):
     assert client.get('/planning-qr?'+params).status_code == 400
+# Ochiq byudjet page (Dec 2026): the plain national page and its summary file.
+assert b'data-page="obudget"' in client.get('/ochiq-byudjet').data
+summ = json.loads(Path('web/atlas/budget/summary.json').read_text())
+assert sum(v[0] for v in summ['years'].values()) > 20000 and len(summ['districts']) >= 200
+print('Ochiq byudjet page checks passed')

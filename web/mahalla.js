@@ -65,8 +65,8 @@ function money(v){return v>=1e12?num(v/1e12,2)+' '+t('trln so‘m','трлн с�
 function simpleBudget(){
  if(!BUD){if(!budBusy){budBusy=true;get('/assets/atlas/budget/'+CODE.split('+')[0]+'.json').then(d=>{BUD=d;refill('budget')}).catch(()=>{BUD={error:true};refill('budget')})}return [h('p',{class:'om-loading'},'…')]}
  if(BUD.error)return [h('p',{class:'om-note'},t('Budjet ma’lumotlarini yuklab bo‘lmadi.','Не удалось загрузить данные бюджета.','Budget data could not be loaded.'))];
- const P=(BUD.projects||{})[ID]||[];
- if(!P.length)return [h('p',null,t('Bu mahalla uchun g‘olib loyiha topilmadi. Bu mablag‘ ajratilmaganini anglatmasligi mumkin: loyiha boshqa nom bilan qayd etilgan bo‘lishi mumkin.','Победивших проектов для этой махалли не найдено. Возможно, проект записан под другим названием.','No winning projects found for this mahalla. A project may be recorded under another name.')),
+ const P=(BUD.projects||{})[ID]||[],fb=fundBlock();
+ if(!P.length)return [fb,h('p',null,t('Bu mahalla uchun g‘olib loyiha topilmadi. Bu mablag‘ ajratilmaganini anglatmasligi mumkin: loyiha boshqa nom bilan qayd etilgan bo‘lishi mumkin.','Победивших проектов для этой махалли не найдено. Возможно, проект записан под другим названием.','No winning projects found for this mahalla. A project may be recorded under another name.')),
   h('p',null,h('a',{href:'https://openbudget.uz',rel:'noopener'},t('Ochiq budjet portali ↗','Портал «Открытый бюджет» ↗','Open Budget portal ↗')))];
  const total=P.reduce((a,p)=>a+(p.grant||0),0),years=P.map(p=>p.y);
  const list=[...P].sort((a,b)=>b.y-a.y||(b.grant||0)-(a.grant||0));
@@ -75,7 +75,20 @@ function simpleBudget(){
    h('div',null,h('strong',null,pick(BCAT[p.cat]||BCAT.other)),h('span',null,String(p.text||'').slice(0,140)+(String(p.text||'').length>140?'…':''))),
    h('span',{class:'om-budamt'},p.grant?money(p.grant):'—'),
    p.url?h('a',{href:p.url,rel:'noopener',class:'om-budlink','aria-label':t('Rasmiy sahifa','Официальная страница','Official page')},'↗'):''))),
-  h('p',{class:'om-meta'},t('Summa — tasdiqlangan ajratma, sarflangan mablag‘ emas. Manba: Ochiq budjet portali (openbudget.uz).','Сумма — утверждённое выделение, а не расходы. Источник: портал «Открытый бюджет».','Amounts are approved awards, not spending. Source: Open Budget portal (openbudget.uz).'))]}
+  h('p',{class:'om-meta'},t('Summa — tasdiqlangan ajratma, sarflangan mablag‘ emas. Manba: Ochiq budjet portali (openbudget.uz).','Сумма — утверждённое выделение, а не расходы. Источник: портал «Открытый бюджет».','Amounts are approved awards, not spending. Source: Open Budget portal (openbudget.uz).')),fb]}
+// Mahalla budjeti: this mahalla's own budget on Open Budget (balance, tax income and spending by year).
+function fundBlock(){
+ const ob=((BUD.link||{})[ID]||{}).ob,F=ob!=null&&(BUD.fund||{})[String(ob)];
+ const head=h('h3',{class:'om-fund-h'},t('Mahalla budjeti','Бюджет махалли','Mahalla budget'));
+ const why=h('p',{class:'om-psec-why'},t('Mahallaning o‘z budjeti: unga tushgan soliq tushumlari va ular nimaga sarflangani.','Собственный бюджет махалли: поступившие налоги и на что они потрачены.','The mahalla’s own budget: tax income received and what it was spent on.'));
+ if(!F)return h('div',{class:'om-fund'},head,why,h('p',{class:'om-meta'},ob==null?t('Bu mahalla Ochiq budjet ro‘yxati bilan hali moslashtirilmagan.','Эта махалля ещё не сопоставлена со списком «Открытого бюджета».','This mahalla is not yet matched to the Open Budget list.'):t('Ma’lumot Ochiq budjet portalidan yig‘ilmoqda va har hafta yangilanadi.','Данные собираются с портала «Открытый бюджет» и обновляются еженедельно.','Data is being collected from the Open Budget portal and is refreshed weekly.')));
+ const yrs=[...new Set([...Object.keys(F.income||{}),...Object.keys(F.spending||{})])].sort().reverse();
+ const tax=(F.income_type||{}).TAX,all=Object.values(F.income_type||{}).reduce((a,v)=>a+v,0);
+ return h('div',{class:'om-fund'},head,why,
+  h('div',{class:'om-budsum'},h('strong',null,F.balance==null?'—':money(F.balance)),h('span',null,t('joriy qoldiq','текущий остаток','current balance'))),
+  h('table',{class:'om-fund-t'},h('thead',null,h('tr',null,h('th',null,t('Yil','Год','Year')),h('th',null,t('Tushum','Поступления','Income')),h('th',null,t('Xarajat','Расходы','Spending')))),
+   h('tbody',null,yrs.map(y=>h('tr',null,h('td',null,y),h('td',null,F.income&&F.income[y]?money(F.income[y]):'—'),h('td',null,F.spending&&F.spending[y]?money(F.spending[y]):'—'))))),
+  h('p',{class:'om-meta'},(all&&tax!=null?t(`Tushumlarning ${num(100*tax/all,0)}% — soliq tushumlari. `,`${num(100*tax/all,0)}% поступлений — налоги. `,`${num(100*tax/all,0)}% of income is tax revenue. `):'')+t('Manba: Ochiq budjet portali, “Mahalla budjeti” bo‘limi. Yangilangan: ','Источник: портал «Открытый бюджет», раздел «Бюджет махалли». Обновлено: ','Source: Open Budget portal, “Mahalla budget”. Updated: ')+(F.retrieved||BUD.fund_updated||'—')))}
 // (former budget panel loader kept below for other pages)
 let budLoading=false;
 

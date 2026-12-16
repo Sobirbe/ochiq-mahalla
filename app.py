@@ -602,6 +602,11 @@ def living_page():
     # Environmental indicators left the mahalla site (Dec 2026); kept in the data for the district project.
     return redirect('/' + ('?' + request.query_string.decode() if request.query_string else ''), 301)
 
+@app.get('/ochiq-byudjet')
+def open_budget_page():
+    return insight_page('obudget', ('Ochiq byudjet · Ochiq Mahalla', 'Tashabbusli budjet: aholi tanlagan loyihalarga ajratilgan mablag‘lar — yillar, sohalar, hududlar, tumanlar va mahallalar bo‘yicha.'))
+
+
 @app.get('/investitsiya')
 def investment_page():
     return insight_page('investment', ('Investitsiya ustuvorliklari · Ochiq Mahalla', 'Aholi, xizmatlarga piyoda yetish va tashabbusli budjet ajratmalari.'))

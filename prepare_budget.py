@@ -27,6 +27,13 @@ VERIFIED = ("verified_name", "manually_verified", "located")  # crosswalk method
 PILOT = {"197": "1727265"}
 
 
+_fund_p = Path("research/openbudget/fund/mahalla_fund.json")
+_fund = json.loads(_fund_p.read_text()) if _fund_p.exists() else {}
+FUND = {q: {"balance": v.get("balance"), "income": v["income"]["by_year"], "income_type": v["income"]["by_type"],
+            "spending": v["spending"]["by_year"], "retrieved": v.get("retrieved", "")[:10]}
+        for q, v in _fund.get("quarters", {}).items()}
+FUND_UPDATED = (_fund.get("updated") or "")[:10]
+
 def num(x):
     if x in (None, ""):
         return None
@@ -114,8 +121,11 @@ def build(districts, winners, details, ex, mon, cw, polys, seasons, env, retriev
             if str(c["ob_district_id"]) in obs:
                 link[c["om_mahalla_ids"]] = {"ob": None, "title": None, "m": "none", "note": c["note"]}
         all_p = [r for v in mah.values() for r in v] + unassigned
+        # Mahalla budjeti (research/openbudget/mahalla_fund.py): totals for the mahallas linked above, by their Open Budget ID.
+        fund = {str(v["ob"]): FUND[str(v["ob"])] for v in link.values() if v.get("ob") is not None and str(v["ob"]) in FUND}
         (OUT / f"{code}.json").write_text(json.dumps({"code": code, "ob_districts": [int(o) for o in obs], "link": link, "projects": mah, "unassigned": unassigned,
-                                                     "envelope": {o: env.get(o, {}) for o in obs}}, ensure_ascii=False, separators=(",", ":")))
+                                                     "envelope": {o: env.get(o, {}) for o in obs}, "fund": fund,
+                                                     "fund_updated": FUND_UPDATED}, ensure_ascii=False, separators=(",", ":")))
         coverage[code] = {"seasons": [f"{s['year']}-{s['season']}" for s in seasons], "first": min(s["year"] for s in seasons), "last": max(s["year"] for s in seasons),
                           "retrieved": retrieved, "scope": scope, "winners": len(all_p), "matched": sum(len(v) for v in mah.values()),
                           "details": sum(1 for r in all_p if r["det"])}
@@ -209,6 +219,42 @@ def main():
         coverage = build({c: [o] for o, c in PILOT.items()}, projects, details, ex, mon, cw, polys, seasons, env, log["retrieved_at"][:10], "pilot")
     (OUT / "coverage.json").write_text(json.dumps({"districts": coverage, **meta}, ensure_ascii=False, separators=(",", ":")))
     print("budget:", {k: (v["winners"], v.get("matched")) for k, v in coverage.items()})
+    summary()
+
+
+def summary():
+    """National page (/ochiq-byudjet): totals by year, sector, region and district, plus mahalla-budget totals."""
+    meta = json.loads(Path("web/passport/meta.json").read_text())
+    years, cats, regions, dists = defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0]), defaultdict(lambda: [0, 0]), {}
+    fund_tax, fund_bal, fund_n = defaultdict(float), 0.0, 0
+    for f in sorted(OUT.glob("1*.json")):
+        d = json.loads(f.read_text())
+        code = d["code"]
+        info = meta["districts"].get(code) or meta["districts"].get(code.split("+")[0])
+        if not info:
+            continue
+        reg = info[1]
+        projects = [p for v in d["projects"].values() for p in v] + d.get("unassigned", [])
+        n, amount = len(projects), sum(p.get("grant") or 0 for p in projects)
+        mahallas = len([k for k, v in d["projects"].items() if v])
+        for p in projects:
+            years[p["y"]][0] += 1; years[p["y"]][1] += p.get("grant") or 0
+            cats[p.get("cat") or "other"][0] += 1; cats[p.get("cat") or "other"][1] += p.get("grant") or 0
+        regions[reg][0] += n; regions[reg][1] += amount
+        tax = 0.0
+        for q in d.get("fund", {}).values():
+            for y, v in (q.get("income") or {}).items():
+                fund_tax[y] += v
+            tax += sum((q.get("income") or {}).values())
+            fund_bal += q.get("balance") or 0; fund_n += 1
+        dists[code] = [info[0], reg, n, round(amount), mahallas, round(tax)]
+    out = {"years": {y: [v[0], round(v[1])] for y, v in sorted(years.items())},
+           "cats": {k: [v[0], round(v[1])] for k, v in sorted(cats.items(), key=lambda x: -x[1][1])},
+           "regions": {k: [v[0], round(v[1])] for k, v in regions.items()}, "districts": dists,
+           "fund": {"mahallas": fund_n, "balance": round(fund_bal), "income_by_year": {y: round(v) for y, v in sorted(fund_tax.items())},
+                    "updated": FUND_UPDATED}}
+    (OUT / "summary.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    print("budget summary:", sum(v[0] for v in years.values()), "projects,", len(dists), "districts,", fund_n, "mahalla budgets")
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ const SECTION={
  mahalla:'mahalla',passport:'mahalla',compare:'mahalla',home:'mahalla',
  schools:'mahalla',kids:'mahalla',living:'mahalla',care:'mahalla',healthmap:'mahalla',healthcheck:'mahalla',warning:'mahalla',
  atlas:'map',
- investment:'budget',
+ obudget:'budget',investment:'data',
  regions:'data',region:'data',districts:'data',district:'data',simulator:'data',shortlist:'data',project:'data',pilot:'data',
  quality:'data',guide:'data',features:'data',data:'data',method:'data',news:'data',about:'data'};
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
@@ -115,10 +115,8 @@ function render(opts){
   item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools'),
   item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids'),
   item(q('/tibbiyot'),t('Tibbiy xizmatlar','Медицинские услуги','Healthcare'),HEALTH.includes(page))]);
- const budget=dd('budget',t('Ochiq byudjet','Открытый бюджет','Open Budget'),[
-  item(q('/investitsiya',{view:'district',...(dcode?{district:dcode}:{}),...(mid?{m:mid}:{})}),t('Tashabbusli budjet: tumanlar bo‘yicha','Инициативный бюджет по районам','Participatory budget by district'),page==='investment'&&location.search.includes('view=district')),
-  item(q('/investitsiya'),t('Investitsiya ustuvorliklari','Приоритеты инвестиций','Investment priorities'),page==='investment'&&!location.search.includes('view=district')&&!location.search.includes('view=plan')),
-  item(q('/investitsiya',{view:'plan',...(dcode?{district:dcode}:{})}),t('Maktabga qatnov uchun budjet','Бюджет доступности школ','School access budget'),page==='investment'&&location.search.includes('view=plan'))]);
+ // Open Budget is one plain page; the investment analysis tools moved under Data → for partners.
+ const budget=el('a',{href:q('/ochiq-byudjet'),'aria-current':sec==='budget'?'page':null},t('Ochiq byudjet','Открытый бюджет','Open Budget'));
  const data=dd('data',t('Ma’lumotlar','Данные','Data'),[
   item(q('/yuklash'),t('Yuklab olish','Скачать','Downloads'),page==='data'),
   item(q('/metodologiya'),t('Metodologiya','Методология','Methodology'),page==='method'),
@@ -128,7 +126,8 @@ function render(opts){
   item(q('/haqida'),t('Loyiha haqida','О проекте','About'),page==='about'),
   el('hr'),
   item(q('/hudud'),t('Hudud va tuman statistikasi','Статистика регионов и районов','Region and district statistics'),['regions','region','districts','district'].includes(page)),
-  item(q('/hamkorlik'),t('Hamkorlar uchun','Для партнёров','For partners'),['pilot','project','shortlist','simulator'].includes(page))]);
+  item(q('/hamkorlik'),t('Hamkorlar uchun','Для партнёров','For partners'),['pilot','project','shortlist','simulator'].includes(page)),
+  item(q('/investitsiya'),t('Investitsiya tahlili (hamkorlar uchun)','Анализ инвестиций (для партнёров)','Investment analysis (for partners)'),page==='investment')]);
  const nav=document.getElementById('omNav');if(!nav)return;
  nav.setAttribute('aria-label',t('Asosiy bo‘limlar','Основные разделы','Main sections'));document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  nav.replaceChildren(mahalla,
@@ -140,7 +139,7 @@ function render(opts){
  const bb=(href,label,key)=>el('a',{href,'aria-current':sec===key?'page':null},label);
  document.body.append(el('nav',{class:'om-bottombar',id:'omBottombar','aria-label':t('Bo‘limlar','Разделы','Sections')},
   bb(q('/'),t('Mahalla','Махалля','Mahalla'),'mahalla'),bb(q('/xarita',mid?{m:mid}:null),t('Xarita','Карта','Map'),'map'),
-  bb(q('/investitsiya',{view:'district'}),t('Byudjet','Бюджет','Budget'),'budget'),bb(q('/yuklash'),t('Ma’lumot','Данные','Data'),'data')));
+  bb(q('/ochiq-byudjet'),t('Byudjet','Бюджет','Budget'),'budget'),bb(q('/yuklash'),t('Ma’lumot','Данные','Data'),'data')));
  healthTabs(page,q,t,mid);
  const tag=document.getElementById('omTagline');if(tag)tag.textContent=t('O‘zbekiston mahallalari atlasi','Атлас махаллей Узбекистана','Atlas of Uzbekistan’s mahallas');
  const sk=document.getElementById('omSkip');if(sk)sk.textContent=t('Asosiy qismga o‘tish','Перейти к содержанию','Skip to content');
