@@ -39,7 +39,8 @@ let selected=null,hover=null,classOf=null,breaks=[],shown=null,groupKey=null,pla
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
 
 // The layer panel opens with these; "All layers" shows every group.
-const CORE=['wp_pop','wp_density','edu_school_1km','kg_children','sentinel_vegetation_fraction','annual_hot_days_2025','district_unemployment','signals'];
+const CORE=['wp_pop','wp_density','edu_school_1km','kg_children'];
+const SHOWN=['demo','health','schools','kids','services','budget'];
 let showAll=false;
 const GROUPS=[['demo',['Aholi','Население','Population']],['health',['Tibbiyot muassasalari','Медучреждения','Health facilities']],['schools',['Maktablar','Школы','Schools']],['kids',['Bog‘chalar','Детские сады','Kindergartens']],['services',['Xizmatlar','Услуги','Services']],['climate',['Iqlim va suv','Климат и вода','Climate & water']],['env',['Harorat va o‘simlik','Температура и растительность','Heat & vegetation']],['hazard',['Xavf omillari','Факторы риска','Hazards']],['district',['Tuman iqtisodiyoti','Экономика района','District economy']],['future',['2035 ssenariylari','Сценарии 2035','2035 scenarios']],['warning',['Erta ogohlantirish','Раннее предупреждение','Early warning']]];
 const SERVICE=[['Maktab','Школа','School'],['Bog‘cha','Детский сад','Kindergarten'],['Tibbiy punkt','Медпункт','Healthcare'],['Shifoxona','Больница','Hospital'],['Avtobus bekati','Автобусная остановка','Bus stop']];
@@ -117,7 +118,8 @@ function buildLayers(){
  const cnt=V.flags.map(f=>{let c=0;for(let b=0;b<5;b++)if(f&(1<<b))c++;return c});
  L.push({id:'signals',group:'warning',label:['Ogohlantirish signallari soni','Число сигналов скрининга','Screening signals'],unit:'n',ramp:'orange',kind:'experimental',values:cnt,period:'2021–2025',source:'ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2',agg:'mean',fixedBreaks:[1,2,3,4]});
  M.signals.forEach((sg,b)=>L.push({id:'sig_'+sg.key,group:'warning',label:sg.label,unit:'%',ramp:'orange',kind:'experimental',values:V.flags.map(f=>f&(1<<b)?100:0),period:'2021–2025',source:sg.note||'',agg:'mean',fixedBreaks:[1,25,50,75],flag:b}));
- layers=L;
+ // Mahalla site shows population, social services and budget only (Dec 2026); other groups stay in the data for the district project.
+ layers=L.filter(l=>SHOWN.includes(l.group));
 }
 
 // ---------- aggregation & classification ----------

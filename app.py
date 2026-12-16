@@ -573,7 +573,8 @@ def health_map_page():
 
 @app.get('/ogohlantirish')
 def warning_page():
-    return insight_page('warning')
+    # Environmental indicators left the mahalla site (Dec 2026); kept in the data for the district project.
+    return redirect('/' + ('?' + request.query_string.decode() if request.query_string else ''), 301)
 
 @app.get('/taqqoslash')
 def compare_page():
@@ -598,7 +599,8 @@ def simulator_page():
 
 @app.get('/muhit')
 def living_page():
-    return insight_page('living', ('Yashash muhiti · Ochiq Mahalla', 'Mahallalarda yozgi issiqlik, o‘simlik qoplami va xizmatlarni solishtiring.'))
+    # Environmental indicators left the mahalla site (Dec 2026); kept in the data for the district project.
+    return redirect('/' + ('?' + request.query_string.decode() if request.query_string else ''), 301)
 
 @app.get('/investitsiya')
 def investment_page():

@@ -114,10 +114,13 @@ assert all(len(col) == 9471 for col in atlas_values['ind'] + atlas_values['wp'] 
 print('Passports, early-warning signals, real-data downloads, research rows and static assets passed.')
 
 # Side-by-side comparison and early-warning pages (the old compare.html address forwards).
-for path, page in (('/taqqoslash?lang=en&ids=52', b'data-page="compare"'), ('/ogohlantirish', b'data-page="warning"')):
+for path, page in (('/taqqoslash?lang=en&ids=52', b'data-page="compare"'),):
     response = client.get(path)
     assert response.status_code == 200 and page in response.data and b'insight.js' in response.data
 assert b'/taqqoslash' in client.get('/assets/compare.html').data
+# Environmental pages left the mahalla site (Dec 2026): old addresses forward to the home page.
+for path in ('/ogohlantirish', '/muhit'):
+    assert client.get(path).status_code == 301, path
 assert b'data-page="home"' in client.get('/').data
 # The retired directory page forwards old shared links to the passport, district or region they pointed at.
 old_link = client.get('/malumotlar?view=1&region=0&district=1703202&mahalla=306001&lang=en')
@@ -392,7 +395,6 @@ with patch.object(_weather_module, '_weather', side_effect=TimeoutError):
     assert client.get('/api/weather?lat=37.93&lon=67.69').status_code == 503
 print('Weather passed')
 
-assert b'data-page="living"' in client.get('/muhit').data
 living = client.get('/assets/atlas/living.json').get_json()
 assert len(living['rows']) == len({r[0] for r in living['rows']}) >= 9000
 for r in living['rows']:
