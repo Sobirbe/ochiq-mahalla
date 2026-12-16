@@ -114,9 +114,7 @@ function render(opts){
   el('hr'),
   item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools'),
   item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids'),
-  item(q('/tibbiyot'),t('Tibbiy xizmatlar','Медицинские услуги','Healthcare'),HEALTH.includes(page)),
-  item(q('/muhit'),t('Yashash muhiti','Среда проживания','Living environment'),page==='living'),
-  item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning')]);
+  item(q('/tibbiyot'),t('Tibbiy xizmatlar','Медицинские услуги','Healthcare'),HEALTH.includes(page))]);
  const budget=dd('budget',t('Ochiq byudjet','Открытый бюджет','Open Budget'),[
   item(q('/investitsiya',{view:'district',...(dcode?{district:dcode}:{}),...(mid?{m:mid}:{})}),t('Tashabbusli budjet: tumanlar bo‘yicha','Инициативный бюджет по районам','Participatory budget by district'),page==='investment'&&location.search.includes('view=district')),
   item(q('/investitsiya'),t('Investitsiya ustuvorliklari','Приоритеты инвестиций','Investment priorities'),page==='investment'&&!location.search.includes('view=district')&&!location.search.includes('view=plan')),
