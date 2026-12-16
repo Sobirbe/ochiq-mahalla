@@ -30,7 +30,7 @@ export async function report({h,t,num,lang,get,M,Q,focus,root,data,budget}){
  const workforce=h('section',{class:'lv-panel'});
  await staff.show(workforce,{h,t,num,get,CODE:code});
  const sheet=h('article',{id:'planning',translate:lang==='uz'?'no':null},h('style',null,`
- #planning{max-width:960px;margin:auto;overflow-wrap:anywhere}
+ #planning{max-width:none;margin:0;overflow-wrap:anywhere}
  #planning table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
  #planning th,#planning td{padding:9px 4px;text-align:right;border-bottom:1px solid #bad1ca}
  #planning th:first-child{text-align:left;width:44%}
