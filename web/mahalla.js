@@ -69,13 +69,20 @@ function simpleBudget(){
  if(!P.length)return [fb,h('p',null,t('Bu mahalla uchun g‘olib loyiha topilmadi. Bu mablag‘ ajratilmaganini anglatmasligi mumkin: loyiha boshqa nom bilan qayd etilgan bo‘lishi mumkin.','Победивших проектов для этой махалли не найдено. Возможно, проект записан под другим названием.','No winning projects found for this mahalla. A project may be recorded under another name.')),
   h('p',null,h('a',{href:'https://openbudget.uz',rel:'noopener'},t('Ochiq budjet portali ↗','Портал «Открытый бюджет» ↗','Open Budget portal ↗')))];
  const total=P.reduce((a,p)=>a+(p.grant||0),0),years=P.map(p=>p.y);
+ // Comparison with the other mahallas of the district (every mahalla linked to Open Budget; none awarded counts as 0).
+ const pool=Object.keys(BUD.link||{}).filter(k=>(BUD.link[k]||{}).ob!=null).map(k=>((BUD.projects||{})[k]||[]).reduce((a,p)=>a+(p.grant||0),0));
+ const cmp=compareLine(total,pool,t('ajratma bo‘yicha','по сумме выделений','by amount awarded'));
  const list=[...P].sort((a,b)=>b.y-a.y||(b.grant||0)-(a.grant||0));
- return [h('div',{class:'om-budsum'},h('strong',null,money(total)),h('span',null,t(`${P.length} ta g‘olib loyiha · ${Math.min(...years)}–${Math.max(...years)}`,`${P.length} проектов-победителей · ${Math.min(...years)}–${Math.max(...years)}`,`${P.length} winning projects · ${Math.min(...years)}–${Math.max(...years)}`))),
+ return [h('div',{class:'om-budsum'},h('strong',null,money(total)),h('span',null,t(`${P.length} ta g‘olib loyiha · ${Math.min(...years)}–${Math.max(...years)}`,`${P.length} проектов-победителей · ${Math.min(...years)}–${Math.max(...years)}`,`${P.length} winning projects · ${Math.min(...years)}–${Math.max(...years)}`))),cmp,
   h('ol',{class:'om-budlist'},list.map(p=>h('li',null,h('span',{class:'om-budyear'},p.y),
    h('div',null,h('strong',null,pick(BCAT[p.cat]||BCAT.other)),h('span',null,String(p.text||'').slice(0,140)+(String(p.text||'').length>140?'…':''))),
    h('span',{class:'om-budamt'},p.grant?money(p.grant):'—'),
    p.url?h('a',{href:p.url,rel:'noopener',class:'om-budlink','aria-label':t('Rasmiy sahifa','Официальная страница','Official page')},'↗'):''))),
   h('p',{class:'om-meta'},t('Summa — tasdiqlangan ajratma, sarflangan mablag‘ emas. Manba: Ochiq budjet portali (openbudget.uz).','Сумма — утверждённое выделение, а не расходы. Источник: портал «Открытый бюджет».','Amounts are approved awards, not spending. Source: Open Budget portal (openbudget.uz).')),fb]}
+// One line: rank among the district's mahallas and the district median, for comparison.
+function compareLine(v,pool,what){if(!pool.length||pool.length<3)return '';
+ const sorted=[...pool].sort((a,b)=>b-a),rank=sorted.findIndex(x=>x<=v)+1,med=sorted[Math.floor(sorted.length/2)];
+ return h('p',{class:'om-cmpline'},t(`Tumandagi ${pool.length} ta mahalla orasida ${what} ${rank}-o‘rin · tuman medianasi ${money(med)}`,`${rank}-е место среди ${pool.length} махаллей района ${what} · медиана района ${money(med)}`,`#${rank} of ${pool.length} mahallas in the district ${what} · district median ${money(med)}`))}
 // Mahalla budjeti: this mahalla's own budget on Open Budget (balance, tax income and spending by year).
 function fundBlock(){
  const ob=((BUD.link||{})[ID]||{}).ob,F=ob!=null&&(BUD.fund||{})[String(ob)];
@@ -86,6 +93,7 @@ function fundBlock(){
  const tax=(F.income_type||{}).TAX,all=Object.values(F.income_type||{}).reduce((a,v)=>a+v,0);
  return h('div',{class:'om-fund'},head,why,
   h('div',{class:'om-budsum'},h('strong',null,F.balance==null?'—':money(F.balance)),h('span',null,t('joriy qoldiq','текущий остаток','current balance'))),
+  compareLine(Object.values(F.income||{}).reduce((a,v)=>a+v,0),Object.values(BUD.fund||{}).map(q=>Object.values(q.income||{}).reduce((a,v)=>a+v,0)),t('jami tushum bo‘yicha','по сумме поступлений','by total income')),
   h('table',{class:'om-fund-t'},h('thead',null,h('tr',null,h('th',null,t('Yil','Год','Year')),h('th',null,t('Tushum','Поступления','Income')),h('th',null,t('Xarajat','Расходы','Spending')))),
    h('tbody',null,yrs.map(y=>h('tr',null,h('td',null,y),h('td',null,F.income&&F.income[y]?money(F.income[y]):'—'),h('td',null,F.spending&&F.spending[y]?money(F.spending[y]):'—'))))),
   h('p',{class:'om-meta'},(all&&tax!=null?t(`Tushumlarning ${num(100*tax/all,0)}% — soliq tushumlari. `,`${num(100*tax/all,0)}% поступлений — налоги. `,`${num(100*tax/all,0)}% of income is tax revenue. `):'')+t('Manba: Ochiq budjet portali, “Mahalla budjeti” bo‘limi. Yangilangan: ','Источник: портал «Открытый бюджет», раздел «Бюджет махалли». Обновлено: ','Source: Open Budget portal, “Mahalla budget”. Updated: ')+(F.retrieved||BUD.fund_updated||'—')))}
@@ -566,28 +574,9 @@ function citizenSection(section,link){
  if(section==='budget')return budgetSlot();
  return note('Bu hisob-kitob tumanning rasmiy aholi soniga asoslangan.','Оценка основана на официальной численности населения района.','This estimate uses the official district population.');
 }
-function comparisonButton(){
- return h('a',{class:'om-btn om-compare-entry',href:compareHref(ID)},t('Mahallalarni taqqoslash','Сравнить махалли','Compare mahallas'));
-}
 
-function renderCitizen(app,r,dname,reg){
- const q=new URLSearchParams({lang,view:'citizen'}), section=new URLSearchParams(location.search).get('section')||'';
- const link=(path,params={},hash='')=>path+'?'+new URLSearchParams({...Object.fromEntries(q),...params})+hash;
- const self=s=>link('/mahalla/'+ID,{section:s});
- const groups=[['schools','Maktablar','Школы','Schools'],['kids','Bog‘chalar','Детские сады','Kindergartens'],['services','Tibbiyot','Медицина','Healthcare'],['budget','Ochiq budjet','Открытый бюджет','Open Budget'],['demo','Aholi','Население','Population']];
- const selected=groups.find(x=>x[0]===section),p=POPY(OY);
- const cards=h('div',{class:'citizen-grid'},groups.map(([k,...labels])=>h('a',{class:'citizen-tile',href:self(k)},t(...labels),' →')),h('a',{class:'citizen-tile',href:link('/xarita',{m:ID})},t('Xarita','Карта','Map'),' →'));
- const pro=h('a',{class:'citizen-tile citizen-pro',href:'/mahalla/'+ID+'?lang='+lang+'&view=professional'+(['schools','kids','services','demo'].includes(section)?'#tab='+section:'')},t('Batafsil tahlil','Подробный анализ','Detailed analysis'));
- const opened=new Set([...app.querySelectorAll('details[open]')].map(el=>el.querySelector('summary')?.textContent));
- app.replaceChildren(h('div',{class:'citizen-profile'},
- h('a',{href:selected?link('/mahalla/'+ID):link('/citizen')},selected?t('← Bo‘limlar','← Разделы','← Sections'):t('← Boshqa mahallani tanlash','← Выбрать другую махаллю','← Choose another mahalla')),
- h('h1',null,r.name),h('p',{class:'citizen-location'},M.regions[reg]+' · '+dname),
- mergedNote()||'',row[14]!==0?h('p',{class:'om-note'},t('Chegara aniqlashtirilishi kerak.','Граница требует проверки.','Boundary requires review.')):'',
- selected?h('section',{class:'citizen-section'},h('h2',null,t(...selected.slice(1))),section==='demo'?h('p',{class:'citizen-pop'},OY+': '+(p==null?'—':num(p,0))+' · '+t('taxminiy aholi','оценка населения','estimated population')):null,citizenSection(section,link)):
- cards,
- selected?null:h('details',null,h('summary',null,t('Qo‘shimcha ma’lumot','Дополнительно','More information')),comparisonButton(),pro),h('a',{href:'/haqida?lang='+lang},t('Manbalar va loyiha haqida','Источники и о проекте','Sources and about'))));
- for(const el of app.querySelectorAll('details'))if(opened.has(el.querySelector('summary')?.textContent))el.open=true;
-}
+
+
 function render(){
  document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
  for(const b of document.querySelectorAll('.om-lang button'))b.setAttribute('aria-pressed',String(b.dataset.lang===lang));
@@ -596,7 +585,6 @@ function render(){
  const r=R(),[dname,reg]=district();
  document.title=r.name+' · '+dname+' · Ochiq Mahalla';
  const app=document.getElementById('app');
- if(new URLSearchParams(location.search).get('view')==='citizen'){renderCitizen(app,r,dname,reg);return;}
  const shareBtn=h('button',{type:'button',class:'om-btn om-btn-primary',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share'));
  const qr=h('img',{class:'om-qr',alt:t('Pasport QR-kodi','QR-код паспорта','Passport QR code'),src:'/qr?path='+encodeURIComponent('/mahalla/'+ID+'?lang='+lang),width:'96',height:'96'});
  const dl=(fmt,label)=>h('a',{class:'om-btn',href:'/download/'+fmt+'?'+new URLSearchParams({district:CODE,mahalla:ID,lang})},label);
@@ -605,7 +593,7 @@ function render(){
   h('section',{class:'om-hero'},h('div',null,
     backLink()||'',h('nav',{class:'om-crumbs','aria-label':t('Joylashuv','Расположение','Location')},h('a',{href:'/?lang='+lang},'O‘zbekiston'),' › ',h('a',{href:'/hudud/'+reg+'?lang='+lang},M.regions[reg]),' › ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},dname)),
     h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
-   h('div',{class:'om-actions'},shareBtn,comparisonButton(),h('a',{class:'om-btn',href:mapLink()},t('Xaritada','На карте','On the map')))),
+   h('div',{class:'om-actions'},shareBtn)),
   h('details',{class:'profile-tools'},h('summary',null,t('Fayllar, QR-kod va ma’lumotlar sifati','Файлы, QR-код и качество данных','Files, QR code and data quality')),
    h('div',{class:'om-actions'},dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),
     window.OMReport?h('button',{type:'button',class:'om-btn om-report-btn',onclick:e=>OMReport.open({place:r.name+', '+dname,id:ID,returnFocus:e.currentTarget})},t('Xato haqida xabar berish','Сообщить об ошибке','Report an error')):null,h('a',{href:'/sifat?lang='+lang+'&d='+encodeURIComponent(CODE)},t('Ma’lumotlar sifati','Качество данных','Data quality')),qr)),
@@ -663,7 +651,9 @@ function scrollSections(){
 function fill(body){if(body.dataset.filled)return;body.dataset.filled='1';refill(body.dataset.k)}
 function goSection(k,instant){const sec=document.getElementById('sec-'+k);if(!sec)return;
  for(const b of document.querySelectorAll('.om-psec-body')){fill(b);if(b.dataset.k===k)break}
- requestAnimationFrame(()=>sec.scrollIntoView({behavior:instant?'auto':'smooth',block:'start'}))}
+ requestAnimationFrame(()=>sec.scrollIntoView({behavior:instant?'auto':'smooth',block:'start'}));
+ // Sections above may still grow as their data arrives: settle on the target once more.
+ if(instant)for(const ms of [900,2000])setTimeout(()=>{if(Math.abs(sec.getBoundingClientRect().top)>80)sec.scrollIntoView({block:'start'})},ms)}
 let secObs=null,secSpy=null;
 function watchSections(){
  secObs?.disconnect();secSpy?.disconnect();

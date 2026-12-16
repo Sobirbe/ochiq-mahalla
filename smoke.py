@@ -14,6 +14,7 @@ from app import app
 from openpyxl import load_workbook
 
 client = app.test_client()
+app.config['KEEP_ALL_PAGES'] = True  # the retired pages' code is still checked; their addresses are checked at the end
 for path in ['/', '/assets/style.css', '/assets/directory.js', '/assets/passport.js', '/assets/passport/meta.json']:
     assert client.get(path).status_code == 200, path
 page = client.get('/').data
@@ -232,7 +233,7 @@ for html in ('web/insight.html', 'web/mahalla.html', 'web/atlas.html'):
 robots = client.get('/robots.txt').data.decode()
 assert 'Sitemap:' in robots and 'Disallow: /admin' in robots
 sm = client.get('/sitemap.xml').data.decode()
-assert sm.count('<loc>') >= 9471 + 205 and '/mahalla/52<' in sm
+assert sm.count('<loc>') >= 9471 + 2 and '/mahalla/52<' in sm
 assert 'noindex' not in client.get('/xarita').headers.get('X-Robots-Tag', '')
 assert client.get('/admin').headers.get('X-Robots-Tag') == 'noindex'
 q = client.get('/qr?path=/mahalla/52', headers={'Accept-Encoding': 'gzip'})
@@ -593,3 +594,14 @@ assert b'data-page="obudget"' in client.get('/ochiq-byudjet').data
 summ = json.loads(Path('web/atlas/budget/summary.json').read_text())
 assert sum(v[0] for v in summ['years'].values()) > 20000 and len(summ['districts']) >= 200
 print('Ochiq byudjet page checks passed')
+
+# Three pages on the live site (Dec 2026): home, passport, about; every other page forwards to the home page.
+app.config['KEEP_ALL_PAGES'] = False
+for path in ('/', '/haqida', '/mahalla/2722039', '/healthz', '/assets/atlas/locate.json'):
+    assert client.get(path).status_code == 200, path
+for path in ('/xarita', '/ochiq-byudjet', '/investitsiya', '/tuman/1727265', '/hudud', '/yuklash', '/metodologiya', '/mahalla'):
+    r = client.get(path + '?lang=ru')
+    assert r.status_code == 301 and r.headers['Location'].endswith('/?lang=ru'), path
+loc = json.loads(Path('web/atlas/locate.json').read_text())
+assert len(loc['parts']) >= 200 and sum(len(p[5]) for p in loc['parts']) == 9471
+print('Three-page site checks passed')

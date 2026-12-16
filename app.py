@@ -44,6 +44,24 @@ def versioned(name):
     return '?v=' + version if version else ''
 
 
+# Three pages only (Dec 2026): home, mahalla passport, about. Every other page moved to the district-level
+# project; its data stays in the repo, and its old addresses forward to the home page (language kept).
+RETIRED = ('/xarita', '/maktablar', '/bogchalar', '/tibbiyot', '/tibbiyot-xaritasi', '/tibbiyot-tekshiruv', '/ogohlantirish',
+           '/taqqoslash', '/imkoniyatlar', '/qollanma', '/loyiham', '/joy', '/muhit', '/ochiq-byudjet', '/investitsiya',
+           '/saralash', '/hamkorlik', '/hudud', '/tuman', '/metodologiya', '/sifat', '/yangiliklar', '/yuklash',
+           '/malumotlar', '/citizen', '/planning-qr')
+
+
+@app.before_request
+def retired_pages():
+    if app.config.get('KEEP_ALL_PAGES'):  # release checks still exercise the retired pages' code
+        return
+    path = request.path.rstrip('/') or '/'
+    if path == '/mahalla' or any(path == r or path.startswith(r + '/') for r in RETIRED):
+        lang = request.args.get('lang')
+        return redirect('/' + ('?lang=' + lang if lang in ('uz', 'uzc', 'ru', 'en', 'kaa') else ''), 301)
+
+
 @app.after_request
 def headers(response):
     response.headers.update({'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'})
@@ -665,9 +683,7 @@ def robots():
 @app.get('/sitemap.xml')
 def sitemap():
     root = request.url_root.rstrip('/')
-    paths = ['/', '/xarita', '/mahalla', '/tuman', '/maktablar', '/bogchalar', '/ogohlantirish', '/taqqoslash', '/metodologiya', '/yuklash', '/tibbiyot', '/joy', '/muhit', '/investitsiya', '/saralash', '/loyiham', '/hamkorlik', '/imkoniyatlar', '/qollanma', '/yangiliklar', '/haqida']
-    paths += ['/hudud'] + ['/hudud/' + k for k in passport_meta()['regions']]
-    paths += ['/tuman/' + code for code in passport_meta()['districts']]
+    paths = ['/', '/haqida']
     paths += ['/mahalla/' + mid for mid in passport_ids()]
     body = ''.join(f'<url><loc>{escape(root + p)}</loc></url>' for p in paths)
     return app.response_class('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + '</urlset>', mimetype='application/xml')
