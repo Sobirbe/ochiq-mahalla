@@ -43,6 +43,7 @@
  'Yo‘li qisqarishi mumkin':'Jolı qısqarıwı múmkin','Loyihalarni ko‘rish':'Joybarlardı kóriw','Tumandagi mahallalar bilan solishtirish':'Rayondaǵı máhálleler menen salıstırıw',
  'Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ':'Máhálle shegaraları ashıq derekler tiykarında dúzilgen. Olar rásmiy kadastr shegaraları emes. ',
  'Cheklovlar':'Sheklewler','Cheklovlar →':'Sheklewler →','Batafsil':'Tolıǵıraq',
+ 'Bu tadqiqot loyihasi. Mahalla raqamlari tumanlar bo‘yicha rasmiy ma’lumotlardan olingan baho bo‘lib, rasmiy mahalla statistikasi o‘rnini bosmaydi.':'Bul izertlew joybarı. Máhálle sanları rayonlar boyınsha rásmiy maǵlıwmatlardan alınǵan baha bolıp, rásmiy máhálle statistikasınıń ornın baspaydı.',
  'Bu tadqiqot loyihasi. Model va sun’iy yo‘ldosh asosidagi baholar mahallalar bo‘yicha rasmiy statistika o‘rnini bosmaydi.':'Bul izertlew joybarı. Model hám jasalma joldas tiykarındaǵı bahalar máhálleler boyınsha rásmiy statistikanıń ornın baspaydı.',
  'Masalan: Navbahor':'Mısalı: Órnek','o‘simlik qoplami aniqligi':'ósimlik qaplamınıń anıqlıǵı',
  'Ajratilgan budjet doirasida 7–13 yoshli nechta bolaning maktabga yo‘lini qisqartirish mumkin?':'Ajıratılǵan byudjet sheńberinde 7–13 jastaǵı neshe balanıń mektepke baratuǵın jolın qısqartıwǵa boladı?',

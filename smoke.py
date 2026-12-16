@@ -34,19 +34,27 @@ for code in meta['districts']:
         assert all((v is None) == (s != 0) for v, s in zip(values, states))
 assert total == 9471
 
-# Downloads on real data.
+# Downloads on real data. The site's downloads carry only what the site shows (site_scope.py), with headers in
+# the page language; ?scope=research keeps the full research export for the district-level project.
+import site_scope
 for fmt in ['csv', 'xlsx', 'geojson']:
-    r = client.get(f'/download/{fmt}?district=1726262')
+    r = client.get(f'/download/{fmt}?district=1726262&lang=en')
     assert r.status_code == 200 and 'attachment' in r.headers['Content-Disposition'], fmt
     if fmt == 'csv':
         rows = list(csv.reader(io.StringIO(r.data.decode('utf-8-sig'))))
-        assert len(rows) > 10 and rows[0][:2] == ['mahalla_id', 'mahalla']
+        assert len(rows) > 10 and rows[0][:2] == ['Mahalla ID', 'Mahalla'] and len(rows[0]) == len(site_scope.COLUMNS)
+        assert not any(w in ','.join(rows[0]).lower() for w in ('signal', 'dust', 'vegetation', 'temperature', 'unemployment', 'ghsl'))
     elif fmt == 'xlsx':
         book = load_workbook(io.BytesIO(r.data), read_only=True)
-        assert book.sheetnames == ['passports', 'indicators']
+        assert book.sheetnames == ['mahallalar', 'notes']
     else:
         features = json.loads(r.data)['features']
         assert features and all('ghsl_population_2025__status' in f['properties'] for f in features)
+uz = list(csv.reader(io.StringIO(client.get('/download/csv?district=1726262').data.decode('utf-8-sig'))))[0]
+assert uz[1] == 'Mahalla' and any('böyiça' in x or 'ğolib' in x for x in uz), uz  # 2026 Latin alphabet
+research = list(csv.reader(io.StringIO(client.get('/download/csv?district=1726262&scope=research').data.decode('utf-8-sig'))))
+assert research[0][:2] == ['mahalla_id', 'mahalla'] and 'signal_compound' in research[0]
+assert load_workbook(io.BytesIO(client.get('/download/xlsx?district=1726262&scope=research').data), read_only=True).sheetnames == ['passports', 'indicators']
 pdf = client.get('/download/pdf?district=1718236&mahalla=52').data
 assert pdf.startswith(b'%PDF-') and b'%%EOF' in pdf
 assert client.get('/download/csv?district=nowhere').status_code == 400

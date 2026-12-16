@@ -154,3 +154,11 @@ function render(opts){
 }
 window.OMNav={render};
 })();
+
+// One footer for every page (Dec 2026 review): research note, data release, sources, about.
+window.OMFooter=function(h,t,lang,version){
+ return h('div',{class:'om-foot-compact'},
+  h('p',null,t('Bu tadqiqot loyihasi. Mahalla raqamlari tumanlar bo‘yicha rasmiy ma’lumotlardan olingan baho bo‘lib, rasmiy mahalla statistikasi o‘rnini bosmaydi.','Исследовательский проект. Цифры по махаллям — оценки на основе официальных данных районов; они не заменяют официальную статистику махаллей.','Research project. Mahalla figures are estimates derived from official district data; they do not substitute for official mahalla statistics.')),
+  h('p',null,h('span',null,t('Ma’lumotlar versiyasi','Выпуск данных','Data release')+' '+String(version||'').split('·').pop().trim()),' · ',
+   h('span',null,t('Manbalar: ','Источники: ','Sources: ')+'SIAT, '+t('BMT WPP 2024','WPP 2024 ООН','UN WPP 2024')+', Giga (UNICEF–ITU), OpenStreetMap, '+t('Ochiq budjet portali','портал «Открытый бюджет»','Open Budget portal')+', pdlpad/SOATO'),' · ',
+   h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'))))};

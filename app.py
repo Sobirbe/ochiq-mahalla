@@ -361,6 +361,22 @@ def passport_rows(code, mahalla=None):
             rows.append(row)
     return header, rows
 
+def site_rows(code, mahalla=None, lang='uz'):
+    """Header (in the page language) and rows of what the site shows: population, children, schools, budget."""
+    import site_scope, uzscript
+    meta = passport_meta()
+    codes = list(meta['districts']) if code == 'all' else [code]
+    conv = (lambda x: uzscript.convert(x, lang)) if lang in ('uz', 'uzc') else (lambda x: x)
+    rows = []
+    for c in codes:
+        district, region = meta['districts'][c][:2]
+        for mid, row in passport_district(c)['mahallas'].items():
+            if mahalla and mid != mahalla:
+                continue
+            rows.append([int(mid), conv(row[0]), conv(district), conv(meta['regions'][region])] + site_scope.values(mid, row, c))
+    return site_scope.header(lang), rows
+
+
 @app.get('/download/dataset/<name>.csv')
 def dataset_csv(name):
     import datasets
@@ -410,7 +426,9 @@ def export(fmt):
         abort(400)
     if code == 'all' and fmt not in ('csv', 'xlsx'):
         abort(400)
-    header, rows = passport_rows(code, mahalla)
+    lang = request.args.get('lang', 'uz')
+    research = request.args.get('scope') == 'research'  # the full research export, for the district-level project
+    header, rows = passport_rows(code, mahalla) if research or fmt == 'geojson' else site_rows(code, mahalla, lang)
     if not rows:
         abort(404)
     stem = 'ochiq-mahalla-passports-' + ('uzbekistan' if code == 'all' else code.replace('+', '_') + ('-' + mahalla if mahalla else ''))
@@ -421,16 +439,24 @@ def export(fmt):
         out.write(s.getvalue().encode('utf-8-sig'))
     elif fmt == 'xlsx':
         book = Workbook(write_only=True)
-        sheet = book.create_sheet('passports')
+        sheet = book.create_sheet('passports' if research else 'mahallalar')
         for row in [header, *rows]:
             sheet.append(row)
-        notes = book.create_sheet('indicators')
-        notes.append(['indicator', 'label_en', 'unit', 'period', 'evidence', 'scope', 'rule', 'limitations', 'source', 'sha256'])
-        for ind in meta['indicators']:
-            notes.append([ind['key'], ind['label'][2], ind['unit'], ind['period'], ind['evidence'], ind['scope'], ind['rule'], ind['limitations'], ind['archive'] + ' / ' + ind['member'], ind['sha256']])
-        notes.append([])
-        notes.append(['Research project (' + meta['version'] + '). Modelled and satellite-derived estimates, not official mahalla statistics. Empty value = missing or not eligible; never zero.'])
-        notes.append(['Population columns: 2015-2026 = official SIAT district population (dataset 246, 1 January) allocated to mahallas, which add up to the district total; 2027-2035 = projection following the UN World Population Prospects 2024 medium-variant national path, districts continuing their official 2023-2026 share trend. SIAT publishes no mahalla population. Method: population.py and research/projections/README.md.'])
+        if research:
+            notes = book.create_sheet('indicators')
+            notes.append(['indicator', 'label_en', 'unit', 'period', 'evidence', 'scope', 'rule', 'limitations', 'source', 'sha256'])
+            for ind in meta['indicators']:
+                notes.append([ind['key'], ind['label'][2], ind['unit'], ind['period'], ind['evidence'], ind['scope'], ind['rule'], ind['limitations'], ind['archive'] + ' / ' + ind['member'], ind['sha256']])
+            notes.append([])
+            notes.append(['Research project (' + meta['version'] + '). Modelled and satellite-derived estimates, not official mahalla statistics. Empty value = missing or not eligible; never zero.'])
+            notes.append(['Population columns: 2015-2026 = official SIAT district population (dataset 246, 1 January) allocated to mahallas, which add up to the district total; 2027-2035 = projection following the UN World Population Prospects 2024 medium-variant national path, districts continuing their official 2023-2026 share trend. SIAT publishes no mahalla population. Method: population.py and research/projections/README.md.'])
+        else:
+            import site_scope
+            notes = book.create_sheet('izoh' if site_scope.LANG_INDEX.get(lang, 0) == 0 else 'notes')
+            for r in site_scope.notes(lang):
+                notes.append(r)
+            notes.append([])
+            notes.append([site_scope.FOOTNOTE[site_scope.LANG_INDEX.get(lang, 0)] + ' · ' + meta['version'].split('·')[-1].strip()])
         book.save(out)
     elif fmt == 'geojson':
         boundaries = json.loads(Path('web/boundaries', code.replace('+', '_') + '.json').read_text())
@@ -536,7 +562,7 @@ PAGE_META = {
     'healthcheck': ('Birlamchi tibbiyot muassasalarini tekshirish · Ochiq Mahalla',
                     'Tuman bo‘yicha xaritadagi oilaviy poliklinikalar, oilaviy shifokor punktlari va QVPlar, tekshirilishi kerak bo‘lgan yozuvlar va rasmiy son bilan solishtirish.'),
     'home': ('Ochiq Mahalla — O‘zbekiston mahallalari bo‘yicha ochiq ma’lumotlar platformasi',
-             'Har bir mahalla bo‘yicha aholi, iqlim, atrof-muhit, tabiiy xavflar va ijtimoiy xizmatlar ko‘rsatkichlari — manbasi va hisoblash usuli bilan.'),
+             'Har bir mahalla bo‘yicha aholi, maktablar, bog‘chalar, tibbiyot muassasalari va tashabbusli budjet loyihalari — manbasi va hisoblash usuli bilan.'),
     'kids': ('Maktabgacha ta’lim: o‘rinlar yetishmovchiligi · Ochiq Mahalla',
              'Navbatda 1,7 mln bola, qamrab olish 73,5% (maqsad — 78%): hududlar va mahallalar kesimida maktabgacha ta’limga ehtiyoj.'),
     'warning': ('Erta ogohlantirish · Ochiq Mahalla', 'Bir nechta ekologik muammo bir joyda to‘plangan mahallalar — joyida tekshirish uchun.'),
@@ -549,8 +575,30 @@ PAGE_META = {
 }
 
 
+# Search and link-preview text in Russian and English for the pages that remain (Dec 2026: three pages).
+PAGE_META_I18N = {
+    'home': {'ru': ('Ochiq Mahalla — открытые данные о махаллях Узбекистана',
+                    'Население, школы, детские сады, медучреждения и проекты инициативного бюджета по каждой махалле — с источниками и методом расчёта.'),
+             'en': ('Ochiq Mahalla — open data on Uzbekistan’s mahallas',
+                    'Population, schools, kindergartens, health facilities and participatory-budget projects for every mahalla, with sources and methods.')},
+    'about': {'ru': ('О проекте и цитирование · Ochiq Mahalla', 'Ochiq Mahalla: цель, автор, порядок цитирования, выпуски данных, лицензия и сотрудничество.'),
+              'en': ('About and citation · Ochiq Mahalla', 'Ochiq Mahalla: purpose, author, how to cite, data releases, licence and partnership.')},
+}
+
+
+def localise_meta(title, description, page=None):
+    """Title and description in the page language: Russian/English where written, Uzbek in the 2026 Latin alphabet or Cyrillic."""
+    lang = page_lang()
+    if page in PAGE_META_I18N and lang in PAGE_META_I18N[page]:
+        return PAGE_META_I18N[page][lang]
+    if lang in ('uz', 'uzc'):
+        import uzscript
+        return uzscript.convert(title, lang), uzscript.convert(description, lang)
+    return title, description
+
+
 def insight_page(page, meta=None, district=''):
-    title, description = (escape(x) for x in (meta or PAGE_META.get(page, ('Ochiq Mahalla', ''))))
+    title, description = (escape(x) for x in localise_meta(*(meta or PAGE_META.get(page, ('Ochiq Mahalla', ''))), page=page))
     head = f'<title>{title}</title>' + preview_tags(title, description)
     if page in ('care','simulator') or (page == 'investment' and request.args.get('report') == '1'):
         head += ('<link rel="stylesheet" href="/assets/leaflet/leaflet.css">'
@@ -674,6 +722,36 @@ def district_page(code):
                                      f'{row[0]} ({region}): aholi, tug‘ilish, migratsiya, ish haqi, ishsizlik, korxonalar, shifokorlar va suv ta’minoti — '
                                      'SIAT rasmiy ma’lumotlari, 2010–2026, hudud va respublika bilan solishtirilgan.'), code)
 
+NOT_FOUND = {
+    'uz': ('Sahifa topilmadi', 'Bunday manzil yo‘q yoki mahalla identifikatori noto‘g‘ri.', 'Bosh sahifaga qaytish'),
+    'uzc': ('Саҳифа топилмади', 'Бундай манзил йўқ ёки маҳалла идентификатори нотўғри.', 'Бош саҳифага қайтиш'),
+    'kaa': ('Bet tabılmadı', 'Bunday mánzil joq yamasa máhálle identifikatorı qáte.', 'Bas betke qaytıw'),
+    'ru': ('Страница не найдена', 'Такого адреса нет или неверный идентификатор махалли.', 'На главную'),
+    'en': ('Page not found', 'This address does not exist, or the mahalla ID is wrong.', 'Back to the home page'),
+}
+
+
+@app.errorhandler(404)
+def not_found(_error):
+    """A plain page in the visitor's language instead of the server's default English one."""
+    if request.path.startswith(('/api/', '/download/', '/assets/')):
+        return app.response_class('Not found', status=404, mimetype='text/plain')
+    lang = page_lang()
+    title, text, back = NOT_FOUND[lang]
+    if lang == 'uz':
+        import uzscript
+        title, text, back = (uzscript.convert(x, 'uz') for x in (title, text, back))
+    home = '/' + ('' if lang == 'uz' else '?lang=' + lang)
+    html = (f'<!doctype html><html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<meta name="robots" content="noindex"><title>{escape(title)} · Ochiq Mahalla</title>'
+            '<link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/theme.css"></head>'
+            '<body><header class="om-top" style="border-top:5px solid #B22222;padding:18px 32px;border-bottom:1px solid #ddd">'
+            f'<a href="{home}" style="font:700 24px \'Source Serif 4\',Georgia,serif;color:#1C2526;text-decoration:none">Ochiq Mahalla</a></header>'
+            f'<main style="padding:48px 32px;max-width:none"><h1 style="font:700 40px \'Source Serif 4\',Georgia,serif;margin:0 0 12px">{escape(title)}</h1>'
+            f'<p style="font-size:18px;margin:0 0 24px">{escape(text)}</p><p><a class="om-btn" href="{home}">{escape(back)}</a></p></main></body></html>')
+    return app.response_class(html, status=404, mimetype='text/html')
+
+
 @app.get('/robots.txt')
 def robots():
     root = request.url_root.rstrip('/')
@@ -729,17 +807,20 @@ def mahalla_page(identifier):
     cname, cdist, creg = uz_cyr(name), uz_cyr(district), uz_cyr(region)
     if lang == 'ru':
         title = f'Махалля «{cname}», {cdist} — паспорт · Ochiq Mahalla'
-        lead = f'Махалля «{cname}» ({cdist}, {creg})' + (f': население около {pop_s} чел. (2026)' if pop_s else '') + (f', площадь {area} км²' if area else '') + '. Расстояние до школ, детских садов и медучреждений, климат и риски — в сравнении с районом и страной.'
+        lead = f'Махалля «{cname}» ({cdist}, {creg})' + (f': население около {pop_s} чел. (2026)' if pop_s else '') + (f', площадь {area} км²' if area else '') + '. Школы, детские сады, медучреждения и инициативный бюджет — в сравнении с районом и страной.'
     elif lang == 'en':
         title = f'{name} mahalla, {district} — profile · Ochiq Mahalla'
-        lead = f'{name} mahalla ({district}, {region})' + (f': population about {pop_s} (2026)' if pop_s else '') + (f', area {area} km²' if area else '') + '. Distance to schools, kindergartens and clinics, climate and hazards, compared with the district and the country.'
+        lead = f'{name} mahalla ({district}, {region})' + (f': population about {pop_s} (2026)' if pop_s else '') + (f', area {area} km²' if area else '') + '. Schools, kindergartens, health facilities and participatory-budget projects, compared with the district and the country.'
     else:
         title = f'{name} mahallasi, {district} — pasport · Ochiq Mahalla'
-        lead = f'{name} mahallasi ({district}, {region})' + (f': aholisi taxminan {pop_s} kishi (2026)' if pop_s else '') + (f', maydoni {area} km²' if area else '') + '. Maktab, bog‘cha va tibbiyot muassasalarigacha masofa, iqlim va xavflar — tuman va respublika bilan solishtirilgan.'
+        lead = f'{name} mahallasi ({district}, {region})' + (f': aholisi taxminan {pop_s} kishi (2026)' if pop_s else '') + (f', maydoni {area} km²' if area else '') + '. Maktablar, bog‘chalar, tibbiyot muassasalari va tashabbusli budjet loyihalari — tuman va respublika bilan solishtirilgan.'
         if lang == 'uzc':
             title, lead = uz_cyr(title), uz_cyr(lead)
         elif cname != name:
             lead = lead.replace(f'{name} mahallasi (', f'{name} ({cname}) mahallasi (', 1)
+        if lang == 'uz':  # 2026 Latin alphabet, as the page itself shows
+            import uzscript
+            title, lead = uzscript.convert(title, 'uz'), uzscript.convert(lead, 'uz')
     root = request.url_root.rstrip('/')
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'Place', 'name': name, 'alternateName': cname,
                      'url': root + '/mahalla/' + identifier, 'description': lead,

@@ -530,6 +530,7 @@ h2{border-top:1px solid var(--ink);padding-top:10px}
 .om-secstrip a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #BDBDBD;border-radius:2px;font-size:14.5px;font-weight:600;color:var(--ink);text-decoration:none;background:#fff}
 .om-secstrip a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
 .om-psec{scroll-margin-top:72px;padding-top:6px}
+.om-psec:last-of-type{min-height:calc(100vh - 160px)}
 .om-psec-head{font-size:clamp(24px,2.4vw,32px);margin:18px 0 12px}
 .om-psec-head::before{content:'';display:block;width:40px;height:4px;background:var(--accent);margin-bottom:10px}
 .om-psec-body{display:flex;flex-direction:column;gap:14px;min-height:60px}

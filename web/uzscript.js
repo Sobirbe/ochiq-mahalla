@@ -36,6 +36,8 @@ function cyrWord(w){
  s=s.replace(/[a-z]/g,c=>LAT[c]||c);
  return caps?s.toUpperCase():cap(s,up);
 }
+// Personal names written as in the passport and in citations (the 2026 alphabet would turn Sh into Ş).
+const LATIN_NAMES=new Set(['Shukurov','Shukurova']);
 const WORD=/[A-Za-zʻ‘'`’ʼ]+(?:-[A-Za-zʻ‘'`’ʼ]+)*/g;
 function convert(text,mode){
  if(mode==='kaa'&&window.KAA)return KAA.display(text);
@@ -45,6 +47,7 @@ function convert(text,mode){
   if(keep(tok.replace(/^[(“"«]+|[)”"».,;:!?]+$/g,'')))return tok;
   return tok.replace(WORD,w=>{
    if(keep(w)||allUpper(w)&&!UZ_ACR.has(w)&&!/[‘ʻ'`]/.test(w))return w;   // international acronyms (GHSL, QR) stay Latin
+   if(mode==='uz'&&LATIN_NAMES.has(w))return w;   // personal names keep their passport spelling
    return mode==='uz'?newLatin(w):w.split('-').map(cyrWord).join('-');
   });
  });

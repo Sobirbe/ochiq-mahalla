@@ -15,7 +15,7 @@ COPY --from=assets /build/node_modules/leaflet/dist/ web/leaflet/
 # SheetJS (Apache-2.0) reads partners' Excel files in the browser on /loyiham; loaded only on that page.
 COPY --from=assets /build/node_modules/xlsx/dist/xlsx.full.min.js web/vendor/xlsx.full.min.js
 COPY --from=assets /build/fonts/ web/fonts/
-COPY app.py stats.py pdf_passport.py pdf_district.py pdf_region.py datasets.py uzscript.py prepare_boundaries.py ./
+COPY app.py stats.py site_scope.py pdf_passport.py pdf_district.py pdf_region.py datasets.py uzscript.py prepare_boundaries.py ./
 RUN python prepare_boundaries.py
 COPY prepare_lite.py .
 RUN python prepare_lite.py

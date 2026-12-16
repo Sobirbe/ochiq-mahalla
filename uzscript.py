@@ -15,6 +15,7 @@ CYR_WORDS = {'yanvar': 'январь', 'fevral': 'февраль', 'iyun': 'ию
              'stansiyalar': 'станциялар', 'reanaliz': 'реанализ', 'ekspert': 'эксперт', 'element': 'элемент', 'kilometr': 'километр',
              'metr': 'метр', 'santimetr': 'сантиметр', 'dollar': 'доллар', 'internet': 'интернет', 'onlayn': 'онлайн', 'modul': 'модуль',
              'modullar': 'модуллар', 'signal': 'сигнал', 'signallar': 'сигналлар'}
+LATIN_NAMES = {'Shukurov', 'Shukurova'}
 LAT = dict(zip('abdefghijklmnopqrstuvxyzcw', 'абдефгҳижклмнопқрстувхйзсв'))
 WORD = re.compile(r"[A-Za-zʻ‘'`’ʼ]+(?:-[A-Za-zʻ‘'`’ʼ]+)*")
 
@@ -67,6 +68,8 @@ def convert(text, mode):
         def word(mw):
             w = mw.group(0)
             if _keep(w) or (_all_upper(w) and w not in UZ_ACR and not re.search("[‘ʻ'`]", w)):
+                return w
+            if mode == 'uz' and w in LATIN_NAMES:  # personal names keep their passport spelling
                 return w
             return new_latin(w) if mode == 'uz' else '-'.join(cyr_word(p) for p in w.split('-'))
         return WORD.sub(word, tok)
