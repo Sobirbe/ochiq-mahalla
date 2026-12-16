@@ -70,6 +70,15 @@ function healthTabs(page,q,t,mid){
   tab(q('/tibbiyot',{tab:'check'}),t('Muassasalarni tekshirish','Проверка учреждений','Facility check'),page==='healthcheck'),
   tab(q('/xarita',{health:'all',...(mid?{m:mid}:{})}),t('Xaritada ko‘rish ↗','На карте ↗','View on the map ↗'),false)))
 }
+// Pages that moved to the district project: links to them are taken out of what remains.
+const RETIRED=/^\/(xarita|maktablar|bog‘chalar|bogchalar|tibbiyot|ogohlantirish|taqqoslash|imkoniyatlar|qollanma|loyiham|joy|muhit|ochiq-byudjet|investitsiya|saralash|hamkorlik|hudud|tuman|metodologiya|sifat|yangiliklar|yuklash|malumotlar|citizen|mahalla\/?$)(\/|$|\?|#)/;
+function prune(root){for(const a of root.querySelectorAll?root.querySelectorAll('a[href]'):[]){let u;try{u=new URL(a.getAttribute('href'),location.origin)}catch{continue}
+ if(u.origin!==location.origin||!RETIRED.test(u.pathname))continue;
+ const txt=a.textContent.trim();if(/[→↗]$/.test(txt)||!txt||a.classList.contains('om-btn')){const p=a.parentElement;a.remove();if(p&&!p.textContent.replace(/[\s·|,]/g,'')&&!p.querySelector('img,svg,input,select,button'))p.remove()}
+ else a.replaceWith(document.createTextNode(a.textContent))}}
+let pruning=false;
+function pruneLinks(){prune(document.body);if(pruning)return;pruning=true;
+ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){if(n.matches?.('a[href]')){const w=document.createElement('div');prune(n.parentElement||w)}else prune(n)}}).observe(document.body,{childList:true,subtree:true})}
 let wired=false;
 function wire(){if(wired)return;wired=true;
  document.addEventListener('click',e=>{if(!e.target.closest('.om-dd'))closeAll()});
@@ -130,16 +139,12 @@ function render(opts){
   item(q('/investitsiya'),t('Investitsiya tahlili (hamkorlar uchun)','Анализ инвестиций (для партнёров)','Investment analysis (for partners)'),page==='investment')]);
  const nav=document.getElementById('omNav');if(!nav)return;
  nav.setAttribute('aria-label',t('Asosiy bo‘limlar','Основные разделы','Main sections'));document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
- nav.replaceChildren(mahalla,
-  // The map is the main tool: one click, no dropdown (layers are chosen on the map itself).
-  el('a',{href:q('/xarita',mid?{m:mid}:null),'aria-current':sec==='map'?'page':null},t('Xarita','Карта','Map')),
-  budget,data);
- // Phone: the same four sections as a bottom bar.
+ // Three pages (Dec 2026): home with the passport behind it, and the about page.
+ nav.replaceChildren(
+  el('a',{href:q('/'),'aria-current':['home','passport','mahalla'].includes(page)?'page':null},t('Mahalla','Махалля','Mahalla')),
+  el('a',{href:q('/haqida'),'aria-current':page==='about'?'page':null},t('Loyiha haqida','О проекте','About')));
  document.getElementById('omBottombar')?.remove();
- const bb=(href,label,key)=>el('a',{href,'aria-current':sec===key?'page':null},label);
- document.body.append(el('nav',{class:'om-bottombar',id:'omBottombar','aria-label':t('Bo‘limlar','Разделы','Sections')},
-  bb(q('/'),t('Mahalla','Махалля','Mahalla'),'mahalla'),bb(q('/xarita',mid?{m:mid}:null),t('Xarita','Карта','Map'),'map'),
-  bb(q('/ochiq-byudjet'),t('Byudjet','Бюджет','Budget'),'budget'),bb(q('/yuklash'),t('Ma’lumot','Данные','Data'),'data')));
+ pruneLinks();
  healthTabs(page,q,t,mid);
  const tag=document.getElementById('omTagline');if(tag)tag.textContent=t('O‘zbekiston mahallalari atlasi','Атлас махаллей Узбекистана','Atlas of Uzbekistan’s mahallas');
  const sk=document.getElementById('omSkip');if(sk)sk.textContent=t('Asosiy qismga o‘tish','Перейти к содержанию','Skip to content');

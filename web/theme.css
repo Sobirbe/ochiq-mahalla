@@ -507,7 +507,6 @@ h2{border-top:1px solid var(--ink);padding-top:10px}
  .om-bottombar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:1200;background:#fff;border-top:1px solid var(--line);padding:0 4px calc(6px + env(safe-area-inset-bottom))}
  .om-bottombar a{display:flex;align-items:center;justify-content:center;min-height:52px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;border-top:3px solid transparent}
  .om-bottombar a[aria-current=page]{color:var(--ink);border-top-color:var(--accent)}
- body{padding-bottom:64px}
 }
 /* Home, editorial: white, ink headline, a red kicker rule, black button; the map is a plain figure. */
 .om-insight .om-home-hero{background:#fff;border-radius:0;border-top:1px solid var(--ink);margin:8px 0 18px}
@@ -572,3 +571,4 @@ h2{border-top:1px solid var(--ink);padding-top:10px}
 .om-fund-t th,.om-fund-t td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}
 .om-fund-t th:first-child,.om-fund-t td:first-child{text-align:left}
 .om-fund-t th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.om-cmpline{margin:0;font-size:15px;color:#333;border-left:3px solid var(--accent);padding-left:10px}
