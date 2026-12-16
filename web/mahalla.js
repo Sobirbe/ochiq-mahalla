@@ -100,7 +100,7 @@ async function load(){
  if(!ID){M=await get('/assets/passport/meta.json');renderChooser();return}
  [M,D]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/passport/d/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json')]);
  row=D.mahallas[ID];
- get('/assets/boundaries/lo/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{FC=fc;geometry=fc.features.find(f=>String(f.properties.id)===ID);boundaryFailed=!geometry;drawMap();drawBigMap();if(tab==='schools'||tab==='services'||tab==='kids')render()}).catch(()=>{if(!geometry){boundaryFailed=true;if(['schools','kids','services'].includes(tab))render()}});
+ get('/assets/boundaries/lo/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{FC=fc;geometry=fc.features.find(f=>String(f.properties.id)===ID);boundaryFailed=!geometry;drawMap();drawBigMap();['schools','services','kids'].forEach(refill)}).catch(()=>{if(!geometry){boundaryFailed=true;if(['schools','kids','services'].includes(tab))render()}});
  get('/assets/atlas/overlaps.json').then(o=>{OVERLAP=o[ID]||[];if(OVERLAP.length)render()}).catch(()=>{});
  get('/assets/atlas/official_flags.json').then(o=>{if(o.ogir_districts.includes(CODE)){OGIR=true;render()}}).catch(()=>{});
  get('/assets/atlas/mergers.json').then(o=>{MG=o;if(o.ids[ID])MERGED={row:o.ids[ID],sources:o.sources};render()}).catch(()=>{});
@@ -199,7 +199,7 @@ function tradeCard(){const slot=h('div');
  if(window.OMTrade)go();else{const s=document.createElement('script');s.src='/assets/trade.js';s.onload=go;s.onerror=()=>slot.remove();document.head.append(s)}
  return slot}
 function airCard(){
- if(!AIR){loadAir().then(()=>{if(tab==='hazard')render()});
+ if(!AIR){loadAir().then(()=>refill('hazard'));
   return h('article',{class:'om-card'},h('p',{class:'om-loading'},'…'))}
  const rec=AIRM&&AIRM[ID];if(AIR.error||!rec)return null;
  const v=rec[0],yrs=AIR.years,last=v[v.length-1],d=AIR.districts[CODE.split('+')[0]]||AIR.districts[CODE],y1=yrs[yrs.length-1];
@@ -253,7 +253,7 @@ function healthCard(){const e=row[13];if(!e)return null;const [w2,w5,mean,routed
 // straight-line distance from the mahalla centre, inside or outside the boundary, with name, address and a map link.
 let HC=null,hcLoading=false;
 function nearClinics(){
- if(!HC){if(!hcLoading){hcLoading=true;get('/assets/atlas/health_check.json').then(d=>{HC=d;if(tab==='services')render()}).catch(()=>{HC={error:true};if(tab==='services')render()})}return h('p',{class:'om-loading'},'…')}
+ if(!HC){if(!hcLoading){hcLoading=true;get('/assets/atlas/health_check.json').then(d=>{HC=d;refill('services')}).catch(()=>{HC={error:true};refill('services')})}return h('p',{class:'om-loading'},'…')}
  if(HC.error||!geometry)return null;
  const c=centre(geometry.geometry);if(!c)return null;const k=Object.fromEntries(HC.cols.map((x,i)=>[x,i]));
  const near=HC.rows.filter(r=>['family','clinic','doctors'].includes(r[k.group])).map(r=>({r,d:kmDist(c,[r[k.lon],r[k.lat]])})).sort((a,b)=>a.d-b.d).slice(0,3);
@@ -269,7 +269,7 @@ function nearClinics(){
 let SCH=null,schLoading=false,schoolMap=null;
 const SCH_TYPE=[['umumiy o‘rta','общеобразовательная','general secondary'],['ixtisoslashtirilgan','специализированная','specialised'],['maktab-internat','школа-интернат','boarding']];
 function loadSchools(){if(schLoading)return;schLoading=true;
- get('/assets/atlas/schools.json').then(s=>{SCH=s;if(tab==='schools')render()}).catch(()=>{SCH={error:true};if(tab==='schools')render()})}
+ get('/assets/atlas/schools.json').then(s=>{SCH=s;refill('schools')}).catch(()=>{SCH={error:true};refill('schools')})}
 function rings(g){return !g?[]:g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[]}
 function inRing(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const [xi,yi]=r[i],[xj,yj]=r[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
 function inPoly(x,y,g){return rings(g).some(p=>inRing(x,y,p[0])&&!p.slice(1).some(hh=>inRing(x,y,hh)))}
@@ -642,11 +642,10 @@ function render(){
   mergedNote()||'',identityNote()||'',
   h('h2',{class:'om-detail-head'},t('Batafsil ko‘rsatkichlar','Подробные показатели','Detailed indicators')),
 
-  comparisonDetails(),themeNav(),
-  h('div',{class:'om-body om-profile-body'},h('div',{class:'om-content'},tabContent())),
+  comparisonDetails(),scrollSections(),
   h('h2',{class:'om-detail-head'},t('Boshqa mahallani tanlang','Выбрать другую махаллю','Choose another mahalla')),navigator());
  document.getElementById('omFoot').replaceChildren(h('div',{class:'om-foot-compact'},h('span',null,t('Ma’lumotlar','Данные','Data')+' · '+M.version.split('·').pop().trim()),h('details',{class:'om-foot-sources'},h('summary',null,t('Manbalar','Источники','Sources')),h('p',null,'GHSL, WorldPop, ERA5-Land, CHIRPS, MODIS, Landsat, Sentinel-2, TerraClimate, CMIP6, MERRA-2, SIAT, OpenStreetMap, SOATO (CC BY 4.0).'),h('a',{href:'/haqida?lang='+lang},t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation')))));
- miniMap=null;bigMap=null;drawBigMap();if(tab==='schools')setTimeout(drawSchoolMap,0);
+ miniMap=null;bigMap=null;drawBigMap();watchSections();
 }
 // Kindergarten tab: official SIAT children aged 3-5 allocated to the mahalla, regional coverage,
 // Stage 8 walking access (experimental) and the nearest kindergartens mapped in OpenStreetMap.
@@ -655,7 +654,7 @@ function loadKids(){if(kidsLoading)return;kidsLoading=true;
  Promise.all([fetch('/assets/atlas/kids.json').then(r=>r.json()),fetch('/assets/atlas/names.json').then(r=>r.json()),fetch('/assets/preschools.b64').then(r=>r.text())]).then(async([k,names,b64])=>{
   const bytes=Uint8Array.from(atob(b64.trim()),c=>c.charCodeAt(0));
   const pts=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
-  const idx=names.findIndex(n=>n[0]===ID);KIDS={k,row:idx>=0?k.rows[idx]:null,pts};if(tab==='kids')render()}).catch(()=>{KIDS={error:true};if(tab==='kids')render()})}
+  const idx=names.findIndex(n=>n[0]===ID);KIDS={k,row:idx>=0?k.rows[idx]:null,pts};refill('kids')}).catch(()=>{KIDS={error:true};refill('kids')})}
 function kidsTab(){
  if(!KIDS){loadKids();return [h('p',{class:'om-loading'},'…')]}
  if(KIDS.error||!KIDS.row)return [h('p',{class:'om-note'},t('Maktabgacha ta’lim ma’lumotlarini yuklab bo‘lmadi.','Не удалось загрузить данные о дошкольном образовании.','Pre-school data could not be loaded.'))];
@@ -674,6 +673,33 @@ function kidsTab(){
    h('p',{class:'om-meta'},t('OpenStreetMap: 2 223 ta bog‘cha, mamlakatda esa ~37 ming — ro‘yxat to‘liq emas.','OpenStreetMap: 2 223 сада из ~37 тыс. — список неполный.','OpenStreetMap: 2,223 of ~37,000 kindergartens — the list is incomplete.'))),
   h('p',null,h('a',{href:'/bogchalar?lang='+lang+'&m='+ID},t('Bog‘chalar sahifasi →','Страница «Детские сады» →','Kindergartens page →')),' · ',h('a',{href:'/xarita?lang='+lang+'&layer=kg_children&m='+ID},t('Xaritada ko‘rish →','Показать на карте →','Show on map →')))];
 }
+
+// One scrollable passport (Dec 2026 restructure): every topic is a section on the same page, a pinned strip
+// jumps between them, and each section is filled only when it comes near the screen, so the page stays light.
+function contentFor(k){const prev=tab;tab=k;try{return tabContent()}finally{tab=prev}}
+function refill(k){const body=document.querySelector('.om-psec-body[data-k="'+k+'"][data-filled]');if(!body)return;
+ body.replaceChildren(...[].concat(contentFor(k)).filter(c=>c!=null&&c!==false&&c!==''));if(k==='schools')setTimeout(drawSchoolMap,0)}
+function scrollSections(){
+ const lab=Object.fromEntries(TABS);
+ const strip=h('nav',{class:'om-secstrip','aria-label':t('Pasport bo‘limlari','Разделы паспорта','Passport sections')},
+  TABS.map(([k])=>h('a',{href:'#tab='+k,'data-k':k,onclick:e=>{e.preventDefault();history.replaceState(null,'','#tab='+k);goSection(k)}},pick(lab[k]))));
+ const secs=TABS.map(([k])=>h('section',{class:'om-psec',id:'sec-'+k,'aria-labelledby':'sech-'+k},
+  h('h2',{id:'sech-'+k,class:'om-psec-head'},pick(lab[k])),
+  h('div',{class:'om-psec-body','data-k':k},h('p',{class:'om-loading'},'…'))));
+ return h('div',{class:'om-psecs'},strip,...secs)}
+function fill(body){if(body.dataset.filled)return;body.dataset.filled='1';refill(body.dataset.k)}
+function goSection(k){const sec=document.getElementById('sec-'+k);if(!sec)return;fill(sec.querySelector('.om-psec-body'));sec.scrollIntoView({behavior:'smooth',block:'start'})}
+let secObs=null,secSpy=null;
+function watchSections(){
+ secObs?.disconnect();secSpy?.disconnect();
+ const bodies=[...document.querySelectorAll('.om-psec-body')];if(!bodies.length)return;
+ if(!('IntersectionObserver' in window)){bodies.forEach(fill);return}
+ secObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){fill(e.target);secObs.unobserve(e.target)}},{rootMargin:'600px 0px'});
+ bodies.forEach(b=>secObs.observe(b));
+ secSpy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const k=e.target.id.slice(4);
+  for(const a of document.querySelectorAll('.om-secstrip a')){const on=a.dataset.k===k;a.toggleAttribute('aria-current',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})}}},{rootMargin:'-45% 0px -50% 0px'});
+ document.querySelectorAll('.om-psec').forEach(x=>secSpy.observe(x));
+ const k=(location.hash.match(/tab=(\w+)/)||[])[1];if(k&&k!=='demo')setTimeout(()=>goSection(k),50)}
 let miniMap=null;
 function drawMap(){
  const el=document.getElementById('omMiniMap');if(!el||!geometry||!window.L)return;
@@ -685,7 +711,7 @@ function drawMap(){
  miniMap.fitBounds((ul||layer).getBounds(),{padding:[16,16]});
 }
 for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);if(M)(ID?render:renderChooser)()});
-window.addEventListener('hashchange',()=>{const k=(location.hash.match(/tab=(\w+)/)||[])[1];if(k&&k!==tab){tab=k;render()}});
+window.addEventListener('hashchange',()=>{const k=(location.hash.match(/tab=(\w+)/)||[])[1];if(k)goSection(k)});
 if(!TABS.some(([k])=>k===tab))tab='demo';
 load().catch(()=>{document.getElementById('app').replaceChildren(h('p',null,t('Ma’lumotlarni yuklab bo‘lmadi.','Не удалось загрузить данные.','The data could not be loaded.')))});
 })();
