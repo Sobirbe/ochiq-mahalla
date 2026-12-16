@@ -477,3 +477,50 @@ body{--bg:#f4f6f4;--plate:#fff;--ink:#172e32;--line:#d4dedb;--rule:#c4d1cf}
 /* Tablet widths: keep the header on one row (wordmark, menu, language) with the larger type. */
 @media(min-width:761px) and (max-width:1100px){.om-top .om-brand small{display:none}.om-top .om-nav{gap:0}.om-top .om-nav>a,.om-top .om-nav>.om-dd>summary{padding:8px 7px;font-size:15px}.om-language>summary span:not(.om-flag){display:none}}
 @media(min-width:761px) and (max-width:880px){.om-top .om-nav{flex-wrap:nowrap}.om-top .om-nav>a,.om-top .om-nav>.om-dd>summary{padding:8px 4px;font-size:14px}.om-top .om-brand span{font-size:18px}}
+
+/* ---------- editorial look (Dec 2026 restructure) ----------
+   White page, black ink, one red accent for section labels and the active item, thin rules instead of
+   rounded cards. Inspired by newspaper design; no third-party logo, fonts or trade dress. */
+:root{--ink:#121212;--muted:#595959;--line:#D6D6D6;--rule:#D6D6D6;--bg:#FFFFFF;--plate:#FFFFFF;--brand:#121212;
+ --accent:#B3261E;--accent-ink:#8C1D17;--accent-tint:#F7E4E2;--lime:#F2F2F2}
+body{background:#fff}
+::selection{background:#F3CFCB}
+.om-top{border-top:5px solid var(--accent);border-bottom:1px solid var(--line);background:#fff}
+.om-brand,.om-brand:hover{color:var(--ink)}
+.om-brand span{font-size:23px;letter-spacing:-.01em}
+#omTagline{text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;color:var(--muted)}
+.om-card,.om-kpi,.om-qr,.om-notice,.om-btn,.om-lang,.om-badge,.om-tabs a,input,select,textarea{border-radius:2px!important}
+.om-card,.om-kpi{background:#fff;border:0;border-top:2px solid var(--ink);padding-left:2px;padding-right:2px}
+.om-kpi:hover{border-top-color:var(--accent)}
+.om-grid,.om-kpis{column-gap:24px}
+.om-btn{background:#fff;border-color:#BDBDBD}.om-btn:hover{background:#F2F2F2}
+.om-btn-primary{background:var(--ink);border-color:var(--ink);color:#fff}.om-btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.om-notice{background:#fff;border:0;border-left:3px solid var(--accent);color:var(--ink)}
+.om-kicker,.om-crumbs{text-transform:uppercase;letter-spacing:.08em;font-size:12.5px;font-weight:700;color:var(--accent)}
+.om-crumbs a{color:var(--accent);text-decoration:none}
+.om-hero h1{letter-spacing:-.015em}
+h2{border-top:1px solid var(--ink);padding-top:10px}
+.om-card h2,.om-card h3,.om-hero h2{border-top:0;padding-top:0}
+/* Phone: the four sections as a bottom bar (nav.js adds it); top menu stays for the full list. */
+.om-bottombar{display:none}
+@media(max-width:760px){
+ .om-bottombar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:1200;background:#fff;border-top:1px solid var(--line);padding:0 4px calc(6px + env(safe-area-inset-bottom))}
+ .om-bottombar a{display:flex;align-items:center;justify-content:center;min-height:52px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;border-top:3px solid transparent}
+ .om-bottombar a[aria-current=page]{color:var(--ink);border-top-color:var(--accent)}
+ body{padding-bottom:64px}
+}
+/* Home, editorial: white, ink headline, a red kicker rule, black button; the map is a plain figure. */
+.om-insight .om-home-hero{background:#fff;border-radius:0;border-top:1px solid var(--ink);margin:8px 0 18px}
+.om-home-hero .om-home-copy{padding:clamp(18px,2.5vw,36px) clamp(0px,2vw,28px) clamp(18px,2.5vw,36px) 0}
+.om-home-copy #homeQ{color:var(--ink);letter-spacing:-.02em}
+.om-home-copy #homeQ::before{content:'';display:block;width:56px;height:5px;background:var(--accent);margin-bottom:18px}
+.om-home-copy .om-lead{color:#333}
+.om-home-copy .om-home-label{color:var(--ink)}
+.om-home-copy .om-home-hint,.om-home-copy .om-home-geo span{color:var(--muted)}
+.om-home-copy input{border:1px solid var(--ink)}
+.om-home-geo .om-btn{background:#fff;border:1px solid var(--ink);color:var(--ink);border-radius:2px}
+.om-home-geo .om-btn:hover{background:var(--ink);color:#fff}
+.om-home-copy :focus-visible:not(#homeMatches *){outline-color:var(--accent)!important}
+#homeMatches a:is(:hover,:focus),#homeMatches button:hover{background:#F2F2F2}
+.om-home-hero .om-home-figure{border:0;border-left:1px solid var(--line);border-radius:0;background:#fff}
+@media(max-width:760px){.om-home-hero .om-home-figure{border-left:0;border-top:1px solid var(--line)}.om-home-hero .om-home-copy{padding:18px 0}}

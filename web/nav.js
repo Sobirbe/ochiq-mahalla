@@ -5,10 +5,11 @@ if(!Element.prototype.__omRC){const rc=Element.prototype.replaceChildren;Element
 // Shared navigation for area, map, topic and planning pages.
 (function(){
 const SECTION={
- mahalla:'mahalla',passport:'mahalla',
+ mahalla:'mahalla',passport:'mahalla',compare:'mahalla',home:'mahalla',
+ schools:'mahalla',kids:'mahalla',living:'mahalla',care:'mahalla',healthmap:'mahalla',healthcheck:'mahalla',warning:'mahalla',
  atlas:'map',
- regions:'areas',region:'areas',districts:'areas',district:'areas',
- schools:'topics',kids:'topics',simulator:'planning',living:'topics',investment:'planning',shortlist:'planning',project:'planning',care:'topics',healthmap:'topics',healthcheck:'topics',warning:'topics',compare:'mahalla',
+ investment:'budget',
+ regions:'data',region:'data',districts:'data',district:'data',simulator:'data',shortlist:'data',project:'data',pilot:'data',
  quality:'data',guide:'data',features:'data',data:'data',method:'data',news:'data',about:'data'};
 function el(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==='class')n.className=v;else if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)n.append(c.nodeType?c:String(c));return n}
 function trayIds(extra){let ids=[];try{ids=(JSON.parse(localStorage.getItem('om-compare'))||[]).filter(x=>/^\d+$/.test(x))}catch{}if(extra&&!ids.includes(String(extra)))ids=[...ids.slice(-3),String(extra)];return ids}
@@ -104,44 +105,44 @@ function render(opts){
   return d
  };
  const ids=trayIds(mid);
- const topics=dd('topics',t('Mavzular','Темы','Topics'),[
-  item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools',t('Piyoda borish masofasi, 7–13 yosh','Пешая доступность, 7–13 лет','Walking access, ages 7–13')),
-  item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids',t('Navbat, qamrab olish va ehtiyoj','Очередь, охват и спрос','Waiting lists, coverage, demand')),
-  item(q('/tibbiyot'),t('Tibbiy xizmatlar','Медицинские услуги','Healthcare'),HEALTH.includes(page),t('Qidiruv, qamrov, rasmiy son va tekshiruv','Поиск, охват, официальные данные и проверка','Search, coverage, official counts and checks')),
-  item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning',t('Ekologik ogohlantirish signallari','Сигналы экологической нагрузки','Environmental pressure signals')),
+ // Four sections (Dec 2026 restructure): Mahalla, Xarita, Ochiq byudjet, Ma'lumotlar.
+ // Topic pages stay reachable under Mahalla until they become tabs of the passport.
+ const mahalla=dd('mahalla',t('Mahalla','Махалля','Mahalla'),[
+  mid&&item(q('/mahalla/'+mid),t('Mahalla pasporti','Паспорт махалли','Mahalla profile'),page==='passport'),
+  item(q('/mahalla'),t('Mahallani qidirish','Поиск махалли','Find a mahalla'),page==='mahalla'),
+  item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare'),
   el('hr'),
-  item(q('/muhit'),t('Yashash muhiti','Среда проживания','Living environment'),page==='living',t('Issiqlik, o‘simliklar va xizmatlar','Жара, растительность и услуги','Heat, vegetation and services')),
- ]);
- const planning=dd('planning',t('Investitsiya','Инвестиции','Investment'),[
-  item(q('/investitsiya',{view:'district',...(dcode?{district:dcode}:{}),...(mid?{m:mid}:{})}),t('Tuman investitsiya xaritasi','Инвестиционная карта района','District investment dashboard'),page==='investment'&&location.search.includes('view=district')),
-  item(q('/investitsiya',{view:'plan',...(dcode?{district:dcode}:{})}),t('Maktabga qatnov uchun budjet','Бюджет доступности школ','School access budget'),page==='investment'&&location.search.includes('view=plan')),
-  item(q('/investitsiya'),t('Investitsiya ustuvorliklari','Приоритеты инвестиций','Investment priorities'),page==='investment'&&!location.search.includes('view=district')&&!location.search.includes('view=plan'),t('Aholi, xizmatlar va ajratmalar','Население, услуги и бюджет','Population, services and awards')),
-  item(q('/joy'),t('Yangi obyekt joyi','Выбор места','Compare sites'),page==='simulator',t('Maktab yoki klinika','Школа или клиника','School or clinic')),
-  item(q('/loyiham'),t('Loyihamni xaritaga tushirish','Мой проект на карте','Map my project'),page==='project',t('Ro‘yxatingizni yuklang: qamrov va bo‘shliqlar','Загрузите список: охват и пробелы','Upload your sites: coverage and gaps')),
-  item(q('/saralash'),t('Dala tekshiruvi uchun mahallalarni saralash','Отбор махаллей для выезда','Shortlist for field visits'),page==='shortlist',t('Maktabga piyoda masofa bo‘yicha nomzodlar','Кандидаты по доступности школ','Candidates by school access')),
- ]);
+  item(q('/maktablar'),t('Maktablar','Школы','Schools'),page==='schools'),
+  item(q('/bogchalar',mid?{m:mid}:null),t('Bog‘chalar','Детские сады','Kindergartens'),page==='kids'),
+  item(q('/tibbiyot'),t('Tibbiy xizmatlar','Медицинские услуги','Healthcare'),HEALTH.includes(page)),
+  item(q('/muhit'),t('Yashash muhiti','Среда проживания','Living environment'),page==='living'),
+  item(q('/ogohlantirish'),t('Erta ogohlantirish','Раннее предупреждение','Early warning'),page==='warning')]);
+ const budget=dd('budget',t('Ochiq byudjet','Открытый бюджет','Open Budget'),[
+  item(q('/investitsiya',{view:'district',...(dcode?{district:dcode}:{}),...(mid?{m:mid}:{})}),t('Tashabbusli budjet: tumanlar bo‘yicha','Инициативный бюджет по районам','Participatory budget by district'),page==='investment'&&location.search.includes('view=district')),
+  item(q('/investitsiya'),t('Investitsiya ustuvorliklari','Приоритеты инвестиций','Investment priorities'),page==='investment'&&!location.search.includes('view=district')&&!location.search.includes('view=plan')),
+  item(q('/investitsiya',{view:'plan',...(dcode?{district:dcode}:{})}),t('Maktabga qatnov uchun budjet','Бюджет доступности школ','School access budget'),page==='investment'&&location.search.includes('view=plan'))]);
  const data=dd('data',t('Ma’lumotlar','Данные','Data'),[
-  item(q('/sifat'),t('Ma’lumotlar sifati','Качество данных','Data quality'),page==='quality',t('Chegaralar, aholi va budjet','Границы, население и бюджет','Boundaries, population and budget')),
-  item(q('/imkoniyatlar'),t('Bu saytda nimalarni ko‘rish mumkin?','Что можно посмотреть на сайте?','What can you see on this site?'),page==='features',t('Imkoniyatlar va barcha ko‘rsatkichlar ro‘yxati','Возможности и список всех показателей','What you can do, and every indicator')),
-  item(q('/qollanma'),t('Qo‘llanma: saytdan qanday foydalanish','Руководство: как пользоваться сайтом','Guide: how to use the site'),page==='guide',t('Atamalar va raqamlarni tushunish','Термины и как читать цифры','Terms and how to read the numbers')),
-  item(q('/yuklash'),t('Yuklab olish','Скачать','Downloads'),page==='data',t('CSV, Excel, GeoJSON · CC BY 4.0','CSV, Excel, GeoJSON · CC BY 4.0','CSV, Excel, GeoJSON · CC BY 4.0')),
-  item(q('/metodologiya'),t('Metodologiya','Методология','Methodology'),page==='method',t('Ko‘rsatkichlar, manbalar, cheklovlar','Показатели, источники, ограничения','Indicators, sources, limitations')),
+  item(q('/yuklash'),t('Yuklab olish','Скачать','Downloads'),page==='data'),
+  item(q('/metodologiya'),t('Metodologiya','Методология','Methodology'),page==='method'),
+  item(q('/sifat'),t('Ma’lumotlar sifati','Качество данных','Data quality'),page==='quality'),
+  item(q('/qollanma'),t('Saytdan foydalanish','Как пользоваться сайтом','How to use the site'),page==='guide'||page==='features'),
   item(q('/yangiliklar'),t('Yangiliklar','Что нового','What’s new'),page==='news'),
-  item(q('/haqida'),t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation'),page==='about')]);
+  item(q('/haqida'),t('Loyiha haqida','О проекте','About'),page==='about'),
+  el('hr'),
+  item(q('/hudud'),t('Hudud va tuman statistikasi','Статистика регионов и районов','Region and district statistics'),['regions','region','districts','district'].includes(page)),
+  item(q('/hamkorlik'),t('Hamkorlar uchun','Для партнёров','For partners'),['pilot','project','shortlist','simulator'].includes(page))]);
  const nav=document.getElementById('omNav');if(!nav)return;
  nav.setAttribute('aria-label',t('Asosiy bo‘limlar','Основные разделы','Main sections'));document.documentElement.lang=lang==='kaa'?'kaa-Latn':lang==='uzc'?'uz-Cyrl':lang==='uz'?'uz-Latn':lang;
- nav.replaceChildren(
-  dd('mahalla',t('Mahalla','Махалля','Mahalla'),[
-   mid&&item(q('/mahalla/'+mid),t('Mahalla pasporti','Паспорт махалли','Mahalla profile'),page==='passport'),
-   item(q('/mahalla'),t('Mahallani qidirish','Поиск махалли','Find a mahalla'),page==='mahalla'),
-  item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare',t('To‘rttagacha mahallani yonma-yon solishtirish','До четырёх махаллей рядом','Up to four side by side'))]),
+ nav.replaceChildren(mahalla,
   // The map is the main tool: one click, no dropdown (layers are chosen on the map itself).
   el('a',{href:q('/xarita',mid?{m:mid}:null),'aria-current':sec==='map'?'page':null},t('Xarita','Карта','Map')),
-  dd('areas',t('Hududlar','Регионы','Regions'),[
-   dcode&&item(q('/tuman/'+dcode),t('Tuman profili','Профиль района','District profile'),page==='district'),
-   item(q('/hudud'),t('Barcha hududlar','Все регионы','All regions'),page==='regions'),
-   item(q('/tuman'),t('Tuman va shaharlar','Районы и города','Districts and cities'),page==='districts')]),
-  topics,planning,data);
+  budget,data);
+ // Phone: the same four sections as a bottom bar.
+ document.getElementById('omBottombar')?.remove();
+ const bb=(href,label,key)=>el('a',{href,'aria-current':sec===key?'page':null},label);
+ document.body.append(el('nav',{class:'om-bottombar',id:'omBottombar','aria-label':t('Bo‘limlar','Разделы','Sections')},
+  bb(q('/'),t('Mahalla','Махалля','Mahalla'),'mahalla'),bb(q('/xarita',mid?{m:mid}:null),t('Xarita','Карта','Map'),'map'),
+  bb(q('/investitsiya',{view:'district'}),t('Byudjet','Бюджет','Budget'),'budget'),bb(q('/yuklash'),t('Ma’lumot','Данные','Data'),'data')));
  healthTabs(page,q,t,mid);
  const tag=document.getElementById('omTagline');if(tag)tag.textContent=t('O‘zbekiston mahallalari atlasi','Атлас махаллей Узбекистана','Atlas of Uzbekistan’s mahallas');
  const sk=document.getElementById('omSkip');if(sk)sk.textContent=t('Asosiy qismga o‘tish','Перейти к содержанию','Skip to content');
