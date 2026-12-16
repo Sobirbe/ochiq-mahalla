@@ -262,7 +262,8 @@ def home():
 
 @app.get('/citizen')
 def citizen_home():
-    return app.response_class(Path('web/citizen.html').read_text(), mimetype='text/html')
+    # Merged into the home page (Dec 2026 restructure); old links keep working.
+    return redirect('/' + ('?' + request.query_string.decode() if request.query_string else ''), 301)
 
 
 @app.get('/malumotlar')

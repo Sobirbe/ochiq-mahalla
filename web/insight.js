@@ -414,9 +414,7 @@ function renderHome(){
     h('div',{class:'om-home-geo'},h('button',{type:'button',class:'om-btn',onclick:e=>homeLocate(e.currentTarget)},t('Joylashuvim bo‘yicha topish','Найти по моему местоположению','Find by my location')),
      h('span',{id:'homeGeoStatus',role:'status','aria-live':'polite'},t('Mahallangiz nomini bilmasangiz. Joylashuv faqat brauzeringizda ishlatiladi.','Если не знаете название махалли. Местоположение используется только в браузере.','If you don’t know your mahalla’s name. Your location is used only in your browser.'))),
     h('p',{id:'homeSearchHint',class:'om-home-hint'},t('Aniqroq natija uchun tuman nomini ham yozing.','Для точного поиска добавьте название района.','Add the district name to narrow your search.'))),
-   h('details',{class:'home-lists'},
-    h('summary',{id:'homeBrowse'},t('Hudud bo‘yicha tanlash','Выбрать по региону','Browse by region')),
-    h('div',{class:'om-find-cascade',role:'group','aria-labelledby':'homeBrowse'},rSel,dSel,mSel))),
+   ),
   h('figure',{class:'om-home-figure'},
    h('a',{class:'om-home-map',href:'/xarita?lang='+lang+'&layer=wp_density'},
     h('img',{src:'/assets/atlas/hero.svg',alt:t('O‘zbekiston mahallalari aholi zichligi bo‘yicha. Xaritani ochish','Махалли Узбекистана по плотности населения. Открыть карту','Uzbekistan’s mahallas by population density. Open the map'),width:'1000',height:'651'})),
@@ -444,7 +442,8 @@ function renderHome(){
   ['/tibbiyot',t('Yaqinda klinika bormi?','Где рядом клиника?','Where is the nearest clinic?')],
   ['/muhit',t('Yozda qayer issiqroq?','Где жарче летом?','Where is it hotter in summer?')],
   ['/investitsiya',t('Qayerga mablag‘ kerak?','Куда направить средства?','Where could funding help?')]];
- app.replaceChildren(hero,h('nav',{class:'lv-tasks'},tasks.map(([url,label],i)=>h('a',{href:url+'?lang='+lang},icon(i),label,h('span',null,'→')))),h('a',{class:'home-tools',href:'/imkoniyatlar?lang='+lang},t('Sayt imkoniyatlari','Возможности сайта','Site guide')+' →'),awards,h('details',{class:'om-research'},h('summary',null,t('Barcha vositalar','Все инструменты','Explore all tools')),purposeSection()),h('details',{class:'om-research'},h('summary',null,t('Havo sifati','Качество воздуха','Air quality')),airSection()),boundaryNotice(),
+ // Home offers two ways in: the mahalla's name or the visitor's location (Dec 2026 restructure).
+ app.replaceChildren(hero,boundaryNotice(),
   h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
    h('a',{href:'/metodologiya?lang='+lang+'#limits'},t('Cheklovlar →','Ограничения →','Limitations →'))));
 }
