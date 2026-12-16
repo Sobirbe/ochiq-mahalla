@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pull-requests: write
 concurrency:
   group: openbudget-publish
   cancel-in-progress: false
@@ -35,7 +36,9 @@ jobs:
             om-approved python research/openbudget/validate_release.py /inputs /app/web | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Run the entire candidate build including release tests
         run: docker build -t om-candidate .
-      - name: Publish verified data only if main has not advanced
+      - name: Open a pull request with the verified data (never pushes to main)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           cd research/openbudget
@@ -48,6 +51,11 @@ jobs:
           git config user.name openbudget-bot
           git config user.email openbudget-bot@users.noreply.github.com
           git commit -m "Publish checked Open Budget snapshot"
-          git push origin HEAD:main
+          branch="openbudget-publish/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/$branch"
+          url=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Open Budget: checked snapshot ($(date -u +%Y-%m-%d))" \
+            -f head="$branch" -f base=main \
+            -f body="Monthly Open Budget snapshot. It passed validate_release.py and the full image build with smoke tests (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Review the diff, then merge to deploy." --jq .html_url)
+          echo "Pull request: $url" >> "$GITHUB_STEP_SUMMARY"
       - if: failure()
         run: echo "::error::Open Budget publication stopped. Review the failed check before retrying."

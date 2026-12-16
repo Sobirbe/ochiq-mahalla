@@ -1,8 +1,34 @@
-<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ochiq Mahalla</title><style> *{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:#173c32;font:16px/1.5 system-ui,sans-serif}header{background:#176c50;color:white;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}header strong{font-size:18px}select{max-width:45%;font:inherit;padding:8px;border-radius:6px}main{max-width:620px;margin:auto;padding:16px;display:grid;gap:12px}h1,p{margin:0}h1{font-size:24px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}a{display:flex;align-items:center;min-height:52px;padding:12px;border:1px solid #bdd1c7;background:white;color:#145b46;border-radius:10px;text-decoration:none;font-weight:600;overflow-wrap:break-word}.primary{background:#176c50;color:white}.note{font-size:13px;color:#52635d}@media(max-width:340px){main{padding:10px}.tiles{gap:6px}a{padding:8px}}main{padding-top:28px;gap:14px}input,button,summary{font:inherit;color:inherit;border-radius:12px;padding:13px;cursor:pointer}input{width:100%;background:white;border:2px solid #176c50;cursor:text}#results{display:grid;gap:6px;max-height:44vh;overflow:auto}#results:empty{display:none}#results a{display:grid;gap:2px}small{font-weight:400;color:#465e56}summary{padding-left:0;font-weight:600}details a{margin-bottom:8px}#about{background:none;border:none;padding:0;font-size:14px}#gps{justify-content:center}label{font-weight:600}button{background:white;border:1px solid #176c50}
-</style></head><body><header><strong>Ochiq Mahalla</strong><select id="lang" aria-label="Language"><option value="uz">O‘zbekcha</option><option value="uzc">Ўзбекча</option><option value="kaa">Qaraqalpaqsha</option><option value="ru">Русский</option><option value="en">English</option></select></header><main><h1 id="welcome"></h1><label for="query" id="intro"></label>
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ochiq Mahalla</title>
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/mahalla.css"><link rel="stylesheet" href="/assets/theme.css">
+<style>
+/* Citizen home: same paper, ink and accent tokens as the rest of the site (mahalla.css :root, theme.css). */
+.om-citizen-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px}
+.om-citizen-top select{max-width:48%;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--plate);color:var(--ink)}
+.om-citizen{max-width:620px;margin:auto;padding:28px 16px 32px;display:grid;gap:14px}
+.om-citizen h1{margin:0;font-size:28px;line-height:1.2}
+.om-citizen label{font-weight:600}
+.om-citizen input{width:100%;font:inherit;padding:13px;border:1px solid var(--rule);border-radius:6px;background:var(--plate);color:var(--ink)}
+.om-citizen input:focus{border-color:var(--accent)}
+.om-citizen-results{display:grid;gap:6px;max-height:44vh;overflow:auto}
+.om-citizen-results:empty{display:none}
+.om-citizen a.om-citizen-item,.om-citizen details a{display:grid;gap:2px;min-height:52px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--plate);color:var(--ink);text-decoration:none;font-weight:600;overflow-wrap:break-word}
+.om-citizen a.om-citizen-item:hover,.om-citizen details a:hover{border-color:var(--accent);color:var(--accent-ink)}
+.om-citizen small{font-weight:400;color:var(--muted)}
+.om-citizen button{font:inherit;padding:12px;border:1px solid var(--rule);border-radius:6px;background:var(--plate);color:var(--ink);cursor:pointer}
+.om-citizen .om-btn-primary{display:flex;justify-content:center;align-items:center;min-height:52px;padding:12px;border-radius:6px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.om-citizen .om-btn-primary:hover{background:var(--accent-ink);color:#fff}
+.om-citizen summary{font-weight:600;cursor:pointer;padding:6px 0}
+.om-citizen details a{margin-top:8px}
+.om-citizen .om-src{margin:0;font-size:13px;color:var(--muted)}
+.om-citizen-about{font-size:14px}
+@media(max-width:340px){.om-citizen{padding:20px 10px}}
+</style></head>
+<body><header class="om-top om-citizen-top"><a class="om-brand" href="/"><span class="om-brand-txt"><span>Ochiq Mahalla</span></span></a><select id="lang" aria-label="Til / Язык / Language" translate="no"><option value="uz">O‘zbekcha</option><option value="uzc">Ўзбекча</option><option value="kaa">Qaraqalpaqsha</option><option value="ru">Русский</option><option value="en">English</option></select></header>
+<main class="om-citizen" id="app"><h1 id="welcome"></h1><label for="query" id="intro"></label>
 <input type="search" id="query" autocomplete="off" aria-controls="results" spellcheck="false">
-<div id="results" aria-live="polite"></div>
-<a id="gps" class="primary"></a>
+<div id="results" class="om-citizen-results" aria-live="polite"></div>
+<a id="gps" class="om-btn-primary"></a>
 <details><summary id="other"></summary><a id="find"></a><a id="map"></a></details>
-<p class="note" id="note"></p><a id="about"></a></main>
-<script src="/assets/uzscript.js"></script><script src="/assets/citizen.js?v=20261214b"></script></body></html>
+<p class="om-src" id="note"></p><a id="about" class="om-citizen-about"></a></main>
+<script src="/assets/karakalpak.js"></script><script src="/assets/uzscript.js"></script><script src="/assets/citizen.js?v=20261216"></script></body></html>

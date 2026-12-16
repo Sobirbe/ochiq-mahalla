@@ -6,7 +6,7 @@ const labels=[
 ['Mahalla nomi bo‘yicha qidirish','Маҳалла номи бўйича қидириш','Máhálle ataması boyınsha izlew','Поиск по названию','Search by name'],
 ['Joylashuv orqali topish','Жойлашув орқали топиш','Jaylasıw arqalı tabıw','Найти по местоположению','Find by location'],
 ['Xarita','Харита','Karta','Карта','Map'],['Maktablar','Мактаблар','Mektepler','Школы','Schools'],['Bog‘chalar','Боғчалар','Baqshalar','Детские сады','Kindergartens'],['Tibbiyot','Тиббиёт','Medicina','Медицина','Healthcare'],
-['Mutaxassislar uchun · batafsil tahlil','Мутахассислар учун · батафсил таҳлил','Qánigeler ushın · tolıq analiz','Для специалистов · полный анализ','Professional Mode · full analysis'],
+['Mutaxassislar uchun · batafsil tahlil','Мутахассислар учун · батафсил таҳлил','Qánigeler ushın · tolıq analiz','Для специалистов · полный анализ','For specialists · full analysis'],
 ['Mustaqil axborot platformasi. Ma’lumotlar qamrovi hududga qarab farq qiladi.','Мустақил ахборот платформаси. Маълумотлар қамрови ҳудудга қараб фарқ қилади.','Ǵárezsiz maǵlıwmat platforması. Qamtıw aymaqqa qarap ózgeredi.','Независимая информационная платформа. Полнота данных зависит от территории.','Independent information platform. Coverage varies by area.'],
 ['Loyiha va manbalar','Лойиҳа ва манбалар','Joybar hám derekler','О проекте и источниках','About and sources'],
 ['Ochiq budjet · mahallani tanlang','Очиқ бюджет · маҳаллани танланг','Ashıq byudjet · máhálleni saylań','Открытый бюджет · выберите махаллю','Open Budget · choose a mahalla']];
@@ -15,6 +15,8 @@ const field=document.querySelector('#query'), results=document.querySelector('#r
 const words=(...options)=>options[langs.indexOf(lang)];
 const norm=s=>UZS.fold(s).replace(/[\s.,-]/g,'');
 let indexPromise,version=0;
+// Show Uzbek in the 2026 Latin alphabet (and Karakalpak place names) like every other page.
+if(window.UZS)UZS.watch(()=>lang);
 async function read(path){
  const response=await fetch('/assets/'+path+'.json');
  if(!response.ok)throw Error(path);
@@ -46,7 +48,7 @@ async function search(){
   function more(){
    results.querySelector('button')?.remove();
    for(const {id,name,area} of matches.slice(offset,offset+15)){
-   const a=document.createElement('a'),sub=document.createElement('small');
+   const a=document.createElement('a'),sub=document.createElement('small');a.className='om-citizen-item';
    a.href=url('/mahalla/'+encodeURIComponent(id));sub.textContent=area;a.append(name,sub);results.append(a);
   }
    offset+=15;

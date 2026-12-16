@@ -123,12 +123,8 @@ function render(opts){
    mid&&item(q('/mahalla/'+mid),t('Mahalla pasporti','Паспорт махалли','Mahalla profile'),page==='passport'),
    item(q('/mahalla'),t('Mahallani qidirish','Поиск махалли','Find a mahalla'),page==='mahalla'),
   item(q('/taqqoslash',ids.length?{ids:ids.join(',')}:null),t('Mahallalarni taqqoslash','Сравнение махаллей','Compare mahallas'),page==='compare',t('To‘rttagacha mahallani yonma-yon solishtirish','До четырёх махаллей рядом','Up to four side by side'))]),
-  dd('map',t('Xarita','Карта','Map'),[
-   item(q('/xarita',mid?{m:mid}:null),t('Xaritani ochish','Открыть карту','Explore the map'),page==='atlas'),
-   item(q('/xarita',{places:'school',...(mid?{m:mid}:{})}),t('Maktablar','Школы','Schools')),
-   item(q('/xarita',{places:'kg',...(mid?{m:mid}:{})}),t('Bog‘chalar','Детские сады','Preschools')),
-  item(q('/xarita',{health:'all',...(mid?{m:mid}:{})}),t('Tibbiyot muassasalari xaritada','Медучреждения на карте','Health facilities on the map'),false,t('Turi bo‘yicha saralang: oilaviy poliklinika, shifoxona…','Фильтр по типу: семейная медицина, больницы…','Filter by type: family medicine, hospitals…')),
-  ]),
+  // The map is the main tool: one click, no dropdown (layers are chosen on the map itself).
+  el('a',{href:q('/xarita',mid?{m:mid}:null),'aria-current':sec==='map'?'page':null},t('Xarita','Карта','Map')),
   dd('areas',t('Hududlar','Регионы','Regions'),[
    dcode&&item(q('/tuman/'+dcode),t('Tuman profili','Профиль района','District profile'),page==='district'),
    item(q('/hudud'),t('Barcha hududlar','Все регионы','All regions'),page==='regions'),
