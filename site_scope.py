@@ -22,8 +22,9 @@ SRC_SCHOOL = ('Giga maktablar ro‘yxati (UNICEF–XEI) va OpenStreetMap yo‘ll
 SRC_BUDGET = ('Ochiq budjet portali (openbudget.uz): tasdiqlangan ajratmalar, sarflangan mablag‘ emas',
               'Портал «Открытый бюджет» (openbudget.uz): утверждённые выделения, а не расходы',
               'Open Budget portal (openbudget.uz): approved awards, not spending')
-SRC_BOUND = ('pdlpad/SOATO mahalla chegaralari (rasmiy kadastr emas)', 'Границы махаллей pdlpad/SOATO (не официальный кадастр)',
-             'pdlpad/SOATO mahalla boundaries (not an official cadastre)')
+SRC_BOUND = ('pdlpad/SOATO mahalla chegaralari (CC BY 4.0; asl manbasi ko‘rsatilmagan; rasmiy kadastr emas)',
+             'Границы махаллей pdlpad/SOATO (CC BY 4.0; исходный источник не указан; не официальный кадастр)',
+             'pdlpad/SOATO mahalla boundaries (CC BY 4.0; original source not stated; not an official cadastre)')
 
 BUDGET_YEARS = list(range(2021, 2027))
 FUND_YEARS = ['2024', '2025', '2026']

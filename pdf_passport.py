@@ -213,9 +213,9 @@ T.update({
     'foot': ('Ochiq Mahalla tadqiqot loyihasi. Mahalla raqamlari tumanlar bo‘yicha rasmiy ma’lumotlardan olingan baho, rasmiy mahalla statistikasi emas. Mahalla chegaralari rasmiy emas.',
              'Исследовательский проект Ochiq Mahalla. Цифры по махаллям — оценки на основе официальных данных районов, а не официальная статистика махаллей. Границы махаллей не официальные.',
              'Ochiq Mahalla research project. Mahalla figures are estimates derived from official district data, not official mahalla statistics. Mahalla boundaries are not official.'),
-    'sources': ('Manbalar: Statistika agentligi (SIAT), BMT WPP 2024, Giga (UNICEF–XEI), OpenStreetMap, Ochiq budjet portali, pdlpad/SOATO chegaralari.',
-                'Источники: Агентство статистики (SIAT), WPP 2024 ООН, Giga (ЮНИСЕФ–МСЭ), OpenStreetMap, портал «Открытый бюджет», границы pdlpad/SOATO.',
-                'Sources: Statistics Agency (SIAT), UN WPP 2024, Giga (UNICEF–ITU), OpenStreetMap, Open Budget portal, pdlpad/SOATO boundaries.'),
+    'sources': ('Manbalar: Statistika agentligi (SIAT), BMT WPP 2024, Giga (UNICEF–XEI), OpenStreetMap, Ochiq budjet portali, pdlpad/SOATO chegaralari (asl manbasi ko‘rsatilmagan, rasmiy emas).',
+                'Источники: Агентство статистики (SIAT), WPP 2024 ООН, Giga (ЮНИСЕФ–МСЭ), OpenStreetMap, портал «Открытый бюджет», границы pdlpad/SOATO (исходный источник не указан, не официальные).',
+                'Sources: Statistics Agency (SIAT), UN WPP 2024, Giga (UNICEF–ITU), OpenStreetMap, Open Budget portal, pdlpad/SOATO boundaries (original source not stated; not official).'),
 })
 BCAT = {'roads': ('Ichki yo‘llar', 'Внутренние дороги', 'Internal roads'), 'lighting': ('Ko‘cha yoritgichlari', 'Уличное освещение', 'Street lighting'),
         'water': ('Ichimlik suvi va oqava', 'Питьевая вода и канализация', 'Water and sewerage'), 'electricity': ('Elektr ta’minoti', 'Электроснабжение', 'Electricity'),
