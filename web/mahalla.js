@@ -343,9 +343,12 @@ async function walkRoute(c,p){const k=c.map(x=>x.toFixed(5)).join(',')+';'+p[0].
 async function drawRoutes(targets){
  const ns=nearSchools(),note=document.getElementById('omRouteNote');if(!ns||!schoolMap||!note)return;
  const seq=++routeSeq,map=schoolMap;note.textContent=t('Piyoda yo‘l hisoblanmoqda…','Строим пеший маршрут…','Finding walking routes…');
- const res=[];for(const x of targets){const r=await walkRoute(ns.c,x.p);if(seq!==routeSeq||map!==schoolMap)return;if(r)res.push([x,r])}
+ // A route far longer than the straight line means the map's paths do not connect here (a river, a fence, a missing
+ // footpath): such a detour is not drawn or quoted (Dec 2026 review: 51 km shown for a school 1.2 km away).
+ const res=[];let detour=0;for(const x of targets){const r=await walkRoute(ns.c,x.p);if(seq!==routeSeq||map!==schoolMap)return;
+  if(!r)continue;const crow=kmDist(ns.c,x.p);if(r.km>Math.max(3*crow,crow+2)){detour++;continue}res.push([x,r])}
  if(routeLayer)routeLayer.remove();routeLayer=L.layerGroup().addTo(map);
- if(!res.length){note.textContent=t('Piyoda yo‘lni hozir chizib bo‘lmadi (yo‘nalish xizmati javob bermadi). Masofalar ro‘yxatda.','Сейчас не удалось построить маршрут (сервис маршрутов не ответил). Расстояния — в списке.','The walking route could not be drawn right now (the routing service did not answer). Distances are in the list.');return}
+ if(!res.length){note.textContent=detour?t('Xaritadagi yo‘llar bu yerda maktabgacha ulanmagan, shuning uchun piyoda yo‘l ko‘rsatilmaydi. Masofalar ro‘yxatda (to‘g‘ri chiziq).','Дороги на карте здесь не доходят до школы, поэтому пеший маршрут не показан. Расстояния — в списке (по прямой).','The mapped paths do not connect to the school here, so no walking route is shown. Distances are in the list (straight line).'):t('Piyoda yo‘lni hozir chizib bo‘lmadi (yo‘nalish xizmati javob bermadi). Masofalar ro‘yxatda.','Сейчас не удалось построить маршрут (сервис маршрутов не ответил). Расстояния — в списке.','The walking route could not be drawn right now (the routing service did not answer). Distances are in the list.');return}
  L.circleMarker([ns.c[1],ns.c[0]],{radius:6,color:'#fff',weight:2,fillColor:'#1C2526',fillOpacity:1,pane:'markerPane'}).bindTooltip(t('Mahalla markazi','Центр махалли','Mahalla centre')).addTo(routeLayer);
  res.forEach(([x,r],i)=>{L.polyline(r.line,{color:'#fff',weight:i?6:8,opacity:.9}).addTo(routeLayer);
   L.polyline(r.line,{color:'#1C2526',weight:i?3:4.5,opacity:i?.55:.95,dashArray:i?'6 6':null}).bindTooltip(schoolLabel(x.p)+' · '+num(r.km,1)+' km · ~'+Math.round(r.min)+t(' daq. piyoda',' мин пешком',' min on foot'),{sticky:true}).addTo(routeLayer)});
