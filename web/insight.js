@@ -280,7 +280,8 @@ const lastYear=i=>{const s=D.national[i];for(let y=s.length-1;y>=0;y--)if(s[y]!=
 // Choose a place at any level: by name (regions, districts/cities and mahallas together), from the region →
 // district/city → mahalla lists (stop at any level), or on the map. Used on /hudud.
 const SITE='https://ochiq-mahalla.fly.dev';
-function copyBtn(text){return h('button',{type:'button',class:'om-btn om-btn-sm',onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);const o=b.textContent;b.textContent=t('Nusxalandi','Скопировано','Copied');setTimeout(()=>b.textContent=o,1800)}catch{prompt('',text)}}},t('Nusxalash','Копировать','Copy'))}
+// The button sits inside the citation block, which the alphabet converter skips: convert its label here.
+function copyBtn(text){const lab=x=>window.UZS&&(lang==='uz'||lang==='uzc')?UZS.convert(x,lang):x;return h('button',{type:'button',class:'om-btn om-btn-sm',onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);const o=b.textContent;b.textContent=lab(t('Nusxalandi','Скопировано','Copied'));setTimeout(()=>b.textContent=o,1800)}catch{prompt('',text)}}},lab(t('Nusxalash','Копировать','Copy')))}
 function contactForm(){
  const topics=[['analysis',t('Buyurtma tahlil','Специализированный анализ','Tailored analysis')],['data',t('Ma’lumotlar tanlovi','Выборка данных','Data extract')],['report',t('Hududiy hisobot','Территориальный отчёт','Territorial report')],['partnership',t('Hamkorlik','Сотрудничество','Partnership')],['error',t('Ma’lumotdagi xato','Ошибка в данных','Data error')],['other',t('Boshqa','Другое','Other')]];
  const f=(name,label,attrs,tag='input')=>h('label',{class:'om-field'},h('span',null,label),h(tag,{name,...attrs}));

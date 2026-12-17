@@ -18,7 +18,7 @@ Files in research/openbudget/national/ (kept on the openbudget-data branch, not 
 Usage: python3 research/openbudget/ingest.py [--lists] [--budget 17000]
 """
 import argparse, csv, gzip, json, sys, time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -30,6 +30,22 @@ RAW = []
 
 def keep(name, body):
     RAW.append({"name": name, "body": P.clean(body)})
+
+
+REFRESH_DAYS = 30
+
+
+def replace_csv(name, rows, ids):
+    """Rewrite a table with the rows of the given projects replaced by fresh ones (one copy per ID, as validate_release.py requires)."""
+    p = OUT / name
+    with p.open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        fields, kept = reader.fieldnames, [r for r in reader if r["official_id"] not in ids]
+    with p.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+        w.writeheader()
+        w.writerows(kept)
+        w.writerows({k: r.get(k) for k in fields} for r in rows)
 
 
 def write_csv(name, rows, append=False):
@@ -107,7 +123,19 @@ def details(now, budget):
     done_p = OUT / "done.txt"
     done = set(done_p.read_text().split()) if done_p.exists() else set()
     with (OUT / "winners.csv").open(encoding="utf-8") as f:
-        todo = [r for r in csv.DictReader(f) if r["official_id"] not in done]
+        winners = list(csv.DictReader(f))
+    todo = [r for r in winners if r["official_id"] not in done]
+    # Once every winner has details, projects not yet finished are fetched again when their copy is older than
+    # REFRESH_DAYS, so status, payments and monitoring visits stay current (Dec 2026). Their old rows are replaced.
+    refresh = set()
+    if not todo and (OUT / "projects.csv").exists():
+        cutoff = (datetime.fromisoformat(now) - timedelta(days=REFRESH_DAYS)).isoformat()
+        with (OUT / "projects.csv").open(encoding="utf-8") as f:
+            latest = {r["official_id"]: r for r in csv.DictReader(f)}
+        todo = [r for r in winners if r["official_id"] in latest and latest[r["official_id"]]["project_status"] != "FINISHED"
+                and latest[r["official_id"]]["retrieved_at"] < cutoff]
+        refresh = {r["official_id"] for r in todo}
+        print("refreshing unfinished projects older than", REFRESH_DAYS, "days:", len(todo), flush=True)
     # priority.txt (official IDs, one per line): projects whose details are needed first, e.g. winners whose mahalla
     # is not matched yet, so their monitoring locations can place them. Written by national_match.py.
     pr = OUT / "priority.txt"
@@ -124,6 +152,8 @@ def details(now, budget):
             break
         left -= x["official_id"] in first
         d = P.get(f"/v1/initiatives/{x['uuid']}") or {}
+        if refresh and not d:
+            continue  # a failed fetch must not replace the copy already held
         keep("initiative_" + x["uuid"], d)
         fs = d.get("initiative_final_sum_statistics") or {}
         proj.append({"official_id": x["official_id"], "category_id": d.get("category_id"), "type": d.get("type"), "project_status": d.get("project_status"),
@@ -150,9 +180,13 @@ def details(now, budget):
                          "current_work": v.get("current_work"), "expected_completion": v.get("expected_completion"), "issues_found": v.get("issues_found"),
                          "not_started_reason": v.get("not_started_reason"), "latitude": v.get("latitude"), "longitude": v.get("longitude")})
         fin.append(x["official_id"])
-    write_csv("projects.csv", proj, append=True); write_csv("execution.csv", execu, append=True); write_csv("monitoring.csv", moni, append=True)
-    with done_p.open("a") as f:
-        f.writelines(i + "\n" for i in fin)
+    if refresh:
+        gone = set(fin)
+        replace_csv("projects.csv", proj, gone); replace_csv("execution.csv", execu, gone); replace_csv("monitoring.csv", moni, gone)
+    else:
+        write_csv("projects.csv", proj, append=True); write_csv("execution.csv", execu, append=True); write_csv("monitoring.csv", moni, append=True)
+        with done_p.open("a") as f:
+            f.writelines(i + "\n" for i in fin)
     print("finished this run", len(fin), "remaining", len(todo) - len(fin), flush=True)
     return len(todo) - len(fin)
 

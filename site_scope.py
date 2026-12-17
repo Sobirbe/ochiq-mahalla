@@ -25,6 +25,11 @@ SRC_BUDGET = ('Ochiq budjet portali (openbudget.uz): tasdiqlangan ajratmalar, sa
 SRC_BOUND = ('pdlpad/SOATO mahalla chegaralari (rasmiy kadastr emas)', 'Границы махаллей pdlpad/SOATO (не официальный кадастр)',
              'pdlpad/SOATO mahalla boundaries (not an official cadastre)')
 
+BUDGET_YEARS = list(range(2021, 2027))
+FUND_YEARS = ['2024', '2025', '2026']
+SRC_FUND = ('Ochiq budjet portali, “Mahalla budjeti” bo‘limi: to‘lovlar yig‘indisi', 'Портал «Открытый бюджет», раздел «Бюджет махалли»: сумма платежей',
+            'Open Budget portal, “Mahalla budget” section: sum of payments')
+
 COLUMNS = (
     [('mahalla_id', ('Mahalla ID', 'ID махалли', 'Mahalla ID'), '', ''),
      ('mahalla', ('Mahalla', 'Махалля', 'Mahalla'), '', ''),
@@ -45,7 +50,15 @@ COLUMNS = (
        ('schools_inside', ('Mahalla hududidagi maktablar', 'Школы на территории махалли', 'Schools inside the mahalla'), 'count', SRC_SCHOOL),
        ('budget_awarded', ('Tashabbusli budjet: g‘olib loyihalarga ajratma', 'Инициативный бюджет: выделено проектам-победителям', 'Participatory budget: amount awarded to winning projects'), 'UZS', SRC_BUDGET),
        ('budget_projects', ('Tashabbusli budjet: g‘olib loyihalar soni', 'Инициативный бюджет: число проектов-победителей', 'Participatory budget: winning projects'), 'count', SRC_BUDGET),
-       ('budget_years', ('Tashabbusli budjet: yillar', 'Инициативный бюджет: годы', 'Participatory budget: years'), '', SRC_BUDGET)])
+       ('budget_years', ('Tashabbusli budjet: yillar', 'Инициативный бюджет: годы', 'Participatory budget: years'), '', SRC_BUDGET),
+       ('budget_per_resident', ('Tashabbusli budjet: bir aholiga ajratma (barcha yillar)', 'Инициативный бюджет: выделено на жителя (все годы)', 'Participatory budget: awarded per resident (all years)'), 'UZS', SRC_BUDGET),
+       ('budget_finished', ('Tashabbusli budjet: tugallangan loyihalar', 'Инициативный бюджет: завершённые проекты', 'Participatory budget: completed projects'), 'count', SRC_BUDGET),
+       ('budget_paid', ('Tashabbusli budjet: g‘aznadan to‘langan', 'Инициативный бюджет: оплачено казначейством', 'Participatory budget: paid by the treasury'), 'UZS', SRC_BUDGET)]
+    + [(f'budget_awarded_{y}', (f'Tashabbusli budjet: ajratma, {y}', f'Инициативный бюджет: выделено, {y}', f'Participatory budget: awarded, {y}'), 'UZS', SRC_BUDGET) for y in BUDGET_YEARS]
+    + [('fund_balance', ('Mahalla budjeti: joriy qoldiq', 'Бюджет махалли: текущий остаток', 'Mahalla budget: current balance'), 'UZS', SRC_FUND)]
+    + [(f'fund_income_{y}', (f'Mahalla budjeti: tushum, {y}', f'Бюджет махалли: поступления, {y}', f'Mahalla budget: income, {y}'), 'UZS', SRC_FUND) for y in FUND_YEARS]
+    + [(f'fund_spending_{y}', (f'Mahalla budjeti: xarajat, {y}', f'Бюджет махалли: расходы, {y}', f'Mahalla budget: spending, {y}'), 'UZS', SRC_FUND) for y in FUND_YEARS]
+    + [('fund_income_per_resident', ('Mahalla budjeti: bir aholiga tushum (barcha yillar)', 'Бюджет махалли: поступления на жителя (все годы)', 'Mahalla budget: income per resident (all years)'), 'UZS', SRC_FUND)])
 
 UNIT_LABELS = {'people': ('kishi', 'чел.', 'people'), 'people/km²': ('kishi/km²', 'чел./км²', 'people/km²'), 'km²': ('km²', 'км²', 'km²'),
                'km': ('km', 'км', 'km'), 'UZS': ('so‘m', 'сум', 'UZS'), '%': ('%', '%', '%')}
@@ -74,7 +87,12 @@ def values(mid, row, code):
     kid = kids_index().get(mid)
     edu = row[12] if len(row) > 12 else None
     edu_ok = bool(edu) and edu[4] == 2  # status 2 = estimate shown on the site (access_status.py)
-    projects = (budget(code).get('projects') or {}).get(mid) or []
+    bud = budget(code)
+    projects = (bud.get('projects') or {}).get(mid) or []
+    ob = ((bud.get('link') or {}).get(mid) or {}).get('ob')
+    linked = ob is not None  # not on Open Budget: amounts unknown (blank), not zero
+    fund = (bud.get('fund') or {}).get(str(ob)) if linked else None
+    awarded = sum(p.get('grant') or 0 for p in projects) if linked or projects else None
     years = sorted({p['y'] for p in projects if p.get('y')})
     return ([round(area, 3) if area else None] + pop
             + [round(p26 / area) if p26 and area else None,
@@ -82,8 +100,15 @@ def values(mid, row, code):
                round(edu[0], 1) if edu_ok else None, round(edu[1], 1) if edu_ok else None,
                round(edu[2] / 1000, 2) if edu_ok and edu[2] is not None else None,
                edu[5] if edu else None,
-               sum(p.get('grant') or 0 for p in projects) if projects else 0, len(projects),
-               ', '.join(map(str, years))])
+               awarded, len(projects), ', '.join(map(str, years)),
+               round(awarded / p26) if p26 and linked else None,
+               sum(1 for p in projects if p.get('status') == 'FINISHED') if linked else None,
+               sum(p['paid'] for p in projects if p.get('paid') is not None) if any(p.get('paid') is not None for p in projects) else None]
+            + [sum(p.get('grant') or 0 for p in projects if p.get('y') == y) if linked else None for y in BUDGET_YEARS]
+            + [fund.get('balance') if fund else None]
+            + [(fund.get('income') or {}).get(y) if fund else None for y in FUND_YEARS]
+            + [(fund.get('spending') or {}).get(y, 0 if fund.get('spending') else None) if fund else None for y in FUND_YEARS]
+            + [round(sum((fund.get('income') or {}).values()) / p26) if fund and p26 else None])
 
 
 def header(lang):

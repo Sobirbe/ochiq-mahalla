@@ -20,7 +20,11 @@ def index(rows, table):
             if name.endswith('_uzs') and value:
                 amount = Decimal(value)
                 require(amount.is_finite(), f'{table}: invalid amount {key}')
-                if name not in ('saved_amount_uzs','requested_amount_uzs'):
+                # The portal reports overspending after procurement as a negative final sum equal to the (signed)
+                # saving (7 of 24,816 projects, Dec 2026); any other negative amount is still an error.
+                if name=='final_display_sum_uzs' and amount<0:
+                    require(value==r.get('saved_amount_uzs'), f'{table}: negative final sum {key}')
+                elif name not in ('saved_amount_uzs','requested_amount_uzs'):
                     require(amount>=0, f'{table}: negative amount {key}')
         result[key] = r
     return result
@@ -46,6 +50,10 @@ def compare(old, new):
     for table, records in old.items():
         require(records.keys()<=new[table].keys(), f'{table}: record loss')
         for k, row in records.items():
+            # Projects still unfinished in the published copy are refreshed by the collector (ingest.py, REFRESH_DAYS):
+            # their status, payments and figures may change. Finished projects and everything else stay fixed.
+            if table in ('projects','execution') and old['projects'].get(k[:1],{}).get('project_status')!='FINISHED':
+                continue
             fields = ('uuid','district_id','ob_quarter_id','board_id','year','season','granted_amount_uzs','official_url') if table=='winners' else row.keys()-{'retrieved_at'}
             require(all(row[f]==new[table][k][f] for f in fields),f'{table}: changed historical record {k} needs review')
     for k in new['projects'].keys()-old['projects'].keys():

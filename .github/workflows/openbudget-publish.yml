@@ -1,7 +1,7 @@
 name: Validate and publish Open Budget
 on:
   schedule:
-    - cron: '40 2 1 * *'
+    - cron: '40 9 * * 1'   # weekly, Monday after the winner lists are refreshed (ingest.py --lists runs Monday 00:23 UTC)
   workflow_dispatch:
 permissions:
   contents: write
@@ -55,7 +55,7 @@ jobs:
           git push origin "HEAD:refs/heads/$branch"
           url=$(gh api "repos/${GITHUB_REPOSITORY}/pulls" -f title="Open Budget: checked snapshot ($(date -u +%Y-%m-%d))" \
             -f head="$branch" -f base=main \
-            -f body="Monthly Open Budget snapshot. It passed validate_release.py and the full image build with smoke tests (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Review the diff, then merge to deploy." --jq .html_url)
+            -f body="Weekly Open Budget snapshot. It passed validate_release.py and the full image build with smoke tests (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Review the diff, then merge to deploy." --jq .html_url)
           echo "Pull request: $url" >> "$GITHUB_STEP_SUMMARY"
       - if: failure()
         run: echo "::error::Open Budget publication stopped. Review the failed check before retrying."

@@ -30,7 +30,8 @@ PILOT = {"197": "1727265"}
 _fund_p = Path("research/openbudget/fund/mahalla_fund.json")
 _fund = json.loads(_fund_p.read_text()) if _fund_p.exists() else {}
 FUND = {q: {"balance": v.get("balance"), "income": v["income"]["by_year"], "income_type": v["income"]["by_type"],
-            "spending": v["spending"]["by_year"], "retrieved": v.get("retrieved", "")[:10]}
+            "spending": v["spending"]["by_year"], "spend_cat": v["spending"].get("by_category") or {},
+            "retrieved": v.get("retrieved", "")[:10]}
         for q, v in _fund.get("quarters", {}).items()}
 FUND_UPDATED = (_fund.get("updated") or "")[:10]
 
