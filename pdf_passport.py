@@ -295,7 +295,7 @@ def mahalla_map(c, kind, x, y, w, h, feats, mid, near, title):
     hw = span * 0.62
     hh = hw * k * (h / w)
     bbox = (cx - hw, cy - hh, cx + hw, cy + hh)
-    img, z, (ox, oy), (pw, ph) = basemap(kind, bbox, w * 2.4, h * 2.4)  # up to ~2.4 image pixels per PDF point
+    img, z, (ox, oy), (pw, ph) = basemap(kind, bbox, w * 2.0, h * 2.0)  # up to ~2 image pixels per PDF point
     scale = pw / w
     text(c, x, y + h + 6, title, 9, 'OM-Bold')
     c.saveState()
@@ -304,7 +304,10 @@ def mahalla_map(c, kind, x, y, w, h, feats, mid, near, title):
     c.rect(x, y, w, h, stroke=0, fill=1)
     if img is not None:
         from reportlab.lib.utils import ImageReader
-        c.drawImage(ImageReader(img), x, y, w, h)
+        buf = io.BytesIO()
+        img.save(buf, 'JPEG', quality=72, optimize=True)  # JPEG keeps the PDF small (a raw photo would be several MB)
+        buf.seek(0)
+        c.drawImage(ImageReader(buf), x, y, w, h)
 
     def XY(lon, lat):
         mx, my = _merc(lon, lat, z)
