@@ -337,7 +337,7 @@ function districtRank(){
  return {pop:rank('p'),dens:rank('d')};
 }
 function overview(){
- const r=R(),p26=POPY(OY),p35=POPY(2035),dens=p26!=null&&r.area?p26/r.area:null,rk=districtRank();
+ const r=R(),p26=POPY(OY),dens=p26!=null&&r.area?p26/r.area:null,rk=districtRank();
 
  const fact=(label,value,note,big)=>h('div',{class:'om-fact'+(big?' om-fact-big':'')},h('span',null,label),h('strong',null,value),note?h('small',null,note):null);
  const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${x[0]}-o‘rin`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district`):null;
@@ -349,8 +349,6 @@ function overview(){
    h('div',{class:'om-facts-row'},
     fact(t('Maydoni','Площадь','Area'),r.area==null?'—':num(r.area,2)+' km²'),
     fact(t('Aholi zichligi','Плотность населения','Population density'),dens==null?'—':num(dens,dens<1?2:dens<10?1:0),t('kishi / km²','чел. / км²','people / km²')+(rk.dens?' · '+rankNote(rk.dens):''))),
-   h('div',{class:'om-facts-row'},
-    fact(t('Prognoz, 2035 (ssenariy)','Прогноз, 2035 (сценарий)','Projection, 2035 (scenario)'),p35==null?'—':'≈ '+approx(p35),t('kishi · BMT WPP 2024 asosidagi ssenariy','человек · сценарий на основе WPP 2024 ООН','people · scenario based on UN WPP 2024'))),
    h('div',{class:'om-facts-row om-now'},
     window.OMWeather?OMWeather({h,t,num,fact,point:()=>geometry&&centre(geometry.geometry)}):null,
     airFact(fact))));
