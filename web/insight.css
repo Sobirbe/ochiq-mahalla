@@ -513,8 +513,10 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:16.5px}
 .om-results .om-place{border-left:3px solid #B3261E}
 .om-results .om-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:#FAFAF8;position:sticky;top:0;z-index:1}
 .om-results .om-chips button{flex-direction:row;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:16px;font-size:13.5px;background:#fff}
-.om-results .om-chips button[aria-pressed="true"]{background:#121212;color:#fff;border-color:#121212}
+.om-results .om-chips button[aria-pressed="true"],.om-results .om-chips button[aria-pressed="true"]:hover,.om-results .om-chips button[aria-pressed="true"]:focus{background:#121212;color:#fff;border-color:#121212}
 .om-results .om-scope{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#F4F1EA;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
 .om-results .om-scope span{color:inherit;font-size:14.5px}
 .om-results .om-scope button{flex-direction:row;min-height:32px;border:1px solid var(--line);border-radius:50%;width:32px;padding:0;align-items:center;justify-content:center;font-size:18px;background:#fff}
 .om-results .om-more-hits{align-items:center;color:#B3261E;font-weight:600}
+.om-results .om-chips button:focus-visible{outline:2px solid #B3261E;outline-offset:1px}
+@media(max-width:760px){.om-results .om-chips{flex-wrap:nowrap;overflow-x:auto}.om-results .om-chips button{flex:0 0 auto}}

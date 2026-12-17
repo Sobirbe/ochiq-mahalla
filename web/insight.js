@@ -112,14 +112,13 @@ function renderHome(){
   hits.sort((a,b)=>a.score-b.score||coll.compare(regName(a.r.c),regName(b.r.c))||coll.compare(distName(a.r.c),distName(b.r.c))||coll.compare(a.r.name,b.r.name));
   const regions=[...new Set(hits.map(x=>x.r.reg))];
   if(regionPick&&!regions.includes(regionPick))regionPick=null;
-  const shown=regionPick?hits.filter(x=>x.r.reg===regionPick):hits;
   const count=k=>hits.filter(x=>x.r.reg===k).length;
   function placeRow({r}){const label=r.region?r.name:r.name+' · '+regName(r.c),n=r.region?NAMES.filter(x=>M.districts[x[2]][1]===r.region).length:NAMES.filter(x=>x[2]===r.c).length;
    return h('button',{type:'button',class:'om-place',onclick:()=>{scope=r.region?{region:r.region,label}:{c:r.c,label};regionPick=null;input.value='';search();input.focus()}},
-    h('strong',null,r.name),h('span',null,(r.region?'':regName(r.c)+' · ')+t(`${num(n,0)} ta mahalla — ro‘yxatni ochish`,`махаллей: ${num(n,0)} — открыть список`,`${num(n,0)} mahallas: open the list`)))}
+    h('strong',null,r.name),h('span',null,(r.region?t('Hudud · ','Регион · ','Region · '):regName(r.c)+' · ')+t(`${num(n,0)} ta mahalla — ro‘yxatni ochish`,`махаллей: ${num(n,0)} — открыть список`,`${num(n,0)} mahallas: open the list`)))}
   function mahallaRow({r}){return h('a',{href:'/mahalla/'+r.id+'?lang='+lang},h('strong',null,r.name),h('span',null,distName(r.c)+' · '+regName(r.c)))}
   function show(n){
-   const out=[];
+   const shown=regionPick?hits.filter(x=>x.r.reg===regionPick):hits,out=[];
    if(scope)out.push(scopeChip());
    if(places.length)out.push(h('p',{class:'om-results-head'},t('Hudud va tumanlar','Регионы и районы','Regions and districts')),...places.map(placeRow));
    if(regions.length>1&&hits.length>8)out.push(h('div',{class:'om-chips',role:'group','aria-label':t('Hudud bo‘yicha saralash','Фильтр по региону','Filter by region')},
