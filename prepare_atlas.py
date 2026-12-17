@@ -247,6 +247,21 @@ def split(v, meta):
     dump("l/wp.json", checked(v["wp"]))
 
 
+def hero_raster(rasters, colours, W, H, out_w=1000):
+    """The same picture as a WebP (Dec 2026 review): a 370 KB SVG with 9,000+ shapes kept the home page map blank for
+    seconds on phones; the raster is a fraction of the size and is preloaded with the page. Drawn at twice the size
+    and scaled down for smooth edges; transparent background."""
+    from PIL import Image, ImageDraw
+    k = 2 * out_w / W
+    img = Image.new("RGBA", (round(W * k), round(H * k)), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    for col, polys in zip(colours, rasters):
+        for q in polys:
+            draw.polygon([(x * k, y * k) for x, y in q], fill=col, outline=col)
+    img = img.resize((out_w, round(H * out_w / W)), Image.LANCZOS)
+    img.save(OUT / "hero.webp", "WEBP", quality=82, method=6)
+
+
 HERO_RAMP = ["#DCE6EC", "#A9C6DA", "#6D9FC4", "#3A73A8", "#1B4479"]  # light to dark on the paper home page (same order as insight.js HERO_RAMP)
 
 
@@ -262,6 +277,7 @@ def hero(v, geoms):
     sx = W / ((73.2 - lon0) * kx)
     H = round((lat1 - 37.15) * sx)
     paths = [[] for _ in range(6)]
+    rasters = [[] for _ in range(6)]
     for i, polys in enumerate(geoms):
         d = dens[i]
         c = 5 if d is None else sum(d >= b for b in breaks)
@@ -282,12 +298,14 @@ def hero(v, geoms):
                 continue
             seg = [f"M{q[0][0]:g} {q[0][1]:g}"] + [f"l{b[0] - a[0]:g} {b[1] - a[1]:g}" for a, b in zip(q, q[1:])]
             paths[c].append("".join(seg) + "z")
+            rasters[c].append(q)
     colours = HERO_RAMP + ["#E4DFD2"]
     body = "".join(f'<path fill="{col}" stroke="{col}" d="{"".join(p)}"/>' for col, p in zip(colours, paths) if p)
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" '
            f'aria-label="Map of Uzbekistan mahallas by population density">'
            f'<g stroke-width="0.3" stroke-linejoin="round">{body}</g></svg>')
     (OUT / "hero.svg").write_text(svg)
+    hero_raster(rasters, colours, W, H)
     (OUT / "hero.json").write_text(json.dumps({"breaks": [round(b) for b in breaks]}))
 
 

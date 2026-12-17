@@ -506,3 +506,15 @@ details.om-pj-step>summary{cursor:pointer;font-weight:600;font-size:16.5px}
 .om-school-matches a{display:block;padding:9px 12px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
 .om-school-matches small{display:block;color:var(--ink);font-size:15.5px;font-weight:400}
 .om-school-matches a:hover,.om-school-matches a:focus-visible{background:#ece7da;text-decoration:underline}
+/* Search: places to look inside, region chips, scope (Dec 2026 review). */
+.om-results a{display:flex;flex-direction:column;padding:8px 12px;min-height:44px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.om-results a:hover,.om-results a:focus{background:#F2EFE8;outline:none}
+.om-results .om-results-head{margin:0;padding:8px 12px 4px;font:600 12px/1.3 var(--sans,inherit);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#FAFAF8;border-bottom:1px solid var(--line)}
+.om-results .om-place{border-left:3px solid #B3261E}
+.om-results .om-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:#FAFAF8;position:sticky;top:0;z-index:1}
+.om-results .om-chips button{flex-direction:row;min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:16px;font-size:13.5px;background:#fff}
+.om-results .om-chips button[aria-pressed="true"]{background:#121212;color:#fff;border-color:#121212}
+.om-results .om-scope{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#F4F1EA;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.om-results .om-scope span{color:inherit;font-size:14.5px}
+.om-results .om-scope button{flex-direction:row;min-height:32px;border:1px solid var(--line);border-radius:50%;width:32px;padding:0;align-items:center;justify-content:center;font-size:18px;background:#fff}
+.om-results .om-more-hits{align-items:center;color:#B3261E;font-weight:600}

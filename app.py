@@ -600,6 +600,10 @@ def localise_meta(title, description, page=None):
 def insight_page(page, meta=None, district=''):
     title, description = (escape(x) for x in localise_meta(*(meta or PAGE_META.get(page, ('Ochiq Mahalla', ''))), page=page))
     head = f'<title>{title}</title>' + preview_tags(title, description)
+    if page == 'home':
+        # The map picture and the metadata start downloading with the page instead of after the scripts (Dec 2026 review).
+        head += ('<link rel="preload" as="image" href="/assets/atlas/hero.webp" fetchpriority="high">'
+                 '<link rel="preload" as="fetch" href="/assets/passport/meta.json" crossorigin>')
     if page in ('care','simulator') or (page == 'investment' and request.args.get('report') == '1'):
         head += ('<link rel="stylesheet" href="/assets/leaflet/leaflet.css">'
                  '<script defer src="/assets/leaflet/leaflet.js"></script>')
