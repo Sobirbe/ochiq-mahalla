@@ -230,9 +230,10 @@ assert client.get('/admin').status_code == 404 and client.get('/admin?token=x').
 # Design principles: performance budgets (compressed sizes) and open access.
 gz = lambda p: Path(p + '.gz').stat().st_size if Path(p + '.gz').exists() else Path(p).stat().st_size
 budget = {'web/atlas/shapes_lo.json': 450_000, 'web/atlas/core.json': 120_000, 'web/atlas/names.json': 90_000,
-          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 43_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/trade.js': 8_000, 'web/features.js': 9_500, 'web/budget.js': 9_000, 'web/atlas/trade.json': 60_000}
+          'web/insight.js': 70_000, 'web/tools.js': 30_000, 'web/pilot.js': 40_000, 'web/atlas/health_check.json': 130_000, 'web/guide.js': 20_000, 'web/growth.js': 8_000, 'web/atlas.js': 40_000, 'web/mahalla.js': 43_000, 'web/glossary.js': 40_000, 'web/glyphs.js': 3_000, 'web/explore.js': 6_000, 'web/atlas/outlines.json': 100_000, 'web/trade.js': 8_000, 'web/features.js': 9_500, 'web/budget.js': 9_000, 'web/atlas/trade.json': 60_000}
 for path, limit in budget.items():
     assert gz(path) <= limit, (path, gz(path), limit)
+assert max(gz(str(p)) for p in Path('web/atlas/near').glob('*.json')) <= 40_000  # one district's nearby facilities
 lite = max(gz(str(p)) for p in Path('web/boundaries/lo').glob('1*.json'))
 assert lite <= 200_000, ('lite boundary', lite)
 assert all(Path('web/fonts').glob('*.woff2')) and len(list(Path('web/fonts').glob('*.woff2'))) >= 16
@@ -612,4 +613,24 @@ for path in ('/xarita', '/ochiq-byudjet', '/investitsiya', '/tuman/1727265', '/h
     assert r.status_code == 301 and r.headers['Location'].endswith('/?lang=ru'), path
 loc = json.loads(Path('web/atlas/locate.json').read_text())
 assert len(loc['parts']) >= 200 and sum(len(p[5]) for p in loc['parts']) == 9471
+# Question-bar passport and the clickable home map (Dec 2026 redesign).
+near_files = list(Path('web/atlas/near').glob('*.json'))
+assert len(near_files) == len(loc['parts'])
+covered = 0
+for f in near_files:
+    nd = json.loads(f.read_text())
+    covered += len(nd['m'])
+    assert {'pts', 'm', 'kgm', 'release'} <= set(nd)
+    for mid, e in nd['m'].items():
+        assert len(e['c']) == 2 and set(e['h']) == {'family', 'clinic', 'doctors', 'hospital', 'specialist'}
+        assert all(0 <= x[0] < len(nd['pts']) for x in e['s'] + e['k'] + [y for g in e['h'].values() for y in g])
+assert covered == 9471
+outl = json.loads(Path('web/atlas/outlines.json').read_text())
+assert len(outl['regions']) == 14 and sum(d['m'] for d in outl['districts']) == 9471 and all(d['k'] for d in outl['districts'])
+assert all(Path('web/atlas/cached', d['k'] + '.json').is_file() for d in outl['districts'])
+home = client.get('/').data
+assert b'/assets/explore.js' in home
+pjs = client.get('/assets/mahalla.js').data
+assert b'questionBars' in pjs and b'/assets/atlas/near/' in pjs and b'atlas/schools.json' not in pjs
+assert client.get('/mahalla/306001#q=services').status_code == 200
 print('Three-page site checks passed')

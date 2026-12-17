@@ -172,10 +172,9 @@ function renderHome(){
      h('span',{id:'homeGeoStatus',role:'status','aria-live':'polite'},t('Mahallangiz nomini bilmasangiz. Joylashuv faqat brauzeringizda ishlatiladi.','Если не знаете название махалли. Местоположение используется только в браузере.','If you don’t know your mahalla’s name. Your location is used only in your browser.'))),
     h('p',{id:'homeSearchHint',class:'om-home-hint'},t('Aniqroq natija uchun tuman nomini ham yozing.','Для точного поиска добавьте название района.','Add the district name to narrow your search.'))),
    ),
-  h('figure',{class:'om-home-figure'},
-   h('div',{class:'om-home-map'},
-    h('img',{src:'/assets/atlas/hero.webp',alt:t('O‘zbekiston mahallalari aholi zichligi bo‘yicha','Махалли Узбекистана по плотности населения','Uzbekistan’s mahallas by population density'),width:'1000',height:'651',fetchpriority:'high',decoding:'async'})),
-   legend,h('a',{class:'map-launch',href:'/xarita?lang='+lang+'&layer=wp_density'},t('Xaritani ochish','Открыть карту','Explore the map')+' ↗')));
+  h('figure',{class:'om-home-figure om-explore',id:'homeExplore'},
+   h('figcaption',null,t('Xaritada toping: hudud › tuman › mahalla','Найдите на карте: регион › район › махалля','Find it on the map: region › district › mahalla')),
+   h('div',{class:'om-ex-mount'})));
  const awards=h('section',{class:'om-panel om-bud',hidden:true});
  get('/assets/atlas/awards.json').then(a=>{
   const stat=(v,l)=>h('div',{class:'om-stat'},h('strong',null,v),h('span',null,l));
@@ -184,25 +183,26 @@ function renderHome(){
     stat(num(a.linked,0),t('Mahallaga bog‘langan loyihalar','Проектов с привязкой к махалле','Projects linked to mahallas')),
     stat(num(a.pending,0),t('Mahallasi aniqlanmoqda','Махалля уточняется','Awaiting mahalla match'))),
    h('p',null,t('Ajratma xarajat emas. Yuqoridan mahallangizni qidiring.','Выделенные средства не означают расходы. Найдите свою махаллю выше.','Awards show approvals, not spending. Search above for your mahalla.')),
-   h('a',{class:'om-btn',href:'/investitsiya?lang='+lang},t('Investitsiya ustuvorliklarini solishtirish','Сравнить приоритеты инвестиций','Compare investment priorities')),' · ',
-   h('a',{href:'/sifat?lang='+lang},t('Qamrov','Охват','Coverage')+' · '+a.districts+' '+t('tuman va shahar','района и города','districts and cities')+' · '+a.date));
+   h('p',{class:'om-meta'},t('Qamrov','Охват','Coverage')+' · '+a.districts+' '+t('tuman va shahar','района и города','districts and cities')+' · '+a.date));
   awards.hidden=false;
  }).catch(()=>awards.remove());
- function icon(i){
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');
-  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
-  path.setAttribute('d',['M2 9l10-6 10 6v12H2z M9 21v-7h6v7 M12 8v3 M5 12v4 M19 12v4','M8 2h8v6h6v8h-6v6H8v-6H2V8h6z','M3 21L15 9 M6 18Q0 5 21 3Q20 23 6 18Z','M2 21h20 M5 17v-4h3v4 M11 17V9h3v8 M17 17V4h3v13'][i]);
-  svg.append(path);return svg
- }
- const tasks=[
-  ['/maktablar',t('Maktab qancha uzoqda?','Далеко ли школа?','How far is school?')],
-  ['/tibbiyot',t('Yaqinda klinika bormi?','Где рядом клиника?','Where is the nearest clinic?')],
-  ['/muhit',t('Yozda qayer issiqroq?','Где жарче летом?','Where is it hotter in summer?')],
-  ['/investitsiya',t('Qayerga mablag‘ kerak?','Куда направить средства?','Where could funding help?')]];
+ // What every mahalla page answers: the passport's question bars, as a preview for first-time visitors.
+ const QH=[['school','#C62828',t('Eng yaqin maktab qayerda?','Где ближайшая школа?','Where is the nearest school?'),t('Mahalla ichidagi va eng yaqin maktablar, piyoda yo‘l','Школы в махалле и ближайшие, пеший маршрут','Schools inside and nearby, with walking routes')],
+  ['health','#1E7A5A',t('Eng yaqin sog‘liqni saqlash muassasasi qayerda?','Где ближайшее медучреждение?','Where is the nearest health facility?'),t('Oilaviy poliklinika, shifokorlik punkti, poliklinika, shifoxona','Семейная поликлиника, врачебный пункт, поликлиника, больница','Family clinics, doctor’s posts, polyclinics, hospitals')],
+  ['kids','#6A4CE2',t('Bog‘cha yoshidagi bolalar qancha?','Сколько детей дошкольного возраста?','How many pre-school children?'),t('3–5 yoshli bolalar soni va hududdagi bog‘cha qamrovi','Дети 3–5 лет и охват детсадами в регионе','Children aged 3–5 and regional pre-school coverage')],
+  ['ballot','#B5651D',t('Tashabbusli budjetda qanday natija bor?','Каковы итоги в Инициативном бюджете?','How has the mahalla done in the participatory budget?'),t('G‘olib loyihalar, ajratilgan mablag‘ va bajarilish holati','Проекты-победители, выделенные суммы и статус','Winning projects, amounts awarded and progress')],
+  ['fund','#8A6D1F',t('Mahalla budjetiga qancha tushgan?','Сколько поступило в бюджет махалли?','What has the mahalla budget received?'),t('Tushum, xarajat va qoldiq — Ochiq budjet portalidan','Поступления, расходы и остаток — с портала «Открытый бюджет»','Income, spending and balance from the Open Budget portal')],
+  ['people','#2F4A63',t('Mahallada qancha odam yashaydi?','Сколько людей живёт в махалле?','How many people live here?'),t('2015-yildan buyon va 2035-yilgacha prognoz','С 2015 г. и прогноз до 2035 г.','Since 2015, with a projection to 2035')]];
+ const ask=h('section',{class:'om-home-ask','aria-labelledby':'homeAskH'},
+  h('h2',{id:'homeAskH'},t('Har bir mahalla sahifasi shu savollarga javob beradi','Страница каждой махалли отвечает на эти вопросы','Every mahalla page answers these questions')),
+  h('div',{class:'om-home-asks'},QH.map(([ic,c,q,sub])=>h('button',{type:'button',class:'om-home-askq',onclick:()=>{const i=document.getElementById('homeSearch');i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>i.focus(),350)}},
+   h('span',{class:'om-q-icon',style:'--c:'+c},window.OMExplore?OMExplore.icon(ic):''),h('span',null,h('strong',null,q),h('small',null,sub))))),
+  h('p',{class:'om-meta'},t('Avval mahallangizni toping: nomi, joylashuvingiz yoki xarita orqali.','Сначала найдите свою махаллю: по названию, местоположению или на карте.','First find your mahalla: by name, by your location, or on the map.')));
  // Home offers two ways in: the mahalla's name or the visitor's location (Dec 2026 restructure).
- app.replaceChildren(hero,boundaryNotice(),
+ app.replaceChildren(hero,ask,awards,boundaryNotice(),
   h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
    h('a',{href:'/haqida?lang='+lang},t('Cheklovlar →','Ограничения →','Limitations →'))));
+ const mount=document.querySelector('#homeExplore .om-ex-mount');if(mount&&window.OMExplore)OMExplore.mount(mount,{t,lang,num});
 }
 // Home: air quality (PM2.5) band, from /assets/atlas/air.json (Stage 14, population-weighted by region).
 let AIRH=null;

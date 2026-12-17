@@ -69,6 +69,9 @@ COPY prepare_years.py .
 RUN python prepare_years.py
 COPY prepare_map_cache.py .
 RUN python prepare_map_cache.py
+# Per-district nearby facilities for the passport and region/district outlines for the home map.
+COPY prepare_nearby.py .
+RUN python prepare_nearby.py
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
 RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' -o -name '*.svg' \) -size +2k -exec gzip -9 -k -n {} +
 COPY smoke.py .
