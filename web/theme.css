@@ -573,3 +573,4 @@ h2{border-top:1px solid var(--ink);padding-top:10px}
 .om-fund-t th:first-child,.om-fund-t td:first-child{text-align:left}
 .om-fund-t th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .om-cmpline{margin:0;font-size:15px;color:#333;border-left:3px solid var(--accent);padding-left:10px}
+#homeMatches .om-chips button[aria-pressed="true"],#homeMatches .om-chips button[aria-pressed="true"]:hover{background:#121212;color:#fff;border-color:#121212}
