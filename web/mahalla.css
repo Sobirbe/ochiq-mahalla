@@ -220,3 +220,9 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Source Serif 4',Georg
 .om-research>summary{cursor:pointer;font-weight:600;color:var(--accent)}
 .om-research-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:12px}
 .om-bud-p dd{overflow-wrap:anywhere}
+/* Passport title block centred; Share stays at the right edge. */
+.om-hero.om-hero-center{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr);align-items:end;gap:12px 24px}
+.om-hero-center>div:first-child{grid-column:2;text-align:center}
+.om-hero-center .om-crumbs{justify-content:center}
+.om-hero-center>.om-actions{grid-column:3;justify-self:end}
+@media(max-width:720px){.om-hero.om-hero-center{grid-template-columns:1fr}.om-hero-center>div:first-child,.om-hero-center>.om-actions{grid-column:1}.om-hero-center>.om-actions{justify-self:center}}

@@ -656,11 +656,11 @@ function render(){
  const shareBtn=h('button',{type:'button',class:'om-btn om-btn-primary',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share'));
  const qr=h('img',{class:'om-qr',alt:t('Pasport QR-kodi','QR-код паспорта','Passport QR code'),src:'/qr?path='+encodeURIComponent('/mahalla/'+ID+'?lang='+lang),width:'96',height:'96'});
  const dl=(fmt,label)=>h('a',{class:'om-btn',href:'/download/'+fmt+'?'+new URLSearchParams({district:CODE,mahalla:ID,lang})},label);
- const facts=[t('maydon','площадь','area')+' '+(r.area==null?'—':num(r.area,2)+' km²'),r.repaired?t('chegara tuzatilgan','граница исправлена','boundary repaired'):null,CODE.includes('+')?t('birlashtirilgan tumanlar guruhi','объединённая группа районов','combined district group'):null].filter(Boolean);
+ const facts=[r.repaired?t('chegara tuzatilgan','граница исправлена','boundary repaired'):null,CODE.includes('+')?t('birlashtirilgan tumanlar guruhi','объединённая группа районов','combined district group'):null].filter(Boolean);
  app.replaceChildren(
-  h('section',{class:'om-hero'},h('div',null,
+  h('section',{class:'om-hero om-hero-center'},h('div',null,
     backLink()||'',h('nav',{class:'om-crumbs','aria-label':t('Joylashuv','Расположение','Location')},h('a',{href:'/?lang='+lang},t('O‘zbekiston','Узбекистан','Uzbekistan')),' › ',h('a',{href:'/hudud/'+reg+'?lang='+lang},M.regions[reg]),' › ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},dname)),
-    h('h1',null,r.name),h('p',{class:'om-facts'},'ID '+ID+' · '+facts.join(' · '))),
+    h('h1',null,r.name),h('p',{class:'om-facts'},['ID '+ID,...facts].join(' · '))),
    h('div',{class:'om-actions'},shareBtn)),
   h('details',{class:'profile-tools'},h('summary',null,t('Fayllar va QR-kod','Файлы и QR-код','Files and QR code')),
    h('div',{class:'om-actions'},dl('pdf','PDF'),dl('xlsx','Excel'),dl('csv','CSV'),
