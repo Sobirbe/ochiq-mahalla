@@ -332,16 +332,15 @@ function districtRank(){
  return {pop:rank('p'),dens:rank('d')};
 }
 function overview(){
- const r=R(),p26=POPY(OY),p21=POPY(OY-5),p35=POPY(2035),dens=p26!=null&&r.area?p26/r.area:null,rk=districtRank();
+ const r=R(),p26=POPY(OY),p35=POPY(2035),dens=p26!=null&&r.area?p26/r.area:null,rk=districtRank();
 
- const ch=p21>0&&p26!=null?100*(p26/p21-1):null;
  const fact=(label,value,note,big)=>h('div',{class:'om-fact'+(big?' om-fact-big':'')},h('span',null,label),h('strong',null,value),note?h('small',null,note):null);
  const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${x[0]}-o‘rin`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district`):null;
  return h('section',{class:'om-overview'},
   h('div',{class:'om-bigmap-wrap'},mapChips(),h('div',{id:'omBigMap',class:'om-bigmap',role:'img','aria-label':t('Mahalla va tumandagi qo‘shni mahallalar xaritasi','Карта махалли и соседних махаллей района','Map of the mahalla and neighbouring mahallas in the district')}),
    h('p',{class:'om-bigmap-hint'},t('Qizil chegara (sun’iy yo‘ldosh ko‘rinishida sariq) — shu mahalla. Belgini bossangiz, unga piyoda yo‘l chiziladi; qo‘shni mahallani bossangiz, uning pasporti ochiladi.','Красная граница (на спутнике — жёлтая) — эта махалля. Нажмите на значок, чтобы построить пеший маршрут; на соседнюю махаллю — чтобы открыть её паспорт.','Red outline (yellow on satellite): this mahalla. Click a symbol to draw the walking route; click a neighbouring mahalla to open its passport.')),h('p',{id:'omMapNote',class:'om-map-note',role:'status','aria-live':'polite'}),h('p',{class:'om-bigmap-hint om-pieces',id:'omPieces',hidden:true})),
   h('div',{class:'om-facts-col'},
-   fact(t('Mahallaning taxminiy aholisi, {{OY}}','Оценка населения махалли, {{OY}}','Estimated mahalla population, {{OY}}'),p26==null?'—':num(p26,0),[ch==null?null:h('b',null,'{{OY5}}–{{OY}} · '+(ch>0?'+':'')+num(ch,1)+'%'),ch==null?null:h('br'),t('kishi · tumanning rasmiy aholisidan','человек · из официального итога района','people · from the official district total')],true),
+   fact(t('Aholi soni, {{OY}}-yil 1-yanvar','Численность населения на 1 января {{OY}} г.','Population, 1 January {{OY}}'),p26==null?'—':num(Math.round(p26/10)*10,0),t('kishi · Statistika agentligining tuman bo‘yicha so‘nggi rasmiy aholi sonidan mahallaga taqsimlangan baho','человек · оценка: последняя официальная численность района (Агентство статистики), распределённая на махаллю','people · estimate: the Statistics Agency’s latest official district population, allocated to the mahalla'),true),
    h('div',{class:'om-facts-row'},
     fact(t('Maydoni','Площадь','Area'),r.area==null?'—':num(r.area,2)+' km²'),
     fact(t('Aholi zichligi','Плотность населения','Population density'),dens==null?'—':num(dens,dens<1?2:dens<10?1:0),t('kishi / km²','чел. / км²','people / km²')+(rk.dens?' · '+rankNote(rk.dens):''))),

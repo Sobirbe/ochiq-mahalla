@@ -226,3 +226,5 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Source Serif 4',Georg
 .om-hero-center .om-crumbs{justify-content:center}
 .om-hero-center>.om-actions{grid-column:3;justify-self:end}
 @media(max-width:720px){.om-hero.om-hero-center{grid-template-columns:1fr}.om-hero-center>div:first-child,.om-hero-center>.om-actions{grid-column:1}.om-hero-center>.om-actions{justify-self:center}}
+/* Headline population figure centred */
+.om-fact.om-fact-big{align-items:center;text-align:center}
