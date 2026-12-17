@@ -493,8 +493,7 @@ const QS=[
  ['services','health','#1E7A5A',['Eng yaqin sog‘liqni saqlash muassasasi qayerda?','Где ближайшее медицинское учреждение?','Where is the nearest health facility?']],
  ['kids','kids',KG_C,['Bog‘cha yoshidagi bolalar qancha, bog‘chalar qayerda?','Сколько детей дошкольного возраста и где детские сады?','How many pre-school children live here, and where are the kindergartens?']],
  ['budget','ballot','#B5651D',['Mahallamiz Tashabbusli budjetda qanday natijaga erishgan?','Каковы итоги махалли в Инициативном бюджете?','How has our mahalla done in the participatory budget?']],
- ['fund','fund','#8A6D1F',['Mahalla budjetiga qancha tushgan va nimaga sarflangan?','Сколько поступило в бюджет махалли и на что потрачено?','What has the mahalla budget received, and what was it spent on?']],
- ['demo','people','#2F4A63',['Mahallada qancha odam yashaydi?','Сколько людей живёт в махалле?','How many people live in the mahalla?']]];
+ ['fund','fund','#8A6D1F',['Mahalla budjetiga qancha tushgan va nimaga sarflangan?','Сколько поступило в бюджет махалли и на что потрачено?','What has the mahalla budget received, and what was it spent on?']]];
 const facName=p=>p[2]==='s'?(p[3]!=null?t(`${p[3]}-son maktab`,`Школа № ${p[3]}`,`School No. ${p[3]}`):t('Maktab','Школа','School')):p[2]==='h'?(p[4]||pick(HGROUP[p[3]][0])):(p[3]||t('Nomsiz bog‘cha','Детский сад без названия','Unnamed kindergarten'));
 const facKind=p=>p[2]==='s'?pick(SCH_TYPE[p[4]]||SCH_TYPE[0]):p[2]==='h'?pick(HGROUP[p[3]][0]):t('bog‘cha','детский сад','kindergarten');
 const kmTxt=d=>(d<10?new Intl.NumberFormat(lang==='uz'||lang==='uzc'||lang==='kaa'?'ru-RU':loc(),{minimumFractionDigits:1,maximumFractionDigits:1}).format(d):num(d,0))+' '+t('km','км','km');
@@ -564,21 +563,27 @@ function qBody(k){
    h('p',{class:'om-note om-note-exp'},t('Bu ro‘yxat to‘liq emas: OpenStreetMap’da mamlakatdagi bog‘chalarning taxminan 6 foizi bor. Shuning uchun “eng yaqin bog‘cha” deb ko‘rsatilmaydi. Rasmiy ro‘yxat Vazirlikdan olingach, to‘liq ma’lumot qo‘shiladi.','Список неполный: в OpenStreetMap отмечено лишь около 6% детских садов страны, поэтому «ближайший детсад» не указывается. Полные данные появятся после получения официального списка от министерства.','This list is incomplete: OpenStreetMap holds only about 6% of the country’s kindergartens, so no “nearest kindergarten” is claimed. Full data will be added once the official list arrives from the Ministry.')),
    facList(m.k),mapBtn('k',t('Bog‘chalarni xaritada ko‘rsatish','Показать детсады на карте','Show kindergartens on the map'))]}
  return []}
+// The questions sit side by side in one row; the open one's answer fills a single panel below the row.
+let openQ=null;
 function questionBars(){
  return h('section',{class:'om-qs','aria-labelledby':'omQsHead'},
   h('h2',{id:'omQsHead',class:'om-qs-head'},t('Mahallangiz haqida','О вашей махалле','About this mahalla')),
-  h('p',{class:'om-qs-lead'},t('Savolni bosing — javob, ro‘yxat va manba ochiladi.','Нажмите на вопрос, чтобы открыть ответ, список и источник.','Open a question to see the answer, the list and the source.')),
-  QS.map(([k,ic,c,q])=>h('details',{class:'om-q',id:'q-'+k,'data-k':k,ontoggle:e=>{if(e.currentTarget.open){fillQ(k);history.replaceState(null,'','#q='+k)}}},
-   h('summary',null,h('span',{class:'om-q-icon',style:'--c:'+c},icon(ic)),
-    h('span',{class:'om-q-text'},h('span',{class:'om-q-title'},pick(q)),h('span',{class:'om-q-ans','data-ans':k},summary(k))),
-    h('span',{class:'om-q-chev','aria-hidden':'true'})),
-   h('div',{class:'om-q-body','data-k':k}))))}
+  h('div',{class:'om-qrow',role:'tablist'},QS.map(([k,ic,c,q])=>h('button',{type:'button',class:'om-q',id:'q-'+k,'data-k':k,role:'tab','aria-selected':'false','aria-controls':'omQPanel',onclick:()=>toggleQ(k)},
+   h('span',{class:'om-q-icon',style:'--c:'+c},icon(ic)),
+   h('span',{class:'om-q-text'},h('span',{class:'om-q-title'},pick(q)),h('span',{class:'om-q-ans','data-ans':k},summary(k))),
+   h('span',{class:'om-q-chev','aria-hidden':'true'})))),
+  h('div',{class:'om-q-body',id:'omQPanel',role:'tabpanel',hidden:true}))}
+function toggleQ(k,keep){const panel=document.getElementById('omQPanel');if(!panel)return;
+ openQ=openQ===k&&!keep?null:k;
+ for(const b of document.querySelectorAll('.om-qrow .om-q')){const on=b.dataset.k===openQ;b.classList.toggle('is-open',on);b.setAttribute('aria-selected',String(on))}
+ if(!openQ){panel.hidden=true;delete panel.dataset.k;delete panel.dataset.filled;panel.replaceChildren();history.replaceState(null,'',location.pathname+location.search);return}
+ panel.hidden=false;panel.dataset.k=openQ;panel.setAttribute('aria-labelledby','q-'+openQ);fillQ(openQ);history.replaceState(null,'','#q='+openQ)}
 function fillQ(k){const b=document.querySelector('.om-q-body[data-k="'+k+'"]');if(!b)return;b.dataset.filled='1';
  b.replaceChildren(...[].concat(qBody(k)).filter(c=>c!=null&&c!==false&&c!==''))}
 function refill(k){const a=document.querySelector('[data-ans="'+k+'"]');if(a)a.replaceChildren(...[].concat(summary(k)));
  const b=document.querySelector('.om-q-body[data-k="'+k+'"][data-filled]');if(b)fillQ(k)}
-function openFromHash(){const k=(location.hash.match(/[#&](?:q|tab)=(\w+)/)||[])[1];if(!k)return;const d=document.getElementById('q-'+k);if(!d)return;
- d.open=true;setTimeout(()=>d.scrollIntoView({block:'start',behavior:'smooth'}),250)}
+function openFromHash(){const k=(location.hash.match(/[#&](?:q|tab)=(\w+)/)||[])[1];if(!k||!document.getElementById('q-'+k))return;
+ toggleQ(k,true);setTimeout(()=>document.querySelector('.om-qs').scrollIntoView({block:'start',behavior:'smooth'}),250)}
 // ---------- facilities on the big map ----------
 function addFacilityLayers(){
  if(!bigMap||!NEAR||NEAR.error)return;const m=NEARM();if(!m)return;
