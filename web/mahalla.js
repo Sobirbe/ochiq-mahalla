@@ -141,6 +141,11 @@ function unionPanel(){if(!UN)return '';const nm=(UN.names||[]).join(', ');
   h('div',{class:'om-table-wrap'},h('table',{class:'om-table'},h('thead',null,h('tr',null,h('th',null,t('Ko‘rsatkich','Показатель','Indicator')),h('th',null,t('Birlashgan hudud','Объединённая','Merged area')),h('th',null,t('Eski chegara','Прежняя граница','Old boundary')))),
    h('tbody',null,rows.map(([ind,i])=>h('tr',null,h('td',null,pick(ind.label)),h('td',null,fmt(UN.v[i],ind.unit)),h('td',null,fmt(r.v[i],ind.unit))))))),
   h('p',{class:'om-fine'},t('Aholi va qurilish maydoni qismlar bo‘yicha qo‘shib hisoblangan; aholi va qurilish o‘zgarishi aholi/qurilishga, qolganlari maydonga tortilgan o‘rtacha. Biror qismda qiymat bo‘lmasa, bo‘sh qoldirilgan. Tuman ko‘rsatkichlari o‘zgarmaydi.','Население и площадь застройки сложены по частям; изменение населения и застройки взвешено по населению/застройке, прочие — по площади. Если у какой-либо части нет значения, ячейка пустая. Районные показатели не меняются.','Population and built-up area are added up over the parts; population and built-up change are weighted by population / built-up area, the rest by area. A figure missing in any part is left empty. District figures do not change.')))}
+// One line for a mahalla that other mahallas were merged into in 2025: its boundary and figures here are the old ones.
+function receivingNote(){if(!MG||MERGED)return null;const r=MG.receiving&&MG.receiving[ID];if(!r)return null;const src=MG.sources[r[1]]||{};
+ return h('p',{class:'om-note om-note-merged'},h('strong',null,t('2025-yilgi birlashtirish: ','Объединение 2025 г.: ','2025 merger: ')),
+  t(`bu mahallaga ${r[0].join(', ')} qo‘shilgan. Chegara va raqamlar birlashtirishdan oldingi holat bo‘yicha.`,`к этой махалле присоединены: ${r[0].join(', ')}. Граница и цифры — по состоянию до объединения.`,`${r[0].join(', ')} ${r[0].length>1?'were':'was'} merged into this mahalla. Boundary and figures show the situation before the merger.`),
+  src.url?[' ',h('a',{href:src.url,target:'_blank',rel:'noopener'},t('Qaror ↗','Решение ↗','Decision ↗'))]:null)}
 function mergedNote(){if(!MERGED)return null;const [to,key,entry,fuzzy]=MERGED.row,src=MERGED.sources[key];
  const norm=x=>(window.UZS?UZS.fold(x):String(x).toLocaleLowerCase()).replace(/[ʻʼ‘’'`\s.-]/g,'');
  const link=n=>{const hit=Object.entries(D.mahallas).find(([id,r])=>id!==ID&&norm(r[0])===norm(n));return hit?h('a',{href:'/mahalla/'+hit[0]+'?lang='+lang},n):n};
@@ -442,7 +447,7 @@ function navigator(){
   try{await ensureNames()}catch{res.append(h('li',{class:'om-nsearch-empty'},t('Qidiruv ro‘yxatini yuklab bo‘lmadi.','Не удалось загрузить список.','The search index could not be loaded.')));return}
   if(nnorm(e.target.value.trim())!==q)return;
   const hits=[],add=f=>{for(const r of NAMES){if(hits.length>=10)break;if(!hits.includes(r)&&f(r))hits.push(r)}};
-  add(r=>String(r[0])===raw);add(r=>nnorm(r[1]).startsWith(q));add(r=>nnorm(r[1]).includes(q));add(r=>nnorm(UZS.place(dn(r[2]))).includes(q));
+  add(r=>String(r[0])===raw);add(r=>nnorm(r[1]).startsWith(q));add(r=>nnorm(r[1]).includes(q));add(r=>nnorm(UZS.place(window.OMPlaces?OMPlaces.allDistrict(r[2],dn(r[2])):dn(r[2]))).includes(q));
   res.append(...(hits.length?hits.map(r=>h('li',null,h('a',{href:mhref(r[0])},h('strong',null,r[1]),h('small',null,dn(r[2])+' · '+(M.regions[(M.districts[r[2]]||[])[1]]||''))))):[h('li',{class:'om-nsearch-empty'},t('Hech narsa topilmadi.','Ничего не найдено.','No matches.'))]))};
  const input=h('input',{type:'search',class:'om-nsearch-input',autocomplete:'off',spellcheck:'false','aria-controls':'omNavRes',
   placeholder:t('Istalgan mahallani nomi yoki tumani bo‘yicha qidiring','Найти любую махаллю по названию или району','Find any mahalla by name or district'),
@@ -664,7 +669,7 @@ function render(){
   overview(),
   unionPanel(),
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
-  mergedNote()||'',
+  mergedNote()||'',receivingNote()||'',
 
   questionBars(),
   h('h2',{class:'om-detail-head'},t('Boshqa mahallani tanlang','Выбрать другую махаллю','Choose another mahalla')),navigator());

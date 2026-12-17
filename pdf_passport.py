@@ -438,15 +438,14 @@ def _official_names():
 
 
 def place_names(meta, code, region, li):
-    """District and region names in the PDF's language: the stored Uzbek names, or SIAT's official Russian/English names."""
+    """District and region names in the PDF's language: SIAT's full official region name; district: stored Uzbek name or official ru/en name."""
     dname, rname = meta['districts'][code][0], meta['regions'][region]
-    if li:
-        N = _official_names()
-        parts = code.split('+')
-        if all(p in N for p in parts):
-            dname = '; '.join(N[p][li] for p in parts)
-        if REGION_CODE.get(region) in N:
-            rname = N[REGION_CODE[region]][li]
+    N = _official_names()
+    parts = code.split('+')
+    if li and all(p in N for p in parts):
+        dname = '; '.join(N[p][li] for p in parts)
+    if REGION_CODE.get(region) in N:
+        rname = ' '.join(N[REGION_CODE[region]][li].split())  # full official name, e.g. "Surxondaryo viloyati"
     return dname, rname
 
 

@@ -92,9 +92,12 @@ function renderHome(){
   if(q.length<2&&!scope)return;
   try{await ensureNames()}catch{if(document.activeElement!==input||norm(input.value.trim())!==q)return;results.replaceChildren(h('p',{role:'status'},t('Qidiruvni qayta urinib ko‘ring','Повторите поиск','Try searching again')));return}
   if(norm(input.value.trim())!==q)return;
-  const entry=([id,name,c])=>({id,name,c,key:id?norm(name):UZS.place(name),area:UZS.place((id?distName(c)+' ':'')+regName(c)),reg:M.districts[c][1]});
-  index??=Object.entries(M.regions).map(([k,n])=>({region:k,name:n,key:UZS.place(n),area:''}))
-   .concat(Object.entries(M.districts).map(([c,d])=>entry([null,d[0],c])),NAMES.map(entry));
+  // Region and district names match in Uzbek, Russian and English (OMPlaces); shown names follow the current language.
+  const AR=k=>window.OMPlaces?OMPlaces.allRegion(k,M.regions[k]):M.regions[k],AD=c=>window.OMPlaces?OMPlaces.allDistrict(c,M.districts[c][0]):M.districts[c][0];
+  const entry=([id,name,c])=>{const o={id,c,key:id?norm(name):UZS.place(AD(c)),area:UZS.place((id?AD(c)+' ':'')+AR(M.districts[c][1])),reg:M.districts[c][1]};
+   if(id)o.name=name;else Object.defineProperty(o,'name',{get:()=>M.districts[c][0]});return o};
+  index??=Object.keys(M.regions).map(k=>({region:k,get name(){return M.regions[k]},key:UZS.place(AR(k)),area:''}))
+   .concat(Object.keys(M.districts).map(c=>entry([null,null,c])),NAMES.map(entry));
   const words=q?q.split(/\s+/):[],inScope=r=>!scope||(scope.region?r.reg===scope.region:r.c===scope.c);
   let places=[],hits=[];
   for(const r of index){

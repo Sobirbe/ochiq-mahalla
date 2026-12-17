@@ -42,14 +42,26 @@ def build(web):
     # Only the overview and its detail index change together. Keep optional layers separate.
     boot = publish([read('../passport/meta'), core, low, read('official_flags'), parts])
     pop = publish(read('l/wp'))
-    page = web / 'atlas.html'
-    html = page.read_text()
     tag = f'<link id="atlas-start" rel="preload" as="fetch" crossorigin href="/assets/atlas/cached/{boot}.json" data-wp="{pop}">'
-    page.write_text(html.replace('</title>', '</title>'+tag, 1))
+    (atlas / 'atlas-start.tag').write_text(tag)  # added to atlas.html by `--tag` once the page files are copied (Dockerfile)
+    insert_tag(web)
     # Find-by-location on the home page: district boxes, their shape file and mahalla IDs in row order (looked up in the browser).
     (atlas / 'locate.json').write_text(json.dumps({'q': full['q'], 'parts': locate}, separators=(',', ':')))
     print('Map cache:', len(parts), 'district files')
 
 
+def insert_tag(web):
+    page, tag = web / 'atlas.html', web / 'atlas' / 'atlas-start.tag'
+    if not (page.is_file() and tag.is_file()):
+        return
+    html = page.read_text()
+    if 'id="atlas-start"' not in html:
+        page.write_text(html.replace('</title>', '</title>' + tag.read_text(), 1))
+
+
 if __name__ == '__main__':
-    build(Path('web'))
+    import sys
+    if '--tag' in sys.argv:
+        insert_tag(Path('web'))
+    else:
+        build(Path('web'))

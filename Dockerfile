@@ -7,7 +7,13 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY web web
+# Build order (Dec 2026): data first, page code last. The slow data steps (boundaries ~5 min, nearby facilities
+# ~2.5 min) depend only on data files and their own scripts, so an edit to a .js/.css/.html file or to app.py /
+# pdf_*.py reuses them from the build cache and only the last few steps run again.
+# Data files in web/ (everything except .js, .css and .html). Add any new data file type or folder here too.
+COPY web/*.json web/*.b64 web/*.zip web/*.png web/
+COPY web/care web/care
+COPY web/directory web/directory
 COPY research/site_grid.py research/site_grid.py
 COPY research/site_grid research/site_grid
 RUN python research/site_grid.py --unpack
@@ -15,7 +21,7 @@ COPY --from=assets /build/node_modules/leaflet/dist/ web/leaflet/
 # SheetJS (Apache-2.0) reads partners' Excel files in the browser on /loyiham; loaded only on that page.
 COPY --from=assets /build/node_modules/xlsx/dist/xlsx.full.min.js web/vendor/xlsx.full.min.js
 COPY --from=assets /build/fonts/ web/fonts/
-COPY app.py stats.py site_scope.py pdf_passport.py pdf_district.py pdf_region.py datasets.py uzscript.py prepare_boundaries.py ./
+COPY prepare_boundaries.py ./
 RUN python prepare_boundaries.py
 COPY prepare_lite.py .
 RUN python prepare_lite.py
@@ -65,13 +71,17 @@ RUN python prepare_care_geography.py
 COPY research/history_pairs.json.gz research/history_pairs.json.gz
 COPY prepare_living.py .
 RUN python prepare_living.py
-COPY prepare_years.py .
-RUN python prepare_years.py
 COPY prepare_map_cache.py .
 RUN python prepare_map_cache.py
 # Per-district nearby facilities for the passport and region/district outlines for the home map.
 COPY prepare_nearby.py .
 RUN python prepare_nearby.py
+# ---- page code and the web app (changes often; everything below is quick) ----
+COPY web/*.js web/*.css web/*.html web/
+RUN python prepare_map_cache.py --tag
+COPY prepare_years.py .
+RUN python prepare_years.py
+COPY app.py stats.py site_scope.py pdf_passport.py pdf_district.py pdf_region.py datasets.py uzscript.py ./
 # Pre-compress large text assets once at build time; app.py serves the .gz copy to browsers that accept gzip.
 RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' -o -name '*.svg' \) -size +2k -exec gzip -9 -k -n {} +
 COPY smoke.py .
