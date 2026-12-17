@@ -7,7 +7,7 @@
 **Fixed 18 Dec 2026:** passport no longer has the "choose another mahalla" block; exact ranks replaced by thirds of the district; generic pre-merger boundary note on every passport; note when Open Budget records school projects but the Giga register shows no school inside the boundary (417 of 3,858 matched mahallas, 705 projects: `research/education_accessibility/school_projects_in_zero_school_mahallas.csv`); heading and summary in the HTML of home and About; mahalla names in Cyrillic in the Russian interface and capitalised.
 
 **Still open:**
-1. The school register gap itself is not resolved: the 417 mahallas need a source check (Giga completeness vs projects filed under a neighbouring mahalla).
+1. School register check (`research/education_accessibility/school_register_check.py`, output `school_register_check.csv`): of the 705 school projects in the 417 mahallas with no mapped school, 307 name no school number; of the 390 that do, 269 cite a school within 3 km (likely in a neighbouring mahalla, so benign), 99 cite a numbered school that exists in the district but lies farther away (Gultepa: no. 15 is 8.9 km away; check the mahalla match or the Giga coordinates), and 22 find no such number (mostly text-extraction noise). Next step: review the 99 "far" cases by hand.
 2. Mahalla population is an allocation estimate (WorldPop is unreliable in Uzbekistan, per `prepare_passports.py`).
 3. PM2.5 comes from a ~45 km grid.
 4. Open Budget titles are now converted to Latin on the passport (`UZS.cyrToLat`); the PDF export still prints them in Cyrillic.
