@@ -364,7 +364,7 @@ async function main(){
  for(const b of document.querySelectorAll('.om-lang button'))b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('om-lang',lang)}catch{}chrome();render()});
  // The home page needs the 9,471 names (~70 KB) only when someone starts typing in the search box.
  const early=PAGE==='home'?[get('/assets/atlas/mahalla_count.json').catch(()=>null),get('/assets/atlas/hero.json').catch(()=>null)]:null;  // home: fetched alongside meta.json
- [M,NAMES,W]=await Promise.all([get('/assets/passport/meta.json'),['obudget','living','investment','home','about','method','district','districts','region','regions','data','news','healthmap','shortlist','guide','pilot','features'].includes(PAGE)?Promise.resolve(null):get('/assets/atlas/names.json'),PAGE==='warning'?get('/assets/passport/warning.json'):Promise.resolve(null)]);
+ [M,NAMES,W]=await Promise.all([get('/assets/passport/meta.json'),['obudget','living','investment','home','about','method','district','districts','region','regions','data','news','healthmap','shortlist','guide','pilot','features'].includes(PAGE)?Promise.resolve(null):get('/assets/atlas/names.json'),PAGE==='warning'?get('/assets/passport/warning.json'):Promise.resolve(null)]);window.OMPlaces&&OMPlaces.wrap(M,()=>lang);
  indexNames();
  if(!(sig>=-1&&sig<5))sig=-1;if(region&&!M.regions[region])region='';
  chrome();

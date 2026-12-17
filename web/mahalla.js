@@ -170,9 +170,9 @@ function renderChooser(){
 }
 let boundaryFailed=false;
 async function load(){
- if(!ID){M=await get('/assets/passport/meta.json');renderChooser();return}
+ if(!ID){M=await get('/assets/passport/meta.json');window.OMPlaces&&OMPlaces.wrap(M,()=>lang);renderChooser();return}
  loadNear();loadBudget();
- [M,D]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/passport/d/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json')]);
+ [M,D]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/passport/d/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json')]);window.OMPlaces&&OMPlaces.wrap(M,()=>lang);
  row=D.mahallas[ID];
  get('/assets/boundaries/lo/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{FC=fc;geometry=fc.features.find(f=>String(f.properties.id)===ID);boundaryFailed=!geometry;drawMap();drawBigMap();['schools','services','kids'].forEach(refill)}).catch(()=>{if(!geometry){boundaryFailed=true;if(['schools','kids','services'].includes(tab))render()}});
  get('/assets/atlas/overlaps.json').then(o=>{OVERLAP=o[ID]||[];if(OVERLAP.length)render()}).catch(()=>{});

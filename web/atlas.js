@@ -696,7 +696,7 @@ async function main(){
   try{[M,V,S,OF,parts]=await get(start.href)}catch(err){console.warn(err)}
  }
  if(!parts){
-  [M,V,S,OF]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/atlas/core.json'),get('/assets/atlas/shapes_lo.json'),get('/assets/atlas/official_flags.json').catch(()=>null)]);
+  [M,V,S,OF]=await Promise.all([get('/assets/passport/meta.json'),get('/assets/atlas/core.json'),get('/assets/atlas/shapes_lo.json'),get('/assets/atlas/official_flags.json').catch(()=>null)]);window.OMPlaces&&OMPlaces.wrap(M,()=>lang);
  }
  if(V.ids.join()!==S.ids.join())throw Error('atlas files out of sync');
  buildLayers();prepareGeometry();

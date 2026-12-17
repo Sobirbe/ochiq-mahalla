@@ -81,7 +81,7 @@ function mount(root,o){
    .setContent(el('div',null,el('strong',null,f.n),el('a',{class:'om-btn om-btn-primary',href:href(f)},t('Mahalla sahifasini ochish →','Открыть страницу махалли →','Open the mahalla page →')))).openOn(map);
  }
  const start=async()=>{
-  try{const [Lf,o]=await Promise.all([leaflet(),get('/assets/atlas/outlines.json')]);O=o;
+  try{const [Lf,o]=await Promise.all([leaflet(),get('/assets/atlas/outlines.json')]);O=o;if(window.OMPlaces){for(const r of O.regions)r.n=OMPlaces.region(r.k,r.n,lang);for(const d of O.districts)d.n=OMPlaces.district(d.c,d.n,lang)}
    map=Lf.map(box,{zoomSnap:.25,scrollWheelZoom:false,minZoom:5,maxZoom:17,attributionControl:true});
    Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap · pdlpad/SOATO'}).addTo(map);
    map.on('focus click',()=>map.scrollWheelZoom.enable());
