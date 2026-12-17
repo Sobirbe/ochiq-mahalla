@@ -1,6 +1,7 @@
 """A4 mahalla passport PDF in the site's design (Uzbek, Russian or English).
 
-Same scope as the passport page (Dec 2026): key figures, a small map, the population series, schools,
+Same scope as the passport page (Dec 2026): key figures, a large street map and satellite view with schools,
+kindergartens and health facilities, then schools,
 kindergartens, health care and the participatory budget. The research indicators (climate, environment,
 hazards, district economy, early-warning signals) are not in the PDF. The footer on every page states that
 mahalla figures are estimates derived from official district data, not official mahalla statistics.
@@ -28,7 +29,7 @@ LANGS = ('uz', 'ru', 'en')  # 'uzc' (Uzbek Cyrillic) is served through set_scrip
 
 T = {
     'kicker': ('Mahalla pasporti', 'Паспорт махалли', 'Mahalla passport'),
-    'pop': ('Aholi, 2026', 'Население, 2026', 'Population, 2026'),
+    'pop': ('Aholi, 1-yanvar 2026', 'Население на 1.01.2026', 'Population, 1 Jan 2026'),
     'change': ('O‘zgarish 2020–25', 'Изменение 2020–25', 'Change 2020–25'),
     'veg': ('O‘simlik qoplami', 'Растительность', 'Vegetation cover'),
     'hot': ('Issiq kunlar, 2025', 'Жаркие дни, 2025', 'Hot days, 2025'),
@@ -180,11 +181,202 @@ def mini_map(c, x, y, w, h, boundary_path, mid):
             c.drawPath(path, fill=1, stroke=1)
 
 
+
+# ---------- large maps: street map and satellite view of the mahalla, with schools, kindergartens and health facilities ----------
+import math
+import os
+import threading as _th
+from concurrent.futures import ThreadPoolExecutor
+from urllib.request import Request, urlopen
+
+TILE_SRC = {
+    'map': ('https://tile.openstreetmap.org/{z}/{x}/{y}.png', '© OpenStreetMap contributors'),
+    'sat': ('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Imagery © Esri, Maxar, Earthstar Geographics'),
+}
+TILE_CACHE = Path(os.environ.get('DATA_DIR', '/tmp'), 'tilecache')
+UA = 'OchiqMahalla/1.0 (mahalla passport PDF; s.shukurov@imrs.uz)'
+SCHOOL_C, KG_C = '#C62828', '#6A4CE2'
+HCOL = {'family': '#1E7A5A', 'doctors': '#4E9E7E', 'clinic': '#3A7DBE', 'hospital': '#1F4E8C', 'specialist': '#7A7F87'}
+
+
+def _merc(lon, lat, z):
+    n = 256 * 2 ** z
+    x = (lon + 180) / 360 * n
+    s = math.sin(math.radians(max(-85, min(85, lat))))
+    return x, (0.5 - math.log((1 + s) / (1 - s)) / (4 * math.pi)) * n
+
+
+def _tile(kind, z, x, y):
+    path = TILE_CACHE / kind / str(z) / str(x) / f'{y}.img'
+    if path.is_file():
+        return path.read_bytes()
+    url = TILE_SRC[kind][0].format(z=z, x=x, y=y)
+    try:
+        data = urlopen(Request(url, headers={'User-Agent': UA}), timeout=6).read()
+    except Exception:
+        return None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    except OSError:
+        pass
+    return data
+
+
+def basemap(kind, bbox, wpx, hpx):
+    """Stitch web tiles covering exactly bbox (lon0, lat0, lon1, lat1) at the largest zoom that stays within about wpx×hpx pixels.
+    Returns (PIL image or None, z, origin, size in pixels)."""
+    from PIL import Image
+    lon0, lat0, lon1, lat1 = bbox
+    z = 17
+    while z > 5:
+        x0, y1 = _merc(lon0, lat0, z)
+        x1, y0 = _merc(lon1, lat1, z)
+        if (x1 - x0) <= wpx * 1.05 and (y1 - y0) <= hpx * 1.05:
+            break
+        z -= 1
+    x0, y1 = _merc(lon0, lat0, z)
+    x1, y0 = _merc(lon1, lat1, z)
+    ox, oy, wpx, hpx = x0, y0, max(1, x1 - x0), max(1, y1 - y0)
+    tiles = [(tx, ty) for tx in range(int(ox // 256), int((ox + wpx) // 256) + 1) for ty in range(int(oy // 256), int((oy + hpx) // 256) + 1)]
+    with ThreadPoolExecutor(8) as pool:
+        got = list(pool.map(lambda t: _tile(kind, z, *t), tiles))
+    if not any(got):
+        return None, z, (ox, oy), (wpx, hpx)
+    img = Image.new('RGB', (int(wpx), int(hpx)), (232, 227, 214))
+    for (tx, ty), data in zip(tiles, got):
+        if not data:
+            continue
+        try:
+            t = Image.open(io.BytesIO(data)).convert('RGB')
+        except Exception:
+            continue
+        img.paste(t, (int(tx * 256 - ox), int(ty * 256 - oy)))
+    return img, z, (ox, oy), (wpx, hpx)
+
+
+def _icon(c, X, Y, kind, color, size):
+    """Map symbol as on the site: a coloured rounded square with a white glyph."""
+    r = size / 2
+    c.setFillColor(HexColor(color))
+    c.setStrokeColor(white)
+    c.setLineWidth(.8)
+    c.roundRect(X - r, Y - r, size, size, size * .22, stroke=1, fill=1)
+    c.setFillColor(white)
+    c.setStrokeColor(white)
+    if kind == 's':      # school: a small house
+        p = c.beginPath()
+        p.moveTo(X - r * .62, Y + r * .02); p.lineTo(X, Y + r * .62); p.lineTo(X + r * .62, Y + r * .02); p.close()
+        c.drawPath(p, fill=1, stroke=0)
+        c.rect(X - r * .42, Y - r * .55, r * .84, r * .6, stroke=0, fill=1)
+    elif kind == 'h':    # health: a cross
+        c.rect(X - r * .16, Y - r * .58, r * .32, r * 1.16, stroke=0, fill=1)
+        c.rect(X - r * .58, Y - r * .16, r * 1.16, r * .32, stroke=0, fill=1)
+    else:                # kindergarten: a child
+        c.circle(X, Y + r * .34, r * .24, stroke=0, fill=1)
+        p = c.beginPath()
+        p.moveTo(X - r * .42, Y - r * .6); p.lineTo(X - r * .26, Y + r * .04); p.lineTo(X + r * .26, Y + r * .04); p.lineTo(X + r * .42, Y - r * .6); p.close()
+        c.drawPath(p, fill=1, stroke=0)
+
+
+def mahalla_map(c, kind, x, y, w, h, feats, mid, near, title):
+    """One map panel: web tiles, district mahalla outlines (this one highlighted), facility symbols, attribution."""
+    polys = lambda f: [f['geometry']['coordinates']] if f['geometry']['type'] == 'Polygon' else f['geometry']['coordinates']
+    me = next((f for f in feats if str(f['properties']['id']) == mid), None)
+    if me is None:
+        return
+    pts = [p for poly in polys(me) for p in poly[0]]
+    lon0, lon1 = min(p[0] for p in pts), max(p[0] for p in pts)
+    lat0, lat1 = min(p[1] for p in pts), max(p[1] for p in pts)
+    # Pad so the mahalla fills most of the panel, but never zoom in closer than ~1.2 km across.
+    k = math.cos(math.radians((lat0 + lat1) / 2))
+    span = max(lon1 - lon0, (lat1 - lat0) / k * (w / h), 0.012)
+    cx, cy = (lon0 + lon1) / 2, (lat0 + lat1) / 2
+    hw = span * 0.62
+    hh = hw * k * (h / w)
+    bbox = (cx - hw, cy - hh, cx + hw, cy + hh)
+    img, z, (ox, oy), (pw, ph) = basemap(kind, bbox, w * 2.4, h * 2.4)  # up to ~2.4 image pixels per PDF point
+    scale = pw / w
+    text(c, x, y + h + 6, title, 9, 'OM-Bold')
+    c.saveState()
+    p = c.beginPath(); p.rect(x, y, w, h); c.clipPath(p, stroke=0, fill=0)
+    c.setFillColor(HexColor('#E8E3D6'))
+    c.rect(x, y, w, h, stroke=0, fill=1)
+    if img is not None:
+        from reportlab.lib.utils import ImageReader
+        c.drawImage(ImageReader(img), x, y, w, h)
+
+    def XY(lon, lat):
+        mx, my = _merc(lon, lat, z)
+        return x + (mx - ox) / scale, y + h - (my - oy) / scale
+
+    sat = kind == 'sat'
+    c.setLineJoin(1)
+    for f in sorted(feats, key=lambda f: str(f['properties']['id']) == mid):
+        mine = str(f['properties']['id']) == mid
+        if mine:
+            c.setStrokeColor(HexColor('#FFD23F' if sat else '#A3213D'))
+            c.setFillColor(HexColor('#FFD23F' if sat else '#A3213D'), alpha=.10 if not sat else .06)
+            c.setLineWidth(2.2)
+        else:
+            c.setStrokeColor(HexColor('#FFFFFF' if sat else '#2F4A63'), alpha=.85)
+            c.setLineWidth(.7)
+        for poly in polys(f):
+            path, last = c.beginPath(), None
+            for (px, py, *_) in poly[0]:
+                X, Y = XY(px, py)
+                if last and abs(X - last[0]) + abs(Y - last[1]) < .4:
+                    continue
+                path.moveTo(X, Y) if last is None else path.lineTo(X, Y)
+                last = (X, Y)
+            path.close()
+            c.drawPath(path, fill=1 if mine else 0, stroke=1)
+        c.setStrokeAlpha(1); c.setFillAlpha(1)
+    if near and near.get('pts'):
+        m = (near.get('m') or {}).get(mid) or {}
+        inside = {x[0] for x in m.get('s', []) if x[2]} | {x[0] for g in (m.get('h') or {}).values() for x in g if x[2]} | {x[0] for x in m.get('k', []) if x[2]}
+        group = {x[0]: g for g, rows in (m.get('h') or {}).items() for x in rows}
+        order = sorted(range(len(near['pts'])), key=lambda i: i in inside)
+        for i in order:
+            lat, lon, t = near['pts'][i][:3]
+            if not (bbox[0] < lon < bbox[2] and bbox[1] < lat < bbox[3]):
+                continue
+            X, Y = XY(lon, lat)
+            col = SCHOOL_C if t == 's' else KG_C if t == 'k' else HCOL.get(group.get(i) or near['pts'][i][3], '#1E7A5A')
+            _icon(c, X, Y, t, col, 9.5 if i in inside else 8)
+    c.restoreState()
+    c.setStrokeColor(LINE)
+    c.setLineWidth(.6)
+    c.rect(x, y, w, h, stroke=1, fill=0)
+    att = TILE_SRC[kind][1] + ' · pdlpad/SOATO'
+    tw = pdfmetrics.stringWidth(att, 'OM', 5.5) + 6
+    c.setFillColor(white, alpha=.85)
+    c.rect(x + w - tw, y, tw, 8, stroke=0, fill=1)
+    c.setFillAlpha(1)
+    text(c, x + w - 3, y + 2.3, att, 5.5, color=MUTED, anchor='r')
+
+
+def map_legend(c, x, y, li):
+    items = [('s', SCHOOL_C, ('Maktab', 'Школа', 'School')), ('h', HCOL['family'], ('Oilaviy poliklinika, QVP', 'Семейная поликлиника, СВП', 'Family clinic, rural post')),
+             ('h', HCOL['clinic'], ('Poliklinika', 'Поликлиника', 'Polyclinic')), ('h', HCOL['hospital'], ('Shifoxona', 'Больница', 'Hospital')),
+             ('k', KG_C, ('Bog‘cha (OSM)', 'Детсад (OSM)', 'Kindergarten (OSM)'))]
+    for t, col, lab in items:
+        _icon(c, x + 4, y + 3, t, col, 8)
+        text(c, x + 11, y, lab[li], 7.5, color=INK)
+        x += 18 + pdfmetrics.stringWidth(lab[li], 'OM', 7.5)
+    return x
+
+
 T.update({
     'area': ('Maydoni', 'Площадь', 'Area'),
     'dens': ('Aholi zichligi', 'Плотность населения', 'Population density'),
     'budget': ('Tashabbusli budjet', 'Инициативный бюджет', 'Participatory budget'),
     'popser': ('Aholi soni (1-yanvar)', 'Население (на 1 января)', 'Population (1 January)'),
+    'mapv': ('Xarita', 'Схема', 'Map'),
+    'satv': ('Sun’iy yo‘ldosh tasviri', 'Спутниковый снимок', 'Satellite view'),
+    'maphint': ('Qizil (sun’iy yo‘ldoshda sariq) chegara — shu mahalla; ingichka chiziqlar — qo‘shni mahallalar. Kattaroq belgilar — mahalla hududidagi muassasalar. Bog‘chalar ro‘yxati to‘liq emas (OpenStreetMap).',
+                'Красная (на спутнике — жёлтая) граница — эта махалля; тонкие линии — соседние махалли. Крупные значки — учреждения на территории махалли. Список детсадов неполный (OpenStreetMap).',
+                'Red outline (yellow on satellite): this mahalla; thin lines: neighbouring mahallas. Larger symbols: facilities inside the mahalla. The kindergarten list is incomplete (OpenStreetMap).'),
     'proj': ('prognoz', 'прогноз', 'projection'),
     'popsrc': ('2015–2026: Statistika agentligining tuman bo‘yicha rasmiy aholisi, mahallalarga taqsimlangan. 2027–2035: BMT WPP 2024 asosidagi prognoz.',
                '2015–2026: официальное население района (Агентство статистики), распределённое по махаллям. 2027–2035: прогноз на основе WPP 2024 ООН.',
@@ -227,6 +419,31 @@ BCAT = {'roads': ('Ichki yo‘llar', 'Внутренние дороги', 'Inter
         'cemeteries': ('Qabristonlar', 'Кладбища', 'Cemeteries'), 'other': ('Boshqa', 'Другое', 'Other')}
 
 
+REGION_CODE = {'samarqand': '1718', 'navoiy': '1712', 'andijon': '1703', 'buxoro': '1706', 'jizzax': '1708', 'qashqadaryo': '1710', 'namangan': '1714',
+               'surxondaryo': '1722', 'sirdaryo': '1724', 'toshkent_city': '1726', 'toshkent_region': '1727', 'fargona': '1730', 'xorazm': '1733', 'qoraqalpogiston': '1735'}
+
+
+@lru_cache(maxsize=1)
+def _official_names():
+    try:
+        return {r['c']: r['n'] for r in json.loads(Path('web/population.json').read_text())}
+    except (OSError, ValueError):
+        return {}
+
+
+def place_names(meta, code, region, li):
+    """District and region names in the PDF's language: the stored Uzbek names, or SIAT's official Russian/English names."""
+    dname, rname = meta['districts'][code][0], meta['regions'][region]
+    if li:
+        N = _official_names()
+        parts = code.split('+')
+        if all(p in N for p in parts):
+            dname = '; '.join(N[p][li] for p in parts)
+        if REGION_CODE.get(region) in N:
+            rname = N[REGION_CODE[region]][li]
+    return dname, rname
+
+
 def money(v, li):
     unit = (('trln so‘m', 'трлн сум', 'trn UZS'), ('mlrd so‘m', 'млрд сум', 'bn UZS'), ('mln so‘m', 'млн сум', 'mn UZS'))
     if v >= 1e12:
@@ -248,6 +465,7 @@ def build(meta, district_data, code, mid, lang, url):
     row = district_data['mahallas'][mid]
     name, area = row[0], row[5] if isinstance(row[5], (int, float)) else None
     dname, region = meta['districts'][code][:2]
+    dname, rname = place_names(meta, code, region, li)
     pop = row[11] if len(row) > 11 and row[11] else None
     p26 = pop[2026 - 2015] if pop else None
     kid = kids_index().get(mid)
@@ -292,7 +510,7 @@ def build(meta, district_data, code, mid, lang, url):
     text(c, M, H - 30, 'Ochiq Mahalla · ' + T['kicker'][li], 9, 'OM-Bold', ACCENT)
     size = 26 if pdfmetrics.stringWidth(name, 'OM-Bold', 26) < W - 2 * M - 100 else 19
     text(c, M, H - 62, name, size, 'OM-Bold')
-    text(c, M, H - 82, f'{dname} · {meta["regions"][region]} · ID {mid}', 10.5, color=MUTED)
+    text(c, M, H - 82, f'{dname} · {rname} · ID {mid}', 10.5, color=MUTED)
     text(c, M, H - 98, url, 8, color=MUTED)
     qr = createBarcodeDrawing('QR', value=url, width=78, height=78, barBorder=1)
     renderPDF.draw(qr, c, W - M - 78, H - 104)
@@ -301,7 +519,7 @@ def build(meta, district_data, code, mid, lang, url):
     c.line(M, H - 114, W - M, H - 114)
 
     # Key figures.
-    kpis = [(T['pop'][li], fmt(p26, 'people', li), T['popnote'][li]),
+    kpis = [(T['pop'][li], fmt(None if p26 is None else round(p26 / 10) * 10, 'people', li), T['popnote'][li]),
             (T['area'][li], (number(area, 2, li) + ' km²') if area else '—', 'pdlpad/SOATO'),
             (T['dens'][li], ('—' if not (p26 and area) else number(p26 / area, 2 if p26 / area < 1 else 1 if p26 / area < 10 else 0, li) + ' / km²'), 'SIAT'),
             (T['kids'][li], fmt(kid[0] if kid else None, 'people', li), 'SIAT'),
@@ -316,32 +534,24 @@ def build(meta, district_data, code, mid, lang, url):
         text(c, x, top - 34, value, 14 if len(value) < 12 else 11, 'OM-Bold')
         text(c, x, top - 48, fit(note, 6.5, bw), 6.5, color=MUTED)
 
-    # Map (left), population series (right).
-    y_top = top - 72
-    mw, mh = 250, 200
-    text(c, M, y_top, T['map'][li], 9, 'OM-Bold')
-    c.setFillColor(BG)
-    c.rect(M, y_top - 8 - mh, mw, mh, stroke=0, fill=1)
+    # Two large maps side by side: street map and satellite view, with facility symbols.
+    y_top = top - 74
+    gap2 = 12
+    mw = (W - 2 * M - gap2) / 2
+    mh = 300
     boundary = Path('web/boundaries', code.replace('+', '_') + '.json')
+    near_path = Path('web/atlas/near', code.replace('+', '_') + '.json')
+    near = json.loads(near_path.read_text()) if near_path.is_file() else None
     if boundary.is_file():
-        mini_map(c, M, y_top - 8 - mh, mw, mh, boundary, mid)
-    rx, rw = M + mw + 24, W - 2 * M - mw - 24
-    text(c, rx, y_top, T['popser'][li], 9, 'OM-Bold')
-    y = y_top - 18
-    for yr in (2015, 2020, 2025, 2026, 2030, 2035):
-        v = pop[yr - 2015] if pop else None
-        text(c, rx, y, str(yr) + (' · ' + T['proj'][li] if yr > 2026 else ''), 8.5, color=MUTED if yr > 2026 else INK)
-        text(c, rx + rw, y, fmt(v, 'people', li), 8.5, 'OM-Bold', anchor='r')
-        c.setStrokeColor(LINE)
-        c.setLineWidth(.5)
-        c.line(rx, y - 4, rx + rw, y - 4)
-        y -= 16
-    for line in wrap(T['popsrc'][li], 7, rw):
-        y -= 2
-        text(c, rx, y, line, 7, color=MUTED)
-        y -= 8
-
-    y = y_top - mh - 36
+        feats = json.loads(boundary.read_text())['features']
+        mahalla_map(c, 'map', M, y_top - mh, mw, mh, feats, mid, near, T['mapv'][li])
+        mahalla_map(c, 'sat', M + mw + gap2, y_top - mh, mw, mh, feats, mid, near, T['satv'][li])
+    map_legend(c, M, y_top - mh - 14, li)
+    y = room(y_top - mh - 26, 40)
+    for line in wrap(T['maphint'][li], 7, W - 2 * M):
+        text(c, M, y, line, 7, color=MUTED)
+        y -= 9
+    y -= 14
     # Schools.
     y = section(y, T['schools'][li])
     e = row[12] if len(row) > 12 else None
@@ -359,7 +569,7 @@ def build(meta, district_data, code, mid, lang, url):
     cov = reg.get('coverage', [None])[-1]
     nat = kids['national'][-1]
     y = para(y, T['kg_line'][li].format(n=fmt(kid[0] if kid else None, 'people', li), lo=number(kid[5], 0, li) if kid and kid[5] is not None else '—',
-                                        hi=number(kid[6], 0, li) if kid and kid[6] is not None else '—', y=kids['enrol_year'], reg=meta['regions'][region],
+                                        hi=number(kid[6], 0, li) if kid and kid[6] is not None else '—', y=kids['enrol_year'], reg=rname,
                                         cov=share(cov, li) if cov is not None else '—', nat=share(nat, li)))
     y -= 8
     # Health care.

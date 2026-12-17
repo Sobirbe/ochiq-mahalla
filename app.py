@@ -468,6 +468,13 @@ def export(fmt):
         from pdf_passport import build
         url = request.url_root.rstrip('/') + '/mahalla/' + mahalla
         out.write(build(meta, passport_district(code), code, mahalla, request.args.get('lang', 'uz'), url))
+        # Saved as "<name> mahallasi.pdf" (Russian: "Махалля <name>", English: "<name> mahalla").
+        mname = re.sub(r'[\\/:*?"<>|]+', ' ', str(passport_district(code)['mahallas'][mahalla][0])).strip() or mahalla
+        lang_ = request.args.get('lang', 'uz')
+        stem = f'Махалля {mname}' if lang_ == 'ru' else f'{mname} mahalla' if lang_ == 'en' else f'{mname} mahallasi'
+        if lang_ in ('uz', 'uzc'):
+            import uzscript
+            stem = uzscript.convert(stem, lang_)
     elif fmt == 'pdf' and code != 'all':
         from pdf_district import build
         url = request.url_root.rstrip('/') + '/tuman/' + code
