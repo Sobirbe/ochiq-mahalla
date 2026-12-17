@@ -156,7 +156,7 @@ assert b'kg_children' in client.get('/assets/glossary.js').data
 for path in ('/', '/xarita', '/mahalla/52', '/bogchalar'):
     assert b'og:image' in client.get(path).data, path
 pdf = client.get('/download/pdf?district=1718236&mahalla=52&lang=ru')
-assert pdf.status_code == 200 and pdf.data[:4] == b'%PDF' and len(pdf.data) < 1_500_000  # two map images (street map, satellite) as JPEG
+assert pdf.status_code == 200 and pdf.data[:4] == b'%PDF' and len(pdf.data) < 700_000  # two map images (street map, satellite) as JPEG
 assert client.get('/assets/og.png').status_code == 200
 overlaps = json.loads(Path('web/atlas/overlaps.json').read_text())
 assert len(overlaps) == 993 and any(o[0] == '802004' for o in overlaps['1809029'])

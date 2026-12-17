@@ -315,7 +315,10 @@ def mahalla_map(c, kind, x, y, w, h, feats, mid, near, title):
 
     sat = kind == 'sat'
     c.setLineJoin(1)
-    for f in sorted(feats, key=lambda f: str(f['properties']['id']) == mid):
+    def visible(f):  # only mahallas whose outline reaches into the panel: keeps the PDF small
+        q = [p for poly in polys(f) for p in poly[0]]
+        return min(p[0] for p in q) < bbox[2] and max(p[0] for p in q) > bbox[0] and min(p[1] for p in q) < bbox[3] and max(p[1] for p in q) > bbox[1]
+    for f in sorted((f for f in feats if visible(f)), key=lambda f: str(f['properties']['id']) == mid):
         mine = str(f['properties']['id']) == mid
         if mine:
             c.setStrokeColor(HexColor('#FFD23F' if sat else '#A3213D'))
@@ -328,7 +331,7 @@ def mahalla_map(c, kind, x, y, w, h, feats, mid, near, title):
             path, last = c.beginPath(), None
             for (px, py, *_) in poly[0]:
                 X, Y = XY(px, py)
-                if last and abs(X - last[0]) + abs(Y - last[1]) < .4:
+                if last and abs(X - last[0]) + abs(Y - last[1]) < .8:
                     continue
                 path.moveTo(X, Y) if last is None else path.lineTo(X, Y)
                 last = (X, Y)
