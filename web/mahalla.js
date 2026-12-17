@@ -253,7 +253,7 @@ function airFact(fact){
    if(!r.ok||!Number.isFinite(p?.pm25)||p.pm25<0||!time)throw Error();
    const hour=time.slice(11,16),stale=j.stale||time.slice(0,13)!==new Date(Date.now()+18000000).toISOString().slice(0,13);
    if(stale)delay=300000;
-   card=fact(label,num(p.pm25,0)+' '+UGU(),(stale?t('oxirgi ma’lumot ','последние данные ','last available ')+time.slice(0,10)+' ':t('hozir, ','сейчас, ','now, '))+hour+' · '+t('CAMS prognozi, ~45 km','прогноз CAMS, ~45 км','CAMS forecast, ~45 km'));
+   card=fact(label,num(p.pm25,0)+' '+UGU(),(stale?t('oxirgi ma’lumot ','последние данные ','last available ')+time.slice(0,10)+' ':t('hozir, ','сейчас, ','now, '))+hour+' · '+t('CAMS prognozi: ~45 km katakning qiymati, mahallaniki emas','прогноз CAMS: значение ячейки ~45 км, не самой махалли','CAMS forecast: value of a ~45 km grid cell, not this mahalla'));
   }catch{
    delay=60000;
    card=fact(label,'—',t('Hozirgi prognoz mavjud emas','Текущий прогноз недоступен','Current forecast unavailable'));
