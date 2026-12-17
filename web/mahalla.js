@@ -348,9 +348,7 @@ function overview(){
     fact(t('Prognoz, 2035 (ssenariy)','Прогноз, 2035 (сценарий)','Projection, 2035 (scenario)'),p35==null?'—':'≈ '+approx(p35),t('kishi · BMT WPP 2024 asosidagi ssenariy','человек · сценарий на основе WPP 2024 ООН','people · scenario based on UN WPP 2024'))),
    h('div',{class:'om-facts-row om-now'},
     window.OMWeather?OMWeather({h,t,num,fact,point:()=>geometry&&centre(geometry.geometry)}):null,
-    airFact(fact)),
-   h('p',{class:'om-facts-src'},t('Aholi: Statistika agentligining tuman bo‘yicha rasmiy ma’lumoti, mahallalarga taqsimlangan; 2035 — BMT WPP 2024 asosida. ','Население: официальный итог района (Агентство статистики), распределённый по махаллям; 2035 — на основе WPP 2024 ООН. ','Population: official district total (Statistics Agency) allocated to mahallas; 2035 based on UN WPP 2024. '),
-    h('a',{href:'/haqida?lang='+lang},t('Manbalar →','Источники →','Sources →')))));
+    airFact(fact))));
 }
 // What each section of indicators is for (shown on the section cards above the detail view).
 
@@ -668,7 +666,7 @@ function render(){
   overview(),
   unionPanel(),
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
-  mergedNote()||'',identityNote()||'',
+  mergedNote()||'',
 
   questionBars(),
   h('h2',{class:'om-detail-head'},t('Boshqa mahallani tanlang','Выбрать другую махаллю','Choose another mahalla')),navigator());
