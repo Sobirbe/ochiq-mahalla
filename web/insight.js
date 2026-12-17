@@ -203,7 +203,7 @@ function renderHome(){
  // Home offers two ways in: the mahalla's name or the visitor's location (Dec 2026 restructure).
  app.replaceChildren(hero,ask,awards,
   h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
-   h('a',{href:'/haqida?lang='+lang},t('Cheklovlar →','Ограничения →','Limitations →'))));
+   h('a',{href:'/haqida?lang='+lang+'#limits'},t('Cheklovlar →','Ограничения →','Limitations →'))));
  const mount=document.querySelector('#homeExplore .om-ex-mount');if(mount&&window.OMExplore)OMExplore.mount(mount,{t,lang,num});
 }
 // Home: air quality (PM2.5) band, from /assets/atlas/air.json (Stage 14, population-weighted by region).
@@ -284,74 +284,43 @@ const lastYear=i=>{const s=D.national[i];for(let y=s.length-1;y>=0;y--)if(s[y]!=
 const SITE='https://ochiq-mahalla.fly.dev';
 // The button sits inside the citation block, which the alphabet converter skips: convert its label here.
 function copyBtn(text){const lab=x=>window.UZS&&(lang==='uz'||lang==='uzc')?UZS.convert(x,lang):x;return h('button',{type:'button',class:'om-btn om-btn-sm',onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);const o=b.textContent;b.textContent=lab(t('Nusxalandi','Скопировано','Copied'));setTimeout(()=>b.textContent=o,1800)}catch{prompt('',text)}}},lab(t('Nusxalash','Копировать','Copy')))}
-function contactForm(){
- const topics=[['analysis',t('Buyurtma tahlil','Специализированный анализ','Tailored analysis')],['data',t('Ma’lumotlar tanlovi','Выборка данных','Data extract')],['report',t('Hududiy hisobot','Территориальный отчёт','Territorial report')],['partnership',t('Hamkorlik','Сотрудничество','Partnership')],['error',t('Ma’lumotdagi xato','Ошибка в данных','Data error')],['other',t('Boshqa','Другое','Other')]];
- const f=(name,label,attrs,tag='input')=>h('label',{class:'om-field'},h('span',null,label),h(tag,{name,...attrs}));
- const status=h('p',{class:'om-form-status',role:'status'});
- const form=h('form',{class:'om-form',onsubmit:async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(form));fd.lang=lang;fd.page=location.pathname;
-   const btn=form.querySelector('button');btn.disabled=true;status.textContent='…';
-   try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fd)});const j=await r.json();
-    if(j.ok){form.reset();status.textContent=t('Rahmat! Xabaringiz qabul qilindi, tez orada javob beramiz.','Спасибо. Ваше сообщение получено; мы ответим в ближайшее время.','Thank you. Your message has been received and we will reply shortly.');status.className='om-form-status ok'}
-    else{status.textContent=j.error==='rate'?t('Juda ko‘p xabar yuborildi. Birozdan keyin qayta urinib ko‘ring.','Слишком много сообщений. Повторите попытку позже.','Too many messages. Please try again later.'):t('Iltimos, ismingiz, to‘g‘ri elektron pochta manzili va xabarni kiriting.','Пожалуйста, укажите имя, корректный e-mail и текст сообщения.','Please provide your name, a valid e-mail address and a message.');status.className='om-form-status err'}}
-   catch{status.textContent=t('Xabarni yuborib bo‘lmadi. Iltimos, elektron pochta orqali yozing.','Не удалось отправить сообщение. Пожалуйста, напишите по e-mail.','The message could not be sent. Please write by e-mail.');status.className='om-form-status err'}
-   btn.disabled=false}},
-  h('div',{class:'om-form-grid'},f('name',t('Ism-familiya','Имя и фамилия','Name'),{required:true,maxlength:120,autocomplete:'name'}),f('org',t('Tashkilot','Организация','Organisation'),{maxlength:160,autocomplete:'organization'}),
-   f('email',t('Elektron pochta','E-mail','E-mail'),{type:'email',required:true,maxlength:160,autocomplete:'email'}),
-   h('label',{class:'om-field'},h('span',null,t('Mavzu','Тема','Topic')),h('select',{name:'topic'},topics.map(([v,l])=>h('option',{value:v},l))))),
-  f('message',t('Xabar','Сообщение','Message'),{required:true,maxlength:5000,rows:5},'textarea'),
-  h('input',{name:'website',tabindex:'-1',autocomplete:'off',class:'om-hp','aria-hidden':'true'}),
-  h('div',{class:'om-actions'},h('button',{type:'submit',class:'om-btn om-btn-primary'},t('Yuborish','Отправить','Send')),status),
-  h('p',{class:'om-fine'},t('Ma’lumotlaringizdan faqat murojaatingizga javob berish uchun foydalaniladi va ular uchinchi shaxslarga berilmaydi.','Ваши данные используются только для ответа на обращение и не передаются третьим лицам.','Your details are used only to respond to your enquiry and are not shared with third parties.')));
- return form}
 function renderAbout(){
- chrome();document.title=t('Loyiha haqida va iqtibos','О проекте и цитирование','About and citation')+' · Ochiq Mahalla';setUrl({});
+ chrome();document.title=t('Loyiha haqida','О проекте','About')+' · Ochiq Mahalla';setUrl({});
  const rel=M.version.split('·').pop().trim(),year=rel.slice(0,4);
  const apa=`Shukurov, S. (${year}). Ochiq Mahalla: An open data observatory for Uzbekistan’s mahallas (Data release ${rel}) [Data set and web application]. ${SITE}`;
- const bib=`@misc{shukurov_ochiq_mahalla_${year},\n  author       = {Shukurov, Sobir},\n  title        = {Ochiq Mahalla: An open data observatory for Uzbekistan's mahallas},\n  year         = {${year}},\n  note         = {Data release ${rel}. Data set and web application},\n  howpublished = {\\url{${SITE}}}\n}`;
  const page=`Shukurov, S. (${year}). [Mahalla name], [District] — Mahalla passport. In Ochiq Mahalla (Data release ${rel}). ${SITE}/mahalla/[ID]. Accessed [date].`;
  const sec=(id,title,...kids)=>h('section',{class:'om-panel om-about',id},h('h2',null,title),...kids);
  const p=(...a)=>h('p',null,t(...a));
  const li=(...a)=>h('li',null,t(...a));
  const app=document.getElementById('app');
+ // Four short blocks (Dec 2026 trim): what it is, sources, limitations, how to cite. No contact block.
  app.replaceChildren(
-  h('section',{class:'om-hero'},h('h1',null,t('Loyiha haqida va iqtibos','О проекте и цитирование','About the project and citation')),
-   h('p',{class:'om-lead'},t('Ochiq Mahalla — O‘zbekiston mahallalari bo‘yicha ochiq ma’lumotlar platformasi. Bu sahifada loyihaning maqsadi, muallifi, iqtibos keltirish tartibi, ma’lumotlar versiyalari, litsenziyalar va hamkorlik uchun aloqa ma’lumotlari berilgan.','Ochiq Mahalla — открытая обсерватория данных по махаллям Узбекистана. На этой странице изложены цели проекта, сведения об авторе, порядок цитирования, выпуски данных, лицензии и контакты для сотрудничества.','Ochiq Mahalla is an open data observatory for Uzbekistan’s mahallas. This page sets out the project’s purpose and authorship, how to cite it, the data release policy, licences and contact details for collaboration.'))),
-  h('nav',{class:'om-toc'},[['purpose',t('Maqsad','Цель','Purpose')],['author',t('Muallif va hamkor','Автор и партнёр','Author and partner')],['cite',t('Iqtibos keltirish','Цитирование','How to cite')],['releases',t('Versiyalar','Выпуски','Releases')],['licence',t('Litsenziya','Лицензия','Licence')],['contact',t('Aloqa','Контакты','Contact')]].map(([id,l])=>h('a',{href:'#'+id},l))),
-  sec('purpose',t('Maqsad va qamrov','Цель и охват','Purpose and scope'),
-   p('Mahalla O‘zbekistonda davlat siyosati va ijtimoiy xizmatlarning asosiy hududiy bo‘g‘ini, biroq mahallalar bo‘yicha statistik ma’lumotlar juda kam. Loyiha ochiq manbalardagi ma’lumotlarni yagona va takror tekshirish mumkin bo‘lgan tizimga jamlab, mahallalar bo‘yicha dalillarga asoslangan tahlil va rejalashtirishga asos yaratishni maqsad qilgan.',
-     'Махалля является базовым территориальным звеном государственной политики и социальных услуг в Узбекистане, однако статистика на уровне махалли ограничена. Проект сводит данные открытых источников в единую воспроизводимую систему, чтобы обеспечить основу для доказательного анализа и планирования на уровне махалли.',
-     'The mahalla is the basic territorial unit of public policy and social service delivery in Uzbekistan, yet statistics at this level remain scarce. The project integrates open-source data into a single, reproducible framework to support evidence-based analysis and planning at mahalla level.'),
+  h('section',{class:'om-hero'},h('h1',null,t('Loyiha haqida','О проекте','About the project'))),
+  sec('purpose',t('Bu nima','Что это','What this is'),
+   p('Ochiq Mahalla — O‘zbekiston mahallalarining birinchi ochiq ma’lumotlar atlasi. Har bir mahalla sahifasida xarita, aholi, eng yaqin maktab, bog‘cha va tibbiyot muassasalari, Tashabbusli budjet va Mahalla budjeti ko‘rsatiladi.',
+     'Ochiq Mahalla — первый открытый атлас данных о махаллях Узбекистана. На странице каждой махалли — карта, население, ближайшие школы, детсады и медучреждения, Инициативный бюджет и бюджет махалли.',
+     'Ochiq Mahalla is the first open data atlas of Uzbekistan’s mahallas. Each mahalla page shows a map, population, the nearest schools, kindergartens and health facilities, the participatory budget and the mahalla budget.'),
+   p('Muallif — Shukurov Sobir. Loyiha Makroiqtisodiy va hududiy tadqiqotlar instituti (IMRS) bilan hamkorlikda ishlab chiqilmoqda.',
+     'Автор — Шукуров Собир. Проект реализуется в партнёрстве с Институтом макроэкономических и региональных исследований (IMRS).',
+     'Author: Sobir Shukurov. Developed in partnership with the Institute for Macroeconomic and Regional Studies (IMRS).')),
+  sec('sources',t('Manbalar','Источники','Sources'),
    h('ul',{class:'om-about-list'},
-    li('Qamrov: xaritadagi 9 471 ta mahalla, 205 ta tuman va shahar, 14 ta hudud.','Охват: 9 471 махалля на карте, 205 районов и городов, 14 регионов.','Coverage: 9,471 mapped mahallas, 205 districts and cities, 14 regions.'),
-    li('Ma’lumotlar: tumanlar bo‘yicha rasmiy aholi statistikasi (Statistika agentligi, SIAT), maktablar ro‘yxati (Giga, UNICEF–XEI), tibbiyot muassasalari va bog‘chalar (OpenStreetMap, rasmiy ro‘yxatlar), Ochiq budjet portali.','Данные: официальная статистика населения по районам (Агентство статистики, SIAT), список школ (Giga, ЮНИСЕФ–МСЭ), медучреждения и детские сады (OpenStreetMap, официальные списки), портал «Открытый бюджет».','Data: official district population statistics (Statistics Agency, SIAT), the school list (Giga, UNICEF–ITU), health facilities and kindergartens (OpenStreetMap, official lists) and the Open Budget portal.'),
-    li('Usul: mahalla aholisi tumanning rasmiy aholisini mahallalarga taqsimlash yo‘li bilan baholanadi; masofalar piyoda yo‘l yoki to‘g‘ri chiziq bo‘yicha; budjet summalari tasdiqlangan ajratmalar. Har bir raqam yonida manbasi ko‘rsatiladi.','Метод: население махалли оценивается распределением официального населения района; расстояния — по пешим маршрутам или по прямой; суммы бюджета — утверждённые выделения. У каждого числа указан источник.','Method: mahalla population is estimated by allocating the official district population; distances follow walking routes or straight lines; budget amounts are approved awards. Every figure shows its source.'),
-    li('Foydalanuvchilar: davlat idoralari, xalqaro tashkilotlar, tadqiqotchilar, investorlar va fuqarolik jamiyati.','Пользователи: государственные органы, международные организации, исследователи, инвесторы и гражданское общество.','Intended users: government bodies, international organisations, researchers, investors and civil society.'))),
-
-  sec('author',t('Muallif va hamkor','Автор и партнёр','Author and partner'),
-   p('Loyiha muallifi — Shukurov Sobir, Makroiqtisodiy va hududiy tadqiqotlar instituti (IMRS) bosh mutaxassisi, Toshkent.','Автор проекта — Шукуров Собир, главный специалист Института макроэкономических и региональных исследований (IMRS), Ташкент.','Author: Sobir Shukurov, Senior Specialist, Institute for Macroeconomic and Regional Studies (IMRS), Tashkent, Uzbekistan.'),
-   p('Loyiha Makroiqtisodiy va hududiy tadqiqotlar instituti (IMRS) bilan hamkorlikda ishlab chiqilmoqda.','Проект реализуется в партнёрстве с Институтом макроэкономических и региональных исследований (IMRS).','The project is developed in partnership with the Institute for Macroeconomic and Regional Studies (IMRS).')),
-  sec('cite',t('Iqtibos keltirish tartibi','Как цитировать','How to cite'),
-   p('Ma’lumotlar yoki xaritalardan foydalanganda quyidagicha iqtibos keltiring va qaysi ma’lumotlar versiyasidan foydalanganingizni ko‘rsating.','При использовании данных или карт просим приводить следующую ссылку с указанием даты выпуска данных.','When using the data or maps, please cite the observatory as follows and state the data release used.'),
+    li('Aholi: Statistika agentligi (SIAT), tumanlar bo‘yicha rasmiy ma’lumot; 2026-yildan keyin — BMT prognozi (UN WPP 2024).','Население: Агентство статистики (SIAT), официальные данные по районам; после 2026 г. — прогноз ООН (UN WPP 2024).','Population: Statistics Agency (SIAT), official district figures; after 2026, UN projections (UN WPP 2024).'),
+    li('Maktablar: Giga (UNICEF–XEI) ro‘yxati. Tibbiyot muassasalari va bog‘chalar: rasmiy ro‘yxatlar va OpenStreetMap.','Школы: реестр Giga (ЮНИСЕФ–МСЭ). Медучреждения и детсады: официальные списки и OpenStreetMap.','Schools: Giga (UNICEF–ITU) register. Health facilities and kindergartens: official lists and OpenStreetMap.'),
+    li('Tashabbusli budjet va Mahalla budjeti: Ochiq budjet portali (openbudget.uz).','Инициативный бюджет и бюджет махалли: портал «Открытый бюджет» (openbudget.uz).','Participatory budget and mahalla budget: Open Budget portal (openbudget.uz).'),
+    li('Mahalla chegaralari: pdlpad/SOATO to‘plami (CC BY 4.0). Xarita: © OpenStreetMap ishtirokchilari (ODbL); sun’iy yo‘ldosh tasviri: Esri.','Границы махаллей: набор pdlpad/SOATO (CC BY 4.0). Карта: © участники OpenStreetMap (ODbL); спутниковые снимки: Esri.','Mahalla boundaries: pdlpad/SOATO data set (CC BY 4.0). Map: © OpenStreetMap contributors (ODbL); satellite imagery: Esri.')),
+   h('p',{class:'om-fine'},t('Sayt ma’lumotlari CC BY 4.0, dastur kodi MIT litsenziyasi ostida. ','Данные сайта — по лицензии CC BY 4.0, программный код — MIT. ','Site data: CC BY 4.0; software code: MIT. '),
+    h('a',{href:'https://github.com/Sobirbe/ochiq-mahalla',target:'_blank',rel:'noopener'},'GitHub ↗'))),
+  sec('limits',t('Cheklovlar','Ограничения','Limitations'),
+   h('ul',{class:'om-about-list'},
+    li('Chegaralar rasmiy kadastr chegarasi emas; to‘plam muallifi asl manbani ko‘rsatmagan. Ular 2025-yilgi birlashtirishdan oldingi holatni aks ettiradi: xaritada 9 471 ta mahalla, rasmiy son esa kamroq.','Границы не являются официальными кадастровыми; автор набора не указал первоисточник. Они отражают состояние до укрупнения 2025 г.: на карте 9 471 махалля, официальное число меньше.','Boundaries are not official cadastral boundaries, and the data set’s author does not name the original source. They show the situation before the 2025 mergers: 9,471 mahallas on the map, fewer officially.'),
+    li('Mahalla aholisi — baho: tumanning rasmiy aholisi mahallalarga taqsimlangan. Mahalla darajasida rasmiy aholi statistikasi e’lon qilinmaydi.','Население махалли — оценка: официальная численность района, распределённая по махаллям. Официальная статистика на уровне махалли не публикуется.','Mahalla population is an estimate: the official district total allocated to mahallas. No official mahalla-level population is published.'),
+    li('Bog‘chalar va ayrim tibbiyot muassasalari ro‘yxati to‘liq emas. Masofalar piyoda yo‘l yoki to‘g‘ri chiziq bo‘yicha.','Списки детсадов и части медучреждений неполные. Расстояния — по пешеходным дорогам или по прямой.','Kindergarten and some health facility lists are incomplete. Distances follow walking routes or straight lines.'),
+    li('Tashabbusli budjet summalari — tasdiqlangan ajratmalar, haqiqiy xarajat emas.','Суммы Инициативного бюджета — утверждённые ассигнования, а не фактические расходы.','Participatory budget amounts are approved awards, not actual spending.'))),
+  sec('cite',t('Iqtibos keltirish','Как цитировать','How to cite'),
    h('div',{class:'om-cite'},h('p',null,apa),copyBtn(apa)),
-   h('h3',{class:'om-h3'},'BibTeX'),h('div',{class:'om-cite'},h('pre',null,bib),copyBtn(bib)),
-   h('h3',{class:'om-h3'},t('Muayyan mahalla yoki tuman sahifasi','Отдельная страница махалли или района','A specific mahalla or district page')),
-   h('div',{class:'om-cite'},h('p',null,page),copyBtn(page)),
-   h('p',{class:'om-fine'},t('Asosiy manbalardan (SIAT, Ochiq budjet portali, Giga va boshqalar) foydalanilganda ularga ham alohida iqtibos keltirilishi lozim.','При использовании первичных источников (SIAT, Open Budget, Giga) следует цитировать и их.','Where primary sources (SIAT, Open Budget, Giga) are used, they should be cited as well.'))),
-  sec('releases',t('Ma’lumotlar versiyalari','Выпуски данных','Data releases'),
-   p(`Joriy versiya: ${rel}. Rasmiy mahallalar soni (SIAT) har hafta tekshiriladi; boshqa ma’lumotlar yangi manba e’lon qilinganda avtomatik tekshiruv va qo‘lda ko‘rib chiqishdan so‘ng yangilanadi. Barcha o‘zgarishlar GitHub repozitoriyasida qayd etiladi.`,`Текущий выпуск: ${rel}. Официальное число махаллей (SIAT) проверяется еженедельно; прочие данные обновляются по мере публикации источников, после автоматизированной проверки и экспертного просмотра. Все изменения фиксируются в репозитории GitHub.`,`Current release: ${rel}. The official mahalla count (SIAT) is checked weekly; other data are updated as sources publish new editions, after automated validation and manual review. All changes are recorded in the GitHub repository.`),
-   h('div',{class:'om-actions'},h('a',{class:'om-btn',href:'/yuklash?lang='+lang},t('Ma’lumotlarni yuklab olish','Скачать данные','Download data')),h('a',{class:'om-btn',href:'https://github.com/Sobirbe/ochiq-mahalla',target:'_blank',rel:'noopener'},'GitHub'))),
-  sec('licence',t('Litsenziya va mualliflikni ko‘rsatish','Лицензия и атрибуция','Licence and attribution'),
-   h('ul',{class:'om-about-list'},
-    h('li',null,t('Ishlab chiqilgan ma’lumotlar va xaritalar: ','Производные данные и карты: ','Derived data and maps: '),h('a',{href:'https://creativecommons.org/licenses/by/4.0/',target:'_blank',rel:'noopener'},'CC BY 4.0'),t(' — manbani ko‘rsatgan holda erkin foydalanish mumkin.',' — свободное использование при указании источника.',' — free to use with attribution.')),
-    h('li',null,t('Dastur kodi: ','Программный код: ','Software code: '),'MIT'),
-    h('li',null,t('OpenStreetMap asosidagi qatlamlar (muassasalar, yo‘llar): © OpenStreetMap ishtirokchilari, ','Слои на основе OpenStreetMap (учреждения, дорожная сеть): © участники OpenStreetMap, ','Layers derived from OpenStreetMap (facilities, road network): © OpenStreetMap contributors, '),h('a',{href:'https://opendatacommons.org/licenses/odbl/1-0/',target:'_blank',rel:'noopener'},'ODbL 1.0'),'.'),
-    li('Mahalla chegaralari: pdlpad/SOATO to‘plami (CC BY 4.0). To‘plam muallifi chegaralarning asl manbasini ko‘rsatmagan. Bu rasmiy kadastr chegaralari emas.','Границы махаллей: набор pdlpad/SOATO (CC BY 4.0). Автор набора не указывает исходный источник границ. Это не официальные кадастровые границы.','Mahalla boundaries: pdlpad/SOATO data set (CC BY 4.0). Its author does not state the original source of the boundaries. These are not official cadastral boundaries.'),
-    li('Boshqa manbalar (SIAT, Ochiq budjet portali, Giga va boshqalar) o‘zining foydalanish shartlariga ega.','Прочие источники (SIAT, Open Budget, Giga) имеют собственные условия использования.','Other sources (SIAT, Open Budget, Giga) retain their own terms of use, listed on the methodology page.'))),
-  sec('contact',t('Aloqa va hamkorlik','Контакты и сотрудничество','Contact and collaboration'),
-   p('Buyurtma tahlillar, ma’lumotlar tanlovi, hududiy hisobotlar va metodologik hamkorlik bo‘yicha murojaat qilishingiz mumkin.','По вопросам специализированного анализа, выборок данных, территориальных отчётов и методологического сотрудничества просим обращаться:','For tailored analyses, data extracts, territorial reports and methodological collaboration, please contact:'),
-   contactForm(),
-   h('p',{class:'om-fine'},t('Yoki elektron pochta orqali: ','Или по электронной почте: ','Or by e-mail: '),h('a',{href:'mailto:s.shukurov@imrs.uz'},'s.shukurov@imrs.uz')),
-   h('p',{class:'om-fine'},t('Ma’lumotlardagi xatolar va mahalla chegaralari bo‘yicha takliflarni ham shu manzilga yuborishingiz mumkin.','Сообщения об ошибках в данных и предложения по границам махаллей также можно направлять по этому адресу.','Reports of data errors and suggestions on mahalla boundaries are also welcome at this address.'))));
+   h('h3',{class:'om-h3'},t('Muayyan mahalla sahifasi','Страница махалли','A specific mahalla page')),
+   h('div',{class:'om-cite'},h('p',null,page),copyBtn(page))));
  openHash();
 }
 
