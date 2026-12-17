@@ -701,3 +701,9 @@ h2{border-top:1px solid var(--ink);padding-top:10px}
 .om-basesw button+button{border-left:1px solid var(--line)}
 .om-basesw button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .om-basesw button:hover:not([aria-pressed="true"]){background:#F7F4EC}
+
+/* Footer: two short lines close together instead of two widely spaced paragraphs. */
+.om-foot{padding-top:8px!important;padding-bottom:12px!important}
+.om-foot .om-foot-compact{display:block;font-size:13px;line-height:1.45}
+.om-foot .om-foot-compact p{margin:0 0 2px}
+.om-foot .om-foot-compact p+p{margin-bottom:0}
