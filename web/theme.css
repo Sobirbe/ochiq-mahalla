@@ -654,7 +654,7 @@ h2{border-top:1px solid var(--ink);padding-top:10px}
 .om-ex-pop .leaflet-popup-content strong{font:600 19px/1.2 var(--serif)}
 .om-ex-pop .om-btn-primary{color:#fff;justify-content:center}
 .om-home-ask{padding:22px 0 26px;border-top:1px solid var(--ink)}
-.om-home-ask h2{margin:0 0 14px;font-size:clamp(24px,2.6vw,30px)}
+.om-home-ask h2{margin:0 0 14px;text-align:center;font-size:clamp(24px,2.6vw,30px)}
 .om-home-asks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
 .om-home-askq{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:16px 12px 16px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .om-home-askq:hover{background:#F7F4EC}
