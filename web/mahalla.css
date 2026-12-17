@@ -228,3 +228,7 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Source Serif 4',Georg
 @media(max-width:720px){.om-hero.om-hero-center{grid-template-columns:1fr}.om-hero-center>div:first-child,.om-hero-center>.om-actions{grid-column:1}.om-hero-center>.om-actions{justify-self:center}}
 /* Headline population figure centred */
 .om-fact.om-fact-big{align-items:center;text-align:center}
+.om-hero-center>.om-actions{display:flex;flex-wrap:nowrap;gap:8px;justify-content:flex-end}
+.om-hero-center>.om-actions .om-btn{white-space:nowrap}
+@media(min-width:1000px){.om-hero.om-hero-center{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}}
+@media(max-width:999px){.om-hero.om-hero-center{grid-template-columns:1fr}.om-hero-center>div:first-child,.om-hero-center>.om-actions{grid-column:1}.om-hero-center>.om-actions{justify-self:center;flex-wrap:wrap;justify-content:center}}
