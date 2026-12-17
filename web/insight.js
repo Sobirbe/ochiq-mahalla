@@ -201,7 +201,7 @@ function renderHome(){
    h('span',{class:'om-q-icon',style:'--c:'+c},window.OMExplore?OMExplore.icon(ic):''),h('span',null,h('strong',null,q),h('small',null,sub))))),
   h('p',{class:'om-meta'},t('Avval mahallangizni toping: nomi, joylashuvingiz yoki xarita orqali.','Сначала найдите свою махаллю: по названию, местоположению или на карте.','First find your mahalla: by name, by your location, or on the map.')));
  // Home offers two ways in: the mahalla's name or the visitor's location (Dec 2026 restructure).
- app.replaceChildren(hero,ask,boundaryNotice(),awards,
+ app.replaceChildren(hero,ask,awards,
   h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
    h('a',{href:'/haqida?lang='+lang},t('Cheklovlar →','Ограничения →','Limitations →'))));
  const mount=document.querySelector('#homeExplore .om-ex-mount');if(mount&&window.OMExplore)OMExplore.mount(mount,{t,lang,num});
