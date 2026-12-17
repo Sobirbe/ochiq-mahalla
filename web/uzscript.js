@@ -85,5 +85,18 @@ function place(name){
  const local=window.KAA?.display(name);
  return fold(local&&local!==name?name+' '+local:name)
 }
-window.UZS={convert,watch,newLatin,cyrWord,fold,place};
+// Uzbek Cyrillic to the 1995 Latin alphabet, for texts that arrive in Cyrillic (Open Budget project titles).
+// The page's own converter then turns it into the 2026 Latin alphabet where that is the display script.
+const C2L={а:'a',б:'b',в:'v',г:'g',д:'d',ж:'j',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'x',ч:'ch',ш:'sh',ы:'i',э:'e',ю:'yu',я:'ya',ё:'yo',ц:'ts',щ:'shch',ў:'o‘',қ:'q',ғ:'g‘',ҳ:'h',ъ:'’',ь:'',ә:'a',ү:'u',ө:'o',ң:'ng'};
+function cyrToLatWord(w){
+ const lower=w.toLowerCase(),caps=w.length>1&&w===w.toUpperCase();let out='';
+ for(let i=0;i<lower.length;i++){const c=lower[i];let r;
+  if(c==='е'){const prev=lower[i-1];r=(!prev||'аеёиоуўэюяъ'.includes(prev))?'ye':'e'}else r=C2L[c]??c;
+  if(i===0&&w[0]!==lower[0])r=r[0].toUpperCase()+r.slice(1);out+=r}
+ return caps?out.toUpperCase():out}
+function cyrToLat(text){
+ return String(text??'').replace(/[\u0400-\u04FF]+/g,w=>{
+  const m=w.match(/^([А-ЯЁЎҚҒҲ]{2,})([а-яёўқғҳъь]+)$/);   // an acronym with a suffix: МФЙда → MFYda
+  return m?cyrToLatWord(m[1])+cyrToLatWord(m[2]):cyrToLatWord(w)})}
+window.UZS={convert,watch,newLatin,cyrWord,fold,place,cyrToLat};
 })();

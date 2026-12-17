@@ -10,6 +10,6 @@
 1. The school register gap itself is not resolved: the 417 mahallas need a source check (Giga completeness vs projects filed under a neighbouring mahalla).
 2. Mahalla population is an allocation estimate (WorldPop is unreliable in Uzbekistan, per `prepare_passports.py`).
 3. PM2.5 comes from a ~45 km grid.
-4. Raw Cyrillic Open Budget project titles appear on Latin pages (needs a Cyrillic-to-Latin converter).
+4. Open Budget titles are now converted to Latin on the passport (`UZS.cyrToLat`); the PDF export still prints them in Cyrillic.
 5. `web/` carries about 8 MB including retired modules and `stage8.zip`; Python test coverage is thin.
 6. Changes of 18 Dec were not run through `smoke.py` locally (it needs the Docker-built data); the Fly deploy runs it.

@@ -15,3 +15,8 @@ for (const [lat] of cases) { const once = window.UZS.convert(lat, 'uzc'), twice 
   if (once !== twice) { console.error(`second pass: ${once} → ${twice}`); bad++; } }
 if (bad) process.exit(1);
 console.log('uzscript: ' + cases.length + ' Cyrillic cases passed');
+// Cyrillic project titles shown on Latin pages (Open Budget): Uzbek Cyrillic to 1995 Latin.
+for (const [cyr, lat] of [['Гултепа МФЙда', 'Gultepa MFYda'], ['ўрнатиш', 'o‘rnatish'], ['Истиқбол', 'Istiqbol'], ['Mixed 123', 'Mixed 123']]) {
+  const out = window.UZS.cyrToLat(cyr);
+  if (out !== lat) { console.error(`${cyr} → ${out}, expected ${lat}`); process.exitCode = 1; }
+}

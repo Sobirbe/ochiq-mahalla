@@ -99,7 +99,7 @@ function simpleBudget(){
   h('p',{class:'om-budstat'},stLine+(paidOf?' · '+t(`g‘aznadan to‘langan: ${money(paid)} (${num(100*paid/paidOf,0)}%)`,`оплачено казначейством: ${money(paid)} (${num(100*paid/paidOf,0)}%)`,`paid by the treasury: ${money(paid)} (${num(100*paid/paidOf,0)}%)`):'')),
   yl.length>1?h('div',{class:'om-budyears','aria-label':t('Yillar bo‘yicha ajratma','Выделения по годам','Awards by year')},yl.map(y=>h('div',{class:'om-budyr'},h('span',null,y),h('span',{class:'om-budbar'},h('i',{style:`width:${Math.max(2,100*byY[y].v/mx)}%`})),h('span',null,byY[y].v?money(byY[y].v):'—',h('small',null,' · '+byY[y].n)))) ):null,
   h('ol',{class:'om-budlist'},list.map(p=>{const s=PSTAT[p.status];return h('li',null,h('span',{class:'om-budyear'},p.y),
-   h('div',null,h('strong',null,pick(BCAT[p.cat]||BCAT.other)),h('span',null,String(p.text||'').slice(0,140)+(String(p.text||'').length>140?'…':'')),
+   h('div',null,h('strong',null,pick(BCAT[p.cat]||BCAT.other)),h('span',null,(tx=>tx.slice(0,140)+(tx.length>140?'…':''))((lang==='ru'||lang==='uzc'||!window.UZS)?String(p.text||''):UZS.cyrToLat(p.text||''))),
     h('span',{class:'om-budmeta'},s?h('b',{class:'om-pst om-pst-'+s[3]},pick(s)):null,p.paid!=null&&p.grant?' '+t('to‘langan ','оплачено ','paid ')+money(p.paid):'',p.mon&&p.mon.date?' · '+t('oxirgi monitoring ','последний мониторинг ','last monitoring visit ')+p.mon.date:'')),
    h('span',{class:'om-budamt'},p.grant?money(p.grant):'—'),
    p.url?h('a',{href:p.url,rel:'noopener',class:'om-budlink','aria-label':t('Rasmiy sahifa','Официальная страница','Official page')},'↗'):'')})),
