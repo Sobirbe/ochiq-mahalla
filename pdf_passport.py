@@ -332,7 +332,7 @@ def mahalla_map(c, kind, x, y, w, h, feats, mid, near, title):
             path.close()
             c.drawPath(path, fill=1 if mine else 0, stroke=1)
         c.setStrokeAlpha(1); c.setFillAlpha(1)
-    if near and near.get('pts'):
+    if near and near.get('pts') and not sat:  # facility symbols only on the street map; the satellite view stays clean
         m = (near.get('m') or {}).get(mid) or {}
         inside = {x[0] for x in m.get('s', []) if x[2]} | {x[0] for g in (m.get('h') or {}).values() for x in g if x[2]} | {x[0] for x in m.get('k', []) if x[2]}
         group = {x[0]: g for g, rows in (m.get('h') or {}).items() for x in rows}
@@ -374,9 +374,9 @@ T.update({
     'popser': ('Aholi soni (1-yanvar)', 'Население (на 1 января)', 'Population (1 January)'),
     'mapv': ('Xarita', 'Схема', 'Map'),
     'satv': ('Sun’iy yo‘ldosh tasviri', 'Спутниковый снимок', 'Satellite view'),
-    'maphint': ('Qizil (sun’iy yo‘ldoshda sariq) chegara — shu mahalla; ingichka chiziqlar — qo‘shni mahallalar. Kattaroq belgilar — mahalla hududidagi muassasalar. Bog‘chalar ro‘yxati to‘liq emas (OpenStreetMap).',
-                'Красная (на спутнике — жёлтая) граница — эта махалля; тонкие линии — соседние махалли. Крупные значки — учреждения на территории махалли. Список детсадов неполный (OpenStreetMap).',
-                'Red outline (yellow on satellite): this mahalla; thin lines: neighbouring mahallas. Larger symbols: facilities inside the mahalla. The kindergarten list is incomplete (OpenStreetMap).'),
+    'maphint': ('Qizil (sun’iy yo‘ldoshda sariq) chegara — shu mahalla; ingichka chiziqlar — qo‘shni mahallalar. Belgilar faqat xaritada; kattaroqlari — mahalla hududidagi muassasalar. Bog‘chalar ro‘yxati to‘liq emas (OpenStreetMap).',
+                'Красная (на спутнике — жёлтая) граница — эта махалля; тонкие линии — соседние махалли. Значки — только на схеме; крупные — учреждения на территории махалли. Список детсадов неполный (OpenStreetMap).',
+                'Red outline (yellow on satellite): this mahalla; thin lines: neighbouring mahallas. Symbols (street map only): larger ones are facilities inside the mahalla. The kindergarten list is incomplete (OpenStreetMap).'),
     'proj': ('prognoz', 'прогноз', 'projection'),
     'popsrc': ('2015–2026: Statistika agentligining tuman bo‘yicha rasmiy aholisi, mahallalarga taqsimlangan. 2027–2035: BMT WPP 2024 asosidagi prognoz.',
                '2015–2026: официальное население района (Агентство статистики), распределённое по махаллям. 2027–2035: прогноз на основе WPP 2024 ООН.',
