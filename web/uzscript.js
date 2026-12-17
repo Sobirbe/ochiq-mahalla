@@ -50,7 +50,7 @@ function convert(text,mode){
    if(keep(w)||allUpper(w)&&!UZ_ACR.has(w)&&!/[‘ʻ'`]/.test(w))return w;   // international acronyms (GHSL, QR) stay Latin
    if(mode==='uz'&&LATIN_NAMES.has(w))return w;   // personal names keep their passport spelling
    // A kept name with an Uzbek suffix (OpenStreetMap’da, Excel’ga): the name stays, only the suffix is converted.
-   const sfx=w.match(/^(.+?)([’ʼ'])([a-z‘ʻ]+)$/);if(sfx&&keep(sfx[1]))return sfx[1]+sfx[2]+(mode==='uz'?newLatin(sfx[3]):cyrWord(sfx[3]));
+   const sfx=w.match(/^(.+?)([’ʼ'])([a-z‘ʻ]*)$/);if(sfx&&keep(sfx[1]))return sfx[1]+sfx[2]+(mode==='uz'?newLatin(sfx[3]):cyrWord(sfx[3]));
    return mode==='uz'?newLatin(w):w.split('-').map(cyrWord).join('-');
   });
  });

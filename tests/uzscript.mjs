@@ -10,5 +10,8 @@ for (const [lat, cyr] of cases) {
   const out = window.UZS.convert(lat, 'uzc');
   if (out !== cyr) { console.error(`${lat} → ${out}, expected ${cyr}`); bad++; }
 }
+// The page converts a text node again after changing it: a second pass must change nothing.
+for (const [lat] of cases) { const once = window.UZS.convert(lat, 'uzc'), twice = window.UZS.convert(once, 'uzc');
+  if (once !== twice) { console.error(`second pass: ${once} → ${twice}`); bad++; } }
 if (bad) process.exit(1);
 console.log('uzscript: ' + cases.length + ' Cyrillic cases passed');

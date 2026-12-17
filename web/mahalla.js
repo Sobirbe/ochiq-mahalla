@@ -303,11 +303,12 @@ function schoolLabel(p){return (p[2]!=null?t(`${p[2]}-son maktab`,`Школа �
 // only the two public points are sent. The route illustrates the walk; the indicator above is the model's average
 // over where children live, so the two can differ.
 const ROUTES={};let routeLayer=null,routeSeq=0;
-async function walkRoute(c,p){const k=c.map(x=>x.toFixed(5)).join(',')+';'+p[0].toFixed(5)+','+p[1].toFixed(5);
+// profile 'foot' (default) or 'car': FOSSGIS serves both from OpenStreetMap roads.
+async function walkRoute(c,p,profile='foot'){const k=(profile==='car'?'car:':'')+c.map(x=>x.toFixed(5)).join(',')+';'+p[0].toFixed(5)+','+p[1].toFixed(5);
  if(ROUTES[k])return ROUTES[k];
  try{const s=sessionStorage.getItem('om-rt:'+k);if(s)return ROUTES[k]=JSON.parse(s)}catch{}
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),9000);
- try{const r=await fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${k}?overview=full&geometries=geojson`,{signal:ctl.signal});
+ try{const r=await fetch(`https://routing.openstreetmap.de/routed-${profile}/route/v1/driving/${k.replace(/^car:/,'')}?overview=full&geometries=geojson`,{signal:ctl.signal});
   const j=await r.json();if(j.code!=='Ok'||!j.routes||!j.routes[0])return null;
   const o={km:j.routes[0].distance/1000,min:j.routes[0].duration/60,line:j.routes[0].geometry.coordinates.map(([x,y])=>[+y.toFixed(5),+x.toFixed(5)])};
   try{sessionStorage.setItem('om-rt:'+k,JSON.stringify(o))}catch{}return ROUTES[k]=o}
@@ -532,7 +533,7 @@ function facRow(x,grouped){const p=NEAR.pts[x[0]];
    h('b',null,kmTxt(x[1]))))}
 const facList=(rows,grouped)=>rows.length?h('ul',{class:'om-fac'},rows.map(x=>facRow(x,grouped))):h('p',{class:'om-meta'},t('Yaqin atrofda xaritada belgilanmagan.','Поблизости на карте не отмечено.','None mapped nearby.'));
 const mapBtn=(k,label)=>h('button',{type:'button',class:'om-btn om-q-map',onclick:()=>focusKind(k)},icon('map'),' ',label||t('Xaritada ko‘rsatish','Показать на карте','Show on the map'));
-const distNote=()=>h('p',{class:'om-legend'},t('Masofa — mahalla markazidan to‘g‘ri chiziq bo‘yicha. Muassasani bossangiz, xaritada piyoda yo‘l chiziladi.','Расстояние — по прямой от центра махалли. Нажмите на учреждение, чтобы построить пеший маршрут на карте.','Distances are straight lines from the mahalla centre. Click a facility to draw the walking route on the map.'));
+const distNote=()=>h('p',{class:'om-legend'},t('Masofa — mahalla markazidan to‘g‘ri chiziq bo‘yicha. Muassasani bossangiz, xaritada yo‘l chiziladi: 5 km gacha piyoda, undan uzoq bo‘lsa — mashinada.','Расстояние — по прямой от центра махалли. Нажмите на учреждение, чтобы построить маршрут: до 5 км — пешком, дальше — на машине.','Distances are straight lines from the mahalla centre. Click a facility to draw the route: on foot up to 5 km, by car beyond that.'));
 function qBody(k){
  if(k==='budget'){if(!BUD){loadBudget();return [h('p',{class:'om-loading'},'…')]}return simpleBudget()}
  if(k==='fund'){if(!BUD){loadBudget();return [h('p',{class:'om-loading'},'…')]}if(BUD.error)return [h('p',{class:'om-note'},t('Budjet ma’lumotlarini yuklab bo‘lmadi.','Не удалось загрузить данные бюджета.','Budget data could not be loaded.'))];
@@ -602,15 +603,20 @@ async function focusFacility(x,fromMap){const m=NEARM(),p=NEAR.pts[x[0]];if(!big
  toggleLayer(p[2],true);if(!fromMap)mapIntoView();
  const note=document.getElementById('omMapNote'),seq=++bigRouteSeq;
  const b=L.latLngBounds([[m.c[0],m.c[1]],[p[0],p[1]]]);setTimeout(()=>bigMap.fitBounds(b,{padding:[50,50],maxZoom:16}),fromMap?0:300);
- if(note)note.textContent=facName(p)+' · '+kmTxt(x[1])+' '+t('to‘g‘ri chiziqda. Piyoda yo‘l hisoblanmoqda…','по прямой. Строим пеший маршрут…','in a straight line. Finding the walking route…');
- const r=await walkRoute([m.c[1],m.c[0]],[p[1],p[0]]);if(seq!==bigRouteSeq)return;
+ // Over 5 km nobody walks: the driving route and time instead of a walk (Dec 2026 rule). No straight-line figure.
+ const car=x[1]>5;
+ if(note)note.textContent=facName(p)+' · '+(car?t('Avtomobil yo‘li hisoblanmoqda…','Строим маршрут на машине…','Finding the driving route…'):t('Piyoda yo‘l hisoblanmoqda…','Строим пеший маршрут…','Finding the walking route…'));
+ const r=await walkRoute([m.c[1],m.c[0]],[p[1],p[0]],car?'car':'foot');if(seq!==bigRouteSeq)return;
  if(bigRoute)bigRoute.remove();bigRoute=L.layerGroup().addTo(bigMap);
  L.circleMarker([m.c[0],m.c[1]],{radius:6,color:'#fff',weight:2,fillColor:'#1C2526',fillOpacity:1}).bindTooltip(t('Mahalla markazi','Центр махалли','Mahalla centre')).addTo(bigRoute);
- const osm=h('a',{href:`https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${m.c[0]}%2C${m.c[1]}%3B${p[0]}%2C${p[1]}`,target:'_blank',rel:'noopener'},t('OpenStreetMap’da ochish ↗','Открыть в OpenStreetMap ↗','Open in OpenStreetMap ↗'));
- if(!r||r.km>Math.max(3*x[1],x[1]+2)){L.polyline([[m.c[0],m.c[1]],[p[0],p[1]]],{color:'#1C2526',weight:2,dashArray:'4 6',opacity:.7}).addTo(bigRoute);
-  if(note)note.replaceChildren(h('strong',null,facName(p)),' · '+kmTxt(x[1])+' '+t('to‘g‘ri chiziqda (piyoda yo‘lni chizib bo‘lmadi). ','по прямой (пеший маршрут построить не удалось). ','in a straight line (no walking route could be drawn). '),osm);return}
+ const osm=h('a',{href:`https://www.openstreetmap.org/directions?engine=fossgis_osrm_${car?'car':'foot'}&route=${m.c[0]}%2C${m.c[1]}%3B${p[0]}%2C${p[1]}`,target:'_blank',rel:'noopener'},t('OpenStreetMap’da ochish ↗','Открыть в OpenStreetMap ↗','Open in OpenStreetMap ↗'));
+ if(!r||(!car&&r.km>Math.max(3*x[1],x[1]+2))){L.polyline([[m.c[0],m.c[1]],[p[0],p[1]]],{color:'#1C2526',weight:2,dashArray:'4 6',opacity:.7}).addTo(bigRoute);
+  if(note)note.replaceChildren(h('strong',null,facName(p)),' · '+t(`taxminan ${kmTxt(x[1])} (yo‘lni chizib bo‘lmadi). `,`около ${kmTxt(x[1])} (маршрут построить не удалось). `,`about ${kmTxt(x[1])} (no route could be drawn). `),osm);return}
  L.polyline(r.line,{color:'#fff',weight:8,opacity:.9}).addTo(bigRoute);L.polyline(r.line,{color:'#1C2526',weight:4.5}).addTo(bigRoute);
- if(note)note.replaceChildren(h('strong',null,facName(p)),' · '+t(`piyoda ${num(r.km,1)} km, taxminan ${Math.round(r.min)} daqiqa`,`пешком ${num(r.km,1)} км, около ${Math.round(r.min)} мин`,`${num(r.km,1)} km on foot, about ${Math.round(r.min)} min`)+' · '+t(`to‘g‘ri chiziqda ${kmTxt(x[1])}. `,`по прямой ${kmTxt(x[1])}. `,`${kmTxt(x[1])} in a straight line. `),osm)}
+ // Driving time: minutes to the nearest 5 under an hour, otherwise hours to the nearest half hour.
+ const dur=mn=>mn<55?t(`${Math.max(5,Math.round(mn/5)*5)} daqiqa`,`${Math.max(5,Math.round(mn/5)*5)} мин`,`${Math.max(5,Math.round(mn/5)*5)} min`):(h2=>t(`${num(h2,1)} soat`,`${num(h2,1)} ч`,`${num(h2,1)} h`))(Math.round(mn/30)/2);
+ if(note)note.replaceChildren(h('strong',null,facName(p)),' · '+(car?t(`mashinada ${kmTxt(r.km)}, taxminan ${dur(r.min)}. `,`на машине ${kmTxt(r.km)}, около ${dur(r.min)}. `,`${kmTxt(r.km)} by car, about ${dur(r.min)}. `)
+  :t(`piyoda ${kmTxt(r.km)}, taxminan ${Math.round(r.min)} daqiqa. `,`пешком ${kmTxt(r.km)}, около ${Math.round(r.min)} мин. `,`${kmTxt(r.km)} on foot, about ${Math.round(r.min)} min. `)),osm)}
 function mapChips(){
  const chip=(k,label,c,gl)=>h('button',{type:'button',class:'om-chip','data-layer':k,'aria-pressed':String(!!facOn[k]),onclick:()=>toggleLayer(k)},OMGlyph.icon(gl,c),' '+label);
  return h('div',{class:'om-chips',role:'group','aria-label':t('Xarita qatlamlari','Слои карты','Map layers')},
