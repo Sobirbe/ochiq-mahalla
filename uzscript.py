@@ -41,15 +41,16 @@ def cyr_word(w):
     if lower in CYR_WORDS:
         c = CYR_WORDS[lower]
         return c.upper() if caps else (c[:1].upper() + c[1:] if up else c)
-    s = re.sub('o' + APOS, 'ў', lower)
+    s = re.sub('^budjet', 'byudjet', lower)  # Cyrillic spelling is бюджет
+    s = re.sub('o' + APOS, 'ў', s)
     s = re.sub('g' + APOS, 'ғ', s)
     s = re.sub('[’ʼ]', 'ъ', s)
     for a, b in (('sh', 'ш'), ('ch', 'ч'), ('yo', 'ё'), ('yu', 'ю'), ('ya', 'я')):
         s = s.replace(a, b)
     s = re.sub('^ye', 'е', s)
-    s = re.sub('([аоуиеўэ])ye', r'\1е', s)
+    s = re.sub('([aoueiаоуиеўэё])ye', r'\1е', s)  # the vowel before may still be Latin here
     s = re.sub('^e', 'э', s)
-    s = re.sub('([аоуиеўэё])e', r'\1э', s)
+    s = re.sub('([aoueiаоуиеўэё])e', r'\1э', s)
     s = ''.join(LAT.get(ch, ch) for ch in s)
     return s.upper() if caps else (s[:1].upper() + s[1:] if up else s)
 

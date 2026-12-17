@@ -29,10 +29,10 @@ function newLatin(w){
 function cyrWord(w){
  const lower=w.toLowerCase(),up=w.charAt(0)!==lower.charAt(0),caps=allUpper(w);
  if(CYR_WORDS[lower]){const c=CYR_WORDS[lower];return caps?c.toUpperCase():cap(c,up)}
- let s=lower.replace(new RegExp('o'+APOS,'g'),'ў').replace(new RegExp('g'+APOS,'g'),'ғ').replace(/[’ʼ]/g,'ъ')
+ let s=lower.replace(/^budjet/,'byudjet').replace(new RegExp('o'+APOS,'g'),'ў')  // Cyrillic spelling is бюджет.replace(new RegExp('g'+APOS,'g'),'ғ').replace(/[’ʼ]/g,'ъ')
   .replace(/sh/g,'ш').replace(/ch/g,'ч').replace(/yo/g,'ё').replace(/yu/g,'ю').replace(/ya/g,'я');
  // ye -> е; e at the start of a word or after a vowel -> э; ts in loanwords stays тс (Uzbek spelling).
- s=s.replace(/^ye/,'е').replace(/([аоуиеўэ])ye/g,'$1е').replace(/^e/,'э').replace(/([аоуиеўэё])e/g,'$1э');
+ s=s.replace(/^ye/,'е').replace(/([aoueiаоуиеўэё])ye/g,'$1е').replace(/^e/,'э').replace(/([aoueiаоуиеўэё])e/g,'$1э');  // the vowel before may still be Latin here
  s=s.replace(/[a-z]/g,c=>LAT[c]||c);
  return caps?s.toUpperCase():cap(s,up);
 }
