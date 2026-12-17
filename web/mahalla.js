@@ -669,8 +669,7 @@ function render(){
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
   mergedNote()||'',receivingNote()||'',
 
-  questionBars(),
-  h('h2',{class:'om-detail-head'},t('Boshqa mahallani tanlang','Выбрать другую махаллю','Choose another mahalla')),navigator());
+  questionBars());
  document.getElementById('omFoot').replaceChildren(window.OMFooter(h,t,lang,M.version));
  miniMap=null;bigMap=null;drawBigMap();openFromHash();
 }
