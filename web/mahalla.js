@@ -67,9 +67,11 @@ const PSTAT={FINISHED:['Tugallangan','Завершён','Completed','ok'],BUILDI
 const pop26=id=>{const r=D&&D.mahallas&&D.mahallas[id],s=r&&r[11];return s?s[11]:null};
 const perHead=(v,id)=>{const p=pop26(id);return p?v/p:null};
 const sum=(a,f)=>a.reduce((x,y)=>x+(f(y)||0),0);
+// Ranks rest on estimated denominators, so they are shown as a third of the district, never as an exact place.
+function band(rank,n){const f=rank/n;return f<=1/3?t('yuqori uchdan birda','в верхней трети','in the top third'):f<=2/3?t('o‘rta uchdan birda','в средней трети','in the middle third'):t('quyi uchdan birda','в нижней трети','in the bottom third')}
 function rankLine(v,pool,what,fmtv){if(v==null||pool.length<3)return '';
  const sorted=[...pool].sort((a,b)=>b-a),rank=sorted.findIndex(x=>x<=v)+1,med=sorted[Math.floor(sorted.length/2)];
- return h('p',{class:'om-cmpline'},t(`${what}: tumandagi ${pool.length} ta mahalla orasida ${rank}-o‘rin · tuman medianasi ${fmtv(med)}`,`${what}: ${rank}-е место среди ${pool.length} махаллей района · медиана района ${fmtv(med)}`,`${what}: #${rank} of ${pool.length} mahallas in the district · district median ${fmtv(med)}`))}
+ return h('p',{class:'om-cmpline'},t(`${what}: tumandagi ${pool.length} ta mahalla orasida ${band(rank,pool.length)} · tuman medianasi ${fmtv(med)}`,`${what}: ${band(rank,pool.length)} среди ${pool.length} махаллей района · медиана района ${fmtv(med)}`,`${what}: ${band(rank,pool.length)} of ${pool.length} mahallas in the district · district median ${fmtv(med)}`))}
 const som=v=>num(v,0)+' '+t('so‘m','сум','UZS');
 function simpleBudget(){
  if(!BUD){if(!budBusy){budBusy=true;get('/assets/atlas/budget/'+encodeURIComponent(CODE)+'.json').then(d=>{BUD=d;refill('budget')}).catch(()=>{BUD={error:true};refill('budget')})}return [h('p',{class:'om-loading'},'…')]}
@@ -105,7 +107,7 @@ function simpleBudget(){
 // One line: rank among the district's mahallas and the district median, for comparison.
 function compareLine(v,pool,what){if(!pool.length||pool.length<3)return '';
  const sorted=[...pool].sort((a,b)=>b-a),rank=sorted.findIndex(x=>x<=v)+1,med=sorted[Math.floor(sorted.length/2)];
- return h('p',{class:'om-cmpline'},t(`Ochiq budjetda topilgan ${pool.length} ta tuman mahallasi orasida ${what} ${rank}-o‘rin · tuman medianasi ${money(med)}`,`${rank}-е место ${what} среди ${pool.length} махаллей района, найденных в «Открытом бюджете» · медиана района ${money(med)}`,`#${rank} ${what} of the ${pool.length} district mahallas found on Open Budget · district median ${money(med)}`))}
+ return h('p',{class:'om-cmpline'},t(`Ochiq budjetda topilgan ${pool.length} ta tuman mahallasi orasida ${what} ${band(rank,pool.length)} · tuman medianasi ${money(med)}`,`${what}: ${band(rank,pool.length)} среди ${pool.length} махаллей района, найденных в «Открытом бюджете» · медиана района ${money(med)}`,`${what}: ${band(rank,pool.length)} of the ${pool.length} district mahallas found on Open Budget · district median ${money(med)}`))}
 // Mahalla budjeti: this mahalla's own budget on Open Budget (balance, tax income and spending by year).
 // Spending categories as the portal names them (codes of the “Mahalla budjeti” payments).
 const SPENDCAT={GOV_BUILDING_EQUIPMENT:['Davlat muassasalarini jihozlash','Оснащение госучреждений','Equipment for public buildings'],GOV_BUILDING_REPAIR:['Davlat muassasalarini ta’mirlash','Ремонт госучреждений','Repair of public buildings'],LIGHTS:['Ko‘cha yoritgichlari','Уличное освещение','Street lighting'],INFRA_DEVELOPMENT:['Infratuzilmani rivojlantirish','Развитие инфраструктуры','Infrastructure development'],FAMILY_FINANCIAL_SUPPORT:['Oilalarga moddiy yordam','Материальная помощь семьям','Financial support to families'],ROAD:['Yo‘llar','Дороги','Roads'],BUILD_AND_EQUIPMENT:['Qurilish va jihozlash','Строительство и оснащение','Construction and equipment'],WATER:['Suv ta’minoti','Водоснабжение','Water supply'],GAS:['Gaz ta’minoti','Газоснабжение','Gas supply'],OTHERS:['Boshqa','Другое','Other']};
@@ -187,7 +189,7 @@ async function load(){
   get('/assets/boundaries/u/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(fc=>{UNG=fc.features.find(f=>f.properties.id===UNK)||null;drawMap();drawBigMap()}).catch(()=>{})}).catch(()=>{});
  render();
 }
-const R=()=>({name:row[0],v:row[1],st:row[2],hist:row[3],scale:row[4],area:row[5],repaired:row[6],flags:row[7],pct:row[8],peers:row[9],svc:row[10],wp:row[11]});
+const R=()=>({name:(n=>n.charAt(0).toUpperCase()+n.slice(1))(lang==='ru'&&window.UZS?UZS.convert(String(row[0]),'uzc'):String(row[0])),v:row[1],st:row[2],hist:row[3],scale:row[4],area:row[5],repaired:row[6],flags:row[7],pct:row[8],peers:row[9],svc:row[10],wp:row[11]});
 const district=()=>M.districts[CODE], region=()=>M.districts[CODE][1];
 const ki=key=>M.indicators.findIndex(i=>i.key===key);
 function stratum(i){return M.indicators[i].stratified?String(R().scale):'all'}
@@ -340,7 +342,7 @@ function overview(){
  const r=R(),p26=POPY(OY),dens=p26!=null&&r.area?p26/r.area:null,rk=districtRank();
 
  const fact=(label,value,note,big)=>h('div',{class:'om-fact'+(big?' om-fact-big':'')},h('span',null,label),h('strong',null,value),note?h('small',null,note):null);
- const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${x[0]}-o‘rin`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district`):null;
+ const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${band(x[0],x[1])}`,`${band(x[0],x[1])} среди ${x[1]} махаллей района`,`${band(x[0],x[1])} of ${x[1]} mahallas in the district`):null;
  return h('section',{class:'om-overview'},
   h('div',{class:'om-bigmap-wrap'},mapChips(),h('div',{id:'omBigMap',class:'om-bigmap',role:'img','aria-label':t('Mahalla va tumandagi qo‘shni mahallalar xaritasi','Карта махалли и соседних махаллей района','Map of the mahalla and neighbouring mahallas in the district')}),
    h('p',{id:'omMapNote',class:'om-map-note',role:'status','aria-live':'polite'}),h('p',{class:'om-bigmap-hint om-pieces',id:'omPieces',hidden:true})),
@@ -488,7 +490,7 @@ function loadNear(){if(nearBusy)return;nearBusy=true;
  get('/assets/atlas/near/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(d=>{NEAR=d;['schools','services','kids','demo'].forEach(refill);addFacilityLayers()})
   .catch(()=>{NEAR={error:true};['schools','services','kids'].forEach(refill)})}
 function loadBudget(){if(budBusy)return;budBusy=true;
- get('/assets/atlas/budget/'+encodeURIComponent(CODE)+'.json').then(d=>{BUD=d;refill('budget');refill('fund')}).catch(()=>{BUD={error:true};refill('budget');refill('fund')})}
+ get('/assets/atlas/budget/'+encodeURIComponent(CODE)+'.json').then(d=>{BUD=d;refill('budget');refill('fund');refill('schools')}).catch(()=>{BUD={error:true};refill('budget');refill('fund')})}
 const HGROUP={family:[['Oilaviy poliklinika yoki QVP','Семейная поликлиника или СВП','Family clinic or rural health post'],'#1E7A5A'],
  doctors:[['Shifokorlik punkti','Врачебный пункт','Doctor’s post'],'#4E9E7E'],
  clinic:[['Poliklinika yoki klinika','Поликлиника или клиника','Polyclinic or clinic'],'#3A7DBE'],
@@ -565,6 +567,7 @@ function qBody(k){
    h('div',null,h('h3',null,t('Mahalla hududida','На территории махалли','Inside the mahalla')+' · '+ins.length),ins.length?facList(ins):h('p',{class:'om-meta'},t('Mahalla chegarasi ichida xaritada belgilangan maktab yo‘q.','Внутри границы махалли школ на карте нет.','No mapped school inside the boundary.')),
     h('h3',null,t('Eng yaqinlari','Ближайшие','Nearest')),facList(out),distNote(),mapBtn('s')),
    h('div',null,eduCard()||'')),
+   (()=>{const n=((BUD&&BUD.projects&&BUD.projects[ID])||[]).filter(p=>p.cat==='schools').length;return !ins.length&&n?h('p',{class:'om-note'},h('strong',null,t('Ma’lumotlar mos kelmasligi mumkin: ','Возможное расхождение данных: ','Possible data gap: ')),t(`Ochiq budjetda bu mahalla uchun ${n} ta maktab loyihasi qayd etilgan, ammo maktablar ro‘yxatida (Giga) mahalla ichida maktab topilmadi. Ro‘yxat to‘liq bo‘lmasligi yoki loyiha qo‘shni mahalla maktabiga tegishli bo‘lishi mumkin.`,`В «Открытом бюджете» для этой махалли записано проектов по школам: ${n}, но в реестре школ (Giga) внутри границы школ не найдено. Реестр может быть неполным, либо проект относится к школе соседней махалли.`,`Open Budget records ${n} school project${n===1?'':'s'} for this mahalla, but the school register (Giga) shows no school inside its boundary. The register may be incomplete, or the project may belong to a neighbouring mahalla's school.`)):''})(),
    h('p',{class:'om-legend'},t('Manba: Giga maktablar ro‘yxati (UNICEF–XEI), davlat umumta’lim maktablari. Xususiy maktablar kirmagan.','Источник: реестр школ Giga (ЮНИСЕФ–МСЭ), государственные общеобразовательные школы. Частные школы не включены.','Source: Giga school register (UNICEF–ITU), public schools. Private schools are not included.'))]}
  if(k==='services'){
   return [h('div',{class:'om-hgroups'},HORDER.map(g=>h('section',{class:'om-hgroup'},h('h3',null,h('span',{class:'om-fac-dot',style:'background:'+HGROUP[g][1]}),pick(HGROUP[g][0])),facList(m.h[g]||[],true)))),
@@ -668,6 +671,7 @@ function render(){
   unionPanel(),
   OGIR?h('p',{class:'om-note om-note-ogir'},h('strong',null,t('“Og‘ir” toifadagi tuman: ','Район категории «тяжёлые»: ','“Difficult” district: ')),t('mahalla joylashgan tuman Prezidentning 2026-yil 5-fevraldagi PQ-49-son qarori bilan tasdiqlangan 37 ta “og‘ir” tuman qatoriga kiritilgan.','район, в котором расположена махалля, включён в перечень 37 «тяжёлых» районов (постановление Президента ПП-49 от 5 февраля 2026 г.).','the mahalla lies in one of the 37 “difficult” districts listed in Presidential Resolution PQ-49 of 5 February 2026.'),' ',h('a',{href:'/tuman/'+CODE+'?lang='+lang},t('Tuman profili →','Профиль района →','District profile →'))):'',
   mergedNote()||'',receivingNote()||'',
+  (mergedNote()||receivingNote())?'':h('p',{class:'om-note om-note-bound'},t('Chegaralar 2025-yildagi birlashtirishlardan oldingi holatni ko‘rsatadi: bu mahalla rasmiy ro‘yxatda boshqa nom bilan yoki boshqa mahalla tarkibida bo‘lishi mumkin. Aholi soni — tuman bo‘yicha rasmiy ma’lumotdan olingan baho.','Границы показывают положение до объединений 2025 г.: официально эта махалля может числиться под другим названием или в составе другой. Население — оценка на основе официальных данных по району.','Boundaries show the situation before the 2025 mergers: officially this mahalla may carry another name or be part of another. Population is an estimate from official district figures.')),
 
   questionBars());
  document.getElementById('omFoot').replaceChildren(window.OMFooter(h,t,lang,M.version));

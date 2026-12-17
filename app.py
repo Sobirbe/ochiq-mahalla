@@ -617,6 +617,9 @@ def insight_page(page, meta=None, district=''):
     html = (Path('web/insight.html').read_text()
             .replace('data-page=""', f'data-page="{page}" data-district="{escape(district)}"')
             .replace('<title>Ochiq Mahalla</title>', head))
+    # A plain heading and summary in the HTML itself, for crawlers and slow connections; the app replaces it on load.
+    html = html.replace('<p class="om-loading">…</p>',
+                        f'<h1>{title.split(" · ")[0]}</h1><p>{description}</p><p class="om-loading">…</p>', 1)
     return app.response_class(with_seo(html), mimetype='text/html')
 
 @app.get('/api/healthcare')

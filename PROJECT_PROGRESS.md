@@ -4,13 +4,12 @@
 
 **Live scope:** home (search + map), mahalla passport, About. Other pages are retired and redirect to home; their code and data stay in the repo for a future district-level site.
 
-**Known weaknesses (from the 18 Dec review):**
-1. Nearest-school data can contradict Open Budget (Gultepa, ID 2722039: no school found within 3 km, yet a 2026 school renovation is attributed to it). Needs a systematic cross-check.
-2. Mahalla population is an allocation estimate; ranks (density, budget per person) are shown to the unit. Rank denominators differ (70 / 63 / 65 mahallas in one district).
-3. Boundaries predate the 2025 mergers; the caveat is only on the About page.
-4. PM2.5 comes from a ~45 km grid, identical across many mahallas.
-5. Pages are rendered by JavaScript; the HTML shell holds only a placeholder.
-6. Raw Cyrillic Open Budget titles appear on Latin pages; mahalla names are not transliterated in the Russian interface.
-7. `web/` carries about 8 MB including retired modules and `stage8.zip`; Python test coverage is thin.
+**Fixed 18 Dec 2026:** passport no longer has the "choose another mahalla" block; exact ranks replaced by thirds of the district; generic pre-merger boundary note on every passport; note when Open Budget records school projects but the Giga register shows no school inside the boundary (417 of 3,858 matched mahallas, 705 projects: `research/education_accessibility/school_projects_in_zero_school_mahallas.csv`); heading and summary in the HTML of home and About; mahalla names in Cyrillic in the Russian interface and capitalised.
 
-**Next:** fix 1 and 3, server-render core facts, replace exact ranks with ranges.
+**Still open:**
+1. The school register gap itself is not resolved: the 417 mahallas need a source check (Giga completeness vs projects filed under a neighbouring mahalla).
+2. Mahalla population is an allocation estimate (WorldPop is unreliable in Uzbekistan, per `prepare_passports.py`).
+3. PM2.5 comes from a ~45 km grid.
+4. Raw Cyrillic Open Budget project titles appear on Latin pages (needs a Cyrillic-to-Latin converter).
+5. `web/` carries about 8 MB including retired modules and `stage8.zip`; Python test coverage is thin.
+6. Changes of 18 Dec were not run through `smoke.py` locally (it needs the Docker-built data); the Fly deploy runs it.
