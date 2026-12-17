@@ -384,7 +384,8 @@ function drawBigMap(){
  bigMap=L.map(el,{scrollWheelZoom:false,attributionControl:true});
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(bigMap);
  let mine=null;
- L.geoJSON(FC,{style:f=>String(f.properties.id)===ID?{color:'#A3213D',weight:3.5,fillColor:'#A3213D',fillOpacity:.12}:{color:'#2F4A63',weight:1.6,opacity:.9,dashArray:null,fillColor:'#6F8FAF',fillOpacity:.08},
+ bigCanvas=L.canvas({padding:.3,tolerance:4});  // one canvas for boundaries and facility symbols, so both get clicks
+ L.geoJSON(FC,{renderer:bigCanvas,style:f=>String(f.properties.id)===ID?{color:'#A3213D',weight:3.5,fillColor:'#A3213D',fillOpacity:.12}:{color:'#2F4A63',weight:1.6,opacity:.9,dashArray:null,fillColor:'#6F8FAF',fillOpacity:.08},
   onEachFeature:(f,l)=>{const id=String(f.properties.id);if(id===ID){mine=l;return}
    l.bindTooltip(f.properties.name||id,{sticky:true});l.on('mouseover',()=>l.setStyle({fillOpacity:.25}));l.on('mouseout',()=>l.setStyle({fillOpacity:.08}));
    l.on('click',()=>{location.href='/mahalla/'+id+'?lang='+lang})}}).addTo(bigMap);
@@ -462,7 +463,7 @@ function navigator(){
 // The passport answers a resident's questions first: one bar per question, with an icon and the short answer
 // visible before it is opened. Facilities come from one small district file (web/atlas/near/<code>.json, built
 // by prepare_nearby.py): the points around the district and, per mahalla, those inside and the nearest outside.
-let NEAR=null,nearBusy=false,FAC={},facOn={s:true,h:true,k:false};
+let NEAR=null,nearBusy=false,FAC={},facOn={s:true,h:true,k:false},bigCanvas=null;
 const NEARM=()=>NEAR&&NEAR.m&&NEAR.m[ID];
 function loadNear(){if(nearBusy)return;nearBusy=true;
  get('/assets/atlas/near/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(d=>{NEAR=d;['schools','services','kids','demo'].forEach(refill);addFacilityLayers()})
@@ -581,7 +582,7 @@ function openFromHash(){const k=(location.hash.match(/[#&](?:q|tab)=(\w+)/)||[])
 function addFacilityLayers(){
  if(!bigMap||!NEAR||NEAR.error)return;const m=NEARM();if(!m)return;
  for(const g of Object.values(FAC))g.remove();FAC={};
- const cv=L.canvas({padding:.3,pane:'markerPane'}),seen=new Set();
+ const cv=bigCanvas,seen=new Set();
  const add=(kind,x)=>{if(seen.has(x[0]))return;seen.add(x[0]);const p=NEAR.pts[x[0]],fill=p[2]==='s'?SCHOOL_C:p[2]==='k'?KG_C:HGROUP[p[3]][1];
   const mk=OMGlyph.marker([p[0],p[1]],{renderer:cv,glyph:p[2]==='s'?'school':p[2]==='k'?'kindergarten':'health',size:x[2]?11:9,fillColor:fill})
    .bindTooltip(facName(p)+' · '+kmTxt(x[1]),{direction:'top',offset:[0,-9]}).on('click',()=>focusFacility(x,true));
