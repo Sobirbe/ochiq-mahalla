@@ -178,17 +178,6 @@ function renderHome(){
   h('figure',{class:'om-home-figure om-explore',id:'homeExplore'},
    h('figcaption',null,t('Xaritada toping: hudud › tuman › mahalla','Найдите на карте: регион › район › махалля','Find it on the map: region › district › mahalla')),
    h('div',{class:'om-ex-mount'})));
- const awards=h('section',{class:'om-panel om-bud',hidden:true});
- get('/assets/atlas/awards.json').then(a=>{
-  const stat=(v,l)=>h('div',{class:'om-stat'},h('strong',null,v),h('span',null,l));
-  awards.replaceChildren(h('h2',null,t('Tashabbusli budjet','Инициативный бюджет','Participatory budget')+' · '+a.first+'–'+a.last),
-   h('div',{class:'om-stats'},stat(num(a.amount/1e12,2)+' '+t('trln so‘m','трлн сум','trillion UZS'),t('Mahallalarga bog‘langan loyihalarning ma’lum ajratmalari','Известные суммы по привязанным проектам','Known awards linked to mahallas')),
-    stat(num(a.linked,0),t('Mahallaga bog‘langan loyihalar','Проектов с привязкой к махалле','Projects linked to mahallas')),
-    stat(num(a.pending,0),t('Mahallasi aniqlanmoqda','Махалля уточняется','Awaiting mahalla match'))),
-   h('p',null,t('Ajratma xarajat emas. Yuqoridan mahallangizni qidiring.','Выделенные средства не означают расходы. Найдите свою махаллю выше.','Awards show approvals, not spending. Search above for your mahalla.')),
-   h('p',{class:'om-meta'},t('Qamrov','Охват','Coverage')+' · '+a.districts+' '+t('tuman va shahar','района и города','districts and cities')+' · '+a.date));
-  awards.hidden=false;
- }).catch(()=>awards.remove());
  // What every mahalla page answers: the passport's question bars, as a preview for first-time visitors.
  const QH=[['school','#C62828',t('Eng yaqin maktab qayerda?','Где ближайшая школа?','Where is the nearest school?'),t('Mahalla ichidagi va eng yaqin maktablar, piyoda yo‘l','Школы в махалле и ближайшие, пеший маршрут','Schools inside and nearby, with walking routes')],
   ['health','#1E7A5A',t('Eng yaqin sog‘liqni saqlash muassasasi qayerda?','Где ближайшее медучреждение?','Where is the nearest health facility?'),t('Oilaviy poliklinika, shifokorlik punkti, poliklinika, shifoxona','Семейная поликлиника, врачебный пункт, поликлиника, больница','Family clinics, doctor’s posts, polyclinics, hospitals')],
@@ -198,12 +187,9 @@ function renderHome(){
  const ask=h('section',{class:'om-home-ask','aria-labelledby':'homeAskH'},
   h('h2',{id:'homeAskH'},t('Har bir mahalla sahifasida quyidagi savollarga javob topishingiz mumkin:','На странице каждой махалли вы найдёте ответы на следующие вопросы:','On each mahalla page you can find answers to the following questions:')),
   h('div',{class:'om-home-asks'},QH.map(([ic,c,q,sub])=>h('button',{type:'button',class:'om-home-askq',onclick:()=>{const i=document.getElementById('homeSearch');i.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>i.focus(),350)}},
-   h('span',{class:'om-q-icon',style:'--c:'+c},window.OMExplore?OMExplore.icon(ic):''),h('span',null,h('strong',null,q),h('small',null,sub))))),
-  h('p',{class:'om-meta'},t('Avval mahallangizni toping: nomi, joylashuvingiz yoki xarita orqali.','Сначала найдите свою махаллю: по названию, местоположению или на карте.','First find your mahalla: by name, by your location, or on the map.')));
+   h('span',{class:'om-q-icon',style:'--c:'+c},window.OMExplore?OMExplore.icon(ic):''),h('span',null,h('strong',null,q),h('small',null,sub))))));
  // Home offers two ways in: the mahalla's name or the visitor's location (Dec 2026 restructure).
- app.replaceChildren(hero,ask,awards,
-  h('p',{class:'om-home-scope'},t('Mahalla chegaralari ochiq manbalar asosida tuzilgan, ular rasmiy kadastr chegarasi emas. ','Границы махаллей составлены по открытым источникам и не являются официальными кадастровыми границами. ','Mahalla boundaries are compiled from open sources and are not an official cadastral delineation. '),
-   h('a',{href:'/haqida?lang='+lang+'#limits'},t('Cheklovlar →','Ограничения →','Limitations →'))));
+ app.replaceChildren(hero,ask);
  const mount=document.querySelector('#homeExplore .om-ex-mount');if(mount&&window.OMExplore)OMExplore.mount(mount,{t,lang,num});
 }
 // Home: air quality (PM2.5) band, from /assets/atlas/air.json (Stage 14, population-weighted by region).
