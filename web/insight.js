@@ -172,7 +172,7 @@ function renderHome(){
     h('label',{for:'homeSearch',class:'om-home-label'},t('Mahalla yoki tuman nomi','Название махалли или района','Mahalla or district name')),
     h('div',{class:'om-search om-home-search',onkeydown:keys,onfocusout:e=>{if(!rerendering&&!e.currentTarget.contains(e.relatedTarget))close()}},input,results),
     h('div',{class:'om-home-geo'},h('button',{type:'button',class:'om-btn',onclick:e=>homeLocate(e.currentTarget)},t('Joylashuvim bo‘yicha topish','Найти по моему местоположению','Find by my location')),
-     h('span',{id:'homeGeoStatus',role:'status','aria-live':'polite'},t('Mahallangiz nomini bilmasangiz. Joylashuv faqat brauzeringizda ishlatiladi.','Если не знаете название махалли. Местоположение используется только в браузере.','If you don’t know your mahalla’s name. Your location is used only in your browser.'))),
+     h('span',{id:'homeGeoStatus',role:'status','aria-live':'polite'},'')),
     h('p',{id:'homeSearchHint',class:'om-home-hint'},t('Aniqroq natija uchun tuman nomini ham yozing.','Для точного поиска добавьте название района.','Add the district name to narrow your search.'))),
    ),
   h('figure',{class:'om-home-figure om-explore',id:'homeExplore'},
