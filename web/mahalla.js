@@ -391,7 +391,7 @@ function drawBigMap(){
    l.bindTooltip(f.properties.name||id,{sticky:true});l.on('mouseover',()=>l.setStyle({fillOpacity:.25}));l.on('mouseout',()=>l.setStyle({fillOpacity:.08}));
    l.on('click',()=>{location.href='/mahalla/'+id+'?lang='+lang})}}).addTo(bigMap);
  const ul=UNG?L.geoJSON(UNG,{interactive:false,style:{color:'#1C2526',weight:2.5,dashArray:'6 5',fill:false}}).addTo(bigMap):null;
- if(mine){mine.bringToFront();const pc=pieces(geometry.geometry||geometry);L.tooltip({permanent:true,direction:'center',className:'om-bigmap-label',interactive:false}).setLatLng(pc.at).setContent(R().name).addTo(bigMap);
+ if(mine){mine.bringToFront();const pc=pieces(geometry.geometry||geometry);
   const pe=document.getElementById('omPieces');if(pe){pe.hidden=!pc.far;pe.textContent=pc.far?t(`Chegara ${pc.far+1} ta alohida bo‘lakdan iborat: manba ma’lumotida mahallaga bir-biridan uzoq yerlar ham kiritilgan. Xato deb o‘ylasangiz, «Xato haqida xabar berish» tugmasi orqali yozing.`,`Граница состоит из ${pc.far+1} отдельных частей: в исходных данных к махалле отнесены и удалённые участки. Если это ошибка, сообщите через «Сообщить об ошибке».`,`This boundary has ${pc.far+1} separate pieces: the source data assigns land some distance away to this mahalla. If that looks wrong, use “Report an error”.`):''}bigMap.fitBounds(ul?ul.getBounds():mine.getBounds().pad(.5),{padding:[24,24],maxZoom:16})}
  addFacilityLayers();
  bigMap.once('focus',()=>bigMap.scrollWheelZoom.enable());el.addEventListener('click',()=>bigMap.scrollWheelZoom.enable(),{once:true});
