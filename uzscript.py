@@ -6,7 +6,7 @@ convert(text, 'uzc') into Cyrillic. Brand names, acronyms, codes and links are k
 import re
 
 APOS = "[‘ʻ'`]"
-KEEP = re.compile(r"^(?:OpenStreetMap|WorldPop|GHSL|Giga|Landsat|Sentinel(?:-2)?|MODIS|ERA5(?:-Land)?|CHIRPS|TerraClimate|CMIP6|MERRA-2|SOATO|SIAT|GitHub|Railway|Leaflet|Esri|Excel|CSV|PDF|JSON|GeoJSON|SHA-256|CC|BY|MIT|UN|WPP|WHO|ISO|IMRS|SSP\d|PQ-\d+|OSM|Geofabrik|pdlpad|Copernicus|JRC|NASA|ESA|UzDaily|lex\.uz|stat\.uz)$")
+KEEP = re.compile(r"^(?:OpenStreetMap|Open-Meteo|CAMS|ACAG|WorldPop|GHSL|Giga|Landsat|Sentinel(?:-2)?|MODIS|ERA5(?:-Land)?|CHIRPS|TerraClimate|CMIP6|MERRA-2|SOATO|SIAT|GitHub|Railway|Leaflet|Esri|Excel|CSV|PDF|JSON|GeoJSON|SHA-256|CC|BY|MIT|UN|WPP|WHO|ISO|IMRS|SSP\d|PQ-\d+|OSM|Geofabrik|pdlpad|Copernicus|JRC|NASA|ESA|UzDaily|lex\.uz|stat\.uz)$")
 UZ_ACR = {'BMT', 'BRM', 'JMT', 'XMT', 'JSST', 'MDH', 'AQSH', 'QVP', 'SVP', 'XVF', 'KB', 'MB', 'GB', 'MTT', 'DMTT', 'FHDYO', 'YaIM', 'YIM'}
 CYR_WORDS = {'yanvar': 'январь', 'fevral': 'февраль', 'iyun': 'июнь', 'iyul': 'июль', 'sentabr': 'сентябрь', 'oktabr': 'октябрь',
              'noyabr': 'ноябрь', 'dekabr': 'декабрь', 'aprel': 'апрель', 'avgust': 'август', 'sentyabr': 'сентябрь', 'oktyabr': 'октябрь',

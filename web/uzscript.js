@@ -6,7 +6,7 @@
 // Usage: UZS.convert(text, 'uz' | 'uzc'); UZS.watch(getLang) converts the page as it renders.
 (function(){
 const APOS='[‘ʻ\'`]';                       // marks of oʻ / gʻ in the 1995 alphabet (ʼ and ’ are the tutuq sign)
-const KEEP=/^(?:OpenStreetMap|WorldPop|GHSL|Giga|Landsat|Sentinel(?:-2)?|MODIS|ERA5(?:-Land)?|CHIRPS|TerraClimate|CMIP6|MERRA-2|SOATO|SIAT|GitHub|Railway|Leaflet|Esri|Excel|CSV|PDF|JSON|GeoJSON|SHA-256|CC|BY|MIT|UN|WPP|WHO|ISO|IMRS|SSP\d|PQ-\d+|OSM|Geofabrik|pdlpad|Copernicus|JRC|NASA|ESA|UzDaily|lex\.uz|stat\.uz)$/;
+const KEEP=/^(?:OpenStreetMap|Open-Meteo|CAMS|ACAG|WorldPop|GHSL|Giga|Landsat|Sentinel(?:-2)?|MODIS|ERA5(?:-Land)?|CHIRPS|TerraClimate|CMIP6|MERRA-2|SOATO|SIAT|GitHub|Railway|Leaflet|Esri|Excel|CSV|PDF|JSON|GeoJSON|SHA-256|CC|BY|MIT|UN|WPP|WHO|ISO|IMRS|SSP\d|PQ-\d+|OSM|Geofabrik|pdlpad|Copernicus|JRC|NASA|ESA|UzDaily|lex\.uz|stat\.uz)$/;
 // Uzbek abbreviations, written in the Cyrillic alphabet too (international ones such as GHSL stay Latin).
 const UZ_ACR=new Set(['BMT','BRM','JMT','XMT','JSST','MDH','AQSH','QVP','SVP','XVF','KB','MB','GB','MTT','DMTT','FHDYO','YaIM','YIM']);
 // Russian loanwords whose Uzbek Cyrillic spelling keeps ь, я, ц or э differently from the Latin.

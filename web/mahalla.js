@@ -227,6 +227,38 @@ const loadAir=()=>AIRP||(AIRP=Promise.all([fetch('/assets/atlas/air.json').then(
 // the current value at the mahalla centre (CAMS forecast via /api/air-now, ~45 km) and the annual satellite mean.
 const UGU=()=>t('mkg/m³','мкг/м³','µg/m³');
 let airTimer;
+// Header tile restored (Dec 2026): PM2.5 now at the mahalla centre (CAMS regional hourly forecast via /api/air-now,
+// ~45 km; the server caches it 30 minutes) and the mahalla's latest annual satellite mean (ACAG V6.GL.03).
+function airFact(fact){
+ clearTimeout(airTimer);
+ const label=t('Havodagi PM2.5','PM2.5 в воздухе','PM2.5 in the air');
+ const slot=h('div',{class:'om-air-fact',role:'status','aria-live':'polite'},fact(label,'…'));
+ const annual=()=>{const a=AIRM&&AIRM[ID];if(!a||!AIR||AIR.error)return null;const s=a[0],v=s[s.length-1],y=AIR.years[AIR.years.length-1];
+  return v==null?null:h('small',{class:'om-air-annual'},t(`${y}-yil o‘rtachasi ${num(v,0)} ${UGU()} · JSST tavsiyasi ${AIR.who}`,`среднее за ${y} г. ${num(v,0)} ${UGU()} · рекомендация ВОЗ ${AIR.who}`,`${y} annual mean ${num(v,0)} ${UGU()} · WHO guideline ${AIR.who}`))};
+ const refresh=async(tries=0)=>{
+  if(!slot.isConnected&&tries>0)return;
+  if(!geometry&&tries<40){airTimer=setTimeout(()=>refresh(tries+1),300);return}
+  let card,delay=1800000;
+  try{
+   const c=centre(geometry.geometry);
+   const r=await fetch(`/api/air-now?lat=${c[1].toFixed(2)}&lon=${c[0].toFixed(2)}`,{cache:'no-cache'});
+   const j=await r.json(),p=j.places?.[0],time=p?.time||j.time;
+   if(!r.ok||!Number.isFinite(p?.pm25)||p.pm25<0||!time)throw Error();
+   const hour=time.slice(11,16),stale=j.stale||time.slice(0,13)!==new Date(Date.now()+18000000).toISOString().slice(0,13);
+   if(stale)delay=300000;
+   card=fact(label,num(p.pm25,0)+' '+UGU(),(stale?t('oxirgi ma’lumot ','последние данные ','last available ')+time.slice(0,10)+' ':t('hozir, ','сейчас, ','now, '))+hour+' · '+t('CAMS prognozi, ~45 km','прогноз CAMS, ~45 км','CAMS forecast, ~45 km'));
+  }catch{
+   delay=60000;
+   card=fact(label,'—',t('Hozirgi prognoz mavjud emas','Текущий прогноз недоступен','Current forecast unavailable'));
+  }
+  if(tries>0&&!slot.isConnected)return;
+  await loadAir();const an=annual();if(an)card.append(an);
+  slot.replaceChildren(card);
+  airTimer=setTimeout(()=>refresh(1),delay)
+ };
+ airTimer=setTimeout(()=>refresh(),0);
+ return slot
+}
 
 // Parent territory's foreign trade (SIAT 2360/2361) from the lazy module trade.js.
 // Routing-data check (Stage 13 audit): show an access result only when routes could be computed for at
@@ -314,6 +346,9 @@ function overview(){
     fact(t('Aholi zichligi','Плотность населения','Population density'),dens==null?'—':num(dens,0),t('kishi / km²','чел. / км²','people / km²')+(rk.dens?' · '+rankNote(rk.dens):''))),
    h('div',{class:'om-facts-row'},
     fact(t('Prognoz, 2035 (ssenariy)','Прогноз, 2035 (сценарий)','Projection, 2035 (scenario)'),p35==null?'—':'≈ '+approx(p35),t('kishi · BMT WPP 2024 asosidagi ssenariy','человек · сценарий на основе WPP 2024 ООН','people · scenario based on UN WPP 2024'))),
+   h('div',{class:'om-facts-row om-now'},
+    window.OMWeather?OMWeather({h,t,num,fact,point:()=>geometry&&centre(geometry.geometry)}):null,
+    airFact(fact)),
    h('p',{class:'om-facts-src'},t('Aholi: Statistika agentligining tuman bo‘yicha rasmiy ma’lumoti, mahallalarga taqsimlangan; 2035 — BMT WPP 2024 asosida. ','Население: официальный итог района (Агентство статистики), распределённый по махаллям; 2035 — на основе WPP 2024 ООН. ','Population: official district total (Statistics Agency) allocated to mahallas; 2035 based on UN WPP 2024. '),
     h('a',{href:'/haqida?lang='+lang},t('Manbalar →','Источники →','Sources →')))));
 }

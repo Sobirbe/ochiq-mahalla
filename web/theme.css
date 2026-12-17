@@ -688,3 +688,7 @@ h2{border-top:1px solid var(--ink);padding-top:10px}
  main .om-bigmap-wrap .om-bigmap-hint{min-height:0;padding:8px 0;font-size:14px}
  .om-chips{flex-wrap:nowrap;overflow-x:auto}.om-chip{flex:none}
 }
+.om-now>.om-weather,.om-now>.om-air-fact{flex:1 1 0;min-width:0;display:flex}
+.om-now .om-fact{flex:1}
+.om-air-annual{display:block;margin-top:4px;color:var(--muted);font-size:13.5px}
+@media(max-width:640px){main .om-overview .om-facts-col>.om-now{display:contents}main .om-overview .om-now>div{display:block}}
