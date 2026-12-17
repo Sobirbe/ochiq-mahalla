@@ -72,6 +72,9 @@ def convert(text, mode):
                 return w
             if mode == 'uz' and w in LATIN_NAMES:  # personal names keep their passport spelling
                 return w
+            sfx = re.match(r"^(.+?)([’ʼ'])([a-z‘ʻ]+)$", w)  # OpenStreetMap’da: the name stays, the suffix converts
+            if sfx and _keep(sfx.group(1)):
+                return sfx.group(1) + sfx.group(2) + (new_latin(sfx.group(3)) if mode == 'uz' else cyr_word(sfx.group(3)))
             return new_latin(w) if mode == 'uz' else '-'.join(cyr_word(p) for p in w.split('-'))
         return WORD.sub(word, tok)
     return re.sub(r'\S+', token, text)
