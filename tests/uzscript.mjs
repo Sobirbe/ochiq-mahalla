@@ -1,0 +1,14 @@
+// Cyrillic and 2026 Latin output of web/uzscript.js (run: node tests/uzscript.mjs).
+import fs from 'node:fs';
+globalThis.window = {};
+eval(fs.readFileSync(new URL('../web/uzscript.js', import.meta.url), 'utf8'));
+const cases = [['g‘alaba', 'ғалаба'], ['gʻalaba', 'ғалаба'], ["g'alaba", 'ғалаба'], ['ma’muriy', 'маъмурий'], ['maʼmuriy', 'маъмурий'],
+  ['o‘g‘il', 'ўғил'], ['Fargʻona', 'Фарғона'], ['qayerda', 'қаерда'], ['poeziya', 'поэзия'], ['yetti', 'етти'],
+  ['Tashabbusli budjetda', 'Ташаббусли бюджетда'], ['Open-Meteo', 'Open-Meteo'], ['shahar', 'шаҳар']];
+let bad = 0;
+for (const [lat, cyr] of cases) {
+  const out = window.UZS.convert(lat, 'uzc');
+  if (out !== cyr) { console.error(`${lat} → ${out}, expected ${cyr}`); bad++; }
+}
+if (bad) process.exit(1);
+console.log('uzscript: ' + cases.length + ' Cyrillic cases passed');

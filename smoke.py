@@ -633,4 +633,7 @@ assert b'/assets/explore.js' in home
 pjs = client.get('/assets/mahalla.js').data
 assert b'questionBars' in pjs and b'/assets/atlas/near/' in pjs and b'atlas/schools.json' not in pjs
 assert client.get('/mahalla/306001#q=services').status_code == 200
+import uzscript
+for lat, cyr in (('g‘alaba', 'ғалаба'), ('ma’muriy', 'маъмурий'), ('Fargʻona', 'Фарғона'), ('qayerda', 'қаерда'), ('Mahalla budjeti', 'Маҳалла бюджети')):
+    assert uzscript.convert(lat, 'uzc') == cyr, (lat, uzscript.convert(lat, 'uzc'))
 print('Three-page site checks passed')
