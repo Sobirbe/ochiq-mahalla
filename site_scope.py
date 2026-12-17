@@ -96,7 +96,7 @@ def values(mid, row, code):
     awarded = sum(p.get('grant') or 0 for p in projects) if linked or projects else None
     years = sorted({p['y'] for p in projects if p.get('y')})
     return ([round(area, 3) if area else None] + pop
-            + [round(p26 / area) if p26 and area else None,
+            + [(lambda d: round(d, 2) if d < 10 else round(d))(p26 / area) if p26 and area else None,  # sparse desert mahallas keep decimals
                kid[0] if kid else None, kid[5] if kid else None, kid[6] if kid else None,
                round(edu[0], 1) if edu_ok else None, round(edu[1], 1) if edu_ok else None,
                round(edu[2] / 1000, 2) if edu_ok and edu[2] is not None else None,

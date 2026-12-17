@@ -303,7 +303,7 @@ def build(meta, district_data, code, mid, lang, url):
     # Key figures.
     kpis = [(T['pop'][li], fmt(p26, 'people', li), T['popnote'][li]),
             (T['area'][li], (number(area, 2, li) + ' km²') if area else '—', 'pdlpad/SOATO'),
-            (T['dens'][li], fmt(p26 / area if p26 and area else None, 'people', li).replace(UNITS['people'][li], '/ km²'), 'SIAT'),
+            (T['dens'][li], ('—' if not (p26 and area) else number(p26 / area, 2 if p26 / area < 1 else 1 if p26 / area < 10 else 0, li) + ' / km²'), 'SIAT'),
             (T['kids'][li], fmt(kid[0] if kid else None, 'people', li), 'SIAT'),
             (T['budget'][li], money(total, li) if total else '—', 'openbudget.uz')]
     bw, gap, top = (W - 2 * M - 4 * 10) / 5, 10, H - 128
