@@ -72,7 +72,7 @@ function rankLine(v,pool,what,fmtv){if(v==null||pool.length<3)return '';
  return h('p',{class:'om-cmpline'},t(`${what}: tumandagi ${pool.length} ta mahalla orasida ${rank}-o‘rin · tuman medianasi ${fmtv(med)}`,`${what}: ${rank}-е место среди ${pool.length} махаллей района · медиана района ${fmtv(med)}`,`${what}: #${rank} of ${pool.length} mahallas in the district · district median ${fmtv(med)}`))}
 const som=v=>num(v,0)+' '+t('so‘m','сум','UZS');
 function simpleBudget(){
- if(!BUD){if(!budBusy){budBusy=true;get('/assets/atlas/budget/'+CODE.split('+')[0]+'.json').then(d=>{BUD=d;refill('budget')}).catch(()=>{BUD={error:true};refill('budget')})}return [h('p',{class:'om-loading'},'…')]}
+ if(!BUD){if(!budBusy){budBusy=true;get('/assets/atlas/budget/'+encodeURIComponent(CODE)+'.json').then(d=>{BUD=d;refill('budget')}).catch(()=>{BUD={error:true};refill('budget')})}return [h('p',{class:'om-loading'},'…')]}
  if(BUD.error)return [h('p',{class:'om-note'},t('Budjet ma’lumotlarini yuklab bo‘lmadi.','Не удалось загрузить данные бюджета.','Budget data could not be loaded.'))];
  const P=(BUD.projects||{})[ID]||[],fb=null;  // the Mahalla budget has its own question bar
 
@@ -488,7 +488,7 @@ function loadNear(){if(nearBusy)return;nearBusy=true;
  get('/assets/atlas/near/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(d=>{NEAR=d;['schools','services','kids','demo'].forEach(refill);addFacilityLayers()})
   .catch(()=>{NEAR={error:true};['schools','services','kids'].forEach(refill)})}
 function loadBudget(){if(budBusy)return;budBusy=true;
- get('/assets/atlas/budget/'+CODE.split('+')[0]+'.json').then(d=>{BUD=d;refill('budget');refill('fund')}).catch(()=>{BUD={error:true};refill('budget');refill('fund')})}
+ get('/assets/atlas/budget/'+encodeURIComponent(CODE)+'.json').then(d=>{BUD=d;refill('budget');refill('fund')}).catch(()=>{BUD={error:true};refill('budget');refill('fund')})}
 const HGROUP={family:[['Oilaviy poliklinika yoki QVP','Семейная поликлиника или СВП','Family clinic or rural health post'],'#1E7A5A'],
  doctors:[['Shifokorlik punkti','Врачебный пункт','Doctor’s post'],'#4E9E7E'],
  clinic:[['Poliklinika yoki klinika','Поликлиника или клиника','Polyclinic or clinic'],'#3A7DBE'],

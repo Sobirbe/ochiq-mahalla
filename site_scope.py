@@ -75,8 +75,10 @@ def kids_index():
 
 @lru_cache(maxsize=64)
 def budget(code):
-    """Open Budget file of the district (combined district groups use their first code, as the passport does)."""
-    path = Path('web/atlas/budget', code.split('+')[0] + '.json')
+    """Open Budget file of the district; combined district groups have one file under the full code (e.g. 1714401+1714212.json)."""
+    path = Path('web/atlas/budget', code + '.json')
+    if not path.is_file():
+        path = Path('web/atlas/budget', code.split('+')[0] + '.json')
     return json.loads(path.read_text()) if path.is_file() else {}
 
 
