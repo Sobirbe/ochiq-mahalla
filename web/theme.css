@@ -694,3 +694,10 @@ h2{border-top:1px solid var(--ink);padding-top:10px}
 .om-now .om-fact{flex:1}
 .om-air-annual{display:block;margin-top:4px;color:var(--muted);font-size:13.5px}
 @media(max-width:640px){main .om-overview .om-facts-col>.om-now{display:contents}main .om-overview .om-now>div{display:block}}
+
+/* Map | Satellite switch on the passport map */
+.om-basesw{display:flex;background:#fff;border:1px solid rgba(0,0,0,.25);border-radius:4px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.om-basesw button{border:0;background:#fff;padding:7px 12px;font:600 14px/1 Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.om-basesw button+button{border-left:1px solid var(--line)}
+.om-basesw button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.om-basesw button:hover:not([aria-pressed="true"]){background:#F7F4EC}

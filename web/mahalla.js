@@ -339,7 +339,7 @@ function overview(){
  const rankNote=x=>x?t(`tumandagi ${x[1]} ta mahalla orasida ${x[0]}-o‘rin`,`${x[0]}-е место в районе из ${x[1]}`,`#${x[0]} of ${x[1]} in the district`):null;
  return h('section',{class:'om-overview'},
   h('div',{class:'om-bigmap-wrap'},mapChips(),h('div',{id:'omBigMap',class:'om-bigmap',role:'img','aria-label':t('Mahalla va tumandagi qo‘shni mahallalar xaritasi','Карта махалли и соседних махаллей района','Map of the mahalla and neighbouring mahallas in the district')}),
-   h('p',{class:'om-bigmap-hint'},t('Qizil chegara — shu mahalla. Belgini bossangiz, unga piyoda yo‘l chiziladi; qo‘shni mahallani bossangiz, uning pasporti ochiladi.','Красная граница — эта махалля. Нажмите на значок, чтобы построить пеший маршрут; на соседнюю махаллю — чтобы открыть её паспорт.','Red outline: this mahalla. Click a symbol to draw the walking route; click a neighbouring mahalla to open its passport.')),h('p',{id:'omMapNote',class:'om-map-note',role:'status','aria-live':'polite'}),h('p',{class:'om-bigmap-hint om-pieces',id:'omPieces',hidden:true})),
+   h('p',{class:'om-bigmap-hint'},t('Qizil chegara (sun’iy yo‘ldosh ko‘rinishida sariq) — shu mahalla. Belgini bossangiz, unga piyoda yo‘l chiziladi; qo‘shni mahallani bossangiz, uning pasporti ochiladi.','Красная граница (на спутнике — жёлтая) — эта махалля. Нажмите на значок, чтобы построить пеший маршрут; на соседнюю махаллю — чтобы открыть её паспорт.','Red outline (yellow on satellite): this mahalla. Click a symbol to draw the walking route; click a neighbouring mahalla to open its passport.')),h('p',{id:'omMapNote',class:'om-map-note',role:'status','aria-live':'polite'}),h('p',{class:'om-bigmap-hint om-pieces',id:'omPieces',hidden:true})),
   h('div',{class:'om-facts-col'},
    fact(t('Mahallaning taxminiy aholisi, {{OY}}','Оценка населения махалли, {{OY}}','Estimated mahalla population, {{OY}}'),p26==null?'—':num(p26,0),[ch==null?null:h('b',null,'{{OY5}}–{{OY}} · '+(ch>0?'+':'')+num(ch,1)+'%'),ch==null?null:h('br'),t('kishi · tumanning rasmiy aholisidan','человек · из официального итога района','people · from the official district total')],true),
    h('div',{class:'om-facts-row'},
@@ -379,21 +379,39 @@ function pieces(g){const polys=g.type==='MultiPolygon'?g.coordinates:[g.coordina
  const far=P.slice(1).filter(q=>q.a>=.05*m.a&&gap(q.b,m.b)>.003).length;
  const r=polys.find(q=>ar(q[0])===m.a)[0];let cx=0,cy=0,A=0;for(let k=0,j=r.length-1;k<r.length;j=k++){const c=r[j][0]*r[k][1]-r[k][0]*r[j][1];A+=c;cx+=(r[j][0]+r[k][0])*c;cy+=(r[j][1]+r[k][1])*c}
  return {at:A?[cy/(3*A),cx/(3*A)]:[(m.b[1]+m.b[3])/2,(m.b[0]+m.b[2])/2],far}}
+let baseMode=(()=>{try{return localStorage.getItem('om-base')==='sat'?'sat':'map'}catch{return 'map'}})();
+// Boundary styles: dark lines on the street map, light lines on satellite imagery.
+const bstyle=me=>me?{color:baseMode==='sat'?'#FFD23F':'#A3213D',weight:3.5,fillColor:baseMode==='sat'?'#FFD23F':'#A3213D',fillOpacity:baseMode==='sat'?.06:.12}
+ :baseMode==='sat'?{color:'#FFFFFF',weight:1.6,opacity:.85,fillColor:'#FFFFFF',fillOpacity:.04}:{color:'#2F4A63',weight:1.6,opacity:.9,fillColor:'#6F8FAF',fillOpacity:.08};
 function drawBigMap(){
  const el=document.getElementById('omBigMap');if(!el||!window.L||!FC)return;
  if(bigMap)bigMap.remove();
  bigMap=L.map(el,{scrollWheelZoom:false,attributionControl:true});
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(bigMap);
+ const base={map:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
+  sat:L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics'}),
+   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,opacity:.85})])};
+ base[baseMode].addTo(bigMap);
  let mine=null;
  bigCanvas=L.canvas({padding:.3,tolerance:4});  // one canvas for boundaries and facility symbols, so both get clicks
- L.geoJSON(FC,{renderer:bigCanvas,style:f=>String(f.properties.id)===ID?{color:'#A3213D',weight:3.5,fillColor:'#A3213D',fillOpacity:.12}:{color:'#2F4A63',weight:1.6,opacity:.9,dashArray:null,fillColor:'#6F8FAF',fillOpacity:.08},
+ L.geoJSON(FC,{renderer:bigCanvas,style:f=>bstyle(String(f.properties.id)===ID),
   onEachFeature:(f,l)=>{const id=String(f.properties.id);if(id===ID){mine=l;return}
-   l.bindTooltip(f.properties.name||id,{sticky:true});l.on('mouseover',()=>l.setStyle({fillOpacity:.25}));l.on('mouseout',()=>l.setStyle({fillOpacity:.08}));
+   l.bindTooltip(f.properties.name||id,{sticky:true});l.on('mouseover',()=>l.setStyle({fillOpacity:.25}));l.on('mouseout',()=>l.setStyle(bstyle(false)));
    l.on('click',()=>{location.href='/mahalla/'+id+'?lang='+lang})}}).addTo(bigMap);
  const ul=UNG?L.geoJSON(UNG,{interactive:false,style:{color:'#1C2526',weight:2.5,dashArray:'6 5',fill:false}}).addTo(bigMap):null;
  if(mine){mine.bringToFront();const pc=pieces(geometry.geometry||geometry);
   const pe=document.getElementById('omPieces');if(pe){pe.hidden=!pc.far;pe.textContent=pc.far?t(`Chegara ${pc.far+1} ta alohida bo‘lakdan iborat: manba ma’lumotida mahallaga bir-biridan uzoq yerlar ham kiritilgan. Xato deb o‘ylasangiz, «Xato haqida xabar berish» tugmasi orqali yozing.`,`Граница состоит из ${pc.far+1} отдельных частей: в исходных данных к махалле отнесены и удалённые участки. Если это ошибка, сообщите через «Сообщить об ошибке».`,`This boundary has ${pc.far+1} separate pieces: the source data assigns land some distance away to this mahalla. If that looks wrong, use “Report an error”.`):''}bigMap.fitBounds(ul?ul.getBounds():mine.getBounds().pad(.5),{padding:[24,24],maxZoom:16})}
  addFacilityLayers();
+ // Map | Satellite switch (top right). The choice is remembered on this device.
+ const Switch=L.Control.extend({options:{position:'topright'},onAdd(){
+  const box=L.DomUtil.create('div','om-basesw');box.setAttribute('role','group');box.setAttribute('aria-label',t('Xarita turi','Тип карты','Map type'));
+  L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);
+  const btn=(k,label)=>{const b=L.DomUtil.create('button','',box);b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(baseMode===k));
+   b.onclick=()=>{if(baseMode===k)return;base[baseMode].remove();baseMode=k;base[k].addTo(bigMap);for(const l of Object.values(base))l.bringToBack&&l.bringToBack();
+    try{localStorage.setItem('om-base',k)}catch{}for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));
+    bigMap.eachLayer(l=>{if(l.feature&&l.setStyle)l.setStyle(bstyle(String(l.feature.properties.id)===ID))});ul&&ul.setStyle({color:k==='sat'?'#FFF':'#1C2526'});bigMap.getContainer().classList.toggle('om-sat',k==='sat')};return b};
+  btn('map',t('Xarita','Схема','Map'));btn('sat',t('Sun’iy yo‘ldosh','Спутник','Satellite'));return box}});
+ new Switch().addTo(bigMap);bigMap.getContainer().classList.toggle('om-sat',baseMode==='sat');
+ if(ul&&baseMode==='sat')ul.setStyle({color:'#FFF'});
  bigMap.once('focus',()=>bigMap.scrollWheelZoom.enable());el.addEventListener('click',()=>bigMap.scrollWheelZoom.enable(),{once:true});
 }
 function side(){
