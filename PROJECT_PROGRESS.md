@@ -82,3 +82,4 @@ boundary classes A–E, national validation. Rollback: revert on main (redeploys
 6. Changes of 18 Dec were not run through `smoke.py` locally (it needs the Docker-built data); the Fly deploy runs it.
 
 - 27 Dec 2026: facility registry extension (research/facilities/, 20,606 recreation+medical candidates, OSM+Overture, SIAT completeness) integrated into Phase 5.4 walking data; clinic gate districts 29->36, published 1,375->1,931; park median 72.7->65.1 min.
+- 27 Dec 2026: data.egov 1-007-0004/1-007-0083 integrated (integrate_egov.py, CC BY-SA 4.0): +6 registry rows (20,612), 92 held (duplicates/non-clinical/invalid/address-only candidates); clinic gate delta zero. Draft MoH/Ministry of Culture data-request letters prepared for owner approval, not sent.

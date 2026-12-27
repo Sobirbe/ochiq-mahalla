@@ -1,8 +1,8 @@
 {
- "total": 20606,
+ "total": 20612,
  "by_domain": {
   "recreation": 14023,
-  "medical": 6583
+  "medical": 6589
  },
  "by_category": {
   "cultural": 579,
@@ -17,15 +17,15 @@
   "clinic": 1402,
   "dentist": 618,
   "family_polyclinic_hint": 128,
-  "hospital": 1555,
+  "hospital": 1560,
   "laboratory": 45,
-  "other_medical": 115,
+  "other_medical": 116,
   "pharmacy": 2455,
   "rural_medical_post_hint": 265
  },
  "overture_new": 1338,
  "overture_duplicates_held": 647,
- "assigned_mahalla": 19542,
+ "assigned_mahalla": 19548,
  "repo_district_code_sample": [
   "1703202",
   "1703203",
@@ -40,5 +40,7 @@
  "siat_hospitals_national_2025": [
   "Republic of Uzbekistan",
   "1987.0"
- ]
+ ],
+ "egov_1_007_0004_added": 6,
+ "egov_held": 92
 }
