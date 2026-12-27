@@ -1,4 +1,16 @@
-# Project progress (18 Dec 2026)
+# Project progress (26 Dec 2026)
+
+**Ochiq Mahalla 2.0 programme** (owner-authorised 26 Dec 2026; target public beta
+2–3 Jan 2027 subject to validation): Phase 0 audit complete
+(`docs/implementation/current_state_audit.md`); geography reconciliation in
+`research/mergers/reconciliation_2026.csv` (census 8,992 verified, SIAT 8,994,
+9,471 pre-merger polygons, decisions transcribed 8/14 regions). Branch
+`feature/ochiq-mahalla-2`, one PR per coherent change; preserve current visual
+simplicity, recover analytical depth selectively behind the citizen profile.
+Next: missing-region merger decisions, canonical registry with lineage/aliases,
+boundary classes A–E, national validation. Rollback: revert on main (redeploys).
+
+## Earlier state (18 Dec 2026)
 
 **Architecture:** Flask app (`app.py`) serving a JS single-page front end from `web/`; data prepared by `prepare_*.py` scripts at Docker build time; deployed on Fly.io (Frankfurt, one shared CPU). Scheduled data refreshes run from `.github/workflows/`.
 

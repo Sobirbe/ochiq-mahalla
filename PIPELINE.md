@@ -21,6 +21,12 @@ Each indicator card shows the value, unit, period, evidence class, source and li
 
 ## Pages
 
+Live scope (Dec 2026): home, mahalla passport and About only. The analytical pages
+described below are retired (301 to home, language kept) behind the `RETIRED` gate in
+`app.py`; their handlers, JS and data remain in the repo and build every deploy, so
+recovery is selective un-retiring, not a rewrite. See
+`docs/implementation/current_state_audit.md` (Ochiq Mahalla 2.0 Phase 0 audit).
+
 - `/`: home page, built around finding one mahalla: three ways to open a passport (search by name; region → district → mahalla; click on the map), what a passport contains with a worked example, four headline counts and cards for the map, regions, topics and open data. The site menu comes from `web/nav.js` on every page: Mahalla · Xarita · Hududlar · Mavzular ▾ (schools, kindergartens, health facilities, early warning, comparison) · Ma'lumotlar ▾ (downloads, methodology, news, about).
 - `/malumotlar`: the earlier directory page is retired. Old links (also `/` with `view`, `region`, `district`, `mahalla` or `pin`) redirect (301) to the matching passport, district or region, otherwise to `/mahalla`.
 
@@ -85,8 +91,12 @@ merger lists transcribed from the decisions (`sources.csv` names each decision a
 `match.py`, which matches every abolished mahalla to a polygon in its district by a spelling-insensitive
 name key (Latin/Cyrillic, o'/u, q/k, h/x, initials). Unique matches go to `web/atlas/mergers.json`; the
 passport, the map card, the district page and the district PDF mark those polygons. Ambiguous or
-unmatched names are listed in the build log (`match_report.txt`). Present so far: Tashkent region,
-Andijan and Fergana. To add a region, put its list in `research/mergers/<key>.csv` (entry, district,
+unmatched names are listed in the build log (`match_report.txt`). Present so far (8 of 14 regions): Tashkent region, Andijan (two decisions),
+Fergana, Khorezm, Navoi, Bukhara, Kashkadarya and Namangan; `revoked.csv` records
+reversals/amendments. Still missing: Samarkand, Syrdarya and Jizzakh decisions
+(to locate) and Karakalpakstan, Tashkent city and Surkhandarya (status to confirm).
+`reconciliation_2026.csv` reconciles census (8,992), SIAT (8,994) and polygon counts
+by region; discrepancies are documented, never forced to a target total. To add a region, put its list in `research/mergers/<key>.csv` (entry, district,
 mahalla, receiving_mahalla) and a line in `sources.csv`.
 
 The weekly mahalla-count workflow also checks pdlpad/SOATO for a commit newer than the pinned boundary
@@ -164,8 +174,15 @@ Polygons are the mahalla list before the 2025 mergers, with their historical IDs
 matches the names in transcribed council decisions to polygons within the district: abolished mahallas (`ids`),
 receiving mahallas (`receiving`) and names that fit several polygons (`ambiguous`). These are name matches, not
 official matches, so profiles, shortlist rows, CSV and field-visit pack say which name to confirm with the district
-office; regions without a transcribed decision show "Current administrative match needs confirmation". Estimates
-are never transferred to the new units, and the populations of merged mahallas are never added together.
+office; regions without a transcribed decision show "Current administrative match needs confirmation". Passport figures always refer to the historical (pre-merger) boundary. Separately,
+`research/mergers/unions.py` draws each whole-merger receiving mahalla as one union
+polygon and shows a clearly labelled merged-area panel: people and built area are
+summed over the parts, change percentages are population/built-weighted, other
+averages are area-weighted, district figures are inherited unchanged, and any figure
+missing in a part is left blank (never zero-filled). Splits across two or more
+receivers are not drawn, because decisions do not give the dividing line. These are
+reconstructed estimates on pre-merger polygons, not official statistics for the new
+unit.
 
 ## District statistics
 Indicators of the `district` group have one value per district. They are ranked among districts (each counted
