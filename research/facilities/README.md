@@ -43,9 +43,21 @@ sparse mapped parks; clinic published only 1,375 mahallas / 29 districts).
 
 ## Honest limits
 - No current official national point register with coordinates exists
-  (verified 27 Dec 2026). MoH master register is closed; data.egov.uz
-  dataset 1-007-0004 claims geolocation — contents unverified, needs
-  live-browser/API check. 2GIS/Yandex POI republication prohibited — held.
+  (verified 27 Dec 2026). MoH master register is closed. data.egov.uz
+  checked 27 Dec 2026 (browser): 1-007-0004 = 78 MoH subordinate
+  organizations WITH lat/lon (77 valid, 1 lat==lon error), republic-level
+  centres, not comprehensive clinics; 1-007-0083 "List of clinics in
+  Tashkent" = 79 rows name+address, no coordinates. Licence CC BY-SA 4.0
+  (portal terms, link https://data.egov.uz required), carried per row.
+  Integrated via integrate_egov.py: 6 non-duplicate rows added (5 hospital,
+  1 other_medical; registry 20,606 -> 20,612), 56 duplicates of existing
+  registry points held, 14 non-clinical bodies held, 1 invalid-coordinate
+  row held; 0083: 59 already in registry by name, 20 address-only held as
+  candidate_unverified in egov_held.csv (no invented coordinates).
+  Personal fields (chief names, TIN, e-mail, phone) not copied.
+  Clinic walking seeds unchanged (no clinic-category additions): published
+  1,931 mahallas / 36 gate districts / median 11.8 min, delta zero.
+  2GIS/Yandex POI republication prohibited — held.
 - Mapped clinic completeness: median district 6.6% of SIAT outpatient count;
   national mapped clinic/family/rural 1,646 vs 8,912 official. The gap is
   mapping, not absence of care. Missing ≠ zero; suppressed districts stay
@@ -53,7 +65,7 @@ sparse mapped parks; clinic published only 1,375 mahallas / 29 districts).
 - Overture points are commercial POI, unverified; status candidate_unverified.
 - OSM: © OpenStreetMap contributors, ODbL 1.0 — attribution required;
   publishing the OSM-derived facility database triggers share-alike.
-- Next official leads: data.egov 1-007-0004 + "List of clinics in Tashkent";
-  Ministry of Culture addressed park lists under Cabinet Resolution 235
-  (17.04.2025); MoH facility-register request; licence-register bulk extract
+- Next official leads: Ministry of Culture addressed park lists under
+  Cabinet Resolution 235 (17.04.2025); MoH facility-register request
+  (draft letters prepared, not sent); licence-register bulk extract
   for private clinics.
