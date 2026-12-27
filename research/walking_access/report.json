@@ -7,8 +7,8 @@
   "mapped_min": 5,
   "routed_min_pct": 80.0,
   "counted_min_pct": 50.0,
-  "clinic_definition": "all mapped primary care (family+clinic+doctors, cleaned), labelled mapped clinics with district completeness",
-  "park_definition": "OSM leisure=park or leisure=garden, access-denied excluded, seeded along boundary; relations (multipolygons) not extracted",
+  "clinic_definition": "all mapped clinics (cleaned primary care + facility-registry clinic points, 27 Dec 2026), labelled mapped clinics with district completeness",
+  "park_definition": "park/garden/playground/recreation ground (OSM + facility registry incl. relations), access-restricted excluded, seeded along boundary where polygon geometry exists, else representative point",
   "official_years": {
    "clinic_siat_1362": 2025,
    "kindergarten_siat_1409": 2025,
