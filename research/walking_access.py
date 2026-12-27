@@ -861,10 +861,10 @@ report = dict(
     method=dict(speed_kmh=5, connector_limit_m=LIMIT_M,
                 completeness_min_pct=COMPLETENESS_MIN_PCT, mapped_min=MAPPED_MIN,
                 routed_min_pct=ROUTED_MIN_PCT, counted_min_pct=COUNTED_MIN_PCT,
-                clinic_definition="all mapped primary care (family+clinic+doctors, cleaned), "
+                clinic_definition="all mapped clinics (cleaned primary care + facility-registry clinic points, 27 Dec 2026), "
                                   "labelled mapped clinics with district completeness",
-                park_definition="OSM leisure=park or leisure=garden, access-denied excluded, "
-                                "seeded along boundary; relations (multipolygons) not extracted",
+                park_definition="park/garden/playground/recreation ground (OSM + facility registry incl. relations), access-restricted excluded, "
+                                "seeded along boundary where polygon geometry exists, else representative point",
                 official_years=dict(clinic_siat_1362=int(clinic_year),
                                     kindergarten_siat_1409=int(kg_year), kids_siat_2838=int(kids_year))),
     graph=dict(nodes=n_nodes, edges=n_edges, components=len(comp_sizes),
