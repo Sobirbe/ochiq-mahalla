@@ -1,4 +1,28 @@
-# Project progress (26 Dec 2026)
+# Project progress (27 Dec 2026)
+
+**Ochiq Mahalla 2.0 — P0 geography registry shipped as research data.**
+Phase 0 PR #153 merged to main `2acebf4`, Fly deploy run #60 Success, live
+verified. Canonical registry in `research/registry/` (9,471 rows, 448 lineage
+edges, 172 aliases, 382 redirects, boundary classes A0/B279/C9,131/D53/E8;
+validation clean). Tashkent-city +8 surplus solved on paper (8 superseded
+candidates in Mirzo Ulugʻbek, 593−8=585, pending annex confirmation).
+Annex transcription 27 Dec: Jizzakh 5 pairs applied; Samarkand draft −87 vs
+census −63 NOT applied (adopted annex unverified); Surkhandarya draft pair
+not applied; Syrdarya still no decision. Residual vs census 8,992 is +102,
+explained by region in `research/mergers/reconciliation_2026.csv`, not forced.
+Docs/data only; redirects/status not yet wired into passports.
+
+**Phase 5.4 — Walking-time accessibility upgrade (added 27 Dec 2026, owner-approved).**
+Inspired by Shahar Pulse (Open Data Challenge 2026) — ideas borrowed, no
+code/data copied, their figures not reused. (1) Network walking times (OSM
+street graph, modelled, labelled) to nearest school/kindergarten/clinic/park;
+profile line and share of residents within 15 min where defensible.
+(2) "Is your mahalla a 15-minute mahalla?" headline + shareable card.
+(3) What-if siting and new-housing demand estimator, assumptions shown.
+(4) Upload own GeoJSON/CSV points → catchment population, client-side.
+Not adopted: 3D aesthetic, composite pressure index, unlabelled modelled
+figures. Prototype Tashkent first, validate coverage, national rollout only
+where OSM + facility coverage defensible; unavailable ≠ zero.
 
 **Ochiq Mahalla 2.0 programme** (owner-authorised 26 Dec 2026; target public beta
 2–3 Jan 2027 subject to validation): Phase 0 audit complete

@@ -1,0 +1,205 @@
+{
+ "registry_rows": 9471,
+ "duplicate_mahalla_ids": 0,
+ "duplicate_legacy_ids": 0,
+ "status_counts": {
+  "unknown_pending_decision": 2089,
+  "presumed_current_2026": 6996,
+  "abolished_merged_2025": 321,
+  "abolished_split_2025": 53,
+  "superseded_candidate": 8,
+  "unknown_ambiguous_match": 4
+ },
+ "boundary_class_counts": {
+  "C": 9131,
+  "B": 279,
+  "D": 53,
+  "E": 8
+ },
+ "lineage_edges": 448,
+ "lineage_orphan_endpoints": 0,
+ "lineage_self_loops": 0,
+ "successor_cycles": [],
+ "abolished_matched": 369,
+ "splits_undrawn": 53,
+ "unions_drawn_receivers": 279,
+ "abolished_in_drawn_unions": 287,
+ "abolished_not_drawn": 82,
+ "aliases": 172,
+ "redirects": 382,
+ "overlap_pairs_ge5pct_smaller": 660,
+ "overlap_pairs_ge50pct": 287,
+ "overlap_pairs_ge90pct": 172,
+ "overlap_pairs_ge99pct": 67,
+ "tashkent_city": {
+  "polygons": 593,
+  "surplus_candidates": 8,
+  "after_removing_candidates": 585,
+  "official": 585
+ },
+ "national_bridge": {
+  "polygons": 9471,
+  "minus_abolished_matched": 369,
+  "minus_tashkent_surplus_candidates": 8,
+  "equals_presumed_plus_unknown": 9094,
+  "census_2026": 8992,
+  "residual_not_forced": 102,
+  "residual_explanation": "by-region gaps sum to 102: untranscribed regions +88 (Samarkand +63, Syrdarya +18, Jizzakh +6 incl. +1 baseline surplus, Surkhandarya +1) and transcribed regions +14 (Tashkent region +14 baseline surplus net of matched abolitions, partly offset by Fergana -2/Kashkadarya -3 where receivers are unmapped); not forced to 8,992"
+ },
+ "by_region": [
+  {
+   "region": "Samarkand",
+   "polygons": 1126,
+   "presumed_current": 0,
+   "unknown_status": 1126,
+   "census_2026": 1063,
+   "siat_2025": 1126,
+   "gap_presumed_plus_unknown_minus_census": 63,
+   "decision_transcribed": "no"
+  },
+  {
+   "region": "Fergana",
+   "polygons": 1062,
+   "presumed_current": 1015,
+   "unknown_status": 0,
+   "census_2026": 1017,
+   "siat_2025": 1062,
+   "gap_presumed_plus_unknown_minus_census": -2,
+   "decision_transcribed": "yes"
+  },
+  {
+   "region": "Tashkent region",
+   "polygons": 1044,
+   "presumed_current": 893,
+   "unknown_status": 4,
+   "census_2026": 883,
+   "siat_2025": 1025,
+   "gap_presumed_plus_unknown_minus_census": 14,
+   "decision_transcribed": "yes"
+  },
+  {
+   "region": "Andijan",
+   "polygons": 909,
+   "presumed_current": 880,
+   "unknown_status": 0,
+   "census_2026": 879,
+   "siat_2025": 909,
+   "gap_presumed_plus_unknown_minus_census": 1,
+   "decision_transcribed": "yes"
+  },
+  {
+   "region": "Kashkadarya",
+   "polygons": 821,
+   "presumed_current": 773,
+   "unknown_status": 0,
+   "census_2026": 776,
+   "siat_2025": 828,
+   "gap_presumed_plus_unknown_minus_census": -3,
+   "decision_transcribed": "yes"
+  },
+  {
+   "region": "Namangan",
+   "polygons": 787,
+   "presumed_current": 755,
+   "unknown_status": 0,
+   "census_2026": 754,
+   "siat_2025": 788,
+   "gap_presumed_plus_unknown_minus_census": 1,
+   "decision_transcribed": "yes"
+  },
+  {
+   "region": "Surkhandarya",
+   "polygons": 724,
+   "presumed_current": 0,
+   "unknown_status": 724,
+   "census_2026": 723,
+   "siat_2025": 724,
+   "gap_presumed_plus_unknown_minus_census": 1,
+   "decision_transcribed": "no"
+  },
+  {
+   "region": "Tashkent city",
+   "polygons": 593,
+   "presumed_current": 585,
+   "unknown_status": 0,
+   "census_2026": 585,
+   "siat_2025": 585,
+   "gap_presumed_plus_unknown_minus_census": 0,
+   "decision_transcribed": "no"
+  },
+  {
+   "region": "Bukhara",
+   "polygons": 544,
+   "presumed_current": 518,
+   "unknown_status": 0,
+   "census_2026": 516,
+   "siat_2025": 544,
+   "gap_presumed_plus_unknown_minus_census": 2,
+   "decision_transcribed": "yes"
+  },
+  {
+   "region": "Khorezm",
+   "polygons": 530,
+   "presumed_current": 510,
+   "unknown_status": 0,
+   "census_2026": 509,
+   "siat_2025": 531,
+   "gap_presumed_plus_unknown_minus_census": 1,
+   "decision_transcribed": "yes"
+  },
+  {
+   "region": "Karakalpakstan",
+   "polygons": 452,
+   "presumed_current": 452,
+   "unknown_status": 0,
+   "census_2026": 452,
+   "siat_2025": 452,
+   "gap_presumed_plus_unknown_minus_census": 0,
+   "decision_transcribed": "no"
+  },
+  {
+   "region": "Navoi",
+   "polygons": 330,
+   "presumed_current": 310,
+   "unknown_status": 0,
+   "census_2026": 310,
+   "siat_2025": 330,
+   "gap_presumed_plus_unknown_minus_census": 0,
+   "decision_transcribed": "yes"
+  },
+  {
+   "region": "Jizzakh",
+   "polygons": 310,
+   "presumed_current": 305,
+   "unknown_status": 0,
+   "census_2026": 304,
+   "siat_2025": 309,
+   "gap_presumed_plus_unknown_minus_census": 1,
+   "decision_transcribed": "yes_draft_corroborated"
+  },
+  {
+   "region": "Syrdarya",
+   "polygons": 239,
+   "presumed_current": 0,
+   "unknown_status": 239,
+   "census_2026": 221,
+   "siat_2025": 239,
+   "gap_presumed_plus_unknown_minus_census": 18,
+   "decision_transcribed": "no"
+  }
+ ],
+ "annex_transcription_20261227": {
+  "deploy_run_60": "Success (Actions run 52038585757, main 2acebf4, rechecked 27 Dec 2026)",
+  "pairs_transcribed": 97,
+  "samarkand_edges": 91,
+  "samarkand_items": 87,
+  "jizzakh_pairs": 5,
+  "surkhandarya_pairs": 1,
+  "samarkand": "draft annex proposes -87 across 8 districts vs census -63 region-wide; adopted annex unverified, statuses NOT applied; item73 Torariq->Ag‘ron corroborated by amendment id=112022",
+  "jizzakh": "applied: 5/5 abolished matched (Gulbahor via Gulbaxor x/h variant), 5/5 receivers matched; 310 polygons - 5 abolished = 305 presumed vs census 304, +1 baseline surplus polygon unresolved",
+  "surkhandarya": "draft clause 4 Tebat->Saxovat (Qumqo‘rg‘on), both matched; adoption unconfirmed, status NOT applied; annex list absent from PDF",
+  "syrdarya": "still no decision; documented only, +18 residual",
+  "residual_not_forced": 102,
+  "residual_explanation_updated": "Residual +102 unchanged, not forced: Samarkand +63 (draft -87 overshoots census -63 by 24, adopted annex differs), Syrdarya +18 (no decision), Surkhandarya +1 (draft Tebat->Saxovat would close it if adopted), Jizzakh +1 baseline, transcribed regions +14. Sum = 102."
+ }
+}

@@ -1,16 +1,16 @@
 region,census_2026_01_15,siat_2026,siat_2025,owner_historical_polygons,siat2025_to_census,merger_decision_transcribed,notes
-Samarkand,1063,1065,1126,1126,-63,no,"Sole census-vs-SIAT difference (2); decision not yet located"
-Fergana,1017,1017,1062,1062,-45,yes,"Revoked entries recorded (So'x)"
-Tashkent region,883,883,1025,1044,-142,yes,"Owner baseline +19 vs SIAT 2025; UzA reports 1025->883"
-Andijan,879,879,909,,-30,yes,"Two decisions; one amendment/revocation"
-Kashkadarya,776,776,828,,-52,yes,"Amended decision"
-Namangan,754,754,788,,-34,yes,"Namangan city 115->59 largest district drop"
-Surkhandarya,723,723,724,,-1,no,"Minimal change; confirm whether decision exists"
-Tashkent city,585,585,585,593,0,no,"Owner baseline +8 vs SIAT; no net merger change"
+Samarkand,1063,1065,1126,1126,-63,no,"Draft annex id=107257 proposes -87 vs census -63; adopted annex unverified, not applied; item73 corroborated by amendment id=112022"
+Fergana,1017,1017,1062,1062,-45,yes,Revoked entries recorded (So'x)
+Tashkent region,883,883,1025,1044,-142,yes,Owner baseline +19 vs SIAT 2025; UzA reports 1025->883
+Andijan,879,879,909,,-30,yes,Two decisions; one amendment/revocation
+Kashkadarya,776,776,828,,-52,yes,Amended decision
+Namangan,754,754,788,,-34,yes,Namangan city 115->59 largest district drop
+Surkhandarya,723,723,724,,-1,no,"Draft id=109659 clause4 Tebat->Saxovat; adoption unconfirmed, annex list missing from PDF"
+Tashkent city,585,585,585,593,0,no,Owner baseline +8 vs SIAT; no net merger change
 Bukhara,516,516,544,544,-28,yes,
-Khorezm,509,509,531,530,-22,yes,"Owner baseline -1 vs SIAT 2025"
-Karakalpakstan,452,452,452,452,0,no,"No net change"
+Khorezm,509,509,531,530,-22,yes,Owner baseline -1 vs SIAT 2025
+Karakalpakstan,452,452,452,452,0,no,No net change
 Navoi,310,310,330,330,-20,yes,
-Jizzakh,304,304,309,310,-5,no,"Owner baseline +1 vs SIAT 2025; decision not yet located"
-Syrdarya,221,221,239,,-18,no,"Decision not yet located"
-TOTAL,8992,8994,9452,9471,-460,,"Owner total approximate; 19 polygons above SIAT 2025 unexplained; repo SIAT district sum 8941 vs national 8994 (53) to document"
+Jizzakh,304,304,309,310,-5,yes_draft_corroborated,"Annex id=107176 transcribed+applied (5 pairs); 305 presumed vs census 304, +1 baseline"
+Syrdarya,221,221,239,,-18,no,Still no decision found; documented only
+TOTAL,8992,8994,9452,9471,-460,,Owner total approximate; 19 polygons above SIAT 2025 unexplained; repo SIAT district sum 8941 vs national 8994 (53) to document

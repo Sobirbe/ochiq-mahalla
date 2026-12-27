@@ -1,0 +1,449 @@
+predecessor_id,successor_id,relation,source_key,source_entry,evidence_class,geometry_drawn,share_of_predecessor,note
+om-59,om-1205045,merged_into,navoiy_2025,11,E1,yes,,drawn as reconstructed union
+om-66,om-1211014,merged_into,navoiy_2025,6,E1,yes,,drawn as reconstructed union
+om-69,om-1211036,merged_into,navoiy_2025,7,E1,yes,,drawn as reconstructed union
+om-301057,om-301048,merged_into,andijon_2025,1,E1,yes,,drawn as reconstructed union
+om-301090,om-301082,merged_into,andijon_2025b,2,E1,yes,,drawn as reconstructed union
+om-301094,om-301079,merged_into,andijon_2025b,1,E1,yes,,drawn as reconstructed union
+om-307003,om-307033,merged_into,andijon_2025,4,E1,yes,,drawn as reconstructed union
+om-307030,om-307060,merged_into,andijon_2025,2,E1,yes,,drawn as reconstructed union
+om-307048,om-307062,merged_into,andijon_2025,3,E1,yes,,drawn as reconstructed union
+om-311030,om-311036,merged_into,andijon_2025,7,E1,yes,,drawn as reconstructed union
+om-311044,om-311042,merged_into,andijon_2025,6,E1,yes,,drawn as reconstructed union
+om-311047,om-311009,merged_into,andijon_2025,8,E1,yes,,drawn as reconstructed union
+om-313021,om-313005,merged_into,andijon_2025,30,E1,yes,,drawn as reconstructed union
+om-314002,om-314056,merged_into,andijon_2025,17,E1,yes,,drawn as reconstructed union
+om-314009,om-314016,merged_into,andijon_2025,11,E1,yes,,drawn as reconstructed union
+om-314010,om-314017,merged_into,andijon_2025,19,E1,yes,,drawn as reconstructed union
+om-314014,om-314011,merged_into,andijon_2025,15,E1,yes,,drawn as reconstructed union
+om-314015,om-314004,merged_into,andijon_2025,12,E1,yes,,drawn as reconstructed union
+om-314018,om-314008,merged_into,andijon_2025,18,E1,yes,,drawn as reconstructed union
+om-314023,,merged_into_unmapped_receiver,andijon_2025,20,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-314027,om-314025,merged_into,andijon_2025,14,E1,yes,,drawn as reconstructed union
+om-314044,,merged_into_unmapped_receiver,andijon_2025,21,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-314049,om-314069,merged_into,andijon_2025,13,E1,yes,,drawn as reconstructed union
+om-314062,om-314063,merged_into,andijon_2025,22,E1,yes,,drawn as reconstructed union
+om-314068,om-314066,merged_into,andijon_2025,16,E1,yes,,drawn as reconstructed union
+om-314072,om-314045,split_part_to,andijon_2025,23,E1,no,,"share unknown - blank, never estimated"
+om-314072,om-314071,split_part_to,andijon_2025,23,E1,no,,"share unknown - blank, never estimated"
+om-315042,om-315055,merged_into,andijon_2025,5,E1,yes,,drawn as reconstructed union
+om-318007,om-318006,merged_into,andijon_2025,26,E1,yes,,drawn as reconstructed union
+om-318009,om-318063,merged_into,andijon_2025,29,E1,yes,,drawn as reconstructed union
+om-318012,om-318040,merged_into,andijon_2025,24,E1,yes,,drawn as reconstructed union
+om-318017,om-318018,merged_into,andijon_2025,28,E1,yes,,drawn as reconstructed union
+om-318039,om-318031,merged_into,andijon_2025,27,E1,yes,,drawn as reconstructed union
+om-603010,om-603012,merged_into,buxoro_2025,3,E1,yes,,drawn as reconstructed union
+om-603017,om-603018,merged_into,buxoro_2025,1,E1,yes,,drawn as reconstructed union
+om-604002,om-604036,merged_into,buxoro_2025,11,E1,yes,,drawn as reconstructed union
+om-604026,om-604008,merged_into,buxoro_2025,13,E1,yes,,drawn as reconstructed union
+om-604034,om-604037,merged_into,buxoro_2025,12,E1,yes,,drawn as reconstructed union
+om-606010,om-606011,split_part_to,buxoro_2025,4,E1,no,,"share unknown - blank, never estimated"
+om-606010,om-606021,split_part_to,buxoro_2025,4,E1,no,,"share unknown - blank, never estimated"
+om-606020,om-606014,merged_into,buxoro_2025,7,E1,yes,,drawn as reconstructed union
+om-606030,om-606031,merged_into,buxoro_2025,8,E1,yes,,drawn as reconstructed union
+om-606041,om-606040,split_part_to,buxoro_2025,6,E1,no,,"share unknown - blank, never estimated"
+om-606041,om-606042,split_part_to,buxoro_2025,6,E1,no,,"share unknown - blank, never estimated"
+om-607041,om-607040,merged_into,buxoro_2025,22,E1,yes,,drawn as reconstructed union
+om-607044,,merged_into_unmapped_receiver,buxoro_2025,26,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-607053,om-607049,merged_into,buxoro_2025,23,E1,yes,,drawn as reconstructed union
+om-607059,,merged_into_unmapped_receiver,buxoro_2025,24,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-607064,om-607065,merged_into,buxoro_2025,25,E1,yes,,drawn as reconstructed union
+om-608028,om-608031,merged_into,buxoro_2025,10,E1,yes,,drawn as reconstructed union
+om-608050,om-608032,merged_into,buxoro_2025,9,E1,yes,,drawn as reconstructed union
+om-610003,,merged_into_unmapped_receiver,buxoro_2025,19,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-610018,om-610021,merged_into,buxoro_2025,17,E1,yes,,drawn as reconstructed union
+om-610040,om-610028,merged_into,buxoro_2025,21,E1,yes,,drawn as reconstructed union
+om-610042,om-610041,merged_into,buxoro_2025,18,E1,yes,,drawn as reconstructed union
+om-610043,om-610016,merged_into,buxoro_2025,20,E1,yes,,drawn as reconstructed union
+om-611030,om-611025,merged_into,buxoro_2025,27,E1,yes,,drawn as reconstructed union
+om-612013,om-612011,merged_into,buxoro_2025,15,E1,yes,,drawn as reconstructed union
+om-612020,om-612033,merged_into,buxoro_2025,14,E1,yes,,drawn as reconstructed union
+om-612043,om-612044,merged_into,buxoro_2025,16,E1,yes,,drawn as reconstructed union
+om-613040,om-613032,merged_into,buxoro_2025,28,E1,yes,,drawn as reconstructed union
+om-1001022,om-1001017,merged_into,qashqadaryo_2025,10,E1,yes,,drawn as reconstructed union
+om-1001025,om-1001034,merged_into,qashqadaryo_2025,9,E1,yes,,drawn as reconstructed union
+om-1001030,,merged_into_unmapped_receiver,qashqadaryo_2025,11,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-1001054,om-1001055,merged_into,qashqadaryo_2025,8,E1,yes,,drawn as reconstructed union
+om-1002001,om-1002026,merged_into,qashqadaryo_2025,12,E1,yes,,drawn as reconstructed union
+om-1002015,om-1002021,merged_into,qashqadaryo_2025,13,E1,yes,,drawn as reconstructed union
+om-1004028,om-1004031,merged_into,qashqadaryo_2025,33,E1,yes,,drawn as reconstructed union
+om-1004051,om-1004011,merged_into,qashqadaryo_2025,34,E1,yes,,drawn as reconstructed union
+om-1004055,om-1004010,merged_into,qashqadaryo_2025,35,E1,yes,,drawn as reconstructed union
+om-1004056,om-1004014,merged_into,qashqadaryo_2025,32,E1,yes,,drawn as reconstructed union
+om-1005055,om-1005034,merged_into,qashqadaryo_2025,2,E1,yes,,drawn as reconstructed union
+om-1005056,om-1005022,merged_into,qashqadaryo_2025,1,E1,yes,,drawn as reconstructed union
+om-1006007,om-1006042,merged_into,qashqadaryo_2025,40,E1,yes,,drawn as reconstructed union
+om-1006038,om-1006036,merged_into,qashqadaryo_2025,42,E1,yes,,drawn as reconstructed union
+om-1006063,om-1006002,merged_into,qashqadaryo_2025,41,E1,yes,,drawn as reconstructed union
+om-1007014,om-1007013,merged_into,qashqadaryo_2025,29,E1,yes,,drawn as reconstructed union
+om-1007042,om-1007041,merged_into,qashqadaryo_2025,30,E1,yes,,drawn as reconstructed union
+om-1007046,om-1007047,merged_into,qashqadaryo_2025,28,E1,yes,,drawn as reconstructed union
+om-1007054,om-1007039,merged_into,qashqadaryo_2025,31,E1,yes,,drawn as reconstructed union
+om-1008035,om-1008064,merged_into,qashqadaryo_2025,45,E1,yes,,drawn as reconstructed union
+om-1008081,om-1008011,merged_into,qashqadaryo_2025,46,E1,yes,,drawn as reconstructed union
+om-1009018,om-1009019,merged_into,qashqadaryo_2025,4,E1,yes,,drawn as reconstructed union
+om-1009035,om-1009036,merged_into,qashqadaryo_2025,5,E1,yes,,drawn as reconstructed union
+om-1009048,om-1009046,merged_into,qashqadaryo_2025,6,E1,yes,,drawn as reconstructed union
+om-1009050,om-1009039,merged_into,qashqadaryo_2025,7,E1,yes,,drawn as reconstructed union
+om-1010012,,merged_into_unmapped_receiver,qashqadaryo_2025,22,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-1010023,om-1010011,merged_into,qashqadaryo_2025,23,E1,yes,,drawn as reconstructed union
+om-1011007,om-1011035,merged_into,qashqadaryo_2025,50,E1,yes,,drawn as reconstructed union
+om-1011013,om-1011004,merged_into,qashqadaryo_2025,48,E1,yes,,drawn as reconstructed union
+om-1011018,om-1011029,merged_into,qashqadaryo_2025,49,E1,yes,,drawn as reconstructed union
+om-1012015,om-1012007,split_part_to,qashqadaryo_2025,38,E1,no,,"share unknown - blank, never estimated"
+om-1012015,om-1012039,split_part_to,qashqadaryo_2025,38,E1,no,,"share unknown - blank, never estimated"
+om-1012018,om-1012019,split_part_to,qashqadaryo_2025,36,E1,no,,"share unknown - blank, never estimated"
+om-1012018,om-1012017,split_part_to,qashqadaryo_2025,36,E1,no,,"share unknown - blank, never estimated"
+om-1012020,om-1012002,merged_into,qashqadaryo_2025,39,E1,yes,,drawn as reconstructed union
+om-1012022,om-1012010,split_part_to,qashqadaryo_2025,37,E1,no,,"share unknown - blank, never estimated"
+om-1012022,,split_part_to_unmapped_receiver,qashqadaryo_2025,37,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-1014008,om-1014054,merged_into,qashqadaryo_2025,25,E1,yes,,drawn as reconstructed union
+om-1014064,om-1014057,merged_into,qashqadaryo_2025,24,E1,yes,,drawn as reconstructed union
+om-1014071,om-1014079,merged_into,qashqadaryo_2025,27,E1,yes,,drawn as reconstructed union
+om-1014086,om-1014066,merged_into,qashqadaryo_2025,26,E1,yes,,drawn as reconstructed union
+om-1014096,om-1014030,merged_into,qashqadaryo_2025,52,E1,yes,,drawn as reconstructed union
+om-1014097,om-1014031,merged_into,qashqadaryo_2025,51,E1,yes,,drawn as reconstructed union
+om-1015015,om-1015014,merged_into,qashqadaryo_2025,15,E1,yes,,drawn as reconstructed union
+om-1015025,om-1015019,merged_into,qashqadaryo_2025,16,E1,yes,,drawn as reconstructed union
+om-1015046,om-1015013,merged_into,qashqadaryo_2025,14,E1,yes,,drawn as reconstructed union
+om-1015052,om-1015054,merged_into,qashqadaryo_2025,17,E1,yes,,drawn as reconstructed union
+om-1016038,om-1016062,merged_into,qashqadaryo_2025,21,E1,yes,,drawn as reconstructed union
+om-1016049,om-1016052,merged_into,qashqadaryo_2025,19,E1,yes,,drawn as reconstructed union
+om-1016058,om-1016051,merged_into,qashqadaryo_2025,20,E1,yes,,drawn as reconstructed union
+om-1016060,om-1016048,split_part_to,qashqadaryo_2025,18,E1,no,,"share unknown - blank, never estimated"
+om-1016060,om-1016059,split_part_to,qashqadaryo_2025,18,E1,no,,"share unknown - blank, never estimated"
+om-1201020,om-1201018,split_part_to,navoiy_2025,2,E1,no,,"share unknown - blank, never estimated"
+om-1201020,om-1201021,split_part_to,navoiy_2025,2,E1,no,,"share unknown - blank, never estimated"
+om-1201020,om-1201019,split_part_to,navoiy_2025,2,E1,no,,"share unknown - blank, never estimated"
+om-1201024,om-1201022,split_part_to,navoiy_2025,3,E1,no,,"share unknown - blank, never estimated"
+om-1201024,om-1201025,split_part_to,navoiy_2025,3,E1,no,,"share unknown - blank, never estimated"
+om-1201027,om-1201028,split_part_to,navoiy_2025,1,E1,no,,"share unknown - blank, never estimated"
+om-1201027,om-1201029,split_part_to,navoiy_2025,1,E1,no,,"share unknown - blank, never estimated"
+om-1204003,om-1204001,merged_into,navoiy_2025,9,E1,yes,,drawn as reconstructed union
+om-1204004,om-1204005,merged_into,navoiy_2025,8,E1,yes,,drawn as reconstructed union
+om-1205009,om-1205016,merged_into,navoiy_2025,13,E1,yes,,drawn as reconstructed union
+om-1205035,om-1205034,merged_into,navoiy_2025,14,E1,yes,,drawn as reconstructed union
+om-1205043,om-60,merged_into,navoiy_2025,10,E1,yes,,drawn as reconstructed union
+om-1205051,om-1205008,merged_into,navoiy_2025,12,E1,yes,,drawn as reconstructed union
+om-1208002,om-1208005,merged_into,navoiy_2025,19,E1,yes,,drawn as reconstructed union
+om-1208007,om-1208006,merged_into,navoiy_2025,18,E1,yes,,drawn as reconstructed union
+om-1208019,om-1208018,merged_into,navoiy_2025,20,E1,yes,,drawn as reconstructed union
+om-1210007,,merged_into_unmapped_receiver,navoiy_2025,15,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-1210008,,merged_into_unmapped_receiver,navoiy_2025,16,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-1210027,om-1210018,merged_into,navoiy_2025,17,E1,yes,,drawn as reconstructed union
+om-1211020,om-1211033,merged_into,navoiy_2025,4,E1,yes,,drawn as reconstructed union
+om-1211024,om-1211030,merged_into,navoiy_2025,5,E1,yes,,drawn as reconstructed union
+om-1401031,om-1401052,merged_into,namangan_2025,3,E1,yes,,drawn as reconstructed union
+om-1401038,om-1401040,merged_into,namangan_2025,1,E1,yes,,drawn as reconstructed union
+om-1401059,om-1401048,merged_into,namangan_2025,2,E1,yes,,drawn as reconstructed union
+om-1407010,om-1407033,merged_into,namangan_2025,4,E1,yes,,drawn as reconstructed union
+om-1407039,,merged_into_unmapped_receiver,namangan_2025,5,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-1408005,,split_part_to_unmapped_receiver,namangan_2025,8,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-1408005,om-1408009,split_part_to,namangan_2025,8,E1,no,,"share unknown - blank, never estimated"
+om-1408048,om-1408054,split_part_to,namangan_2025,6,E1,no,,"share unknown - blank, never estimated"
+om-1408048,om-1408052,split_part_to,namangan_2025,6,E1,no,,"share unknown - blank, never estimated"
+om-1408056,om-1408044,split_part_to,namangan_2025,7,E1,no,,"share unknown - blank, never estimated"
+om-1408056,om-1408058,split_part_to,namangan_2025,7,E1,no,,"share unknown - blank, never estimated"
+om-1409020,om-1409027,split_part_to,namangan_2025,10,E1,no,,"share unknown - blank, never estimated"
+om-1409020,om-1409034,split_part_to,namangan_2025,10,E1,no,,"share unknown - blank, never estimated"
+om-1409049,om-1409045,split_part_to,namangan_2025,9,E1,no,,"share unknown - blank, never estimated"
+om-1409049,om-1409026,split_part_to,namangan_2025,9,E1,no,,"share unknown - blank, never estimated"
+om-1409050,om-1409019,split_part_to,namangan_2025,11,E1,no,,"share unknown - blank, never estimated"
+om-1409050,om-1409047,split_part_to,namangan_2025,11,E1,no,,"share unknown - blank, never estimated"
+om-1410009,om-1410004,merged_into,namangan_2025,13,E1,yes,,drawn as reconstructed union
+om-1410017,om-1410029,merged_into,namangan_2025,14,E1,yes,,drawn as reconstructed union
+om-1410024,om-1410003,merged_into,namangan_2025,12,E1,yes,,drawn as reconstructed union
+om-1411019,om-1411014,merged_into,namangan_2025,15,E1,yes,,drawn as reconstructed union
+om-1411062,,merged_into_unmapped_receiver,namangan_2025,17,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-1412012,om-1412008,merged_into,namangan_2025,18,E1,yes,,drawn as reconstructed union
+om-1412050,om-1412049,merged_into,namangan_2025,19,E1,yes,,drawn as reconstructed union
+om-1412067,om-1412048,merged_into,namangan_2025,20,E1,yes,,drawn as reconstructed union
+om-1413008,om-1413010,merged_into,namangan_2025,22,E1,yes,,drawn as reconstructed union
+om-1413022,om-1413021,merged_into,namangan_2025,21,E1,yes,,drawn as reconstructed union
+om-1413031,om-1413027,merged_into,namangan_2025,23,E1,yes,,drawn as reconstructed union
+om-1414017,om-1414016,split_part_to,namangan_2025,25,E1,no,,"share unknown - blank, never estimated"
+om-1414017,om-1414035,split_part_to,namangan_2025,25,E1,no,,"share unknown - blank, never estimated"
+om-1414055,om-1414036,merged_into,namangan_2025,24,E1,yes,,drawn as reconstructed union
+om-1415005,om-1415053,split_part_to,namangan_2025,27,E1,no,,"share unknown - blank, never estimated"
+om-1415005,om-1415041,split_part_to,namangan_2025,27,E1,no,,"share unknown - blank, never estimated"
+om-1415040,om-1415041,split_part_to,namangan_2025,28,E1,no,,"share unknown - blank, never estimated"
+om-1415040,om-1415039,split_part_to,namangan_2025,28,E1,no,,"share unknown - blank, never estimated"
+om-1415040,om-1415023,split_part_to,namangan_2025,28,E1,no,,"share unknown - blank, never estimated"
+om-1416001,om-1416027,merged_into,namangan_2025,29,E1,yes,,drawn as reconstructed union
+om-1416029,om-1416008,merged_into,namangan_2025,30,E1,yes,,drawn as reconstructed union
+om-1416050,om-1416042,split_part_to,namangan_2025,31,E1,no,,"share unknown - blank, never estimated"
+om-1416050,,split_part_to_unmapped_receiver,namangan_2025,31,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-1417013,om-1417046,merged_into,namangan_2025,33,E1,yes,,drawn as reconstructed union
+om-1417041,om-1417070,merged_into,namangan_2025,32,E1,yes,,drawn as reconstructed union
+om-1417043,om-1417014,merged_into,namangan_2025,34,E1,yes,,drawn as reconstructed union
+om-2702008,om-2702011,split_part_to,toshkent_region_2025,38,E1,no,,"share unknown - blank, never estimated"
+om-2702008,om-2702016,split_part_to,toshkent_region_2025,38,E1,no,,"share unknown - blank, never estimated"
+om-2702013,om-2702028,split_part_to,toshkent_region_2025,40,E1,no,,"share unknown - blank, never estimated"
+om-2702013,om-2702009,split_part_to,toshkent_region_2025,40,E1,no,,"share unknown - blank, never estimated"
+om-2702018,om-2702036,merged_into,toshkent_region_2025,35,E1,yes,,drawn as reconstructed union
+om-2702042,om-2702033,split_part_to,toshkent_region_2025,39,E1,no,,"share unknown - blank, never estimated"
+om-2702042,om-2702015,split_part_to,toshkent_region_2025,39,E1,no,,"share unknown - blank, never estimated"
+om-2702043,om-2702004,merged_into,toshkent_region_2025,36,E1,yes,,drawn as reconstructed union
+om-2702044,om-2702023,merged_into,toshkent_region_2025,37,E1,yes,,drawn as reconstructed union
+om-2703001,,merged_into_unmapped_receiver,toshkent_region_2025,43,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2703003,om-2703001,merged_into,toshkent_region_2025,43,E1,no,,whole merger not drawn (receiver/cross-district check in unions.py)
+om-2703009,om-2703013,merged_into,toshkent_region_2025,42,E1,yes,,drawn as reconstructed union
+om-2703044,om-2703016,merged_into,toshkent_region_2025,44,E1,yes,,drawn as reconstructed union
+om-2703057,om-2703052,merged_into,toshkent_region_2025,41,E1,yes,,drawn as reconstructed union
+om-2704003,om-2704005,split_part_to,toshkent_region_2025,47,E1,no,,"share unknown - blank, never estimated"
+om-2704003,om-2704004,split_part_to,toshkent_region_2025,47,E1,no,,"share unknown - blank, never estimated"
+om-2704006,om-2704007,merged_into,toshkent_region_2025,46,E1,yes,,drawn as reconstructed union
+om-2704018,om-2704015,merged_into,toshkent_region_2025,45,E1,yes,,drawn as reconstructed union
+om-2704020,om-2704023,merged_into,toshkent_region_2025,49,E1,yes,,drawn as reconstructed union
+om-2704021,om-2704001,merged_into,toshkent_region_2025,50,E1,yes,,drawn as reconstructed union
+om-2704047,om-2704028,merged_into,toshkent_region_2025,57,E1,yes,,drawn as reconstructed union
+om-2704049,om-2704051,merged_into,toshkent_region_2025,55,E1,yes,,drawn as reconstructed union
+om-2704050,om-2704057,merged_into,toshkent_region_2025,54,E1,yes,,drawn as reconstructed union
+om-2704062,om-2704032,merged_into,toshkent_region_2025,56,E1,yes,,drawn as reconstructed union
+om-2704064,om-2704067,merged_into,toshkent_region_2025,52,E1,yes,,drawn as reconstructed union
+om-2704065,om-2704026,merged_into,toshkent_region_2025,51,E1,yes,,drawn as reconstructed union
+om-2704068,om-2704018,merged_into,toshkent_region_2025,45,E1,yes,,drawn as reconstructed union
+om-2704069,om-2704019,merged_into,toshkent_region_2025,48,E1,yes,,drawn as reconstructed union
+om-2704072,om-2704052,merged_into,toshkent_region_2025,53,E1,yes,,drawn as reconstructed union
+om-2705023,om-2705012,merged_into,toshkent_region_2025,121,E1,yes,,drawn as reconstructed union
+om-2705027,om-2705006,merged_into,toshkent_region_2025,123,E1,yes,,drawn as reconstructed union
+om-2705028,om-2705020,merged_into,toshkent_region_2025,122,E1,yes,,drawn as reconstructed union
+om-2705034,,merged_into_unmapped_receiver,toshkent_region_2025,120,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2705037,om-2705043,split_part_to,toshkent_region_2025,127,E1,no,,"share unknown - blank, never estimated"
+om-2705037,om-2705035,split_part_to,toshkent_region_2025,127,E1,no,,"share unknown - blank, never estimated"
+om-2705038,,merged_into_unmapped_receiver,toshkent_region_2025,129,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2705041,om-2705018,split_part_to,toshkent_region_2025,126,E1,no,,"share unknown - blank, never estimated"
+om-2705041,om-2705010,split_part_to,toshkent_region_2025,126,E1,no,,"share unknown - blank, never estimated"
+om-2705047,,merged_into_unmapped_receiver,toshkent_region_2025,125,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2705051,om-2705003,split_part_to,toshkent_region_2025,124,E1,no,,"share unknown - blank, never estimated"
+om-2705051,,split_part_to_unmapped_receiver,toshkent_region_2025,124,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2705052,om-2705053,merged_into,toshkent_region_2025,128,E1,yes,,drawn as reconstructed union
+om-2706007,om-2706006,merged_into,toshkent_region_2025,61,E1,yes,,drawn as reconstructed union
+om-2706018,om-2706012,merged_into,toshkent_region_2025,63,E1,yes,,drawn as reconstructed union
+om-2706032,om-2706033,merged_into,toshkent_region_2025,64,E1,yes,,drawn as reconstructed union
+om-2706048,om-2706042,merged_into,toshkent_region_2025,65,E1,yes,,drawn as reconstructed union
+om-2706054,,merged_into_unmapped_receiver,toshkent_region_2025,59,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2706058,om-2706060,merged_into,toshkent_region_2025,62,E1,yes,,drawn as reconstructed union
+om-2706068,om-2706011,merged_into,toshkent_region_2025,58,E1,yes,,drawn as reconstructed union
+om-2706072,om-2706031,merged_into,toshkent_region_2025,60,E1,yes,,drawn as reconstructed union
+om-2708020,om-2708035,merged_into,toshkent_region_2025,71,E1,yes,,drawn as reconstructed union
+om-2708030,om-2708011,merged_into,toshkent_region_2025,69,E1,yes,,drawn as reconstructed union
+om-2708033,om-2708025,merged_into,toshkent_region_2025,70,E1,yes,,drawn as reconstructed union
+om-2709018,om-2709011,merged_into,toshkent_region_2025,78,E1,yes,,drawn as reconstructed union
+om-2709019,om-2709050,split_part_to,toshkent_region_2025,73,E1,no,,"share unknown - blank, never estimated"
+om-2709019,om-2709029,split_part_to,toshkent_region_2025,73,E1,no,,"share unknown - blank, never estimated"
+om-2709019,om-2709020,split_part_to,toshkent_region_2025,73,E1,no,,"share unknown - blank, never estimated"
+om-2709035,om-2709028,merged_into,toshkent_region_2025,75,E1,yes,,drawn as reconstructed union
+om-2709041,om-2709010,merged_into,toshkent_region_2025,80,E1,yes,,drawn as reconstructed union
+om-2709054,om-2709045,merged_into,toshkent_region_2025,76,E1,yes,,drawn as reconstructed union
+om-2709055,om-2709002,merged_into,toshkent_region_2025,72,E1,yes,,drawn as reconstructed union
+om-2709057,om-2709007,merged_into,toshkent_region_2025,77,E1,yes,,drawn as reconstructed union
+om-2709058,,merged_into_unmapped_receiver,toshkent_region_2025,79,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2710003,om-2710002,merged_into,toshkent_region_2025,85,E1,yes,,drawn as reconstructed union
+om-2710014,om-2710029,merged_into,toshkent_region_2025,81,E1,yes,,drawn as reconstructed union
+om-2710017,om-2710010,merged_into,toshkent_region_2025,86,E1,yes,,drawn as reconstructed union
+om-2710020,om-2710031,merged_into,toshkent_region_2025,83,E1,yes,,drawn as reconstructed union
+om-2710026,om-2710028,merged_into,toshkent_region_2025,82,E1,yes,,drawn as reconstructed union
+om-2710030,om-2710021,merged_into,toshkent_region_2025,84,E1,yes,,drawn as reconstructed union
+om-2711001,om-2711012,merged_into,toshkent_region_2025,27,E1,yes,,drawn as reconstructed union
+om-2711002,om-2711001,merged_into,toshkent_region_2025,28,E1,yes,,drawn as reconstructed union
+om-2711011,om-2711012,merged_into,toshkent_region_2025,27,E1,yes,,drawn as reconstructed union
+om-2711013,om-2711015,merged_into,toshkent_region_2025,25,E1,yes,,drawn as reconstructed union
+om-2711015,om-2711010,merged_into,toshkent_region_2025,25,E1,yes,,drawn as reconstructed union
+om-2711016,om-2711011,merged_into,toshkent_region_2025,27,E1,yes,,drawn as reconstructed union
+om-2711018,om-2711014,split_part_to,toshkent_region_2025,26,E1,no,,"share unknown - blank, never estimated"
+om-2711018,om-2711020,split_part_to,toshkent_region_2025,26,E1,no,,"share unknown - blank, never estimated"
+om-2711018,om-2711019,split_part_to,toshkent_region_2025,26,E1,no,,"share unknown - blank, never estimated"
+om-2711022,om-2711001,split_part_to,toshkent_region_2025,28,E1,no,,"share unknown - blank, never estimated"
+om-2711022,om-2711004,split_part_to,toshkent_region_2025,28,E1,no,,"share unknown - blank, never estimated"
+om-2711022,om-2711002,split_part_to,toshkent_region_2025,28,E1,no,,"share unknown - blank, never estimated"
+om-2712006,om-2712058,merged_into,toshkent_region_2025,94,E1,yes,,drawn as reconstructed union
+om-2712009,om-2712011,merged_into,toshkent_region_2025,103,E1,yes,,drawn as reconstructed union
+om-2712010,om-2712022,merged_into,toshkent_region_2025,104,E1,yes,,drawn as reconstructed union
+om-2712014,om-2712013,merged_into,toshkent_region_2025,96,E1,yes,,drawn as reconstructed union
+om-2712015,om-2712026,merged_into,toshkent_region_2025,95,E1,yes,,drawn as reconstructed union
+om-2712023,om-2712024,merged_into,toshkent_region_2025,101,E1,yes,,drawn as reconstructed union
+om-2712028,om-2712045,merged_into,toshkent_region_2025,98,E1,yes,,drawn as reconstructed union
+om-2712044,om-2712027,merged_into,toshkent_region_2025,100,E1,yes,,drawn as reconstructed union
+om-2712049,om-2712043,merged_into,toshkent_region_2025,99,E1,yes,,drawn as reconstructed union
+om-2712050,om-2712005,merged_into,toshkent_region_2025,97,E1,yes,,drawn as reconstructed union
+om-2712054,om-2712051,split_part_to,toshkent_region_2025,102,E1,no,,"share unknown - blank, never estimated"
+om-2712054,om-2712052,split_part_to,toshkent_region_2025,102,E1,no,,"share unknown - blank, never estimated"
+om-2713003,om-2713041,merged_into,toshkent_region_2025,115,E1,yes,,drawn as reconstructed union
+om-2713004,om-2713043,split_part_to,toshkent_region_2025,110,E1,no,,"share unknown - blank, never estimated"
+om-2713004,om-2713034,split_part_to,toshkent_region_2025,110,E1,no,,"share unknown - blank, never estimated"
+om-2713005,om-2713040,merged_into,toshkent_region_2025,114,E1,yes,,drawn as reconstructed union
+om-2713011,om-2713024,split_part_to,toshkent_region_2025,117,E1,no,,"share unknown - blank, never estimated"
+om-2713011,om-2713001,split_part_to,toshkent_region_2025,117,E1,no,,"share unknown - blank, never estimated"
+om-2713013,om-2713010,merged_into,toshkent_region_2025,105,E1,yes,,drawn as reconstructed union
+om-2713015,om-2713021,merged_into,toshkent_region_2025,111,E1,yes,,drawn as reconstructed union
+om-2713016,om-2713045,merged_into,toshkent_region_2025,108,E1,yes,,drawn as reconstructed union
+om-2713019,om-2713006,merged_into,toshkent_region_2025,116,E1,yes,,drawn as reconstructed union
+om-2713022,om-2713024,split_part_to,toshkent_region_2025,119,E1,no,,"share unknown - blank, never estimated"
+om-2713022,om-2713008,split_part_to,toshkent_region_2025,119,E1,no,,"share unknown - blank, never estimated"
+om-2713022,om-2713035,split_part_to,toshkent_region_2025,119,E1,no,,"share unknown - blank, never estimated"
+om-2713025,,merged_into_unmapped_receiver,toshkent_region_2025,112,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2713028,om-2713042,split_part_to,toshkent_region_2025,109,E1,no,,"share unknown - blank, never estimated"
+om-2713028,om-2713020,split_part_to,toshkent_region_2025,109,E1,no,,"share unknown - blank, never estimated"
+om-2713037,,merged_into_unmapped_receiver,toshkent_region_2025,113,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2713052,om-2713010,merged_into,toshkent_region_2025,106,E1,yes,,drawn as reconstructed union
+om-2713053,om-2713049,merged_into,toshkent_region_2025,107,E1,yes,,drawn as reconstructed union
+om-2713061,om-2713051,merged_into,toshkent_region_2025,118,E1,yes,,drawn as reconstructed union
+om-2714004,,merged_into_unmapped_receiver,toshkent_region_2025,67,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2714029,om-2714007,split_part_to,toshkent_region_2025,68,E1,no,,"share unknown - blank, never estimated"
+om-2714029,om-2714012,split_part_to,toshkent_region_2025,68,E1,no,,"share unknown - blank, never estimated"
+om-2714029,om-2714014,split_part_to,toshkent_region_2025,68,E1,no,,"share unknown - blank, never estimated"
+om-2714029,,split_part_to_unmapped_receiver,toshkent_region_2025,68,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2714033,om-2714035,merged_into,toshkent_region_2025,66,E1,yes,,drawn as reconstructed union
+om-2715013,,merged_into_unmapped_receiver,toshkent_region_2025,130,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2715018,om-2715019,merged_into,toshkent_region_2025,133,E1,yes,,drawn as reconstructed union
+om-2715023,om-2715056,merged_into,toshkent_region_2025,132,E1,yes,,drawn as reconstructed union
+om-2715027,om-2715028,split_part_to,toshkent_region_2025,134,E1,no,,"share unknown - blank, never estimated"
+om-2715027,om-2715030,split_part_to,toshkent_region_2025,134,E1,no,,"share unknown - blank, never estimated"
+om-2715033,om-2715032,merged_into,toshkent_region_2025,142,E1,yes,,drawn as reconstructed union
+om-2715035,om-2715036,merged_into,toshkent_region_2025,141,E1,yes,,drawn as reconstructed union
+om-2715044,om-2715045,split_part_to,toshkent_region_2025,139,E1,no,,"share unknown - blank, never estimated"
+om-2715044,om-2715041,split_part_to,toshkent_region_2025,139,E1,no,,"share unknown - blank, never estimated"
+om-2715044,,split_part_to_unmapped_receiver,toshkent_region_2025,139,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2715050,,split_part_to_unmapped_receiver,toshkent_region_2025,138,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2715050,om-2715069,split_part_to,toshkent_region_2025,138,E1,no,,"share unknown - blank, never estimated"
+om-2715051,om-2715065,merged_into,toshkent_region_2025,137,E1,yes,,drawn as reconstructed union
+om-2715058,om-2715062,merged_into,toshkent_region_2025,136,E1,yes,,drawn as reconstructed union
+om-2715066,,merged_into_unmapped_receiver,toshkent_region_2025,140,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2715070,om-2715014,merged_into,toshkent_region_2025,131,E1,yes,,drawn as reconstructed union
+om-2715071,om-2715024,merged_into,toshkent_region_2025,135,E1,yes,,drawn as reconstructed union
+om-2716017,om-2716018,merged_into,toshkent_region_2025,2,E1,yes,,drawn as reconstructed union
+om-2716019,om-2716020,merged_into,toshkent_region_2025,3,E1,yes,,drawn as reconstructed union
+om-2716022,om-2716050,merged_into,toshkent_region_2025,4,E1,yes,,drawn as reconstructed union
+om-2716031,om-2716032,merged_into,toshkent_region_2025,5,E1,yes,,drawn as reconstructed union
+om-2717003,om-2717025,merged_into,toshkent_region_2025,6,E1,yes,,drawn as reconstructed union
+om-2717016,om-2717005,merged_into,toshkent_region_2025,7,E1,yes,,drawn as reconstructed union
+om-2718001,om-2718020,merged_into,toshkent_region_2025,19,E1,yes,,drawn as reconstructed union
+om-2718009,om-2718008,merged_into,toshkent_region_2025,24,E1,yes,,drawn as reconstructed union
+om-2718039,,split_part_to_unmapped_receiver,toshkent_region_2025,14,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2718039,om-2718003,split_part_to,toshkent_region_2025,14,E1,no,,"share unknown - blank, never estimated"
+om-2718042,om-2718017,merged_into,toshkent_region_2025,20,E1,yes,,drawn as reconstructed union
+om-2718044,om-2718035,merged_into,toshkent_region_2025,21,E1,yes,,drawn as reconstructed union
+om-2718045,om-2718026,split_part_to,toshkent_region_2025,18,E1,no,,"share unknown - blank, never estimated"
+om-2718045,om-2718028,split_part_to,toshkent_region_2025,18,E1,no,,"share unknown - blank, never estimated"
+om-2718047,,merged_into_unmapped_receiver,toshkent_region_2025,22,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2718048,,split_part_to_unmapped_receiver,toshkent_region_2025,17,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2718048,om-2718041,split_part_to,toshkent_region_2025,17,E1,no,,"share unknown - blank, never estimated"
+om-2718049,om-2718033,merged_into,toshkent_region_2025,23,E1,yes,,drawn as reconstructed union
+om-2718050,om-2718040,split_part_to,toshkent_region_2025,16,E1,no,,"share unknown - blank, never estimated"
+om-2718050,om-2718029,split_part_to,toshkent_region_2025,16,E1,no,,"share unknown - blank, never estimated"
+om-2720010,om-2720029,merged_into,toshkent_region_2025,29,E1,yes,,drawn as reconstructed union
+om-2720032,om-2720037,merged_into,toshkent_region_2025,32,E1,yes,,drawn as reconstructed union
+om-2720034,om-2720040,merged_into,toshkent_region_2025,30,E1,yes,,drawn as reconstructed union
+om-2720035,om-2720036,merged_into,toshkent_region_2025,31,E1,yes,,drawn as reconstructed union
+om-2720037,om-2720023,merged_into,toshkent_region_2025,33,E1,yes,,drawn as reconstructed union
+om-2720038,om-2720023,split_part_to,toshkent_region_2025,32,E1,no,,"share unknown - blank, never estimated"
+om-2720038,om-2720037,split_part_to,toshkent_region_2025,32,E1,no,,"share unknown - blank, never estimated"
+om-2720044,om-2720023,split_part_to,toshkent_region_2025,33,E1,no,,"share unknown - blank, never estimated"
+om-2720044,om-2720037,split_part_to,toshkent_region_2025,33,E1,no,,"share unknown - blank, never estimated"
+om-2721015,om-2721018,merged_into,toshkent_region_2025,34,E1,yes,,drawn as reconstructed union
+om-2722010,om-2722028,merged_into,toshkent_region_2025,87,E1,yes,,drawn as reconstructed union
+om-2722013,om-2722050,merged_into,toshkent_region_2025,90,E1,yes,,drawn as reconstructed union
+om-2722014,om-2722017,split_part_to,toshkent_region_2025,91,E1,no,,"share unknown - blank, never estimated"
+om-2722014,,split_part_to_unmapped_receiver,toshkent_region_2025,91,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-2722015,om-2722019,merged_into,toshkent_region_2025,92,E1,yes,,drawn as reconstructed union
+om-2722021,om-2722038,merged_into,toshkent_region_2025,88,E1,yes,,drawn as reconstructed union
+om-2722024,om-2722056,merged_into,toshkent_region_2025,89,E1,yes,,drawn as reconstructed union
+om-2722033,om-2722026,merged_into,toshkent_region_2025,93,E1,yes,,drawn as reconstructed union
+om-2723010,om-2723004,merged_into,toshkent_region_2025,10,E1,yes,,drawn as reconstructed union
+om-2723012,om-2723018,merged_into,toshkent_region_2025,13,E1,yes,,drawn as reconstructed union
+om-2723014,om-2723003,merged_into,toshkent_region_2025,8,E1,yes,,drawn as reconstructed union
+om-2723015,om-2723020,merged_into,toshkent_region_2025,11,E1,yes,,drawn as reconstructed union
+om-2723016,om-2723017,merged_into,toshkent_region_2025,9,E1,yes,,drawn as reconstructed union
+om-2723021,om-2723019,merged_into,toshkent_region_2025,12,E1,yes,,drawn as reconstructed union
+om-3003002,om-3003005,split_part_to,fargona_2025,4,E1,no,,"share unknown - blank, never estimated"
+om-3003002,om-3003039,split_part_to,fargona_2025,4,E1,no,,"share unknown - blank, never estimated"
+om-3003008,om-3003023,split_part_to,fargona_2025,1,E1,no,,"share unknown - blank, never estimated"
+om-3003008,om-3003003,split_part_to,fargona_2025,1,E1,no,,"share unknown - blank, never estimated"
+om-3003009,om-3003001,merged_into,fargona_2025,7,E1,yes,,drawn as reconstructed union
+om-3003016,om-3003013,merged_into,fargona_2025,10,E1,yes,,drawn as reconstructed union
+om-3003017,om-3003014,split_part_to,fargona_2025,3,E1,no,,"share unknown - blank, never estimated"
+om-3003017,om-3003035,split_part_to,fargona_2025,3,E1,no,,"share unknown - blank, never estimated"
+om-3003028,om-3003019,merged_into,fargona_2025,8,E1,yes,,drawn as reconstructed union
+om-3003032,om-3003029,merged_into,fargona_2025,2,E1,yes,,drawn as reconstructed union
+om-3003064,om-3003056,merged_into,fargona_2025,6,E1,yes,,drawn as reconstructed union
+om-3003065,om-3003051,merged_into,fargona_2025,5,E1,yes,,drawn as reconstructed union
+om-3004003,om-3004026,merged_into,fargona_2025,14,E1,yes,,drawn as reconstructed union
+om-3004012,om-3004028,merged_into,fargona_2025,15,E1,yes,,drawn as reconstructed union
+om-3004014,om-3004021,merged_into,fargona_2025,13,E1,yes,,drawn as reconstructed union
+om-3004018,om-3004040,merged_into,fargona_2025,11,E1,yes,,drawn as reconstructed union
+om-3004022,,merged_into_unmapped_receiver,fargona_2025,16,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-3004035,om-3004010,merged_into,fargona_2025,12,E1,yes,,drawn as reconstructed union
+om-3006013,om-3006009,merged_into,fargona_2025,21,E1,yes,,drawn as reconstructed union
+om-3006028,om-3006026,merged_into,fargona_2025,18,E1,yes,,drawn as reconstructed union
+om-3006043,om-3006042,merged_into,fargona_2025,19,E1,yes,,drawn as reconstructed union
+om-3006046,,merged_into_unmapped_receiver,fargona_2025,17,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-3006053,om-3006061,merged_into,fargona_2025,20,E1,yes,,drawn as reconstructed union
+om-3007014,om-3007016,merged_into,fargona_2025,22,E1,yes,,drawn as reconstructed union
+om-3007035,om-3007004,split_part_to,fargona_2025,23,E1,no,,"share unknown - blank, never estimated"
+om-3007035,om-3007019,split_part_to,fargona_2025,23,E1,no,,"share unknown - blank, never estimated"
+om-3007054,om-3007050,merged_into,fargona_2025,24,E1,yes,,drawn as reconstructed union
+om-3008020,om-3008021,merged_into,fargona_2025,26,E1,yes,,drawn as reconstructed union
+om-3008025,om-3008040,merged_into,fargona_2025,25,E1,yes,,drawn as reconstructed union
+om-3009001,om-3009025,split_part_to,fargona_2025,27,E1,no,,"share unknown - blank, never estimated"
+om-3009001,om-3009030,split_part_to,fargona_2025,27,E1,no,,"share unknown - blank, never estimated"
+om-3009026,om-3009040,merged_into,fargona_2025,28,E1,yes,,drawn as reconstructed union
+om-3010015,om-3010032,merged_into,fargona_2025,29,E1,yes,,drawn as reconstructed union
+om-3011023,om-3011003,merged_into,fargona_2025,30,E1,yes,,drawn as reconstructed union
+om-3011046,om-3011065,merged_into,fargona_2025,31,E1,yes,,drawn as reconstructed union
+om-3012056,,merged_into_unmapped_receiver,fargona_2025,35,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-3012062,om-3012057,merged_into,fargona_2025,34,E1,yes,,drawn as reconstructed union
+om-3012072,om-3012042,merged_into,fargona_2025,36,E1,yes,,drawn as reconstructed union
+om-3013002,om-3013047,merged_into,fargona_2025,33,E1,yes,,drawn as reconstructed union
+om-3013051,om-3013039,merged_into,fargona_2025,32,E1,yes,,drawn as reconstructed union
+om-3014009,om-3014015,merged_into,fargona_2025,37,E1,yes,,drawn as reconstructed union
+om-3014030,,merged_into_unmapped_receiver,fargona_2025,38,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-3014031,om-3014065,merged_into,fargona_2025,39,E1,yes,,drawn as reconstructed union
+om-3015001,om-3015003,merged_into,fargona_2025,40,E1,yes,,drawn as reconstructed union
+om-3015012,om-3015013,merged_into,fargona_2025,41,E1,yes,,drawn as reconstructed union
+om-3017005,om-3017002,merged_into,fargona_2025,47,E1,yes,,drawn as reconstructed union
+om-3017042,om-3017012,merged_into,fargona_2025,9,E1,yes,,drawn as reconstructed union
+om-3017071,om-3017062,split_part_to,fargona_2025,46,E1,no,,"share unknown - blank, never estimated"
+om-3017071,om-3017018,split_part_to,fargona_2025,46,E1,no,,"share unknown - blank, never estimated"
+om-3018050,om-3018005,merged_into,fargona_2025,45,E1,yes,,drawn as reconstructed union
+om-3019015,,merged_into_unmapped_receiver,fargona_2025,48,E1,no,,receiver named in decision but not matched to a polygon; successor entity pending
+om-3019066,om-3019031,merged_into,fargona_2025,49,E1,yes,,drawn as reconstructed union
+om-3020026,om-3020027,merged_into,fargona_2025,50,E1,yes,,drawn as reconstructed union
+om-3303017,om-3303009,merged_into,xorazm_2025,1,E1,yes,,drawn as reconstructed union
+om-3304049,om-3304050,merged_into,xorazm_2025,10,E1,yes,,drawn as reconstructed union
+om-3304051,om-3304050,merged_into,xorazm_2025,9,E1,yes,,drawn as reconstructed union
+om-3304052,om-3304053,merged_into,xorazm_2025,8,E1,yes,,drawn as reconstructed union
+om-3305009,om-3305007,merged_into,xorazm_2025,11,E1,yes,,drawn as reconstructed union
+om-3305032,om-3305014,merged_into,xorazm_2025,12,E1,yes,,drawn as reconstructed union
+om-3306026,om-3306015,merged_into,xorazm_2025,13,E1,yes,,drawn as reconstructed union
+om-3307035,om-3307038,merged_into,xorazm_2025,3,E1,yes,,drawn as reconstructed union
+om-3307041,om-3307047,merged_into,xorazm_2025,2,E1,yes,,drawn as reconstructed union
+om-3308049,om-3308010,split_part_to,xorazm_2025,18,E1,no,,"share unknown - blank, never estimated"
+om-3308049,om-3308012,split_part_to,xorazm_2025,18,E1,no,,"share unknown - blank, never estimated"
+om-3308050,om-3308051,merged_into,xorazm_2025,19,E1,yes,,drawn as reconstructed union
+om-3309002,om-3309003,merged_into,xorazm_2025,21,E1,yes,,drawn as reconstructed union
+om-3309017,om-3309026,merged_into,xorazm_2025,20,E1,yes,,drawn as reconstructed union
+om-3310028,om-3310026,merged_into,xorazm_2025,6,E1,yes,,drawn as reconstructed union
+om-3310040,om-3310001,merged_into,xorazm_2025,5,E1,yes,,drawn as reconstructed union
+om-3310041,om-3310037,merged_into,xorazm_2025,4,E1,yes,,drawn as reconstructed union
+om-3312023,om-3312022,merged_into,xorazm_2025,16,E1,yes,,drawn as reconstructed union
+om-3312031,om-3312036,merged_into,xorazm_2025,15,E1,yes,,drawn as reconstructed union
+om-3312039,om-3312035,merged_into,xorazm_2025,14,E1,yes,,drawn as reconstructed union
+om-3313029,om-3313008,merged_into,xorazm_2025,22,E1,yes,,drawn as reconstructed union
+om-2602001,om-2602072,superseded_by_candidate,tashkent_city_audit_2026,,E2+E3,no,,OB current Geologlar (former Tarakkiyot); Geologlar polygon 97.8% inside it; Jasorat also overlaps 76.3% - split not asserted; pending 2023-24 district boundary annex confirmation
+om-2602002,om-2602082,superseded_by_candidate,tashkent_city_audit_2026,,E2+E3,no,,no OB quarter; OB Gulzorobod (former Gulzor-1); 95.0% overlap of smaller; pending 2023-24 district boundary annex confirmation
+om-2602004,om-2602071,superseded_by_candidate,tashkent_city_audit_2026,,E2+E3,no,,"same-name duplicate; OB Alisherobod located to 2602071, this polygon has no OB quarter; 98.1% overlap; pending 2023-24 district boundary annex confirmation"
+om-2602006,om-2602078,superseded_by_candidate,tashkent_city_audit_2026,,E2+E3+E4,no,,"same-name duplicate Pastki yuz/Pastkiyuz, one OB quarter for the pair; 98.9% inside 2602078; later ID vintage kept - weakest of the 8, count unaffected if reversed; pending 2023-24 district boundary annex confirmation"
+om-2602008,om-2602081,superseded_by_candidate,tashkent_city_audit_2026,,E2+E3,no,,OB current Sarbon (former Gulbog); 97.1% overlap of smaller; pending 2023-24 district boundary annex confirmation
+om-2602010,om-2602070,superseded_by_candidate,tashkent_city_audit_2026,,E2+E3,no,,"OB current Ijodkor (former Barkamol); Ijodkor 98.5% inside Barkamol but much smaller area - remainder unaccounted, possible split; pending 2023-24 district boundary annex confirmation"
+om-2602011,om-2602080,superseded_by_candidate,tashkent_city_audit_2026,,E2+E3,no,,OB current Ko'hna Mevazor (former Mevazor); 89.8% overlap of smaller; pending 2023-24 district boundary annex confirmation
+om-2602012,om-2602079,superseded_by_candidate,tashkent_city_audit_2026,,E2+E3,no,,OB current Temuriylar (former Amir Temur); 98.2% overlap of smaller; pending 2023-24 district boundary annex confirmation
+om-2705007,,ambiguous_match_unresolved,toshkent_region_2025,,E1,no,,decision names 'Navbaxor' matching 2 polygons; identity not assigned
+om-2705046,,ambiguous_match_unresolved,toshkent_region_2025,,E1,no,,decision names 'Navbaxor' matching 2 polygons; identity not assigned
+om-2709038,,ambiguous_match_unresolved,toshkent_region_2025,74,E1,no,,decision names 'Teman' matching 2 polygons; identity not assigned
+om-2709051,,ambiguous_match_unresolved,toshkent_region_2025,74,E1,no,,decision names 'Teman' matching 2 polygons; identity not assigned
+om-801009,om-801013,merged_into,jizzax_2025_regulation_107176,1,E1_draft_corroborated,no,,union not yet drawn; receiver boundary class stays C until reconstructed
+om-803034,om-803028,merged_into,jizzax_2025_regulation_107176,3,E1_draft_corroborated,no,,union not yet drawn; receiver boundary class stays C until reconstructed
+om-811023,om-811025,merged_into,jizzax_2025_regulation_107176,4,E1_draft_corroborated,no,,union not yet drawn; receiver boundary class stays C until reconstructed
+om-806002,om-806016,merged_into,jizzax_2025_regulation_107176,5,E1_draft_corroborated,no,,union not yet drawn; receiver boundary class stays C until reconstructed
+om-801010,om-1804038,merged_into,jizzax_2025_regulation_107176,2,E1_draft_corroborated,no,,name variant Gulbaxor; union not yet drawn
