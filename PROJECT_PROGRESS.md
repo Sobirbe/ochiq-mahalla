@@ -1,5 +1,36 @@
 # Project progress (27 Dec 2026)
 
+**Phase 5.4 walking access integrated locally (not shipped; approval queue busy).**
+The passport "15-minute mahalla" block now consumes the pipeline schema
+(`/assets/passport/walking/meta.json` + `d/<district>.json`); the earlier
+sample-data prototype (`/assets/atlas/walk15/`) is removed. Defaults applied
+(reversible, owner to confirm): block hidden where no service is published;
+only published services shown, count denominator = published; district
+kindergarten/clinic completeness note from meta (also explaining a suppressed
+service); minutes to 0.1, capped as "over 2 hours" above 120; share-of-
+residents small line (computed 0% shown); modelled 5 km/h + ODbL caveat
+centred; placement after the overview. Karakalpak headline/count/caveat/share
+fall back to Uzbek pending native review. Full local build chain + smoke.py +
+node tests pass; screenshots desktop+mobile × 5 languages plus suppressed-
+clinic and no-data profiles in the programme shots54-integration folder.
+Resume: one batched PR to Sobirbe/ochiq-mahalla when the approval queue is
+clear, merge on green, check Fly deploy, verify live.
+
+Pipeline detail:
+`research/walking_access.py` computes national modelled walking minutes
+(5 km/h, nearest mapped school/kindergarten/clinic/park-or-garden) and
+within-15 resident shares offline from a Geofabrik OSM extract; outputs are
+committed under `research/walking_access/` and `prepare_walking.py` folds
+them into `web/passport/walking/` at Docker build time (the graph computation
+never runs in the build, as with Stage 13.6/13.7). Clinic = all mapped
+primary-care facilities, labelled "mapped clinics" with district completeness
+(owner decision 27 Dec 2026). Kindergarten/clinic publish only in districts
+with register completeness ≥25% and ≥5 mapped (27 and 29 districts; 870 and
+1,375 mahallas); school/park publish nationally as "mapped" (8,549/8,548
+origins). Unavailable/suppressed are null, never zero; no composite index.
+Methodology and validation: `research/walking_access/README.md` and
+`validation_summary.md`.
+
 **Ochiq Mahalla 2.0 — P0 geography registry shipped as research data.**
 Phase 0 PR #153 merged to main `2acebf4`, Fly deploy run #60 Success, live
 verified. Canonical registry in `research/registry/` (9,471 rows, 448 lineage
@@ -49,3 +80,5 @@ boundary classes A–E, national validation. Rollback: revert on main (redeploys
 4. Open Budget titles are now converted to Latin on the passport (`UZS.cyrToLat`); the PDF export still prints them in Cyrillic.
 5. `web/` carries about 8 MB including retired modules and `stage8.zip`; Python test coverage is thin.
 6. Changes of 18 Dec were not run through `smoke.py` locally (it needs the Docker-built data); the Fly deploy runs it.
+
+- 27 Dec 2026: facility registry extension (research/facilities/, 20,606 recreation+medical candidates, OSM+Overture, SIAT completeness) integrated into Phase 5.4 walking data; clinic gate districts 29->36, published 1,375->1,931; park median 72.7->65.1 min.

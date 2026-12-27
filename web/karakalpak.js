@@ -104,7 +104,8 @@
  'Rejadagi xarajat':'Rejelestirilgen qárejet','Bir bolaga':'Bir balaǵa','bola':'bala','Baholangan mahallalar':'Bahalangan máhálleler',
  'Loyiha turi':'Joybar túri','Maktabni ta’mirlash':'Mektepti ońlaw','Maktabni kengaytirish':'Mektepti keńeytiw','Ichimlik suvi':'Ishimlik suw',
  'Piyodalar yo‘li':'Jayaw adamlar jolı','Ko‘kalamzorlashtirish':'Kógallandırıw','Ko‘chalarni yoritish':'Kóshelerdi jaqtılandırıw',
- 'Ajratmalar medianasi':'Ajıratılǵan qarjı medianası','Taqqoslash hududi':'Salıstırıw aymaǵı','Open Budget loyihalariga qancha mablag‘ ajratilgan?':'Open Budget joybarlarına qansha qarjı ajıratılǵan?'
+ 'Ajratmalar medianasi':'Ajıratılǵan qarjı medianası','Taqqoslash hududi':'Salıstırıw aymaǵı','Open Budget loyihalariga qancha mablag‘ ajratilgan?':'Open Budget joybarlarına qansha qarjı ajıratılǵan?',
+ 'Xaritadagi klinika':'Kartadaǵı klinika','Park':'Park','daqiqa':'minut','Model':'Model',
  };
  function translate(s){
   if(typeof s!=='string')return s;

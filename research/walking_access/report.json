@@ -1,0 +1,587 @@
+{
+ "generated": "Phase 5.4 walking access, national run",
+ "method": {
+  "speed_kmh": 5,
+  "connector_limit_m": 250.0,
+  "completeness_min_pct": 25.0,
+  "mapped_min": 5,
+  "routed_min_pct": 80.0,
+  "counted_min_pct": 50.0,
+  "clinic_definition": "all mapped primary care (family+clinic+doctors, cleaned), labelled mapped clinics with district completeness",
+  "park_definition": "OSM leisure=park or leisure=garden, access-denied excluded, seeded along boundary; relations (multipolygons) not extracted",
+  "official_years": {
+   "clinic_siat_1362": 2025,
+   "kindergarten_siat_1409": 2025,
+   "kids_siat_2838": 2026
+  }
+ },
+ "graph": {
+  "nodes": 4367370,
+  "edges": 4686796,
+  "components": 2182,
+  "largest_component_share_pct": 97.24,
+  "walkable_ways": 625145,
+  "blocked_nodes": 831
+ },
+ "grid": {
+  "cells": 1901983,
+  "grid_pop": 37393578,
+  "assigned_cells": 1784286,
+  "assigned_pop": 35804303,
+  "overlap_excluded_pop": 956967,
+  "outside_polygons_pop": 632308
+ },
+ "facilities": {
+  "school": {
+   "register_points": 10331,
+   "mapped_inside_polygons": 10264
+  },
+  "kindergarten": {
+   "register_points": 2223,
+   "mapped_inside_polygons": 2204
+  },
+  "clinic": {
+   "register_points": 1687,
+   "mapped_inside_polygons": 1571
+  },
+  "park": {
+   "register_points": 1845,
+   "mapped_inside_polygons": 1707
+  }
+ },
+ "snap": {
+  "school": {
+   "facilities": 10331,
+   "snapped_within_250m": 9845,
+   "snap_failed": 486,
+   "median_snap_m": 57.1,
+   "source_nodes": 28740,
+   "reachable_nodes": 4249912,
+   "reachable_share_pct": 97.31
+  },
+  "kindergarten": {
+   "facilities": 2223,
+   "snapped_within_250m": 2216,
+   "snap_failed": 7,
+   "median_snap_m": 49.9,
+   "source_nodes": 6626,
+   "reachable_nodes": 4257625,
+   "reachable_share_pct": 97.49
+  },
+  "clinic": {
+   "facilities": 1687,
+   "snapped_within_250m": 1581,
+   "snap_failed": 106,
+   "median_snap_m": 30.9,
+   "source_nodes": 4979,
+   "reachable_nodes": 4254856,
+   "reachable_share_pct": 97.42
+  },
+  "park": {
+   "facilities": 1845,
+   "snapped_within_250m": 1751,
+   "snap_failed": 94,
+   "source_nodes": 176961,
+   "snap_basis": "graph nodes within 250 m of park/garden boundary",
+   "reachable_nodes": 4253796,
+   "reachable_share_pct": 97.4
+  }
+ },
+ "coverage": {
+  "school": {
+   "origin": {
+    "published": 8549,
+    "unavailable_no_route": 922
+   },
+   "share": {
+    "published": 8179,
+    "unavailable_no_grid": 128,
+    "suppressed_routed": 915,
+    "suppressed_overlap": 249
+   },
+   "districts_register_pass": 205,
+   "by_region": {
+    "andijon": {
+     "origin_published": 857,
+     "share_published": 866,
+     "mahallas": 909
+    },
+    "buxoro": {
+     "origin_published": 510,
+     "share_published": 486,
+     "mahallas": 544
+    },
+    "fargona": {
+     "origin_published": 1003,
+     "share_published": 965,
+     "mahallas": 1062
+    },
+    "jizzax": {
+     "origin_published": 255,
+     "share_published": 223,
+     "mahallas": 310
+    },
+    "namangan": {
+     "origin_published": 749,
+     "share_published": 714,
+     "mahallas": 787
+    },
+    "navoiy": {
+     "origin_published": 284,
+     "share_published": 257,
+     "mahallas": 330
+    },
+    "qashqadaryo": {
+     "origin_published": 669,
+     "share_published": 557,
+     "mahallas": 821
+    },
+    "qoraqalpogiston": {
+     "origin_published": 373,
+     "share_published": 399,
+     "mahallas": 452
+    },
+    "samarqand": {
+     "origin_published": 995,
+     "share_published": 960,
+     "mahallas": 1126
+    },
+    "sirdaryo": {
+     "origin_published": 187,
+     "share_published": 179,
+     "mahallas": 239
+    },
+    "surxondaryo": {
+     "origin_published": 604,
+     "share_published": 593,
+     "mahallas": 724
+    },
+    "toshkent_city": {
+     "origin_published": 591,
+     "share_published": 573,
+     "mahallas": 593
+    },
+    "toshkent_region": {
+     "origin_published": 980,
+     "share_published": 929,
+     "mahallas": 1044
+    },
+    "xorazm": {
+     "origin_published": 492,
+     "share_published": 478,
+     "mahallas": 530
+    }
+   },
+   "origin_min_published": {
+    "n": 8549,
+    "median": 8.4,
+    "p90": 19.6,
+    "max": 522.2,
+    "share_le15_pct": 81.0
+   }
+  },
+  "kindergarten": {
+   "origin": {
+    "suppressed_register": 8543,
+    "published": 870,
+    "unavailable_no_route": 58
+   },
+   "share": {
+    "suppressed_register": 8543,
+    "suppressed_routed": 39,
+    "published": 864,
+    "unavailable_no_grid": 13,
+    "suppressed_overlap": 12
+   },
+   "districts_register_pass": 27,
+   "by_region": {
+    "andijon": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 909
+    },
+    "buxoro": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 544
+    },
+    "fargona": {
+     "origin_published": 26,
+     "share_published": 26,
+     "mahallas": 1062
+    },
+    "jizzax": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 310
+    },
+    "namangan": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 787
+    },
+    "navoiy": {
+     "origin_published": 2,
+     "share_published": 1,
+     "mahallas": 330
+    },
+    "qashqadaryo": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 821
+    },
+    "qoraqalpogiston": {
+     "origin_published": 188,
+     "share_published": 203,
+     "mahallas": 452
+    },
+    "samarqand": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 1126
+    },
+    "sirdaryo": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 239
+    },
+    "surxondaryo": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 724
+    },
+    "toshkent_city": {
+     "origin_published": 515,
+     "share_published": 497,
+     "mahallas": 593
+    },
+    "toshkent_region": {
+     "origin_published": 99,
+     "share_published": 97,
+     "mahallas": 1044
+    },
+    "xorazm": {
+     "origin_published": 40,
+     "share_published": 40,
+     "mahallas": 530
+    }
+   },
+   "origin_min_published": {
+    "n": 870,
+    "median": 5.7,
+    "p90": 17.2,
+    "max": 419.5,
+    "share_le15_pct": 87.1
+   }
+  },
+  "clinic": {
+   "origin": {
+    "suppressed_register": 7402,
+    "unavailable_no_route": 138,
+    "published": 1931
+   },
+   "share": {
+    "suppressed_register": 7402,
+    "published": 1853,
+    "suppressed_routed": 131,
+    "suppressed_overlap": 57,
+    "unavailable_no_grid": 28
+   },
+   "districts_register_pass": 36,
+   "by_region": {
+    "andijon": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 909
+    },
+    "buxoro": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 544
+    },
+    "fargona": {
+     "origin_published": 78,
+     "share_published": 69,
+     "mahallas": 1062
+    },
+    "jizzax": {
+     "origin_published": 30,
+     "share_published": 35,
+     "mahallas": 310
+    },
+    "namangan": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 787
+    },
+    "navoiy": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 330
+    },
+    "qashqadaryo": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 821
+    },
+    "qoraqalpogiston": {
+     "origin_published": 101,
+     "share_published": 100,
+     "mahallas": 452
+    },
+    "samarqand": {
+     "origin_published": 702,
+     "share_published": 669,
+     "mahallas": 1126
+    },
+    "sirdaryo": {
+     "origin_published": 24,
+     "share_published": 22,
+     "mahallas": 239
+    },
+    "surxondaryo": {
+     "origin_published": 0,
+     "share_published": 0,
+     "mahallas": 724
+    },
+    "toshkent_city": {
+     "origin_published": 561,
+     "share_published": 543,
+     "mahallas": 593
+    },
+    "toshkent_region": {
+     "origin_published": 348,
+     "share_published": 327,
+     "mahallas": 1044
+    },
+    "xorazm": {
+     "origin_published": 87,
+     "share_published": 88,
+     "mahallas": 530
+    }
+   },
+   "origin_min_published": {
+    "n": 1931,
+    "median": 11.8,
+    "p90": 54.5,
+    "max": 271.6,
+    "share_le15_pct": 58.1
+   }
+  },
+  "park": {
+   "origin": {
+    "published": 8548,
+    "unavailable_no_route": 923
+   },
+   "share": {
+    "published": 8180,
+    "unavailable_no_grid": 128,
+    "suppressed_routed": 914,
+    "suppressed_overlap": 249
+   },
+   "districts_register_pass": 205,
+   "by_region": {
+    "andijon": {
+     "origin_published": 857,
+     "share_published": 866,
+     "mahallas": 909
+    },
+    "buxoro": {
+     "origin_published": 510,
+     "share_published": 486,
+     "mahallas": 544
+    },
+    "fargona": {
+     "origin_published": 1003,
+     "share_published": 965,
+     "mahallas": 1062
+    },
+    "jizzax": {
+     "origin_published": 255,
+     "share_published": 223,
+     "mahallas": 310
+    },
+    "namangan": {
+     "origin_published": 749,
+     "share_published": 714,
+     "mahallas": 787
+    },
+    "navoiy": {
+     "origin_published": 284,
+     "share_published": 257,
+     "mahallas": 330
+    },
+    "qashqadaryo": {
+     "origin_published": 668,
+     "share_published": 557,
+     "mahallas": 821
+    },
+    "qoraqalpogiston": {
+     "origin_published": 373,
+     "share_published": 400,
+     "mahallas": 452
+    },
+    "samarqand": {
+     "origin_published": 995,
+     "share_published": 960,
+     "mahallas": 1126
+    },
+    "sirdaryo": {
+     "origin_published": 187,
+     "share_published": 179,
+     "mahallas": 239
+    },
+    "surxondaryo": {
+     "origin_published": 604,
+     "share_published": 593,
+     "mahallas": 724
+    },
+    "toshkent_city": {
+     "origin_published": 591,
+     "share_published": 573,
+     "mahallas": 593
+    },
+    "toshkent_region": {
+     "origin_published": 980,
+     "share_published": 929,
+     "mahallas": 1044
+    },
+    "xorazm": {
+     "origin_published": 492,
+     "share_published": 478,
+     "mahallas": 530
+    }
+   },
+   "origin_min_published": {
+    "n": 8548,
+    "median": 65.1,
+    "p90": 258.0,
+    "max": 3007.3,
+    "share_le15_pct": 21.8
+   }
+  }
+ },
+ "comparison_stage13": {
+  "school": {
+   "n": 9316,
+   "correlation": 0.981,
+   "median_new_m": 942,
+   "median_stage13_m": 1073,
+   "median_abs_diff_m": 132
+  },
+  "clinic": {
+   "n": 9316,
+   "correlation": 0.918,
+   "median_new_m": 5333,
+   "median_stage13_m": 6019,
+   "median_abs_diff_m": 162
+  }
+ },
+ "spot_checks": {
+  "movarounnahr_mirobod": {
+   "mahalla_id": "2601018",
+   "name": "Movarounnahr",
+   "district": "Mirobod tumani",
+   "region": "toshkent_city",
+   "school_origin_min": 6.7,
+   "school_origin_status": "published",
+   "school_within15_pct": 100.0,
+   "school_share_status": "published",
+   "kindergarten_origin_min": 1.5,
+   "kindergarten_origin_status": "published",
+   "kindergarten_within15_pct": 100.0,
+   "kindergarten_share_status": "published",
+   "clinic_origin_min": 2.2,
+   "clinic_origin_status": "published",
+   "clinic_within15_pct": 100.0,
+   "clinic_share_status": "published",
+   "park_origin_min": 2.3,
+   "park_origin_status": "published",
+   "park_within15_pct": 100.0,
+   "park_share_status": "published"
+  },
+  "jaloir_yangihayot": {
+   "mahalla_id": "2612022",
+   "name": "Jaloir",
+   "district": "Yangihayot tumani",
+   "region": "toshkent_city",
+   "school_origin_min": 24.3,
+   "school_origin_status": "published",
+   "school_within15_pct": 2.73,
+   "school_share_status": "published",
+   "kindergarten_origin_min": 54.0,
+   "kindergarten_origin_status": "suppressed_register",
+   "kindergarten_within15_pct": 0.0,
+   "kindergarten_share_status": "suppressed_register",
+   "clinic_origin_min": 105.4,
+   "clinic_origin_status": "suppressed_register",
+   "clinic_within15_pct": 0.0,
+   "clinic_share_status": "suppressed_register",
+   "park_origin_min": 77.0,
+   "park_origin_status": "published",
+   "park_within15_pct": 0.0,
+   "park_share_status": "published"
+  },
+  "ulugbek_mirzo_ulugbek": {
+   "mahalla_id": "2602014",
+   "name": "Ulugʻbek",
+   "district": "Mirzo Ulugʻbek tumani",
+   "region": "toshkent_city",
+   "school_origin_min": 6.0,
+   "school_origin_status": "published",
+   "school_within15_pct": 80.35,
+   "school_share_status": "published",
+   "kindergarten_origin_min": 6.1,
+   "kindergarten_origin_status": "published",
+   "kindergarten_within15_pct": 79.67,
+   "kindergarten_share_status": "published",
+   "clinic_origin_min": 10.5,
+   "clinic_origin_status": "published",
+   "clinic_within15_pct": 59.66,
+   "clinic_share_status": "published",
+   "park_origin_min": 3.8,
+   "park_origin_status": "published",
+   "park_within15_pct": 77.38,
+   "park_share_status": "published"
+  }
+ },
+ "zero_checks": {
+  "school": {
+   "origin_min_zero": 0,
+   "within15_zero_published": 82,
+   "within15_blank": 128,
+   "origin_blank": 922
+  },
+  "kindergarten": {
+   "origin_min_zero": 0,
+   "within15_zero_published": 29,
+   "within15_blank": 128,
+   "origin_blank": 923
+  },
+  "clinic": {
+   "origin_min_zero": 0,
+   "within15_zero_published": 391,
+   "within15_blank": 128,
+   "origin_blank": 923
+  },
+  "park": {
+   "origin_min_zero": 0,
+   "within15_zero_published": 5389,
+   "within15_blank": 128,
+   "origin_blank": 923
+  }
+ },
+ "timing_s": {
+  "pbf_pass1_s": 72.8,
+  "pbf_pass2_s": 43.7,
+  "graph_build_s": 20.3,
+  "dijkstra_school_s": 23.8,
+  "dijkstra_kindergarten_s": 15.9,
+  "dijkstra_clinic_s": 16.2,
+  "dijkstra_park_s": 22.0,
+  "grid_assign_s": 37.6,
+  "origin_route_s": 0.3,
+  "cell_route_s": 22.9
+ },
+ "attribution": "OpenStreetMap contributors (ODbL 1.0) for street network, kindergarten, clinic and park/garden points; Giga school points; WorldPop 2026 grid; SIAT official counts."
+}

@@ -1,0 +1,44 @@
+{
+ "total": 20606,
+ "by_domain": {
+  "recreation": 14023,
+  "medical": 6583
+ },
+ "by_category": {
+  "cultural": 579,
+  "garden": 265,
+  "other_recreation": 999,
+  "park": 780,
+  "playground": 1041,
+  "pool": 771,
+  "sports_centre": 393,
+  "sports_ground": 8761,
+  "stadium": 434,
+  "clinic": 1402,
+  "dentist": 618,
+  "family_polyclinic_hint": 128,
+  "hospital": 1555,
+  "laboratory": 45,
+  "other_medical": 115,
+  "pharmacy": 2455,
+  "rural_medical_post_hint": 265
+ },
+ "overture_new": 1338,
+ "overture_duplicates_held": 647,
+ "assigned_mahalla": 19542,
+ "repo_district_code_sample": [
+  "1703202",
+  "1703203",
+  "1703206",
+  "1703209",
+  "1703210"
+ ],
+ "siat_outpatient_national_2025": [
+  "Republic of Uzbekistan",
+  "8912.0"
+ ],
+ "siat_hospitals_national_2025": [
+  "Republic of Uzbekistan",
+  "1987.0"
+ ]
+}

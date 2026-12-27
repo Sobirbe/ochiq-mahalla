@@ -236,3 +236,24 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Source Serif 4',Georg
 /* Passport header: larger breadcrumbs and ID */
 .om-hero-center .om-crumbs{font-size:15px;letter-spacing:.07em}
 .om-hero-center .om-facts{font-size:18px}
+
+/* Phase 5.4: 15-minute mahalla block (centred heading/count, 2x2 service cards). */
+.om-w15{gap:10px}
+.om-w15[hidden]{display:none}
+.om-w15-head{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}
+.om-w15-head h2{margin:0;font-size:21px}
+.om-w15-count{margin:0;text-align:center;font-size:17px;font-weight:600}
+.om-w15 .om-legend{text-align:center}
+.om-w15-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+.om-w15-card{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:#fff;min-width:0}
+.om-w15-card.is-in{border-top:4px solid #1E7A5A}
+.om-w15-card.is-out{border-top:4px solid #C9C1AE}
+.om-w15-lab{display:flex;align-items:center;gap:8px;font-size:15.5px;color:var(--muted);min-width:0}
+.om-w15-lab .om-q-icon{flex:0 0 auto;width:34px;height:34px;border-radius:8px}
+.om-w15-lab .om-q-icon svg{width:20px;height:20px}
+.om-w15-tick{margin-left:auto;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#1E7A5A;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.om-w15-min{font-size:26px;line-height:1.15;color:var(--ink)}
+.om-w15-card small{font-size:13.5px;color:var(--muted);min-height:1.2em}
+.om-w15-share{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+@media(max-width:560px){.om-w15-grid{grid-template-columns:1fr}.om-w15-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+ .om-w15-card small{grid-column:1/-1}.om-w15-min{font-size:22px;white-space:nowrap}.om-w15-share .om-btn{flex:1 1 auto;justify-content:center}}

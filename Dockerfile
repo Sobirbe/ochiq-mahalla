@@ -38,6 +38,11 @@ COPY research/air_quality/mahalla_pm25.csv research/air_quality/report.json rese
 COPY research/siat/trade research/siat/trade
 COPY population.py access_status.py prepare_passports.py ./
 RUN python prepare_passports.py
+# Phase 5.4 walking access: committed research CSVs only; the OSM graph computation
+# (research/walking_access.py) runs offline quarterly, never in this build.
+COPY research/walking_access research/walking_access
+COPY prepare_walking.py .
+RUN python prepare_walking.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.
 COPY research/kids_models research/kids_models
 COPY prepare_atlas.py .
