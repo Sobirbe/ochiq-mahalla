@@ -1,0 +1,56 @@
+{
+ "giga_profiles": {
+  "path": "/home/hatch/workspace/ochiq-mahalla-54/web/giga-profiles.b64",
+  "bytes": 207188,
+  "sha256": "900748ad42d13eea5555a104f08fa1ce2cf0502be5581621f0fd4d9a0d7873c2",
+  "note": "Giga school points"
+ },
+ "preschools": {
+  "path": "/home/hatch/workspace/ochiq-mahalla-54/web/preschools.b64",
+  "bytes": 69504,
+  "sha256": "b1d87becd81b6e3bdad617654ddc6eb78b0c1bb9b2807b2a2a5d4ddfb43bafc4",
+  "note": "OSM kindergarten points"
+ },
+ "health_check": {
+  "path": "/home/hatch/workspace/ochiq-mahalla-2/web/atlas/health_check.json",
+  "bytes": 376236,
+  "sha256": "1ae2d25ea77fdbb3872d9e62f754429e660bccfb44723942c13448d905c2ba20",
+  "note": "cleaned OSM health points, release OSM 2026-12-01"
+ },
+ "passport_meta": {
+  "path": "/home/hatch/workspace/ochiq-mahalla-2/web/passport/meta.json",
+  "bytes": 108606,
+  "sha256": "3e42d92a60a5e2d0229b63f34b0c612c410fb02d722b60e370843c88db6ed9c4",
+  "note": "districts, regions, allocated population"
+ },
+ "grid_meta": {
+  "path": "/home/hatch/workspace/ochiq-mahalla-2/web/grid/meta.json",
+  "bytes": 9205,
+  "sha256": "3941b6c5231057bf5cbab523611a1c8d559d0ce3a171b8dd93fc1f52609a29db",
+  "note": "WorldPop 2026 total grid, ~200 m cells"
+ },
+ "siat_1362": {
+  "path": "/home/hatch/workspace/ochiq-mahalla-54/research/siat/current/raw/sdmx_data_1362.csv",
+  "bytes": 41166,
+  "sha256": "241a4537fe9fbd5a09f73e0cc80ff56365d13a6397a9ca9483bafb634048f1d5",
+  "note": "official denominator input, latest year used per dataset"
+ },
+ "siat_1409": {
+  "path": "/home/hatch/workspace/ochiq-mahalla-54/research/siat/current/raw/sdmx_data_1409.csv",
+  "bytes": 3623,
+  "sha256": "a656c7829715084547b845dcc1747d391531385e9ee009cb67781bd4a97f3ddb",
+  "note": "official denominator input, latest year used per dataset"
+ },
+ "siat_2838": {
+  "path": "/home/hatch/workspace/ochiq-mahalla-54/research/siat/current/raw/sdmx_data_2838.csv",
+  "bytes": 51093,
+  "sha256": "80a409a93a4f775fee13e09780be3b75f5db4af75f07c7d5bd1ad790590e40cc",
+  "note": "official denominator input, latest year used per dataset"
+ },
+ "osm_pbf": {
+  "path": "/home/hatch/workspace/ochiq-mahalla-2-programme/phase54_inputs/uzbekistan-latest.osm.pbf",
+  "bytes": 126756883,
+  "sha256": "be2daeb5ab1b92aaa5973dad1c13294e51de64758d186ef44121bde9d8abdca7",
+  "note": "Geofabrik Uzbekistan extract, ODbL; walking graph + park/garden"
+ }
+}

@@ -1,0 +1,709 @@
+{
+ "generated": "2026-12-27T03:39:21.506651+00:00",
+ "source": {
+  "pbf": "/home/hatch/workspace/ochiq-mahalla-2-programme/phase54_inputs/uzbekistan-latest.osm.pbf",
+  "bytes": 126756883,
+  "sha256": "be2daeb5ab1b92aaa5973dad1c13294e51de64758d186ef44121bde9d8abdca7",
+  "header": {
+   "features": [
+    "OsmSchema-V0.6",
+    "DenseNodes",
+    "Sort.Type_then_ID"
+   ],
+   "writingprogram": "osmium/1.16.0",
+   "osmosis_replication_timestamp": 1798320081,
+   "osmosis_replication_sequence_number": 5007,
+   "osmosis_replication_base_url": "https://download.geofabrik.de/asia/uzbekistan/updates",
+   "osmosis_replication_timestamp_iso": "2026-12-26T21:21:21+00:00"
+  },
+  "attribution": "(c) OpenStreetMap contributors, ODbL 1.0; Geofabrik Uzbekistan extract"
+ },
+ "pbf_stats": {
+  "dense_nodes": 17641415,
+  "ways": 2662132,
+  "relations": 32078
+ },
+ "timing_s": {
+  "pass1_candidates_s": 57.6,
+  "pass2_members_iter0_s": 15.1,
+  "pass3_coords_s": 33.6,
+  "region_pip_s": 7.7
+ },
+ "candidate_objects": 19263,
+ "candidate_objects_by_osm_type": {
+  "node": 6077,
+  "way": 12959,
+  "relation": 227
+ },
+ "rows": {
+  "recreation": 13622,
+  "medical": 5646
+ },
+ "recreation": {
+  "by_category": {
+   "sports_ground": 8759,
+   "playground": 1041,
+   "other_recreation": 931,
+   "pool": 726,
+   "park": 654,
+   "cultural": 579,
+   "stadium": 358,
+   "sports_centre": 316,
+   "garden": 258
+  },
+  "by_subcategory": {
+   "pitch": 8759,
+   "playground": 1041,
+   "swimming_pool": 689,
+   "park": 654,
+   "attraction": 615,
+   "stadium": 358,
+   "community_centre": 350,
+   "sports_centre": 316,
+   "garden": 258,
+   "theatre": 110,
+   "cinema": 91,
+   "nature_reserve": 73,
+   "recreation_ground": 66,
+   "theme_park": 57,
+   "village_green": 47,
+   "natural_wood": 40,
+   "water_park": 37,
+   "arts_centre": 28,
+   "zoo": 15,
+   "natural_beach": 8,
+   "common": 6,
+   "aquarium": 4
+  },
+  "by_osm_type": {
+   "way": 11787,
+   "node": 1665,
+   "relation": 170
+  },
+  "by_category_osm_type": {
+   "cultural": {
+    "way": 322,
+    "node": 242,
+    "relation": 15
+   },
+   "garden": {
+    "way": 252,
+    "node": 4,
+    "relation": 2
+   },
+   "other_recreation": {
+    "way": 460,
+    "node": 387,
+    "relation": 84
+   },
+   "park": {
+    "way": 593,
+    "node": 36,
+    "relation": 25
+   },
+   "playground": {
+    "node": 829,
+    "way": 212
+   },
+   "pool": {
+    "way": 695,
+    "node": 22,
+    "relation": 9
+   },
+   "sports_centre": {
+    "way": 213,
+    "node": 87,
+    "relation": 16
+   },
+   "sports_ground": {
+    "way": 8724,
+    "node": 29,
+    "relation": 6
+   },
+   "stadium": {
+    "way": 316,
+    "node": 29,
+    "relation": 13
+   }
+  },
+  "by_region": {
+   "toshkent_city": 2197,
+   "toshkent_region": 1929,
+   "fargona": 1631,
+   "andijon": 1229,
+   "qoraqalpogiston": 1117,
+   "jizzax": 933,
+   "namangan": 918,
+   "navoiy": 586,
+   "(blank)": 583,
+   "samarqand": 493,
+   "sirdaryo": 472,
+   "surxondaryo": 429,
+   "buxoro": 427,
+   "xorazm": 361,
+   "qashqadaryo": 317
+  },
+  "by_region_category": {
+   "(blank)": {
+    "sports_ground": 293,
+    "other_recreation": 156,
+    "park": 37,
+    "pool": 28,
+    "cultural": 23,
+    "sports_centre": 14,
+    "stadium": 14,
+    "playground": 14,
+    "garden": 4
+   },
+   "andijon": {
+    "sports_ground": 1089,
+    "cultural": 30,
+    "park": 29,
+    "stadium": 28,
+    "other_recreation": 22,
+    "pool": 14,
+    "sports_centre": 9,
+    "playground": 4,
+    "garden": 4
+   },
+   "buxoro": {
+    "sports_ground": 176,
+    "other_recreation": 106,
+    "garden": 47,
+    "park": 26,
+    "playground": 19,
+    "sports_centre": 17,
+    "stadium": 14,
+    "pool": 12,
+    "cultural": 10
+   },
+   "fargona": {
+    "sports_ground": 1419,
+    "cultural": 62,
+    "park": 33,
+    "other_recreation": 29,
+    "stadium": 26,
+    "pool": 22,
+    "playground": 18,
+    "garden": 13,
+    "sports_centre": 9
+   },
+   "jizzax": {
+    "sports_ground": 708,
+    "cultural": 53,
+    "park": 42,
+    "other_recreation": 39,
+    "stadium": 23,
+    "playground": 21,
+    "sports_centre": 18,
+    "pool": 17,
+    "garden": 12
+   },
+   "namangan": {
+    "sports_ground": 850,
+    "stadium": 21,
+    "other_recreation": 19,
+    "cultural": 10,
+    "pool": 7,
+    "playground": 4,
+    "sports_centre": 4,
+    "park": 3
+   },
+   "navoiy": {
+    "sports_ground": 333,
+    "playground": 92,
+    "other_recreation": 41,
+    "park": 37,
+    "cultural": 19,
+    "pool": 19,
+    "sports_centre": 18,
+    "stadium": 18,
+    "garden": 9
+   },
+   "qashqadaryo": {
+    "sports_ground": 172,
+    "other_recreation": 38,
+    "stadium": 28,
+    "park": 21,
+    "garden": 21,
+    "playground": 15,
+    "cultural": 12,
+    "sports_centre": 7,
+    "pool": 3
+   },
+   "qoraqalpogiston": {
+    "playground": 490,
+    "sports_ground": 310,
+    "other_recreation": 109,
+    "cultural": 68,
+    "park": 53,
+    "sports_centre": 32,
+    "stadium": 29,
+    "pool": 17,
+    "garden": 9
+   },
+   "samarqand": {
+    "sports_ground": 175,
+    "park": 97,
+    "other_recreation": 65,
+    "stadium": 38,
+    "cultural": 36,
+    "pool": 32,
+    "playground": 22,
+    "sports_centre": 18,
+    "garden": 10
+   },
+   "sirdaryo": {
+    "sports_ground": 372,
+    "playground": 28,
+    "park": 18,
+    "stadium": 14,
+    "cultural": 13,
+    "other_recreation": 12,
+    "pool": 9,
+    "sports_centre": 5,
+    "garden": 1
+   },
+   "surxondaryo": {
+    "sports_ground": 299,
+    "other_recreation": 40,
+    "stadium": 30,
+    "cultural": 24,
+    "park": 13,
+    "garden": 10,
+    "pool": 7,
+    "sports_centre": 5,
+    "playground": 1
+   },
+   "toshkent_city": {
+    "sports_ground": 1236,
+    "playground": 274,
+    "pool": 156,
+    "cultural": 142,
+    "sports_centre": 118,
+    "park": 106,
+    "other_recreation": 86,
+    "garden": 61,
+    "stadium": 18
+   },
+   "toshkent_region": {
+    "sports_ground": 1164,
+    "pool": 382,
+    "other_recreation": 106,
+    "park": 90,
+    "cultural": 60,
+    "garden": 41,
+    "sports_centre": 36,
+    "stadium": 31,
+    "playground": 19
+   },
+   "xorazm": {
+    "sports_ground": 163,
+    "other_recreation": 63,
+    "park": 49,
+    "stadium": 26,
+    "playground": 20,
+    "cultural": 17,
+    "garden": 16,
+    "sports_centre": 6,
+    "pool": 1
+   }
+  },
+  "named": 2059,
+  "access_restricted": 259,
+  "access_values": {
+   "yes": 377,
+   "private": 178,
+   "customers": 41,
+   "no": 30,
+   "permit": 10,
+   "permissive": 10,
+   "restricted": 2
+  },
+  "lifecycle": 6,
+  "no_geometry": 0,
+  "geometry_status": {
+   "way_polygon": 11778,
+   "node_point": 1665,
+   "assembled_multipolygon": 160,
+   "way_line": 9,
+   "member_union_partial_missing_members": 8,
+   "assembled_multipolygon_partial_missing_members": 2
+  }
+ },
+ "medical": {
+  "by_category": {
+   "pharmacy": 2391,
+   "hospital": 1199,
+   "clinic": 1061,
+   "dentist": 454,
+   "rural_medical_post_hint": 265,
+   "family_polyclinic_hint": 128,
+   "other_medical": 103,
+   "laboratory": 45
+  },
+  "by_subcategory": {
+   "pharmacy": 2391,
+   "hospital": 1171,
+   "doctors": 739,
+   "clinic": 673,
+   "dentist": 444,
+   "clinic_specialist": 59,
+   "laboratory": 38,
+   "hospital_maternity_name_hint": 28,
+   "yes": 22,
+   "nursing_home": 20,
+   "group_home": 19,
+   "birthing_centre": 9,
+   "speciality_only": 7,
+   "speech_therapist": 4,
+   "hospice": 4,
+   "psychotherapist": 3,
+   "rehabilitation": 3,
+   "sanatorium": 3,
+   "assisted_living": 2,
+   "physiotherapist": 2,
+   "alternative": 1,
+   "audiologist": 1,
+   "optometrist": 1,
+   "community_health_worker": 1,
+   "sanitorium": 1
+  },
+  "by_osm_type": {
+   "node": 4413,
+   "way": 1176,
+   "relation": 57
+  },
+  "by_category_osm_type": {
+   "clinic": {
+    "node": 797,
+    "way": 258,
+    "relation": 6
+   },
+   "dentist": {
+    "node": 422,
+    "way": 32
+   },
+   "family_polyclinic_hint": {
+    "node": 74,
+    "way": 49,
+    "relation": 5
+   },
+   "hospital": {
+    "way": 629,
+    "node": 529,
+    "relation": 41
+   },
+   "laboratory": {
+    "node": 38,
+    "way": 7
+   },
+   "other_medical": {
+    "way": 55,
+    "node": 43,
+    "relation": 5
+   },
+   "pharmacy": {
+    "node": 2302,
+    "way": 89
+   },
+   "rural_medical_post_hint": {
+    "node": 208,
+    "way": 57
+   }
+  },
+  "by_region": {
+   "toshkent_city": 1857,
+   "samarqand": 878,
+   "qoraqalpogiston": 572,
+   "toshkent_region": 468,
+   "xorazm": 300,
+   "fargona": 290,
+   "andijon": 282,
+   "jizzax": 210,
+   "buxoro": 196,
+   "(blank)": 131,
+   "navoiy": 118,
+   "surxondaryo": 104,
+   "qashqadaryo": 97,
+   "sirdaryo": 82,
+   "namangan": 61
+  },
+  "by_region_category": {
+   "(blank)": {
+    "hospital": 47,
+    "pharmacy": 43,
+    "clinic": 26,
+    "dentist": 4,
+    "family_polyclinic_hint": 4,
+    "other_medical": 4,
+    "rural_medical_post_hint": 2,
+    "laboratory": 1
+   },
+   "andijon": {
+    "pharmacy": 105,
+    "hospital": 94,
+    "clinic": 49,
+    "dentist": 18,
+    "other_medical": 9,
+    "rural_medical_post_hint": 5,
+    "family_polyclinic_hint": 2
+   },
+   "buxoro": {
+    "pharmacy": 80,
+    "hospital": 49,
+    "clinic": 40,
+    "dentist": 22,
+    "other_medical": 4,
+    "family_polyclinic_hint": 1
+   },
+   "fargona": {
+    "pharmacy": 102,
+    "hospital": 79,
+    "clinic": 70,
+    "dentist": 22,
+    "family_polyclinic_hint": 9,
+    "other_medical": 6,
+    "rural_medical_post_hint": 2
+   },
+   "jizzax": {
+    "hospital": 96,
+    "pharmacy": 49,
+    "clinic": 29,
+    "rural_medical_post_hint": 24,
+    "dentist": 5,
+    "other_medical": 4,
+    "laboratory": 2,
+    "family_polyclinic_hint": 1
+   },
+   "namangan": {
+    "hospital": 25,
+    "clinic": 20,
+    "pharmacy": 12,
+    "dentist": 2,
+    "other_medical": 1,
+    "laboratory": 1
+   },
+   "navoiy": {
+    "hospital": 47,
+    "pharmacy": 39,
+    "clinic": 19,
+    "dentist": 9,
+    "family_polyclinic_hint": 2,
+    "other_medical": 1,
+    "laboratory": 1
+   },
+   "qashqadaryo": {
+    "hospital": 43,
+    "pharmacy": 27,
+    "clinic": 15,
+    "dentist": 6,
+    "family_polyclinic_hint": 3,
+    "other_medical": 2,
+    "rural_medical_post_hint": 1
+   },
+   "qoraqalpogiston": {
+    "pharmacy": 226,
+    "clinic": 113,
+    "hospital": 112,
+    "dentist": 78,
+    "family_polyclinic_hint": 20,
+    "other_medical": 13,
+    "rural_medical_post_hint": 6,
+    "laboratory": 4
+   },
+   "samarqand": {
+    "pharmacy": 339,
+    "rural_medical_post_hint": 216,
+    "hospital": 159,
+    "clinic": 103,
+    "dentist": 41,
+    "family_polyclinic_hint": 9,
+    "laboratory": 7,
+    "other_medical": 4
+   },
+   "sirdaryo": {
+    "pharmacy": 29,
+    "hospital": 28,
+    "clinic": 19,
+    "dentist": 4,
+    "other_medical": 2
+   },
+   "surxondaryo": {
+    "pharmacy": 38,
+    "hospital": 35,
+    "clinic": 19,
+    "other_medical": 5,
+    "family_polyclinic_hint": 4,
+    "dentist": 3
+   },
+   "toshkent_city": {
+    "pharmacy": 986,
+    "clinic": 366,
+    "hospital": 202,
+    "dentist": 189,
+    "family_polyclinic_hint": 59,
+    "other_medical": 30,
+    "laboratory": 23,
+    "rural_medical_post_hint": 2
+   },
+   "toshkent_region": {
+    "pharmacy": 205,
+    "clinic": 110,
+    "hospital": 92,
+    "dentist": 28,
+    "other_medical": 15,
+    "family_polyclinic_hint": 9,
+    "rural_medical_post_hint": 5,
+    "laboratory": 4
+   },
+   "xorazm": {
+    "pharmacy": 111,
+    "hospital": 91,
+    "clinic": 63,
+    "dentist": 23,
+    "family_polyclinic_hint": 5,
+    "other_medical": 3,
+    "rural_medical_post_hint": 2,
+    "laboratory": 2
+   }
+  },
+  "named": 4472,
+  "access_restricted": 2,
+  "lifecycle": 28,
+  "no_geometry": 0,
+  "geometry_status": {
+   "node_point": 4413,
+   "way_polygon": 1176,
+   "assembled_multipolygon": 56,
+   "multipolygon_plus_members": 1
+  },
+  "healthcare_values": {
+   "pharmacy": 771,
+   "hospital": 606,
+   "clinic": 373,
+   "dentist": 186,
+   "doctor": 154,
+   "laboratory": 36,
+   "yes": 22,
+   "birthing_centre": 9,
+   "rehabilitation": 4,
+   "speech_therapist": 4,
+   "hospice": 4,
+   "psychotherapist": 3,
+   "sanatorium": 3,
+   "optometrist": 2,
+   "physiotherapist": 2,
+   "vaccination_centre": 1,
+   "polyclinic": 1,
+   "alternative": 1,
+   "audiologist": 1,
+   "community_health_worker": 1,
+   "blood_donation": 1,
+   "sanitorium": 1
+  },
+  "amenity_values": {
+   "pharmacy": 2375,
+   "hospital": 1188,
+   "doctors": 785,
+   "clinic": 698,
+   "dentist": 439,
+   "social_facility": 21,
+   "nursing_home": 16,
+   "school": 3
+  },
+  "opening_hours_present": 926,
+  "emergency_yes": 31,
+  "beds_present": 0
+ },
+ "region_assignment": {
+  "assigned": 18888,
+  "unassigned": 380,
+  "multi_match": 398,
+  "mahalla_polygons": 9471
+ },
+ "duplicates": {
+  "recreation_nearest_within_100m": 6555,
+  "medical_nearest_within_100m": 3097,
+  "recreation_inside_candidate_polygon": 1653,
+  "medical_inside_candidate_polygon": 417,
+  "member_of_candidate_relation": 4
+ },
+ "comparison": {
+  "parks": {
+   "phase54_replicated_node_way_access_ok": 879,
+   "phase54_reported": 879,
+   "park_garden_total_all_types": 912,
+   "park_garden_relations": 27,
+   "park_garden_access_denied_phase54_def": 6,
+   "park_garden_lifecycle": 0,
+   "park_garden_by_category": {
+    "park": 654,
+    "garden": 258
+   },
+   "recreation_total": 13622,
+   "recreation_beyond_park_garden": 12710
+  },
+  "health_facility_points": {
+   "existing_counts": {
+    "primary": 1469,
+    "hospital": 1156
+   },
+   "extracted_medical_total": 5646,
+   "extracted_core_hospital_clinic_family_rural": 2653,
+   "core_within_50m_of_existing": 2515,
+   "core_within_100m_of_existing": 2601,
+   "core_within_250m_of_existing": 2622,
+   "core_no_existing_within_100m": 52,
+   "core_no_existing_within_100m_by_category": {
+    "clinic": 9,
+    "family_polyclinic_hint": 4,
+    "hospital": 39
+   },
+   "core_no_existing_within_100m_by_osm_type": {
+    "node": 7,
+    "relation": 35,
+    "way": 10
+   },
+   "existing_no_extracted_core_within_100m": {
+    "primary": 22,
+    "hospital": 11
+   },
+   "existing_no_core_but_any_medical_within_100m_by_category": {
+    "dentist": 6,
+    "laboratory": 14
+   },
+   "note": "Proximity only (no ids/names in facility_points.csv, extract 2026-12-07 vs this PBF); <=100 m is a match proxy, not identity. Core excludes pharmacy/dentist/laboratory/other_medical, which the old register never held."
+  },
+  "health_check_register": {
+   "register_release": "OSM 2026-12-01",
+   "register_rows": 3130,
+   "register_by_group": {
+    "specialist": 514,
+    "family": 457,
+    "hospital": 1136,
+    "doctors": 453,
+    "clinic": 570
+   },
+   "extracted_ids_in_register": 3121,
+   "extracted_ids_in_register_by_group": {
+    "specialist": 514,
+    "family": 454,
+    "hospital": 1131,
+    "doctors": 452,
+    "clinic": 570
+   },
+   "extracted_medical_ids_not_in_register": 2525,
+   "not_in_register_by_category": {
+    "pharmacy": 2391,
+    "other_medical": 89,
+    "clinic": 9,
+    "dentist": 7,
+    "laboratory": 22,
+    "family_polyclinic_hint": 1,
+    "hospital": 6
+   },
+   "note": "Register is cleaned (duplicates/sanitary/veterinary removed, specialists separated) and from an older extract; absence here is not proof of a genuinely new facility."
+  }
+ }
+}

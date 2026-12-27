@@ -34,6 +34,37 @@ for code in meta['districts']:
         assert all((v is None) == (s != 0) for v, s in zip(values, states))
 assert total == 9471
 
+# Phase 5.4 walking access: modelled minutes to mapped facilities, gates enforced.
+# Suppressed/unavailable values are null, never zero; a computed 0% share stays 0.
+_wmeta = client.get('/assets/passport/walking/meta.json').json
+assert _wmeta['mahallas'] == 9471 and len(_wmeta['districts']) == 205
+assert [s['key'] for s in _wmeta['services']] == ['school', 'kindergarten', 'clinic', 'park']
+assert _wmeta['method']['speed_kmh'] == 5 and 'OpenStreetMap' in _wmeta['attribution']
+_wtotal = 0
+_wpub = {svc: [0, 0] for svc in ('school', 'kindergarten', 'clinic', 'park')}
+for _code in _wmeta['districts']:
+    _rows = json.loads(Path('web/passport/walking/d', _code.replace('+', '_') + '.json').read_text())['mahallas']
+    _wtotal += len(_rows)
+    for _row in _rows.values():
+        assert len(_row) == 5 and _row[0] in (0, 1)
+        for _j, _svc in enumerate(('school', 'kindergarten', 'clinic', 'park'), start=1):
+            _origin, _share, _routed, _ost, _sst, _fac = _row[_j]
+            assert _ost in (0, 1, 4) and _sst in (0, 1, 2, 3, 4)
+            assert (_origin is None) == (_ost != 0) and (_share is None) == (_sst != 0)
+            if _origin is not None:
+                assert 0 <= _origin
+                _wpub[_svc][0] += 1
+            if _share is not None:
+                assert 0 <= _share <= 100 and _routed >= 80
+                _wpub[_svc][1] += 1
+            # kindergarten/clinic publish only where the district register gate passes
+            if _svc in ('kindergarten', 'clinic') and _wmeta['districts'][_code][_svc]['register_gate'] != 'pass':
+                assert _origin is None and _share is None and _ost == 1 and _sst == 1
+assert _wtotal == 9471
+for _svc, (_o, _s) in _wpub.items():
+    assert _o == _wmeta['published'][_svc]['origin'] and _s == _wmeta['published'][_svc]['share']
+    assert _o > 0 and _s > 0, _svc
+
 # Downloads on real data. The site's downloads carry only what the site shows (site_scope.py), with headers in
 # the page language; ?scope=research keeps the full research export for the district-level project.
 import site_scope

@@ -6,6 +6,7 @@ The Docker build turns committed research exports into the files the website ser
 |---|---|---|
 | `prepare_boundaries.py` | `web/stage8.zip`, SOATO boundaries at a pinned revision | `web/boundaries/<district>.json`, `extents.json` |
 | `prepare_passports.py` | `research/stage12/` (Stage 12.2 database export), `research/stage12_4/` (territorial quantiles, structural peers), `web/stage8.zip` | `web/passport/meta.json`, `web/passport/d/<district>.json`, `web/passport/warning.json`, `research_index.json`, `stage8_context.csv` |
+| `prepare_walking.py` | `research/walking_access/` (Phase 5.4 modelled walking minutes/shares, computed offline quarterly by `research/walking_access.py` from a Geofabrik OSM extract — never in the Docker build) | `web/passport/walking/meta.json`, `web/passport/walking/d/<district>.json` (suppressed/unavailable as null, never zero) |
 | `prepare_atlas.py` | outputs of the two steps above | `web/atlas/shapes.json` (mahalla polygons simplified at ~30 m, quantised to 1e-4°), `web/atlas/values.json` (every map layer as arrays aligned with the shapes) |
 | `smoke.py` | the built image | fails the build if any check fails |
 
