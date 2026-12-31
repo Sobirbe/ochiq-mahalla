@@ -1,12 +1,11 @@
 # Project progress (31 Dec 2026)
 
-**GitHub Pages trial (branch `github-pages`, not merged; Fly.io stays the live site).** `static_site/build.sh` runs the
-Dockerfile's build steps, then `static_site/export.py` writes the three pages and all passports to `_site/`;
-`.github/workflows/pages.yml` publishes it to the `gh-pages` branch. Server parts replaced: weather/PM2.5 call Open-Meteo
-from the browser, error reports open an e-mail, the passport PDF is laid out by `static_site/print.js` (two maps,
-same wording as `pdf_passport.py`) and saved with the browser's print. No visitor statistics. Preview is `noindex`.
-Open before switching: enable Pages, rebuild after data-bot updates, choose domain (then set `SITE_URL`, `PREVIEW=0`),
-save Fly messages and statistics, redirect old links.
+**The site runs on GitHub Pages** (https://sobirbe.github.io/ochiq-mahalla/). `pages.yml` runs
+`static_site/build.sh` (Dockerfile build steps, then `static_site/export.py`) on every push to main and every six hours
+when main has moved, and publishes to `gh-pages`. Weather/PM2.5 call Open-Meteo from the browser, error reports open an
+e-mail, the passport PDF is `static_site/print.js`. No visitor statistics. `fly-deploy.yml` is manual only.
+Open, owner: save stored messages/statistics from Fly `/admin`, then delete the Fly app; optional custom domain
+(set `SITE_URL` in pages.yml and `SITE` in web/insight.js).
 
 **Assessment fixes (merged in PR #158, live).** Health and kindergarten points outside
 Uzbekistan are excluded (`border.py`); walking results a facility abroad could have produced are hidden until

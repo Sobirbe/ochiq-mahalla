@@ -1,31 +1,52 @@
-name: Build static site (GitHub Pages)
-# Trial alongside Fly.io: builds the site as plain files and publishes them to the gh-pages branch.
+name: Build and publish the site (GitHub Pages)
+# The live site. Every commit on main is built (data preparation and smoke.py included) into plain files and published
+# to the gh-pages branch. Data workflows push to main with GitHub's own token, which does not start other workflows,
+# so a check every six hours builds whenever main has moved past what is published.
 on:
   push:
-    branches: [github-pages]
+    branches: [main]
+  schedule:
+    - cron: '11 1-23/6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Anything new since the last publish?
+        id: new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/commits/gh-pages" --jq .commit.message 2>/dev/null || true)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$last" = "Static site from $GITHUB_SHA" ]; then
+            echo "Nothing new."; echo "build=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=yes" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.new.outputs.build == 'yes'
       - uses: actions/setup-python@v5
+        if: steps.new.outputs.build == 'yes'
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v4
+        if: steps.new.outputs.build == 'yes'
         with:
           node-version: '22'
       - name: Fonts for the PDF checks
+        if: steps.new.outputs.build == 'yes'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
       - name: Build
+        if: steps.new.outputs.build == 'yes'
         run: sh static_site/build.sh
       - name: Publish to gh-pages (one commit, replaced each time)
+        if: steps.new.outputs.build == 'yes'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

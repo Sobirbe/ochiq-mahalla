@@ -1,7 +1,7 @@
 """Turn the built Flask site into plain files for GitHub Pages (run after the data steps; see build.sh).
 
 SITE_URL   public address, e.g. https://sobirbe.github.io/ochiq-mahalla (a custom domain later)
-PREVIEW=1  ask search engines not to index this copy while the main site is elsewhere
+PREVIEW=1  ask search engines not to index this copy (for a trial build)
 """
 import json
 import os
@@ -18,7 +18,7 @@ from app import app, passport_ids  # noqa: E402
 
 SITE_URL = os.environ.get('SITE_URL', 'https://sobirbe.github.io/ochiq-mahalla').rstrip('/')
 BASE = urlsplit(SITE_URL).path.rstrip('/')
-PREVIEW = os.environ.get('PREVIEW', '1') == '1'
+PREVIEW = os.environ.get('PREVIEW', '0') == '1'
 OUT = Path('_site')
 # A root-relative address of this site, at the start of a string or url(): it needs the folder name in front.
 LINK = re.compile(r'''(["'`(])/(?=assets/|mahalla(?![\w-])|haqida(?![\w-])|\?lang)''')
