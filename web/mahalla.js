@@ -486,7 +486,7 @@ function navigator(){
 // The passport answers a resident's questions first: one bar per question, with an icon and the short answer
 // visible before it is opened. Facilities come from one small district file (web/atlas/near/<code>.json, built
 // by prepare_nearby.py): the points around the district and, per mahalla, those inside and the nearest outside.
-let NEAR=null,nearBusy=false,FAC={},facOn={s:true,h:true,k:false},bigCanvas=null;
+let NEAR=null,nearBusy=false,FAC={},facOn={s:false,h:false,k:false},bigCanvas=null;
 const NEARM=()=>NEAR&&NEAR.m&&NEAR.m[ID];
 function loadNear(){if(nearBusy)return;nearBusy=true;
  get('/assets/atlas/near/'+encodeURIComponent(CODE.replaceAll('+','_'))+'.json').then(d=>{NEAR=d;['schools','services','kids','demo'].forEach(refill);addFacilityLayers()})
