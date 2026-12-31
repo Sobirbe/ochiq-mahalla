@@ -1,6 +1,13 @@
 # Project progress (31 Dec 2026)
 
-**Assessment fixes (branch `fix/assessment-priorities`, awaiting owner's merge).** Health and kindergarten points outside
+**GitHub Pages trial (branch `github-pages`, not merged; Fly.io stays the live site).** `static_site/build.sh` runs the
+Dockerfile's build steps, then `static_site/export.py` writes the three pages and all passports to `_site/`;
+`.github/workflows/pages.yml` publishes it to the `gh-pages` branch. Server parts replaced: weather/PM2.5 call Open-Meteo
+from the browser, error reports open an e-mail, PDF is the browser's print. No visitor statistics. Preview is `noindex`.
+Open before switching: enable Pages, rebuild after data-bot updates, choose domain (then set `SITE_URL`, `PREVIEW=0`),
+save Fly messages and statistics, redirect old links.
+
+**Assessment fixes (merged in PR #158, live).** Health and kindergarten points outside
 Uzbekistan are excluded (`border.py`); walking results a facility abroad could have produced are hidden until
 `research/walking_access.py` is re-run with the same filter; park card and "x of y within 15 minutes" headline removed;
 mahalla population shown as an estimate to the nearest 100; daily catch-up deploy for bot commits; query strings no longer
