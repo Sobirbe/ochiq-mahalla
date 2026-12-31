@@ -80,7 +80,7 @@ const CSS=`
  body>*:not(#omSheet){display:none!important}
  #omSheet{position:static;overflow:visible;background:#fff;padding:0}
  #omSheet .om-sheet-bar{display:none!important}
- #omSheet .om-sheet{margin:0;padding:8pt 0 0}
+ #omSheet .om-sheet{margin:0;padding:8pt 0 0;zoom:1!important}
  #omSheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }`;
 
@@ -94,6 +94,8 @@ async function open(code,mid,lang){
  const print=button(tr(['Chop etish / PDF saqlash','Печать / сохранить PDF','Print / save PDF']),()=>window.print());print.disabled=true;
  const sheet=h('div','om-sheet',h('p',null,tr(['PDF tayyorlanmoqda…','Готовим PDF…','Preparing the PDF…'])));
  const root=h('div',null,h('div','om-sheet-bar',print,button(tr(['Yopish','Закрыть','Close']),close)),sheet);root.id='omSheet';
+ // On a phone the A4 preview is scaled to the screen; printing uses the full page.
+ if(innerWidth<820)sheet.style.zoom=(innerWidth-12)/794;
  document.head.append(style);document.body.append(root);document.body.style.overflow='hidden';
  try{
   const [P,meta,district,kids,names,near,budget,shapes]=await Promise.all([json('/assets/printdata.json'),json('/assets/passport/meta.json'),
