@@ -744,7 +744,7 @@ function render(){
  document.title=r.name+' · '+dname+' · Ochiq Mahalla';
  const app=document.getElementById('app');
  const shareBtn=h('button',{type:'button',class:'om-btn om-btn-primary',onclick:e=>share(e.currentTarget)},t('Ulashish','Поделиться','Share'));
- const dl=(fmt,label)=>window.OM_STATIC?h('button',{type:'button',class:'om-btn om-print-btn',onclick:()=>print()},'PDF'):h('a',{class:'om-btn',href:'/download/'+fmt+'?'+new URLSearchParams({district:CODE,mahalla:ID,lang})},label);
+ const dl=(fmt,label)=>window.OM_STATIC?h('button',{type:'button',class:'om-btn om-print-btn',onclick:()=>OMSheet.open(CODE,ID,lang)},'PDF'):h('a',{class:'om-btn',href:'/download/'+fmt+'?'+new URLSearchParams({district:CODE,mahalla:ID,lang})},label);
  const facts=[r.repaired?t('chegara tuzatilgan','граница исправлена','boundary repaired'):null,CODE.includes('+')?t('birlashtirilgan tumanlar guruhi','объединённая группа районов','combined district group'):null].filter(Boolean);
  app.replaceChildren(
   h('section',{class:'om-hero om-hero-center'},h('div',null,

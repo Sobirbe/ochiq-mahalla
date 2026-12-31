@@ -257,11 +257,3 @@ h1,h2,.om-brand span,.om-kpi strong,.om-value{font-family:'Source Serif 4',Georg
 .om-w15-share{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 @media(max-width:560px){.om-w15-grid{grid-template-columns:1fr}.om-w15-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
  .om-w15-card small{grid-column:1/-1}.om-w15-min{font-size:22px;white-space:nowrap}.om-w15-share .om-btn{flex:1 1 auto;justify-content:center}}
-
-/* Printing / saving as PDF (the static version has no server-made PDF). */
-@media print{
- .om-top,.om-nav,.om-foot .om-btn,.om-btn,.om-w15-share,.om-report-btn,.om-linkbtn,.om-bigmap-wrap,.om-map-note{display:none!important}
- .om-page{max-width:none;padding:0}
- .om-w15-card,.om-fact{break-inside:avoid}
- *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}

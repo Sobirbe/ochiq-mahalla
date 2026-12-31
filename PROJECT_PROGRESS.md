@@ -3,7 +3,8 @@
 **GitHub Pages trial (branch `github-pages`, not merged; Fly.io stays the live site).** `static_site/build.sh` runs the
 Dockerfile's build steps, then `static_site/export.py` writes the three pages and all passports to `_site/`;
 `.github/workflows/pages.yml` publishes it to the `gh-pages` branch. Server parts replaced: weather/PM2.5 call Open-Meteo
-from the browser, error reports open an e-mail, PDF is the browser's print. No visitor statistics. Preview is `noindex`.
+from the browser, error reports open an e-mail, the passport PDF is laid out by `static_site/print.js` (two maps,
+same wording as `pdf_passport.py`) and saved with the browser's print. No visitor statistics. Preview is `noindex`.
 Open before switching: enable Pages, rebuild after data-bot updates, choose domain (then set `SITE_URL`, `PREVIEW=0`),
 save Fly messages and statistics, redirect old links.
 

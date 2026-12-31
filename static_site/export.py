@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 sys.path.insert(0, '.')
 os.environ.update(SMOKE='1', AIR_KEEPER='0')
+import pdf_passport  # noqa: E402
 from app import app, passport_ids  # noqa: E402
 
 SITE_URL = os.environ.get('SITE_URL', 'https://sobirbe.github.io/ochiq-mahalla').rstrip('/')
@@ -29,7 +30,7 @@ def rebase(text):
 
 
 def page(html):
-    head = f'<script>window.OM_BASE={json.dumps(BASE)}</script><script src="/assets/static.js"></script>'
+    head = f'<script>window.OM_BASE={json.dumps(BASE)}</script><script src="/assets/static.js"></script><script src="/assets/print.js"></script>'
     if PREVIEW:
         head += '<meta name="robots" content="noindex">'
     return rebase(html.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + head, 1))
@@ -44,7 +45,12 @@ def write(name, text):
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree('web', OUT / 'assets', ignore=shutil.ignore_patterns('*.gz', '*.html'))
-    shutil.copy('static_site/static.js', OUT / 'assets/static.js')
+    for name in ('static.js', 'print.js'):
+        shutil.copy('static_site/' + name, OUT / 'assets' / name)
+    # Wording of the printed passport comes from the server's PDF builder, so there is one source for it.
+    regions = pdf_passport.REGION_CODE
+    names = {code: [' '.join(x.split()) for x in n] for code, n in pdf_passport._official_names().items()}
+    write('assets/printdata.json', json.dumps({'T': pdf_passport.T, 'cats': pdf_passport.BCAT, 'regions': regions, 'names': names}, ensure_ascii=False))
     for path in (OUT / 'assets').rglob('*'):
         if path.suffix in ('.js', '.css') and path.parent.name not in ('leaflet', 'vendor'):
             path.write_text(rebase(path.read_text(encoding='utf-8')), encoding='utf-8')
