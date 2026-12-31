@@ -2,14 +2,9 @@ name: Deploy to Fly.io
 # Every commit on main is built from the Dockerfile (data preparation and smoke.py included) and deployed to
 # https://ochiq-mahalla.fly.dev. Needs the repository secret FLY_API_TOKEN:
 #   fly tokens create deploy -a ochiq-mahalla   → GitHub → Settings → Secrets and variables → Actions → New secret
+# The site now lives on GitHub Pages (pages.yml). This is kept only as a manual way back.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-  # Data workflows push to main with GitHub's own token, which does not start other workflows. Once a day,
-  # deploy if main has moved past the last successful deploy. (01:13 UTC = 06:13 Tashkent.)
-  schedule:
-    - cron: '13 1 * * *'
 permissions:
   contents: read
   actions: read

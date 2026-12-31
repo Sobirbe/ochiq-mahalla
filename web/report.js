@@ -43,12 +43,16 @@ function open(ctx){
   const kindLabel=kinds.find(k=>k[0]===sel.value)[1];
   const body={topic:'error',name:name.value.trim(),email:mail.value.trim(),website:hp.value,lang:L(),page:(location.pathname+location.search).slice(0,200),
    message:`[${[ctx.place,ctx.id?'ID '+ctx.id:null,ctx.indicator].filter(Boolean).join(' · ')}]\n${kindLabel}\n\n${what.value.trim()}`};
+  // Static version: no server to receive the message, so it opens as an e-mail for the visitor to send.
+  if(window.OM_STATIC){location.href='mailto:s.shukurov@imrs.uz?subject='+encodeURIComponent('Ochiq Mahalla: '+kindLabel)+'&body='+encodeURIComponent((body.message+'\n\n'+body.page).slice(0,1500));
+   send.disabled=false;status.textContent=tr('Pochta dasturingizda xat ochiladi — uni yuboring. Ochilmasa, s.shukurov@imrs.uz manziliga yozing.','Откроется письмо в почтовой программе — отправьте его. Если не открылось, напишите на s.shukurov@imrs.uz.','An e-mail should open in your mail app: press send. If it does not, write to s.shukurov@imrs.uz.');return}
   try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();
    if(j.ok){form.replaceChildren(el('h2',null,tr('Rahmat!','Спасибо!','Thank you!')),el('p',null,tr('Xabaringiz qabul qilindi. Ma’lumotlar tekshirib, tuzatiladi.','Сообщение получено. Мы проверим и исправим данные.','Your report was received. We will check and correct the data.')),
      el('div',{class:'om-report-actions'},el('button',{type:'button',class:'om-btn om-btn-primary',onclick:close},tr('Yopish','Закрыть','Close'))));form.querySelector('button').focus();return}
    status.textContent=j.error==='rate'?tr('Juda ko‘p xabar yuborildi. Birozdan keyin qayta urinib ko‘ring.','Слишком много сообщений. Повторите позже.','Too many messages. Please try again later.'):tr('Yuborib bo‘lmadi: e-pochta manzilini tekshiring.','Не удалось отправить: проверьте e-mail.','Could not send: check the e-mail address.')}
   catch{status.textContent=tr('Yuborib bo‘lmadi. s.shukurov@imrs.uz manziliga yozing.','Не удалось отправить. Напишите на s.shukurov@imrs.uz.','Could not send. Please write to s.shukurov@imrs.uz.')}
   send.disabled=false});
+ if(window.OM_STATIC)form.querySelector('.om-report-who').remove(); // the visitor's own e-mail carries name and address
  dlg=el('dialog',{class:'om-report','aria-labelledby':'omReportTitle'},form);
  dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
  document.body.append(dlg);dlg.showModal();what.focus();

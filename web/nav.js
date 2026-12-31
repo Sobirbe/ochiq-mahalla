@@ -73,7 +73,8 @@ function healthTabs(page,q,t,mid){
 // Pages that moved to the district project: links to them are taken out of what remains.
 const RETIRED=/^\/(xarita|maktablar|bog‘chalar|bogchalar|tibbiyot|ogohlantirish|taqqoslash|imkoniyatlar|qollanma|loyiham|joy|muhit|ochiq-byudjet|investitsiya|saralash|hamkorlik|hudud|tuman|metodologiya|sifat|yangiliklar|yuklash|malumotlar|citizen|mahalla\/?$)(\/|$|\?|#)/;
 function prune(root){for(const a of root.querySelectorAll?root.querySelectorAll('a[href]'):[]){let u;try{u=new URL(a.getAttribute('href'),location.origin)}catch{continue}
- if(u.origin!==location.origin||!RETIRED.test(u.pathname))continue;
+ const b=window.OM_BASE||'',path=b&&u.pathname.startsWith(b+'/')?u.pathname.slice(b.length):u.pathname;
+ if(u.origin!==location.origin||!RETIRED.test(path))continue;
  const txt=a.textContent.trim();if(/[→↗]$/.test(txt)||!txt||a.classList.contains('om-btn')){const p=a.parentElement;a.remove();if(p&&!p.textContent.replace(/[\s·|,]/g,'')&&!p.querySelector('img,svg,input,select,button'))p.remove()}
  else a.replaceWith(document.createTextNode(a.textContent))}}
 let pruning=false;

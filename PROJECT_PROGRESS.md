@@ -1,6 +1,13 @@
 # Project progress (31 Dec 2026)
 
-**Assessment fixes (branch `fix/assessment-priorities`, awaiting owner's merge).** Health and kindergarten points outside
+**The site runs on GitHub Pages** (https://sobirbe.github.io/ochiq-mahalla/). `pages.yml` runs
+`static_site/build.sh` (Dockerfile build steps, then `static_site/export.py`) on every push to main and every six hours
+when main has moved, and publishes to `gh-pages`. Weather/PM2.5 call Open-Meteo from the browser, error reports open an
+e-mail, the passport PDF is `static_site/print.js`. No visitor statistics. `fly-deploy.yml` is manual only.
+Open, owner: save stored messages/statistics from Fly `/admin`, then delete the Fly app; optional custom domain
+(set `SITE_URL` in pages.yml and `SITE` in web/insight.js).
+
+**Assessment fixes (merged in PR #158, live).** Health and kindergarten points outside
 Uzbekistan are excluded (`border.py`); walking results a facility abroad could have produced are hidden until
 `research/walking_access.py` is re-run with the same filter; park card and "x of y within 15 minutes" headline removed;
 mahalla population shown as an estimate to the nearest 100; daily catch-up deploy for bot commits; query strings no longer
