@@ -1,4 +1,10 @@
-# Project progress (27 Dec 2026)
+# Project progress (31 Dec 2026)
+
+**Assessment fixes (branch `fix/assessment-priorities`, awaiting owner's merge).** Health and kindergarten points outside
+Uzbekistan are excluded (`border.py`); walking results a facility abroad could have produced are hidden until
+`research/walking_access.py` is re-run with the same filter; park card and "x of y within 15 minutes" headline removed;
+mahalla population shown as an estimate to the nearest 100; daily catch-up deploy for bot commits; query strings no longer
+logged. Open: check school, clinic and population figures for 2–3 districts against official lists; change `ADMIN_TOKEN`.
 
 **Phase 5.4 walking access integrated locally (not shipped; approval queue busy).**
 The passport "15-minute mahalla" block now consumes the pipeline schema

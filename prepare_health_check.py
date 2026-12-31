@@ -9,6 +9,7 @@ marks the evidence the page may cite as a reason to check a record:
 Nothing here is invented: an empty address or date stays empty and the page shows "unknown".
 Run after prepare_atlas.py (needs web/atlas/shapes.json and web/atlas/names.json).
 """
+import border
 import csv
 import json
 import math
@@ -89,7 +90,7 @@ def norm(s):
     return re.sub(r'[^\w№]+', ' ', s).strip()
 
 
-pts = json.loads((W / 'health-points.json').read_text())
+pts = [p for p in json.loads((W / 'health-points.json').read_text()) if border.inside(p[0], p[1])]
 addr = {}
 fp = W / 'family-points.json'
 if fp.exists():

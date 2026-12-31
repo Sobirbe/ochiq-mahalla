@@ -29,7 +29,7 @@ LANGS = ('uz', 'ru', 'en')  # 'uzc' (Uzbek Cyrillic) is served through set_scrip
 
 T = {
     'kicker': ('Mahalla pasporti', 'Паспорт махалли', 'Mahalla passport'),
-    'pop': ('Aholi, 1-yanvar 2026', 'Население на 1.01.2026', 'Population, 1 Jan 2026'),
+    'pop': ('Taxminiy aholi, 2026', 'Оценка населения, 2026', 'Estimated population, 2026'),
     'change': ('O‘zgarish 2020–25', 'Изменение 2020–25', 'Change 2020–25'),
     'veg': ('O‘simlik qoplami', 'Растительность', 'Vegetation cover'),
     'hot': ('Issiq kunlar, 2025', 'Жаркие дни, 2025', 'Hot days, 2025'),
@@ -524,7 +524,7 @@ def build(meta, district_data, code, mid, lang, url):
     c.line(M, H - 114, W - M, H - 114)
 
     # Key figures.
-    kpis = [(T['pop'][li], fmt(None if p26 is None else round(p26 / 10) * 10, 'people', li), T['popnote'][li]),
+    kpis = [(T['pop'][li], '—' if p26 is None else '≈ ' + fmt(round(p26, -2 if p26 >= 1000 else -1), 'people', li), T['popnote'][li]),
             (T['area'][li], (number(area, 2, li) + ' km²') if area else '—', 'pdlpad/SOATO'),
             (T['dens'][li], ('—' if not (p26 and area) else number(p26 / area, 2 if p26 / area < 1 else 1 if p26 / area < 10 else 0, li) + ' / km²'), 'SIAT'),
             (T['kids'][li], fmt(kid[0] if kid else None, 'people', li), 'SIAT'),
@@ -580,7 +580,7 @@ def build(meta, district_data, code, mid, lang, url):
     # Health care.
     y = section(y, T['health'][li])
     hc = row[13] if len(row) > 13 else None
-    if hc:
+    if hc and not (hc[4] == 0 and hc[0] is None):
         mapped, off = hc[6], hc[7]
         ok = hc[4] == 2 and off and mapped / off >= .8
         y = para(y, T['health_ok'][li].format(a=share(hc[0], li), b=share(hc[1], li)) if ok else T['health_na'][li].format(m=mapped, o=off if off is not None else '—'),

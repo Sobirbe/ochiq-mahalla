@@ -6,8 +6,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Data workflows push to main with GitHub's own token, which does not start other workflows. Once a day,
+  # deploy if main has moved past the last successful deploy. (01:13 UTC = 06:13 Tashkent.)
+  schedule:
+    - cron: '13 1 * * *'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: fly-deploy
   cancel-in-progress: false   # never interrupt a deploy half-way; the next one starts after it
@@ -16,8 +21,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
+      - name: Anything new since the last deploy?
+        id: new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/fly-deploy.yml/runs?branch=main&status=success&per_page=20" \
+                 --jq '.workflow_runs[].head_sha' | head -n 1)
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$last" = "$GITHUB_SHA" ]; then
+            echo "Nothing new since the last deploy."; echo "deploy=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=yes" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.new.outputs.deploy == 'yes'
       - name: Check for the deploy token
+        if: steps.new.outputs.deploy == 'yes'
         id: token
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
@@ -27,7 +46,9 @@ jobs:
             exit 1
           fi
       - uses: superfly/flyctl-actions/setup-flyctl@master
+        if: steps.new.outputs.deploy == 'yes'
       - name: Build and deploy
+        if: steps.new.outputs.deploy == 'yes'
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
         run: flyctl deploy --remote-only --app ochiq-mahalla --wait-timeout 600

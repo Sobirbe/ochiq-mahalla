@@ -306,6 +306,7 @@ history_wp = json.loads(gzip.decompress(__import__('base64').b64decode(Path('web
 # totals), so it only shapes how shares drift; ratios are clipped to [0.25, 4] and held after 2030.
 # Mahallas therefore always add up to the official (or projected) district total.
 import population as POP
+import border
 POPS = POP.build()
 POP_YEARS = list(range(2015, 2036))
 WP_2026 = 2026 - 2015
@@ -337,6 +338,11 @@ with open('research/health_accessibility/mahalla_health_access.csv', encoding='u
 with open('research/health_accessibility/district_completeness.csv', encoding='utf-8') as f:
     hmap = {r['district_code']: r for r in csv.DictReader(f)}
 assert len(hacc) == 9471 and len(hmap) == 205
+# The 2 km / 5 km study also routed to points past the border: show nothing where one is within 5 km.
+ABROAD = [(q[0], q[1]) for q in json.loads(Path('web/health-points.json').read_text())
+          if q[2] in ('family', 'clinic', 'doctors') and not border.inside(q[0], q[1])]
+with open('research/walking_access/mahalla_walking.csv', encoding='utf-8') as f:
+    centres = {int(r['mahalla_id']): (r['origin_lat'], r['origin_lon']) for r in csv.DictReader(f)}
 for mid, p in profiles.items():
     r, c = hacc[mid], hmap[p['dist']]
     val = lambda k, d=1: None if r[k] == '' else round(float(r[k]), d)
@@ -345,6 +351,9 @@ for mid, p in profiles.items():
                    None if c['primary_care_mapped_pct'] == '' else float(c['primary_care_mapped_pct']),
                    int(c['osm_primary_care_points']), None if c['official_outpatient_facilities'] == '' else int(float(c['official_outpatient_facilities'])),
                    AS.counted(mid, OV, 'health'), c['official_year'] or None]  # [8] % of population counted, [9] official count year
+    if centres[mid][0] and border.within_km(*centres[mid], ABROAD, 5):
+        p['health'][0:3] = [None, None, None]
+        p['health'][4] = 0
 cond_i = ki['population_2026_conditional']
 members = defaultdict(list)
 for mid, p in profiles.items():

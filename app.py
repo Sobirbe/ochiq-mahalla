@@ -815,7 +815,7 @@ def mahalla_page(identifier):
     name = row[0].replace('ʻ', '‘')
     pop_i = [i['key'] for i in meta['indicators']].index('population_2026_conditional')
     pop = row[1][pop_i] if row[1][pop_i] is not None else None
-    pop_s = f'{round(pop):,}'.replace(',', '\u00a0') if pop else None
+    pop_s = f'{int(round(pop, -2 if pop >= 1000 else -1)):,}'.replace(',', '\u00a0') if pop else None
     area = f'{row[5]:.2f}'.replace('.', ',') if isinstance(row[5], (int, float)) else None
     lang = page_lang()
     cname, cdist, creg = uz_cyr(name), uz_cyr(district), uz_cyr(region)

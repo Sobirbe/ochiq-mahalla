@@ -23,6 +23,8 @@ from shapely.geometry import Point, shape, mapping
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
+import border
+
 WEB = Path('web')
 OUT = WEB / 'atlas' / 'near'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -57,7 +59,7 @@ def load_points():
         health.append((r[k['lat']], r[k['lon']], 'h', {'g': r[k['group']], 'name': r[k['name']] or '', 'sub': r[k['sub']] or '',
                                                       'addr': r[k['addr']] or ''}))
     raw = json.loads(gzip.decompress(base64.b64decode((WEB / 'preschools.b64').read_text().strip())))
-    kg = [(p[0], p[1], 'k', {'name': p[3] or p[5] or ''}) for p in raw]
+    kg = [(p[0], p[1], 'k', {'name': p[3] or p[5] or ''}) for p in raw if border.inside(p[0], p[1])]
     return schools, health, kg, hc.get('release', '')
 
 
