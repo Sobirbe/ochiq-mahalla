@@ -65,6 +65,8 @@ function money(v){return v>=1e12?num(v/1e12,2)+' '+t('trln so‘m','трлн с�
 const PSTAT={FINISHED:['Tugallangan','Завершён','Completed','ok'],BUILDING_PROCESS:['Amalga oshirilmoqda','Выполняется','Under way','run'],DESIGNING_PROCESS:['Loyihalanmoqda','Проектируется','Being designed','run'],NOT_STARTED:['Boshlanmagan','Не начат','Not started','no']};
 // Population of a mahalla of this district in 2026 (official district total allocated), for amounts per resident.
 const pop26=id=>{const r=D&&D.mahallas&&D.mahallas[id],s=r&&r[11];return s?s[11]:null};
+// Mahalla population is a modelled split of the district total: show it to the nearest 100 (10 below 1,000).
+const estimate=v=>v>=1000?Math.round(v/100)*100:Math.round(v/10)*10;
 const perHead=(v,id)=>{const p=pop26(id);return p?v/p:null};
 const sum=(a,f)=>a.reduce((x,y)=>x+(f(y)||0),0);
 // Ranks rest on estimated denominators, so they are shown as a third of the district, never as an exact place.
@@ -347,10 +349,10 @@ function overview(){
   h('div',{class:'om-bigmap-wrap'},mapChips(),h('div',{id:'omBigMap',class:'om-bigmap',role:'img','aria-label':t('Mahalla va tumandagi qo‘shni mahallalar xaritasi','Карта махалли и соседних махаллей района','Map of the mahalla and neighbouring mahallas in the district')}),
    h('p',{id:'omMapNote',class:'om-map-note',role:'status','aria-live':'polite'}),h('p',{class:'om-bigmap-hint om-pieces',id:'omPieces',hidden:true})),
   h('div',{class:'om-facts-col'},
-   fact(t('Aholi soni, 2026-yil 1-yanvar','Численность населения на 1 января 2026 г.','Population, 1 January 2026'),p26==null?'—':num(Math.round(p26/10)*10,0),t('kishi · Statistika agentligining tuman bo‘yicha so‘nggi rasmiy aholi sonidan mahallaga taqsimlangan baho','человек · оценка: последняя официальная численность района (Агентство статистики), распределённая на махаллю','people · estimate: the Statistics Agency’s latest official district population, allocated to the mahalla'),true),
+   fact(t('Taxminiy aholi soni, 2026-yil 1-yanvar','Оценка численности населения на 1 января 2026 г.','Estimated population, 1 January 2026'),p26==null?'—':'≈ '+num(estimate(p26),0),t('kishi · Statistika agentligining tuman bo‘yicha so‘nggi rasmiy aholi sonidan mahallaga taqsimlangan baho','человек · оценка: последняя официальная численность района (Агентство статистики), распределённая на махаллю','people · estimate: the Statistics Agency’s latest official district population, allocated to the mahalla'),true),
    h('div',{class:'om-facts-row'},
     fact(t('Maydoni','Площадь','Area'),r.area==null?'—':num(r.area,2)+' km²'),
-    fact(t('Aholi zichligi','Плотность населения','Population density'),dens==null?'—':num(dens,dens<1?2:dens<10?1:0),t('kishi / km²','чел. / км²','people / km²')+(rk.dens?' · '+rankNote(rk.dens):''))),
+    fact(t('Aholi zichligi','Плотность населения','Population density'),dens==null?'—':'≈ '+(dens<10?num(dens,1):num(estimate(dens),0)),t('kishi / km²','чел. / км²','people / km²')+(rk.dens?' · '+rankNote(rk.dens):''))),
    h('div',{class:'om-facts-row om-now'},
     window.OMWeather?OMWeather({h,t,num,fact,point:()=>geometry&&centre(geometry.geometry)}):null,
     airFact(fact))));
@@ -535,8 +537,9 @@ function refillWalk15(){const el=document.getElementById('omWalk15');if(!el)retu
  const inner=walk15Inner();el.hidden=!inner;el.replaceChildren(...(inner||[]))}
 const W15_SVC=[['school','school',SCHOOL_C,['Maktab','Школа','School']],
  ['kindergarten','kids',KG_C,['Xaritadagi bog‘cha','Детский сад на карте','Mapped kindergarten']],
- ['clinic','health','#1E7A5A',['Xaritadagi klinika','Клиника на карте','Mapped clinic']],
- ['park','park','#558B2F',['Park yoki maydoncha','Парк или площадка','Park or playground']]];
+ ['clinic','health','#1E7A5A',['Xaritadagi klinika','Клиника на карте','Mapped clinic']]];
+// Parks (row[4]) are not shown: most are missing from the map, so "0% within 15 minutes" read as a fact. No
+// "x of y services" headline either, until map coverage has been checked against official lists.
 const W15_THR=15;
 const w15num=v=>new Intl.NumberFormat(lang==='uz'||lang==='uzc'||lang==='kaa'?'ru-RU':loc(),
  {minimumFractionDigits:1,maximumFractionDigits:1}).format(v);
@@ -548,9 +551,6 @@ function walk15Services(){const r=W15&&W15.rows&&W15.rows[ID];if(!r)return null;
   if(s&&s[3]===0&&s[0]!=null)out.push({key:k,ic,c,lab,minutes:s[0],
    share:s[4]===0&&s[1]!=null?s[1]:null})});
  return out.length?{originKind:r[0],services:out}:null}
-function walk15CountText(svcs){const within=svcs.filter(s=>s.minutes<=W15_THR).length;
- return svcs.length===4?t(`4 tadan ${within} tasi 15 daqiqa ichida`,`${within} из 4 — в пределах 15 минут`,`${within} of 4 within 15 minutes`)
-  :t(`Ko‘rsatilgan ${svcs.length} xizmatdan ${within} tasi 15 daqiqa ichida`,`${within} из ${svcs.length} показанных услуг — в пределах 15 минут`,`${within} of ${svcs.length} shown services within 15 minutes`)}
 // District register completeness for kindergarten/clinic, from meta: shown whether the
 // service is published (how much of the register the map holds) or suppressed (why absent).
 function walk15Completeness(){const d=W15&&W15.meta&&W15.meta.districts&&W15.meta.districts[CODE];
@@ -569,7 +569,7 @@ function walk15Completeness(){const d=W15&&W15.meta&&W15.meta.districts&&W15.met
  const s=parts.join('; ');return s.charAt(0).toUpperCase()+s.slice(1)+'.'}
 function walk15ShareText(m){const name=R().name;
  const lines=m.services.map(s=>pick(s.lab)+' '+w15min(s.minutes)).join(' · ');
- const text=`${name}: ${t('15 daqiqalik mahallami?','Махалля 15 минут?','A 15-minute mahalla?')} ${lines} — ${walk15CountText(m.services)}. `
+ const text=`${name}: ${t('15 daqiqalik mahallami?','Махалля 15 минут?','A 15-minute mahalla?')} ${lines}. `
   +t('Model bahosi: piyoda 5 km/soat, faqat xaritadagi klinika va bog‘chalar.','Модельная оценка: пешком 5 км/ч, только клиники и детские сады на карте.','Modelled: walking at 5 km/h, mapped clinics and kindergartens only.');
  // Share text is not DOM, so uzscript's page conversion does not reach it: convert explicitly.
  return window.UZS&&(lang==='uz'||lang==='uzc')?UZS.convert(text,lang):text}
@@ -581,7 +581,6 @@ function walk15Inner(){const m=walk15Services();if(!m)return null;
   catch{prompt(t('Havola','Ссылка','Link'),url)}}},t('Havolani nusxalash','Копировать ссылку','Copy link'));
  const completeness=walk15Completeness();
  return [head,
-  h('p',{class:'om-w15-count'},walk15CountText(m.services)),
   h('div',{class:'om-w15-grid'},m.services.map(s=>{const inside=s.minutes<=W15_THR;
    return h('div',{class:'om-w15-card '+(inside?'is-in':'is-out'),
      'aria-label':pick(s.lab)+': '+w15min(s.minutes)+', '+(inside?t('15 daqiqa ichida','в пределах 15 минут','within 15 minutes'):t('15 daqiqadan uzoq','дальше 15 минут','over 15 minutes'))},

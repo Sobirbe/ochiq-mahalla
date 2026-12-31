@@ -14,6 +14,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY web/*.json web/*.b64 web/*.zip web/*.png web/
 COPY web/care web/care
 COPY web/directory web/directory
+COPY border.py ./
+COPY research/border research/border
 COPY research/site_grid.py research/site_grid.py
 COPY research/site_grid research/site_grid
 RUN python research/site_grid.py --unpack
@@ -36,11 +38,12 @@ COPY research/education_accessibility research/education_accessibility
 COPY research/health_accessibility research/health_accessibility
 COPY research/air_quality/mahalla_pm25.csv research/air_quality/report.json research/air_quality/
 COPY research/siat/trade research/siat/trade
+COPY research/walking_access research/walking_access
 COPY population.py access_status.py prepare_passports.py ./
 RUN python prepare_passports.py
 # Phase 5.4 walking access: committed research CSVs only; the OSM graph computation
 # (research/walking_access.py) runs offline quarterly, never in this build.
-COPY research/walking_access research/walking_access
+COPY research/facilities research/facilities
 COPY prepare_walking.py .
 RUN python prepare_walking.py
 # National map explorer: simplified mahalla shapes and every layer as aligned arrays.
@@ -91,4 +94,4 @@ COPY app.py stats.py site_scope.py pdf_passport.py pdf_district.py pdf_region.py
 RUN find web -type f \( -name '*.json' -o -name '*.js' -o -name '*.css' -o -name '*.b64' -o -name '*.html' -o -name '*.svg' \) -size +2k -exec gzip -9 -k -n {} +
 COPY smoke.py .
 RUN python smoke.py
-CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT:-8080} --workers ${WEB_CONCURRENCY:-2} --threads 4 --timeout 60 --access-logfile - app:app"]
+CMD ["sh","-c","exec gunicorn --bind 0.0.0.0:${PORT:-8080} --workers ${WEB_CONCURRENCY:-2} --threads 4 --timeout 60 --access-logfile - --access-logformat '%(h)s %(t)s \"%(m)s %(U)s\" %(s)s %(b)s %(M)sms' app:app"]

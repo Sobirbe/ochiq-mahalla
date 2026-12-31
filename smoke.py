@@ -1,5 +1,6 @@
 import hashlib
 """Release checks executed in the same image that serves the application."""
+import border
 import csv
 import gzip
 import io
@@ -108,6 +109,10 @@ if packed.headers.get('Content-Encoding') == 'gzip':
     assert gzip.decompress(packed.data) == plain.data
 assert client.get('/assets/../app.py').status_code == 404
 assert client.get('/healthz').json == {'status': 'ok', 'mahallas': 9471}
+# Facilities outside Uzbekistan never appear as nearby ones (Saryagash is across the border from Gultepa).
+assert not border.inside(41.45915, 69.20637) and border.inside(41.446461, 69.218458)
+_near = json.loads(Path('web/atlas/near/1727265.json').read_text())
+assert all(border.inside(p[0], p[1]) for p in _near['pts'] if p[2] in ('h', 'k'))
 # Stand-alone passport pages, Stage 12.4 comparisons and QR codes.
 page = client.get('/mahalla/52')
 assert page.status_code == 200 and b'data-mahalla="52"' in page.data and 'Urgut'.encode() in page.data
@@ -338,7 +343,7 @@ print('project page ok')
 for _p, _pg in (('/hamkorlik', 'pilot'), ('/tibbiyot?tab=check', 'healthcheck')):
     assert client.get(_p).status_code == 200 and f'data-page="{_pg}"'.encode() in client.get(_p).data, _p
 _hc = json.loads(Path('web/atlas/health_check.json').read_text())
-assert len(_hc['rows']) == len(json.loads(Path('web/health-points.json').read_text())) and len(_hc['coverage']) == 205
+assert len(_hc['rows']) == sum(border.inside(p[0], p[1]) for p in json.loads(Path('web/health-points.json').read_text())) and len(_hc['coverage']) == 205
 assert sum(1 for r in _hc['rows'] if r[8]) > 3000
 print('pilot pages ok')
 _air = json.loads(Path('web/atlas/l/air_pm25.json').read_text()); _core = json.loads(Path('web/atlas/core.json').read_text())
