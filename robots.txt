@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://sobirbe.github.io/ochiq-mahalla/sitemap.xml

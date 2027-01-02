@@ -1,0 +1,2194 @@
+{
+ "areas": {
+  "1735401": {
+   "name": "Nukus shahri",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 3200,
+   "step": 100,
+   "staff": 6800,
+   "staffStep": 100,
+   "population": 346300
+  },
+  "1735204": {
+   "name": "Amudaryo tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1500,
+   "staffStep": 100,
+   "population": 216800
+  },
+  "1735207": {
+   "name": "Beruniy tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1700,
+   "staffStep": 100,
+   "population": 215200
+  },
+  "1735209": {
+   "name": "Bo‘zatov tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 40,
+   "step": 10,
+   "staff": 200,
+   "staffStep": 100,
+   "population": 21300
+  },
+  "1735211": {
+   "name": "Qorao‘zak tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 500,
+   "staffStep": 100,
+   "population": 52500
+  },
+  "1735212": {
+   "name": "Kegeyli tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 500,
+   "staffStep": 100,
+   "population": 75000
+  },
+  "1735215": {
+   "name": "Qo‘ng‘irot tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1500,
+   "staffStep": 100,
+   "population": 156400
+  },
+  "1735218": {
+   "name": "Qanliko‘l tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 600,
+   "staffStep": 100,
+   "population": 50800
+  },
+  "1735222": {
+   "name": "Mo‘ynoq tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 300,
+   "staffStep": 100,
+   "population": 35300
+  },
+  "1735225": {
+   "name": "Nukus tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 500,
+   "staffStep": 100,
+   "population": 76000
+  },
+  "1735228": {
+   "name": "Taxiatosh tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 500,
+   "staffStep": 100,
+   "population": 79400
+  },
+  "1735230": {
+   "name": "Taxtako‘pir tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 400,
+   "staffStep": 100,
+   "population": 51600
+  },
+  "1735233": {
+   "name": "To‘rtko‘l tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 224100
+  },
+  "1735236": {
+   "name": "Xo‘jayli tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1200,
+   "staffStep": 100,
+   "population": 155700
+  },
+  "1735240": {
+   "name": "Chimboy tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 800,
+   "staffStep": 100,
+   "population": 117400
+  },
+  "1735243": {
+   "name": "Shumanay tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 500,
+   "staffStep": 100,
+   "population": 50800
+  },
+  "1735250": {
+   "name": "Ellikkala tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1200,
+   "staffStep": 100,
+   "population": 172100
+  },
+  "1703401": {
+   "name": "Andijon shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 4200,
+   "step": 100,
+   "staff": 9700,
+   "staffStep": 100,
+   "population": 419300
+  },
+  "1703408": {
+   "name": "Xonobod shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 100,
+   "step": 100,
+   "staff": 500,
+   "staffStep": 100,
+   "population": 48500
+  },
+  "1703202": {
+   "name": "Oltinko‘l tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1100,
+   "staffStep": 100,
+   "population": 207500
+  },
+  "1703203": {
+   "name": "Andijon tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1500,
+   "staffStep": 100,
+   "population": 353300
+  },
+  "1703206": {
+   "name": "Baliqchi tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1700,
+   "staffStep": 100,
+   "population": 217900
+  },
+  "1703209": {
+   "name": "Bo‘ston tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 100,
+   "step": 100,
+   "staff": 500,
+   "staffStep": 100,
+   "population": 78200
+  },
+  "1703210": {
+   "name": "Buloqboshi tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1000,
+   "staffStep": 100,
+   "population": 154100
+  },
+  "1703211": {
+   "name": "Jalaquduq tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1200,
+   "staffStep": 100,
+   "population": 202800
+  },
+  "1703214": {
+   "name": "Izboskan tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1700,
+   "staffStep": 100,
+   "population": 262400
+  },
+  "1703217": {
+   "name": "Ulug‘nor tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 100,
+   "step": 100,
+   "staff": 600,
+   "staffStep": 100,
+   "population": 64500
+  },
+  "1703220": {
+   "name": "Qo‘rg‘ontepa tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 400,
+   "step": 100,
+   "staff": 1400,
+   "staffStep": 100,
+   "population": 233600
+  },
+  "1703224": {
+   "name": "Asaka tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 500,
+   "step": 100,
+   "staff": 2300,
+   "staffStep": 100,
+   "population": 353700
+  },
+  "1703227": {
+   "name": "Marxamat tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 900,
+   "staffStep": 100,
+   "population": 191100
+  },
+  "1703230": {
+   "name": "Shaxrixon tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 400,
+   "step": 100,
+   "staff": 1400,
+   "staffStep": 100,
+   "population": 331300
+  },
+  "1703232": {
+   "name": "Paxtaobod tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 214200
+  },
+  "1703236": {
+   "name": "Xo‘jaobod tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1200,
+   "staffStep": 100,
+   "population": 134900
+  },
+  "1706401": {
+   "name": "Buxoro shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 3500,
+   "step": 100,
+   "staff": 8200,
+   "staffStep": 100,
+   "population": 287900
+  },
+  "1706403": {
+   "name": "Kogon shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 700,
+   "staffStep": 100,
+   "population": 55500
+  },
+  "1706204": {
+   "name": "Olot tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1200,
+   "staffStep": 100,
+   "population": 106600
+  },
+  "1706207": {
+   "name": "Buxoro tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 900,
+   "staffStep": 100,
+   "population": 200000
+  },
+  "1706212": {
+   "name": "Vobkent tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1500,
+   "staffStep": 100,
+   "population": 149700
+  },
+  "1706215": {
+   "name": "G‘ijduvon tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 500,
+   "step": 100,
+   "staff": 2400,
+   "staffStep": 100,
+   "population": 322800
+  },
+  "1706219": {
+   "name": "Kogon tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 600,
+   "staffStep": 100,
+   "population": 103300
+  },
+  "1706230": {
+   "name": "Qorako‘l tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1700,
+   "staffStep": 100,
+   "population": 172300
+  },
+  "1706232": {
+   "name": "Qorovulbozor tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 100,
+   "step": 100,
+   "staff": 400,
+   "staffStep": 100,
+   "population": 25300
+  },
+  "1706240": {
+   "name": "Peshku tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 800,
+   "staffStep": 100,
+   "population": 130200
+  },
+  "1706242": {
+   "name": "Romitan tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1400,
+   "staffStep": 100,
+   "population": 150400
+  },
+  "1706246": {
+   "name": "Jondor tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 400,
+   "step": 100,
+   "staff": 1600,
+   "staffStep": 100,
+   "population": 187600
+  },
+  "1706258": {
+   "name": "Shofirkon tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1200,
+   "staffStep": 100,
+   "population": 181400
+  },
+  "1708401": {
+   "name": "Jizzax shahri",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708201": {
+   "name": "Arnasoy tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708204": {
+   "name": "Baxmal tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708209": {
+   "name": "G‘allaorol tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708212": {
+   "name": "Sharof Rashidov tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708215": {
+   "name": "Do‘stlik tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708218": {
+   "name": "Zomin tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708220": {
+   "name": "Zarbdor tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708223": {
+   "name": "Mirzacho‘l tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708225": {
+   "name": "Zafarobod tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708228": {
+   "name": "Paxtakor tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708235": {
+   "name": "Forish tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1708237": {
+   "name": "Yangiobod tumani",
+   "date": "2025-01-01",
+   "year": 2024
+  },
+  "1710401": {
+   "name": "Qarshi  shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 2504,
+   "step": 1,
+   "staff": 10443,
+   "staffStep": 1,
+   "population": 267300
+  },
+  "1710405": {
+   "name": "Shahrisabz shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 385,
+   "step": 1,
+   "staff": 1517,
+   "staffStep": 1,
+   "population": 135000
+  },
+  "1710240": {
+   "name": "Ko‘kdala tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 377,
+   "step": 1,
+   "staff": 1726,
+   "staffStep": 1,
+   "population": 190800
+  },
+  "1710207": {
+   "name": "G‘uzor tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 340,
+   "step": 1,
+   "staff": 2522,
+   "staffStep": 1,
+   "population": 229700
+  },
+  "1710212": {
+   "name": "Dehqonobod tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 136,
+   "step": 1,
+   "staff": 668,
+   "staffStep": 1,
+   "population": 156700
+  },
+  "1710220": {
+   "name": "Qamashi tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 279,
+   "step": 1,
+   "staff": 2291,
+   "staffStep": 1,
+   "population": 286700
+  },
+  "1710224": {
+   "name": "Qarshi tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 333,
+   "step": 1,
+   "staff": 2241,
+   "staffStep": 1,
+   "population": 329800
+  },
+  "1710229": {
+   "name": "Koson tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 347,
+   "step": 1,
+   "staff": 1962,
+   "staffStep": 1,
+   "population": 312500
+  },
+  "1710232": {
+   "name": "Kitob tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 556,
+   "step": 1,
+   "staff": 2949,
+   "staffStep": 1,
+   "population": 277200
+  },
+  "1710233": {
+   "name": "Mirishkor tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 208,
+   "step": 1,
+   "staff": 1890,
+   "staffStep": 1,
+   "population": 126400
+  },
+  "1710234": {
+   "name": "Muborak tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 131,
+   "step": 1,
+   "staff": 891,
+   "staffStep": 1,
+   "population": 94500
+  },
+  "1710235": {
+   "name": "Nishon tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 150,
+   "step": 1,
+   "staff": 1384,
+   "staffStep": 1,
+   "population": 168600
+  },
+  "1710237": {
+   "name": "Kasbi tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 308,
+   "step": 1,
+   "staff": 1492,
+   "staffStep": 1,
+   "population": 209400
+  },
+  "1710242": {
+   "name": "Chiroqchi tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 357,
+   "step": 1,
+   "staff": 2321,
+   "staffStep": 1,
+   "population": 283900
+  },
+  "1710245": {
+   "name": "Shahrisabz tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 217,
+   "step": 1,
+   "staff": 1890,
+   "staffStep": 1,
+   "population": 252600
+  },
+  "1710250": {
+   "name": "Yakkabog‘ tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1712401": {
+   "name": "Navoiy shahri",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 1529,
+   "step": 1,
+   "staff": 5743,
+   "staffStep": 1,
+   "population": 194900
+  },
+  "1712408": {
+   "name": "Zarafshon shahri",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 335,
+   "step": 1,
+   "staff": 1239,
+   "staffStep": 1,
+   "population": 111700
+  },
+  "1712412": {
+   "name": "G‘ozg‘on shahri",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 7,
+   "step": 1,
+   "staff": 52,
+   "staffStep": 1,
+   "population": 9000
+  },
+  "1712211": {
+   "name": "Konimex tumani",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 89,
+   "step": 1,
+   "staff": 504,
+   "staffStep": 1,
+   "population": 50100
+  },
+  "1712216": {
+   "name": "Qiziltepa tumani",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 271,
+   "step": 1,
+   "staff": 1939,
+   "staffStep": 1,
+   "population": 151100
+  },
+  "1712230": {
+   "name": "Navbahor tumani",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 165,
+   "step": 1,
+   "staff": 1154,
+   "staffStep": 1,
+   "population": 114300
+  },
+  "1712234": {
+   "name": "Karmana tumani",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 293,
+   "step": 1,
+   "staff": 1358,
+   "staffStep": 1,
+   "population": 153700
+  },
+  "1712238": {
+   "name": "Nurota tumani",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 125,
+   "step": 1,
+   "staff": 762,
+   "staffStep": 1,
+   "population": 88000
+  },
+  "1712244": {
+   "name": "Tomdi tumani",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 18,
+   "step": 1,
+   "staff": 210,
+   "staffStep": 1,
+   "population": 23700
+  },
+  "1712248": {
+   "name": "Uchquduq tumani",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 150,
+   "step": 1,
+   "staff": 705,
+   "staffStep": 1,
+   "population": 55300
+  },
+  "1712251": {
+   "name": "Xatirchi tumani",
+   "date": "2023 year-end",
+   "year": 2023,
+   "doctors": 254,
+   "step": 1,
+   "staff": 1954,
+   "staffStep": 1,
+   "population": 195900
+  },
+  "1714401": {
+   "name": "Namangan shahri",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1714204": {
+   "name": "Mingbuloq tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 268,
+   "step": 1,
+   "staff": 1175,
+   "staffStep": 1,
+   "population": 136400
+  },
+  "1714207": {
+   "name": "Kosonsoy tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 430,
+   "step": 1,
+   "staff": 1615,
+   "staffStep": 1,
+   "population": 228100
+  },
+  "1714212": {
+   "name": "Namangan tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 250,
+   "step": 1,
+   "staff": 1159,
+   "staffStep": 1,
+   "population": 229700
+  },
+  "1714216": {
+   "name": "Norin tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 194,
+   "step": 1,
+   "staff": 783,
+   "staffStep": 1,
+   "population": 172800
+  },
+  "1714219": {
+   "name": "Pop tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 413,
+   "step": 1,
+   "staff": 2376,
+   "staffStep": 1,
+   "population": 234400
+  },
+  "1714224": {
+   "name": "To‘raqo‘rg‘on tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 323,
+   "step": 1,
+   "staff": 1824,
+   "staffStep": 1,
+   "population": 251300
+  },
+  "1714229": {
+   "name": "Uychi tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 335,
+   "step": 1,
+   "staff": 1665,
+   "staffStep": 1,
+   "population": 234200
+  },
+  "1714234": {
+   "name": "Uchqo‘rg‘on tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 283,
+   "step": 1,
+   "staff": 1352,
+   "staffStep": 1,
+   "population": 187900
+  },
+  "1714236": {
+   "name": "Chortoq tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 260,
+   "step": 1,
+   "staff": 1069,
+   "staffStep": 1,
+   "population": 209600
+  },
+  "1714237": {
+   "name": "Chust tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 413,
+   "step": 1,
+   "staff": 2243,
+   "staffStep": 1,
+   "population": 283800
+  },
+  "1714242": {
+   "name": "Yangiqo‘rg‘on tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 241,
+   "step": 1,
+   "staff": 840,
+   "staffStep": 1,
+   "population": 235000
+  },
+  "1718401": {
+   "name": "Samarqand shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 6700,
+   "step": 100,
+   "staff": 12000,
+   "staffStep": 100,
+   "population": 553200
+  },
+  "1718406": {
+   "name": "Kattaqo'rg'on shahar",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1000,
+   "staffStep": 100,
+   "population": 95500
+  },
+  "1718203": {
+   "name": "Oqdaryo tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 900,
+   "staffStep": 100,
+   "population": 181500
+  },
+  "1718206": {
+   "name": "Bulung‘ur tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 700,
+   "staffStep": 100,
+   "population": 209500
+  },
+  "1718209": {
+   "name": "Jomboy tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1100,
+   "staffStep": 100,
+   "population": 198400
+  },
+  "1718212": {
+   "name": "Ishtixon tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 269500
+  },
+  "1718215": {
+   "name": "Kattaqo‘rg‘on tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 312400
+  },
+  "1718216": {
+   "name": "Qo‘shrabot tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 100,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 134200
+  },
+  "1718218": {
+   "name": "Narpay tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 225600
+  },
+  "1718224": {
+   "name": "Payariq tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 400,
+   "step": 100,
+   "staff": 2300,
+   "staffStep": 100,
+   "population": 283400
+  },
+  "1718227": {
+   "name": "Pastdarg‘om tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 400,
+   "step": 100,
+   "staff": 1500,
+   "staffStep": 100,
+   "population": 396100
+  },
+  "1718230": {
+   "name": "Paxtachi tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1100,
+   "staffStep": 100,
+   "population": 160700
+  },
+  "1718233": {
+   "name": "Samarqand tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 600,
+   "step": 100,
+   "staff": 2200,
+   "staffStep": 100,
+   "population": 348300
+  },
+  "1718235": {
+   "name": "Nurobod tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1100,
+   "staffStep": 100,
+   "population": 161500
+  },
+  "1718236": {
+   "name": "Urgut tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 600,
+   "step": 100,
+   "staff": 2800,
+   "staffStep": 100,
+   "population": 562600
+  },
+  "1718238": {
+   "name": "Tayloq tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1000,
+   "staffStep": 100,
+   "population": 225700
+  },
+  "1722401": {
+   "name": "Termiz shahri",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1722201": {
+   "name": "Oltinsoy tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1100,
+   "staffStep": 100,
+   "population": 188800
+  },
+  "1722202": {
+   "name": "Angor tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 900,
+   "staffStep": 100,
+   "population": 146400
+  },
+  "1722203": {
+   "name": "Bandixon tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 100,
+   "step": 100,
+   "staff": 500,
+   "staffStep": 100,
+   "population": 83300
+  },
+  "1722204": {
+   "name": "Boysun tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 900,
+   "staffStep": 100,
+   "population": 125700
+  },
+  "1722207": {
+   "name": "Muzrabot tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1000,
+   "staffStep": 100,
+   "population": 150900
+  },
+  "1722210": {
+   "name": "Denov tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 500,
+   "step": 100,
+   "staff": 2200,
+   "staffStep": 100,
+   "population": 428000
+  },
+  "1722212": {
+   "name": "Jarqo‘rg‘on tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1600,
+   "staffStep": 100,
+   "population": 248800
+  },
+  "1722214": {
+   "name": "Qumqo‘rg‘on tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 251900
+  },
+  "1722215": {
+   "name": "Qiziriq tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 100,
+   "step": 100,
+   "staff": 800,
+   "staffStep": 100,
+   "population": 119200
+  },
+  "1722217": {
+   "name": "Sariosiyo tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1400,
+   "staffStep": 100,
+   "population": 229000
+  },
+  "1722220": {
+   "name": "Termiz tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 700,
+   "staffStep": 100,
+   "population": 132600
+  },
+  "1722221": {
+   "name": "Uzun tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1100,
+   "staffStep": 100,
+   "population": 191000
+  },
+  "1722223": {
+   "name": "Sherobod tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 200,
+   "step": 100,
+   "staff": 900,
+   "staffStep": 100,
+   "population": 206000
+  },
+  "1722226": {
+   "name": "Sho‘rchi tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 235100
+  },
+  "1724401": {
+   "name": "Guliston shahri",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724410": {
+   "name": "Shirin shahri",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724413": {
+   "name": "Yangiyer shahri",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724206": {
+   "name": "Oqoltin tumani",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724212": {
+   "name": "Boyovut tumani",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724216": {
+   "name": "Sayxunobod tumani",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724220": {
+   "name": "Guliston tumani",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724226": {
+   "name": "Sardoba tumani",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724228": {
+   "name": "Mirzaobod tumani",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724231": {
+   "name": "Sirdaryo tumani",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1724235": {
+   "name": "Xovos tumani",
+   "date": "2024-01-01",
+   "year": 2023
+  },
+  "1727401": {
+   "name": "Nurafshon shahri",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 900,
+   "staffStep": 100,
+   "population": 48600
+  },
+  "1727404": {
+   "name": "Olmaliq shahri",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 400,
+   "step": 100,
+   "staff": 1700,
+   "staffStep": 100,
+   "population": 161100
+  },
+  "1727407": {
+   "name": "Angren shahri",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 2000,
+   "staffStep": 100,
+   "population": 181800
+  },
+  "1727413": {
+   "name": "Bekobod shahri",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1500,
+   "staffStep": 100,
+   "population": 112900
+  },
+  "1727419": {
+   "name": "Chirchiq shahri",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 400,
+   "step": 100,
+   "staff": 1100,
+   "staffStep": 100,
+   "population": 186500
+  },
+  "1727415": {
+   "name": "Ohangaron shahri",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 500,
+   "staffStep": 100,
+   "population": 44600
+  },
+  "1727424": {
+   "name": "Yangiyo‘lshahri",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 900,
+   "staffStep": 100,
+   "population": 76700
+  },
+  "1727206": {
+   "name": "Oqqo‘rg‘on tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 900,
+   "staffStep": 100,
+   "population": 115200
+  },
+  "1727212": {
+   "name": "Ohangaron tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 700,
+   "staffStep": 100,
+   "population": 111200
+  },
+  "1727220": {
+   "name": "Bekobod tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1500,
+   "staffStep": 100,
+   "population": 165300
+  },
+  "1727224": {
+   "name": "Bo‘stonliq tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1200,
+   "staffStep": 100,
+   "population": 187000
+  },
+  "1727228": {
+   "name": "Bo‘ka tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 137200
+  },
+  "1727233": {
+   "name": "Quyichirchiq tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 1000,
+   "staffStep": 100,
+   "population": 128000
+  },
+  "1727237": {
+   "name": "Zangiota tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 1600,
+   "step": 100,
+   "staff": 6400,
+   "staffStep": 100,
+   "population": 240100
+  },
+  "1727239": {
+   "name": "Yuqorichirchiq tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1000,
+   "staffStep": 100,
+   "population": 163800
+  },
+  "1727248": {
+   "name": "Qibray tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 600,
+   "step": 100,
+   "staff": 1800,
+   "staffStep": 100,
+   "population": 206200
+  },
+  "1727249": {
+   "name": "Parkent tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 1400,
+   "staffStep": 100,
+   "population": 184000
+  },
+  "1727250": {
+   "name": "Piskent tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1200,
+   "staffStep": 100,
+   "population": 105600
+  },
+  "1727253": {
+   "name": "O‘rtachirchiq tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 600,
+   "staffStep": 100,
+   "population": 163100
+  },
+  "1727256": {
+   "name": "Chinoz tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1500,
+   "staffStep": 100,
+   "population": 155300
+  },
+  "1727259": {
+   "name": "Yangiyo‘l tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 200,
+   "step": 100,
+   "staff": 1100,
+   "staffStep": 100,
+   "population": 232200
+  },
+  "1727265": {
+   "name": "Toshkent tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 400,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 506600
+  },
+  "1730401": {
+   "name": "Farg‘ona shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 3259,
+   "step": 1,
+   "staff": 10124,
+   "staffStep": 1,
+   "population": 343700
+  },
+  "1730405": {
+   "name": "Qo‘qon shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 1064,
+   "step": 1,
+   "staff": 4810,
+   "staffStep": 1,
+   "population": 315300
+  },
+  "1730408": {
+   "name": "Quvasoy shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 184,
+   "step": 1,
+   "staff": 877,
+   "staffStep": 1,
+   "population": 106300
+  },
+  "1730412": {
+   "name": "Marg‘ilon shahri",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 499,
+   "step": 1,
+   "staff": 2291,
+   "staffStep": 1,
+   "population": 242600
+  },
+  "1730203": {
+   "name": "Oltiariq tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 354,
+   "step": 1,
+   "staff": 1769,
+   "staffStep": 1,
+   "population": 236300
+  },
+  "1730206": {
+   "name": "Qo‘shtepa tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 277,
+   "step": 1,
+   "staff": 1144,
+   "staffStep": 1,
+   "population": 214700
+  },
+  "1730209": {
+   "name": "Bog‘dod tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 395,
+   "step": 1,
+   "staff": 1285,
+   "staffStep": 1,
+   "population": 234600
+  },
+  "1730212": {
+   "name": "Buvayda tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 347,
+   "step": 1,
+   "staff": 987,
+   "staffStep": 1,
+   "population": 248100
+  },
+  "1730215": {
+   "name": "Beshariq tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 373,
+   "step": 1,
+   "staff": 2104,
+   "staffStep": 1,
+   "population": 240900
+  },
+  "1730218": {
+   "name": "Quva tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 334,
+   "step": 1,
+   "staff": 1145,
+   "staffStep": 1,
+   "population": 269500
+  },
+  "1730221": {
+   "name": "Uchko‘prik tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 377,
+   "step": 1,
+   "staff": 1005,
+   "staffStep": 1,
+   "population": 253200
+  },
+  "1730224": {
+   "name": "Rishton tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 375,
+   "step": 1,
+   "staff": 2230,
+   "staffStep": 1,
+   "population": 220900
+  },
+  "1730226": {
+   "name": "So‘x tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 131,
+   "step": 1,
+   "staff": 624,
+   "staffStep": 1,
+   "population": 83700
+  },
+  "1730227": {
+   "name": "Toshloq tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 292,
+   "step": 1,
+   "staff": 1926,
+   "staffStep": 1,
+   "population": 211000
+  },
+  "1730230": {
+   "name": "O‘zbekiston tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 363,
+   "step": 1,
+   "staff": 1672,
+   "staffStep": 1,
+   "population": 246600
+  },
+  "1730233": {
+   "name": "Farg‘ona tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 475,
+   "step": 1,
+   "staff": 2287,
+   "staffStep": 1,
+   "population": 251100
+  },
+  "1730236": {
+   "name": "Dang‘ara tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 313,
+   "step": 1,
+   "staff": 1573,
+   "staffStep": 1,
+   "population": 190200
+  },
+  "1730238": {
+   "name": "Furqat tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 255,
+   "step": 1,
+   "staff": 1113,
+   "staffStep": 1,
+   "population": 131400
+  },
+  "1730242": {
+   "name": "Yozyovon tumani",
+   "date": "2024 year-end",
+   "year": 2024,
+   "doctors": 189,
+   "step": 1,
+   "staff": 995,
+   "staffStep": 1,
+   "population": 117900
+  },
+  "1733401": {
+   "name": "Urganch shahri",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733406": {
+   "name": "Xiva shahri",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733204": {
+   "name": "Bog‘ot tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733208": {
+   "name": "Gurlan tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733212": {
+   "name": "Qo‘shko‘pir tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733217": {
+   "name": "Urganch tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733220": {
+   "name": "Xazorasp tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733221": {
+   "name": "Tuproqqal’a tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733223": {
+   "name": "Xonqa tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733226": {
+   "name": "Xiva tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733230": {
+   "name": "Shovot tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733233": {
+   "name": "Yangiariq tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1733236": {
+   "name": "Yangibozor tumani",
+   "date": "2024 year-end",
+   "year": 2024
+  },
+  "1726262": {
+   "name": "Uchtepa tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 1400,
+   "step": 100,
+   "staff": 2900,
+   "staffStep": 100,
+   "population": 270900
+  },
+  "1726264": {
+   "name": "Bektemir tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 100,
+   "step": 100,
+   "staff": 300,
+   "staffStep": 100,
+   "population": 75900
+  },
+  "1726266": {
+   "name": "Yunusobod tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 4000,
+   "step": 100,
+   "staff": 6300,
+   "staffStep": 100,
+   "population": 345200
+  },
+  "1726269": {
+   "name": "Mirzo Ulug‘bek tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 3100,
+   "step": 100,
+   "staff": 4500,
+   "staffStep": 100,
+   "population": 309300
+  },
+  "1726273": {
+   "name": "Mirobod tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 1100,
+   "step": 100,
+   "staff": 2200,
+   "staffStep": 100,
+   "population": 174100
+  },
+  "1726277": {
+   "name": "Shayxontoxur tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 2000,
+   "step": 100,
+   "staff": 3500,
+   "staffStep": 100,
+   "population": 404800
+  },
+  "1726280": {
+   "name": "Olmazor tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 4100,
+   "step": 100,
+   "staff": 6200,
+   "staffStep": 100,
+   "population": 452600
+  },
+  "1726283": {
+   "name": "Sirg‘ali tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 500,
+   "step": 100,
+   "staff": 1200,
+   "staffStep": 100,
+   "population": 223000
+  },
+  "1726287": {
+   "name": "Yakkasaroy tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 800,
+   "step": 100,
+   "staff": 1300,
+   "staffStep": 100,
+   "population": 146100
+  },
+  "1726290": {
+   "name": "Yashnobod tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 2900,
+   "step": 100,
+   "staff": 3600,
+   "staffStep": 100,
+   "population": 298100
+  },
+  "1726292": {
+   "name": "Yangihayot tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 300,
+   "step": 100,
+   "staff": 800,
+   "staffStep": 100,
+   "population": 153100
+  },
+  "1726294": {
+   "name": "Chilonzor tumani",
+   "date": "2024-01-01",
+   "year": 2023,
+   "doctors": 2700,
+   "step": 100,
+   "staff": 5000,
+   "staffStep": 100,
+   "population": 265200
+  }
+ },
+ "rates": {
+  "1700": {
+   "2010": 27.4,
+   "2011": 27.7,
+   "2012": 27.1,
+   "2013": 26.8,
+   "2014": 26.4,
+   "2015": 26.4,
+   "2016": 26.2,
+   "2017": 26.1,
+   "2018": 27.0,
+   "2019": 27.1,
+   "2020": 27.0,
+   "2021": 27.1,
+   "2022": 27.9,
+   "2023": 28.7,
+   "2024": 28.6,
+   "2025": 29.7
+  },
+  "1735": {
+   "2010": 23.2,
+   "2011": 23.1,
+   "2012": 22.7,
+   "2013": 22.7,
+   "2014": 22.8,
+   "2015": 23.3,
+   "2016": 23.2,
+   "2017": 23.1,
+   "2018": 24.7,
+   "2019": 24.8,
+   "2020": 25.9,
+   "2021": 25.9,
+   "2022": 27.4,
+   "2023": 29.7,
+   "2024": 27.2,
+   "2025": 28.5
+  },
+  "1703": {
+   "2010": 24.6,
+   "2011": 25.0,
+   "2012": 24.5,
+   "2013": 23.3,
+   "2014": 23.4,
+   "2015": 23.3,
+   "2016": 22.8,
+   "2017": 22.7,
+   "2018": 23.9,
+   "2019": 24.4,
+   "2020": 24.4,
+   "2021": 26.5,
+   "2022": 24.9,
+   "2023": 25.1,
+   "2024": 23.4,
+   "2025": 28.0
+  },
+  "1706": {
+   "2010": 31.0,
+   "2011": 29.7,
+   "2012": 29.5,
+   "2013": 29.2,
+   "2014": 28.9,
+   "2015": 29.0,
+   "2016": 28.7,
+   "2017": 28.9,
+   "2018": 30.6,
+   "2019": 30.9,
+   "2020": 31.0,
+   "2021": 31.6,
+   "2022": 32.5,
+   "2023": 32.4,
+   "2024": 32.3,
+   "2025": 35.0
+  },
+  "1708": {
+   "2010": 17.4,
+   "2011": 16.9,
+   "2012": 17.0,
+   "2013": 16.2,
+   "2014": 15.6,
+   "2015": 15.7,
+   "2016": 15.8,
+   "2017": 16.1,
+   "2018": 16.9,
+   "2019": 16.4,
+   "2020": 16.1,
+   "2021": 18.1,
+   "2022": 20.6,
+   "2023": 18.6,
+   "2024": 18.1,
+   "2025": 20.6
+  },
+  "1710": {
+   "2010": 19.9,
+   "2011": 19.6,
+   "2012": 19.1,
+   "2013": 18.5,
+   "2014": 17.8,
+   "2015": 17.6,
+   "2016": 17.4,
+   "2017": 17.3,
+   "2018": 17.7,
+   "2019": 18.6,
+   "2020": 17.9,
+   "2021": 17.6,
+   "2022": 18.9,
+   "2023": 19.3,
+   "2024": 18.4,
+   "2025": 20.8
+  },
+  "1712": {
+   "2010": 28.7,
+   "2011": 28.6,
+   "2012": 28.6,
+   "2013": 27.7,
+   "2014": 27.6,
+   "2015": 28.1,
+   "2016": 28.3,
+   "2017": 28.5,
+   "2018": 28.9,
+   "2019": 29.1,
+   "2020": 29.6,
+   "2021": 29.4,
+   "2022": 30.1,
+   "2023": 30.1,
+   "2024": 30.5,
+   "2025": 32.2
+  },
+  "1714": {
+   "2010": 20.8,
+   "2011": 20.7,
+   "2012": 20.4,
+   "2013": 20.0,
+   "2014": 19.3,
+   "2015": 19.1,
+   "2016": 19.2,
+   "2017": 19.1,
+   "2018": 19.2,
+   "2019": 18.8,
+   "2020": 18.2,
+   "2021": 18.2,
+   "2022": 20.1,
+   "2023": 20.2,
+   "2024": 19.8,
+   "2025": 22.7
+  },
+  "1718": {
+   "2010": 24.6,
+   "2011": 24.5,
+   "2012": 24.2,
+   "2013": 23.4,
+   "2014": 23.7,
+   "2015": 23.9,
+   "2016": 23.0,
+   "2017": 23.7,
+   "2018": 23.4,
+   "2019": 24.9,
+   "2020": 25.2,
+   "2021": 26.0,
+   "2022": 27.6,
+   "2023": 28.5,
+   "2024": 26.7,
+   "2025": 24.7
+  },
+  "1722": {
+   "2010": 17.5,
+   "2011": 17.1,
+   "2012": 16.6,
+   "2013": 16.2,
+   "2014": 15.9,
+   "2015": 15.6,
+   "2016": 15.7,
+   "2017": 15.6,
+   "2018": 16.4,
+   "2019": 15.7,
+   "2020": 15.0,
+   "2021": 15.5,
+   "2022": 17.9,
+   "2023": 17.5,
+   "2024": 16.2,
+   "2025": 18.4
+  },
+  "1724": {
+   "2010": 21.1,
+   "2011": 21.8,
+   "2012": 21.0,
+   "2013": 20.7,
+   "2014": 20.2,
+   "2015": 20.5,
+   "2016": 20.5,
+   "2017": 20.3,
+   "2018": 20.3,
+   "2019": 20.3,
+   "2020": 20.6,
+   "2021": 22.1,
+   "2022": 22.2,
+   "2023": 22.7,
+   "2024": 21.9,
+   "2025": 24.1
+  },
+  "1727": {
+   "2010": 21.9,
+   "2011": 21.3,
+   "2012": 21.2,
+   "2013": 20.1,
+   "2014": 19.5,
+   "2015": 19.2,
+   "2016": 19.4,
+   "2017": 20.1,
+   "2018": 20.4,
+   "2019": 20.0,
+   "2020": 22.4,
+   "2021": 26.7,
+   "2022": 21.9,
+   "2023": 22.2,
+   "2024": 23.8,
+   "2025": 22.8
+  },
+  "1730": {
+   "2010": 21.2,
+   "2011": 21.2,
+   "2012": 20.7,
+   "2013": 20.6,
+   "2014": 20.4,
+   "2015": 20.5,
+   "2016": 20.8,
+   "2017": 21.3,
+   "2018": 22.0,
+   "2019": 21.5,
+   "2020": 21.7,
+   "2021": 22.3,
+   "2022": 22.5,
+   "2023": 22.6,
+   "2024": 23.8,
+   "2025": 26.0
+  },
+  "1733": {
+   "2010": 26.6,
+   "2011": 28.0,
+   "2012": 27.5,
+   "2013": 26.6,
+   "2014": 26.4,
+   "2015": 26.5,
+   "2016": 26.1,
+   "2017": 26.4,
+   "2018": 27.4,
+   "2019": 27.5,
+   "2020": 27.8,
+   "2021": 27.5,
+   "2022": 28.6,
+   "2023": 28.8,
+   "2024": 30.5,
+   "2025": 34.9
+  },
+  "1726": {
+   "2010": 76.8,
+   "2011": 80.3,
+   "2012": 78.0,
+   "2013": 47.5,
+   "2014": 80.0,
+   "2015": 80.2,
+   "2016": 79.1,
+   "2017": 77.0,
+   "2018": 80.8,
+   "2019": 80.6,
+   "2020": 75.9,
+   "2021": 64.4,
+   "2022": 81.2,
+   "2023": 75.9,
+   "2024": 76.8,
+   "2025": 74.5
+  }
+ },
+ "sources": {
+  "1735": [
+   "https://www.qrstat.uz/images/Nashrlar/Press-relizlar/2023/Ijtimoiy_soha_va_barqaror_rivojlanish_statistikasi/Sogliqni-saqlash-2023-uz.pdf#page=8",
+   "https://www.qrstat.uz/images/Nashrlar/Press-relizlar/2023/Ijtimoiy_soha_va_barqaror_rivojlanish_statistikasi/Sogliqni-saqlash-2023-uz.pdf#page=12"
+  ],
+  "1703": [
+   "https://www.andstat.uz/uploads/docs/2024.12sogliq.pdf#page=6",
+   "https://www.andstat.uz/uploads/docs/2024.12sogliq.pdf#page=6"
+  ],
+  "1706": [
+   "https://buxstat.uz/uploads/press-relizlar/2024/cost/Sogliqni_saqlash.pdf#page=6",
+   "https://buxstat.uz/uploads/press-relizlar/2024/cost/Sogliqni_saqlash.pdf#page=6"
+  ],
+  "1708": [
+   "https://jizzaxstat.uz/uploads/docs/2024%20yil/01/sogliqni%20saqlash.pdf#page=8",
+   "https://jizzaxstat.uz/uploads/docs/2024%20yil/01/sogliqni%20saqlash.pdf#page=12"
+  ],
+  "1710": [
+   "https://www.qashstat.uz/uploads/press24/sog-UZ-Yan-Dek-2024.pdf#page=6",
+   "https://www.qashstat.uz/uploads/press24/sog-UZ-Yan-Dek-2024.pdf#page=6"
+  ],
+  "1712": [
+   "https://navstat.uz/images/Nashrlar/Press-relizlar/2023/Ijtimoiy%20soha/Sogliqni%20saqlash.pdf#page=9",
+   "https://navstat.uz/images/Nashrlar/Press-relizlar/2023/Ijtimoiy%20soha/Sogliqni%20saqlash.pdf#page=13"
+  ],
+  "1714": [
+   "https://namstat.uz/images/Pres-Reliz/2025/Sog%27liqni_saqlash2024.pdf#page=6",
+   "https://namstat.uz/images/Pres-Reliz/2025/Sog%27liqni_saqlash2024.pdf#page=6"
+  ],
+  "1718": [
+   "https://samstat.uz/uploads/Press-relizlar/2024/Ijtimoiy/Soglikni%20saqlash%202024.pdf#page=6",
+   "https://samstat.uz/uploads/Press-relizlar/2024/Ijtimoiy/Soglikni%20saqlash%202024.pdf#page=6"
+  ],
+  "1722": [
+   "https://surxonstat.uz/uploads/2025/Sentyabr/Sogliqni_saqlash_24.pdf#page=5",
+   "https://surxonstat.uz/uploads/2025/Sentyabr/Sogliqni_saqlash_24.pdf#page=5"
+  ],
+  "1724": [
+   "https://www.sirstat.uz/uploads/press_reliz/2023%20yil/IJTIMY/zdravo.pdf#page=8",
+   "https://www.sirstat.uz/uploads/press_reliz/2023%20yil/IJTIMY/zdravo.pdf#page=12"
+  ],
+  "1727": [
+   "https://www.toshvilstat.uz/uploads/docs/pres%20reliz%202023/Toshkent%20viloyatida%20sog%E2%80%98liqni%20saqlash%20tizimi.pdf#page=8",
+   "https://www.toshvilstat.uz/uploads/docs/pres%20reliz%202023/Toshkent%20viloyatida%20sog%E2%80%98liqni%20saqlash%20tizimi.pdf#page=12"
+  ],
+  "1730": [
+   "https://farstat.uz/uploads/press24/SS-PR-12-2024.pdf#page=6",
+   "https://farstat.uz/uploads/press24/SS-PR-12-2024.pdf#page=6"
+  ],
+  "1733": [
+   "https://xorazmstat.uz/uploads/press-reliz/2024/12/zdrav2024.pdf#page=6",
+   "https://xorazmstat.uz/uploads/press-reliz/2024/12/zdrav2024.pdf#page=6"
+  ],
+  "1726": [
+   "https://toshstat.uz/2023/Sogliq/sogliq.pdf#page=8",
+   "https://toshstat.uz/2023/Sogliq/sogliq.pdf#page=12"
+  ]
+ }
+}
